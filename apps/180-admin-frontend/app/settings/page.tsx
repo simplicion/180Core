@@ -170,7 +170,13 @@ export default function SecurityAuditLogsPage() {
     setGatewaySettings(updated);
     try {
       setSavingGateways(true);
-      const res = await adminApi.updateGatewaySettings(updated);
+      const res = await adminApi.updateGatewaySettings({
+        enableDirectUpi: updated.enableDirectUpi,
+        enableRazorpay: updated.enableRazorpay,
+        enableStripe: false,
+        enablePayU: updated.enablePayU,
+        defaultGateway: updated.defaultGateway,
+      });
       if (res.success) {
         if (res.data) setGatewaySettings(res.data);
         toast.success(`Active payment rail updated`);
