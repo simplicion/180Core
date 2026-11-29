@@ -3500,13 +3500,47 @@ export function CheckoutClient({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
+                <div className="flex items-center gap-1.5 text-[11px] text-primary font-medium">
                   <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                   <span>
                     {directUpiData.autoVerification === 'PAYTM_BUSINESS_STATUS_API'
                       ? 'Confirming with Paytm automatically...'
                       : 'Listening for automatic bank verification...'}
                   </span>
+                </div>
+
+                {/* Manual 12-digit UTR Verification Option */}
+                <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 space-y-2">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    Or enter 12-digit UPI Reference / UTR number
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={12}
+                    placeholder="e.g. 633242074393"
+                    value={utrInput}
+                    onChange={(e) => setUtrInput(e.target.value.replace(/\D/g, '').slice(0, 12))}
+                    className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-hidden focus:border-primary"
+                  />
+                  <Button
+                    type="button"
+                    onClick={() => handleConfirmCompletedPayment()}
+                    disabled={utrInput.replace(/\D/g, '').length !== 12 || isVerifyingPayment}
+                    className="w-full min-h-[42px] rounded-xl font-bold text-xs bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center gap-2 disabled:opacity-50"
+                  >
+                    {isVerifyingPayment ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Verifying UTR...</span>
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Verify UTR &amp; Complete Payment</span>
+                      </>
+                    )}
+                  </Button>
                 </div>
               </div>
             )}
