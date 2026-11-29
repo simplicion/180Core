@@ -1727,11 +1727,7 @@ export function CheckoutClient({
       setDirectUpiData(effectiveUpi);
       setTopupLoading(false);
 
-      // On mobile (when not explicitly requesting QR): directly trigger OS UPI app chooser
-      if (isMobileDevice && targetRail !== 'QR' && effectiveUpi.genericUri) {
-        handleLaunchDirectUpiApp(effectiveUpi.genericUri);
-        return;
-      }
+      // Always show the focused QR + Copy UPI ID + UTR verification screen (avoids NPCI personal-VPA intent blocks on mobile)
 
       // Generate a standard web QR pointing to this 180 Pay checkout page (auto-replace localhost with LAN IP for phone scanning)
       const targetId = session?.id || sessionId;
