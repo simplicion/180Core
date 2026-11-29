@@ -899,7 +899,9 @@ export const OneEightyIdentity = {
     let authUrl = `${authServer}/auth/login?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scope)}&state=${encodeURIComponent(state)}&response_type=${encodeURIComponent(responseType)}&ux_mode=bottom_sheet&env=${encodeURIComponent(env)}&app=auth`;
     if (cachedConfig) {
       if (cachedConfig.name) authUrl += `&appName=${encodeURIComponent(cachedConfig.name)}`;
-      if (cachedConfig.logoUrl) authUrl += `&appLogo=${encodeURIComponent(cachedConfig.logoUrl)}`;
+      if (cachedConfig.logoUrl && !cachedConfig.logoUrl.startsWith('data:') && cachedConfig.logoUrl.length < 500) {
+        authUrl += `&appLogo=${encodeURIComponent(cachedConfig.logoUrl)}`;
+      }
       if (cachedConfig.enableGoogleAuth !== undefined) authUrl += `&google=${cachedConfig.enableGoogleAuth ? '1' : '0'}`;
       if (cachedConfig.enableLinkedInAuth !== undefined) authUrl += `&linkedin=${cachedConfig.enableLinkedInAuth ? '1' : '0'}`;
       if (cachedConfig.enableGitHubAuth !== undefined) authUrl += `&github=${cachedConfig.enableGitHubAuth ? '1' : '0'}`;
