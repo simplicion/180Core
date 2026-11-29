@@ -3353,80 +3353,64 @@ export function CheckoutClient({
 
       {/* Direct Native UPI Modal / Bottom Sheet */}
       {showDirectUpiModal && directUpiData && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 pointer-events-auto">
+        <div className="fixed inset-0 z-50 flex items-end justify-center pointer-events-auto">
           {/* Backdrop */}
           <div
             onClick={() => setShowDirectUpiModal(false)}
-            className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs transition-opacity duration-200"
           />
 
-          {/* Modal Container */}
+          {/* Full-Height Bottom Sheet Under Main Sheet */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative z-10 w-full max-w-md bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden p-5 sm:p-6 space-y-4 animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200"
+            className="relative z-10 w-full max-w-lg h-[92vh] max-h-[92vh] bg-white dark:bg-zinc-900 rounded-t-[24px] border-t border-x border-slate-200 dark:border-zinc-800 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-300"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0">
-                  UPI
+            {/* Drag Handle & Single Back Header (no duplicate close X) */}
+            <div className="shrink-0 pt-2.5 pb-3 px-5 border-b border-slate-100 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+              <div className="w-10 h-1 rounded-full bg-slate-200 dark:bg-zinc-700 mx-auto mb-3" />
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setShowDirectUpiModal(false)}
+                    className="w-8 h-8 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+                    aria-label="Back to checkout options"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                  <div className="w-9 h-9 rounded-xl bg-primary-subtle border border-primary-border text-primary flex items-center justify-center font-bold text-[11px] shrink-0">
+                    UPI
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                      Pay with UPI
+                    </h3>
+                    <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                      Direct transfer to {directUpiData.payeeName || 'Merchant'}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                    Pay with UPI
-                  </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-zinc-400">
-                    Direct transfer to {directUpiData.payeeName || 'Merchant'}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowDirectUpiModal(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-white flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Amount Banner */}
-            <div className="p-3 bg-slate-50 dark:bg-zinc-800/50 rounded-2xl border border-slate-200/80 dark:border-zinc-700/80 flex items-center justify-between">
-              <div>
-                <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-medium block">
-                  Amount to Pay
-                </span>
-                <span className="text-lg font-extrabold text-slate-900 dark:text-white">
+                <span className="text-sm font-extrabold font-mono text-slate-900 dark:text-white shrink-0">
                   ₹{directUpiData.amount}
                 </span>
               </div>
-              <div className="text-right">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-zinc-500 block">
-                  Receiving UPI ID
-                </span>
-                <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 select-all">
-                  {directUpiData.upiId}
-                </span>
-              </div>
             </div>
 
-            {/* Dynamic UPI QR: scanned inside PhonePe / GPay / Paytm / BHIM (no browser intent, so no intent security block) */}
-            {(nativeUpiQrUrl || directUpiQrUrl) && !awaitingUtr && !isMobileDevice && (
-              <div className="pt-2 flex flex-col items-center text-center space-y-2.5">
-                <span className="text-xs font-bold text-slate-700 dark:text-zinc-200">
-                  {nativeUpiQrUrl ? 'Scan with any UPI app' : 'Scan QR with Google Lens or Phone Camera'}
-                </span>
-                <p className="text-[11px] text-slate-500 dark:text-zinc-400 max-w-xs leading-relaxed">
-                  {nativeUpiQrUrl
-                    ? `Open PhonePe, Google Pay, Paytm or BHIM, tap Scan, and pay ₹${directUpiData.amount}. This page updates automatically.`
-                    : 'Opens 180 Pay on your phone so you can choose any installed UPI app and verify automatically.'}
-                </p>
-                <div className="p-2.5 bg-white rounded-2xl border border-slate-200 shadow-xs">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={nativeUpiQrUrl || directUpiQrUrl} alt="UPI payment QR code" className="w-44 h-44 object-contain" />
+            {/* Scrollable Body (Full-Screen Sheet Fit, Zero Clipping) */}
+            <div className="flex-1 overflow-y-auto p-5 space-y-4">
+              {/* Amount & Receiving VPA Banner */}
+              <div className="p-3.5 bg-slate-50 dark:bg-zinc-800/50 rounded-xl border border-slate-200/80 dark:border-zinc-700/80 flex items-center justify-between gap-3">
+                <div>
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-semibold block">
+                    Amount to Pay
+                  </span>
+                  <span className="text-lg font-extrabold font-mono text-slate-900 dark:text-white">
+                    ₹{directUpiData.amount}
+                  </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 px-2.5 py-1 rounded-lg">
-                    {directUpiData.upiId}
+                <div className="text-right min-w-0">
+                  <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400 dark:text-zinc-500 block">
+                    Receiving UPI ID
                   </span>
                   <button
                     type="button"
@@ -3438,112 +3422,155 @@ export function CheckoutClient({
                         setTimeout(() => setCopiedUpiId(false), 2000);
                       }
                     }}
-                    className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-primary hover:underline cursor-pointer"
                   >
-                    {copiedUpiId ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span className="truncate">{directUpiData.upiId}</span>
+                    {copiedUpiId ? <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> : <Copy className="w-3.5 h-3.5 shrink-0" />}
                   </button>
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-indigo-600 dark:text-indigo-400 font-medium pt-1">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Waiting for mobile payment verification...</span>
-                </div>
               </div>
-            )}
 
-            {/* Mobile Re-launch + Personal VPA Fallback (Copy VPA / Save QR) + UTR Verification */}
-            {(isMobileDevice || awaitingUtr) && (
-              <div className="space-y-3 pt-1">
-                {isMobileDevice && directUpiData.genericUri && (
-                  <Button
-                    type="button"
-                    onClick={() => handleLaunchDirectUpiApp(directUpiData.genericUri)}
-                    className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md"
-                  >
-                    <Smartphone className="w-4 h-4" />
-                    <span>Open Installed UPI Apps</span>
-                  </Button>
-                )}
-
-                {/* Fallback for personal VPAs when UPI app blocks direct intent */}
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-slate-600 dark:text-zinc-300">
-                      App declined intent? Pay via UPI ID or QR:
-                    </span>
+              {/* Desktop QR Code View */}
+              {(nativeUpiQrUrl || directUpiQrUrl) && !isMobileDevice && (
+                <div className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/40 flex flex-col items-center text-center space-y-3">
+                  <span className="text-xs font-bold text-slate-800 dark:text-zinc-100">
+                    Scan with any UPI app
+                  </span>
+                  <p className="text-[11px] text-slate-500 dark:text-zinc-400 max-w-xs leading-relaxed">
+                    Open PhonePe, Google Pay, Paytm or BHIM on your phone, scan this QR, and pay ₹{directUpiData.amount}.
+                  </p>
+                  <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={nativeUpiQrUrl || directUpiQrUrl} alt="UPI payment QR code" className="w-48 h-48 object-contain" />
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 w-full max-w-xs">
                     <button
                       type="button"
                       onClick={() => {
                         if (navigator.clipboard) {
                           navigator.clipboard.writeText(directUpiData.upiId);
                           setCopiedUpiId(true);
-                          toast.success('UPI ID copied! Open your UPI app and pay ₹' + directUpiData.amount);
-                          setTimeout(() => setCopiedUpiId(false), 2500);
+                          toast.success('UPI ID copied');
+                          setTimeout(() => setCopiedUpiId(false), 2000);
                         }
                       }}
-                      className="flex-1 py-2 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-mono font-semibold text-slate-800 dark:text-zinc-100 flex items-center justify-center gap-1.5 cursor-pointer hover:border-indigo-400 transition-colors"
+                      className="flex-1 py-2 px-3 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-mono font-semibold text-slate-800 dark:text-zinc-100 flex items-center justify-center gap-1.5 cursor-pointer hover:border-primary-border transition-colors"
                     >
-                      {copiedUpiId ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-indigo-500" />}
-                      <span className="truncate">Copy {directUpiData.upiId}</span>
+                      {copiedUpiId ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-primary" />}
+                      <span className="truncate">Copy UPI ID</span>
                     </button>
                     {nativeUpiQrUrl && (
                       <a
                         href={nativeUpiQrUrl}
                         download={`180pay-upi-${directUpiData.amount}.png`}
-                        className="py-2 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-semibold text-slate-800 dark:text-zinc-100 flex items-center gap-1.5 hover:border-indigo-400 transition-colors shrink-0"
+                        className="py-2 px-3 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-semibold text-slate-800 dark:text-zinc-100 flex items-center gap-1.5 hover:border-primary-border transition-colors shrink-0"
                       >
-                        <Download className="w-3.5 h-3.5 text-indigo-500" />
+                        <Download className="w-3.5 h-3.5 text-primary" />
                         <span>Save QR</span>
                       </a>
                     )}
                   </div>
                 </div>
+              )}
 
-                <div className="flex items-center gap-1.5 text-[11px] text-primary font-medium">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
-                  <span>
-                    {directUpiData.autoVerification === 'PAYTM_BUSINESS_STATUS_API'
-                      ? 'Confirming with Paytm automatically...'
-                      : 'Listening for automatic bank verification...'}
-                  </span>
-                </div>
+              {/* Mobile UPI App Intent Launcher + Copy/Save Fallback */}
+              {isMobileDevice && (
+                <div className="space-y-3">
+                  {directUpiData.genericUri && (
+                    <Button
+                      type="button"
+                      onClick={() => handleLaunchDirectUpiApp(directUpiData.genericUri)}
+                      className="w-full min-h-[44px] rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <Smartphone className="w-4 h-4" />
+                      <span>Open Installed UPI Apps</span>
+                    </Button>
+                  )}
 
-                {/* Manual 12-digit UTR Verification Option */}
-                <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 space-y-2">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                    Or enter 12-digit UPI Reference / UTR number
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={12}
-                    placeholder="e.g. 633242074393"
-                    value={utrInput}
-                    onChange={(e) => setUtrInput(e.target.value.replace(/\D/g, '').slice(0, 12))}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-hidden focus:border-primary"
-                  />
-                  <Button
-                    type="button"
-                    onClick={() => handleConfirmCompletedPayment()}
-                    disabled={utrInput.replace(/\D/g, '').length !== 12 || isVerifyingPayment}
-                    className="w-full min-h-[42px] rounded-xl font-bold text-xs bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center gap-2 disabled:opacity-50"
-                  >
-                    {isVerifyingPayment ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Verifying UTR...</span>
-                      </>
-                    ) : (
-                      <>
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Verify UTR &amp; Complete Payment</span>
-                      </>
-                    )}
-                  </Button>
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 space-y-2">
+                    <span className="text-[11px] font-semibold text-slate-600 dark:text-zinc-300 block">
+                      App declined intent? Pay via UPI ID or QR:
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (navigator.clipboard) {
+                            navigator.clipboard.writeText(directUpiData.upiId);
+                            setCopiedUpiId(true);
+                            toast.success('UPI ID copied! Open your UPI app and pay ₹' + directUpiData.amount);
+                            setTimeout(() => setCopiedUpiId(false), 2500);
+                          }
+                        }}
+                        className="flex-1 py-2 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-mono font-semibold text-slate-800 dark:text-zinc-100 flex items-center justify-center gap-1.5 cursor-pointer hover:border-primary-border transition-colors"
+                      >
+                        {copiedUpiId ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-primary" />}
+                        <span className="truncate">Copy {directUpiData.upiId}</span>
+                      </button>
+                      {nativeUpiQrUrl && (
+                        <a
+                          href={nativeUpiQrUrl}
+                          download={`180pay-upi-${directUpiData.amount}.png`}
+                          className="py-2 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-semibold text-slate-800 dark:text-zinc-100 flex items-center gap-1.5 hover:border-primary-border transition-colors shrink-0"
+                        >
+                          <Download className="w-3.5 h-3.5 text-primary" />
+                          <span>Save QR</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </div>
+              )}
+
+              {/* Live Auto-Verification Status */}
+              <div className="flex items-center gap-2 text-[11px] text-primary font-medium px-1">
+                <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                <span>
+                  {directUpiData.autoVerification === 'PAYTM_BUSINESS_STATUS_API'
+                    ? 'Confirming with Paytm automatically...'
+                    : 'Listening for automatic bank verification...'}
+                </span>
               </div>
-            )}
+
+              {/* Universal 12-Digit UTR Verification (Both PC & Mobile Users) */}
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-2.5">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+                    Already Paid? Verify with 12-Digit UTR
+                  </label>
+                  <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
+                    Enter the 12-digit UPI Reference / UTR number from your UPI app receipt to complete payment immediately.
+                  </p>
+                </div>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={12}
+                  placeholder="Enter 12-digit UTR (e.g. 633242074393)"
+                  value={utrInput}
+                  onChange={(e) => setUtrInput(e.target.value.replace(/\D/g, '').slice(0, 12))}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-hidden focus:border-primary"
+                />
+                <Button
+                  type="button"
+                  onClick={() => handleConfirmCompletedPayment()}
+                  disabled={utrInput.replace(/\D/g, '').length !== 12 || isVerifyingPayment}
+                  className="w-full min-h-[44px] rounded-xl font-bold text-xs bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  {isVerifyingPayment ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Verifying UTR...</span>
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Verify UTR &amp; Complete Payment</span>
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       )}
