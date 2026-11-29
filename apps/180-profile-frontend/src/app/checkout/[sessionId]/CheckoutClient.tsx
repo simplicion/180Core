@@ -1212,9 +1212,11 @@ export function CheckoutClient({
 
     // Return handler: check if backend/native bridge already captured, otherwise prompt for 12-digit UTR (never mark paid on Back press)
     let returnHandled = false;
+    let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
     const handleReturnFromUpiApp = async () => {
       if (returnHandled) return;
       returnHandled = true;
+      if (fallbackTimer) clearTimeout(fallbackTimer);
       setVerifyingText('Checking payment status...');
       try {
         const alreadyPaid = await checkSessionStatus(true);
@@ -1242,10 +1244,34 @@ export function CheckoutClient({
     window.addEventListener('focus', handleFocusReturn);
     document.addEventListener('visibilitychange', handleVisibilityReturn);
 
+    // If browser blocks async upi:// redirect or no app opens, reveal the manual Open Installed UPI Apps + QR + UTR screen
+    fallbackTimer = setTimeout(() => {
+      if (!returnHandled && document.visibilityState === 'visible') {
+        window.removeEventListener('focus', handleFocusReturn);
+        document.removeEventListener('visibilitychange', handleVisibilityReturn);
+        setIsVerifyingPayment(false);
+        setShowDirectUpiModal(true);
+      }
+    }, 2200);
+
     // Launch OS native UPI intent (shows all installed UPI apps on phone)
     try {
-      window.location.href = uri;
-    } catch (_) {}
+      if (window.top && window.top !== window.self) {
+        const a = document.createElement('a');
+        a.href = uri;
+        a.target = '_top';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } else {
+        window.location.href = uri;
+      }
+    } catch (_) {
+      try {
+        window.location.href = uri;
+      } catch (_err) {}
+    }
   }, [checkSessionStatus]);
 
   const handleConfirmCompletedPayment = useCallback(async (utrOverride?: string) => {
@@ -1747,6 +1773,11 @@ export function CheckoutClient({
 
       setAwaitingUtr(false);
       setShowDirectUpiModal(true);
+
+      // On mobile (when user did not specifically choose QR), auto-launch the system UPI app chooser
+      if (isMobileDevice && targetRail !== 'QR' && effectiveUpi.genericUri) {
+        handleLaunchDirectUpiApp(effectiveUpi.genericUri);
+      }
       if (effectiveUpi.qrPayload) {
         QRCode.toDataURL(effectiveUpi.qrPayload, {
           width: 360,
