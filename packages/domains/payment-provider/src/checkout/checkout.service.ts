@@ -2149,20 +2149,31 @@ export class CheckoutService {
       if (!keyId || !keySecret) {
         throw new Error('PayU credentials are not configured.');
       }
-      const tokenRes = await axios.post(
-        'https://accounts.payu.in/oauth/token',
-        new URLSearchParams({
-          grant_type: 'client_credentials',
-          client_id: keyId,
-          client_secret: keySecret,
-          scope: 'create_payment_links',
-        }).toString(),
-        {
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          timeout: 10000,
-        }
-      );
-      const accessToken = tokenRes.data?.access_token;
+      // Support optional "MID:CLIENT_ID" format or PAYU_MERCHANT_ID env var for PayU OneAPI `mid` header
+      const [parsedMid, parsedClientId] = keyId.includes(':') ? keyId.split(':', 2) : ['', keyId];
+      const payuMid = (parsedMid || process.env.PAYU_MERCHANT_ID || '').trim();
+      const payuClientId = (parsedClientId || keyId).trim();
+
+      let accessToken = '';
+      try {
+        const tokenRes = await axios.post(
+          'https://accounts.payu.in/oauth/token',
+          new URLSearchParams({
+            grant_type: 'client_credentials',
+            client_id: payuClientId,
+            client_secret: keySecret,
+            scope: 'create_payment_links',
+          }).toString(),
+          {
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            timeout: 10000,
+          }
+        );
+        accessToken = tokenRes.data?.access_token || '';
+      } catch (authErr: any) {
+        const msg = authErr?.response?.data?.error_description || authErr?.response?.data?.message || authErr?.message;
+        throw new Error(`PayU OAuth failed: ${msg}`);
+      }
       if (!accessToken) {
         throw new Error('PayU OAuth authorization failed. Please verify Client ID and Client Secret.');
       }
@@ -2170,30 +2181,38 @@ export class CheckoutService {
       const publicBase = await this.resolvePaymentPublicBase((session as any)?.app?.customPayDomain);
       const txnid = `payu_${sessionId.slice(0, 12)}_${Date.now()}`;
       const payuAmount = Number((amountSmallestUnit / 100).toFixed(2));
-      const linkRes = await axios.post(
-        'https://oneapi.payu.in/payment-links',
-        {
-          subAmount: payuAmount,
-          isAmountFilledByCustomer: false,
-          description: session.title || '180 Pay Checkout',
-          transactionId: txnid,
-          currency: targetCurrency,
-          successURL: session.returnUrl || `${publicBase}/checkout/${sessionId}?status=success`,
-          failureURL: session.cancelUrl || `${publicBase}/checkout/${sessionId}?status=failed`,
-          customer: {
-            name: sessionMeta.customerName || 'Customer',
-            email: sessionMeta.customerEmail || undefined,
-            phone: sessionMeta.customerPhone || undefined,
+      let linkRes: any;
+      try {
+        linkRes = await axios.post(
+          'https://oneapi.payu.in/payment-links',
+          {
+            source: 'API',
+            subAmount: payuAmount,
+            isAmountFilledByCustomer: false,
+            description: session.title || '180 Pay Checkout',
+            transactionId: txnid,
+            currency: targetCurrency,
+            successURL: session.returnUrl || `${publicBase}/checkout/${sessionId}?status=success`,
+            failureURL: session.cancelUrl || `${publicBase}/checkout/${sessionId}?status=failed`,
+            customer: {
+              name: sessionMeta.customerName || 'Customer',
+              email: sessionMeta.customerEmail || undefined,
+              phone: sessionMeta.customerPhone || undefined,
+            },
           },
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': 'application/json',
-          },
-          timeout: 10000,
-        }
-      );
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              'Content-Type': 'application/json',
+              ...(payuMid ? { mid: payuMid } : {}),
+            },
+            timeout: 10000,
+          }
+        );
+      } catch (payuErr: any) {
+        const payuMsg = payuErr?.response?.data?.message || payuErr?.message || 'PayU payment link creation failed';
+        throw new Error(`PayU error: ${payuMsg}`);
+      }
 
       const payuData = linkRes.data?.result || linkRes.data || {};
       const payuLinkId = payuData.invoiceNumber || payuData.id || txnid;
