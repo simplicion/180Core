@@ -3506,11 +3506,15 @@ export function CheckoutClient({
                     onChange={(e) => setUtrInput(e.target.value.replace(/\D/g, '').slice(0, 12))}
                     className="flex-1 px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-hidden focus:border-primary"
                   />
-                  <Button
+                  <button
                     type="button"
                     onClick={() => handleConfirmCompletedPayment()}
-                    disabled={utrInput.replace(/\D/g, '').length !== 12 || isVerifyingPayment}
-                    className="min-h-[40px] px-4 rounded-xl font-bold text-xs bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center gap-1.5 disabled:opacity-50 shrink-0"
+                    disabled={utrInput.trim().length === 0 || isVerifyingPayment}
+                    className={`min-h-[40px] px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all shrink-0 ${
+                      utrInput.trim().length > 0 && !isVerifyingPayment
+                        ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm cursor-pointer active:scale-[0.99]'
+                        : 'bg-slate-200 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 cursor-not-allowed'
+                    }`}
                   >
                     {isVerifyingPayment ? (
                       <>
@@ -3523,7 +3527,7 @@ export function CheckoutClient({
                         <span>Verify UTR</span>
                       </>
                     )}
-                  </Button>
+                  </button>
                 </div>
               </div>
 
