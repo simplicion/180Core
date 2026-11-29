@@ -1248,6 +1248,66 @@ export function CheckoutClient({
     } catch (_) {}
   }, [checkSessionStatus]);
 
+  const handleSaveQrScreenshot = useCallback(async () => {
+    const qrSrc = nativeUpiQrUrl || directUpiQrUrl;
+    if (!qrSrc || !directUpiData) return;
+
+    const triggerDownload = (href: string) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = `180pay-upi-qr-${directUpiData.amount}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      toast.success('QR स्क्रीनशॉट सेव हो गया! अब UPI ऐप से स्कैन करके पेमेंट करें और UTR डालें।');
+    };
+
+    try {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('QR image load failed'));
+        img.src = qrSrc;
+      });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 480;
+      canvas.height = 580;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        triggerDownload(qrSrc);
+        return;
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(session?.app?.name || '180 Pay', canvas.width / 2, 48);
+
+      ctx.fillStyle = '#4f46e5';
+      ctx.font = 'bold 28px monospace';
+      ctx.fillText(`₹${directUpiData.amount}`, canvas.width / 2, 88);
+
+      ctx.drawImage(img, 70, 112, 340, 340);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 16px monospace';
+      ctx.fillText(directUpiData.upiId, canvas.width / 2, 492);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('Scan & Pay, then enter 12-digit UTR to confirm', canvas.width / 2, 528);
+
+      triggerDownload(canvas.toDataURL('image/png'));
+    } catch (_) {
+      triggerDownload(qrSrc);
+    }
+  }, [nativeUpiQrUrl, directUpiQrUrl, directUpiData, session?.app?.name]);
+
   const handleConfirmCompletedPayment = useCallback(async (utrOverride?: string) => {
     const cleanUtr = (utrOverride ?? utrInput).trim().replace(/\D/g, '');
     if (cleanUtr && cleanUtr.length !== 12) {
@@ -3307,6 +3367,9 @@ export function CheckoutClient({
                   <QrCode className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                   <span>Show QR Code (Open on Phone)</span>
                 </button>
+                <p className="text-[11px] leading-relaxed text-slate-600 dark:text-zinc-400 text-center px-1">
+                  QR कोड से पेमेंट करें और पेमेंट कन्फर्मेशन के लिए वापस आकर UTR नंबर दर्ज करें।
+                </p>
               </div>
             )}
 
@@ -3488,12 +3551,32 @@ export function CheckoutClient({
                 </Button>
               )}
 
+              {/* Hindi Payment Instructions */}
+              <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 text-left space-y-1">
+                <p className="text-xs font-bold text-amber-900 dark:text-amber-200">
+                  UPI से पेमेंट कैसे करें:
+                </p>
+                <p className="text-[11px] leading-relaxed text-amber-800 dark:text-amber-300">
+                  1. नीचे दिए गए बटन से QR कोड का स्क्रीनशॉट सेव करें या किसी भी UPI ऐप से स्कैन करके ₹{directUpiData.amount} का पेमेंट करें।
+                  <br />
+                  2. पेमेंट होने के बाद वापस आकर ऊपर 12-अंकों का UTR नंबर डालें और Verify UTR दबाएं — आपको तुरंत पेमेंट कन्फर्मेशन मिल जाएगा।
+                </p>
+              </div>
+
               {(nativeUpiQrUrl || directUpiQrUrl) && (
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/40 flex flex-col items-center text-center space-y-3">
                   <div className="p-2.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={nativeUpiQrUrl || directUpiQrUrl} alt="UPI payment QR code" className="w-52 h-52 object-contain" />
                   </div>
+                  <Button
+                    type="button"
+                    onClick={handleSaveQrScreenshot}
+                    className="w-full max-w-xs min-h-[40px] rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>QR स्क्रीनशॉट सेव करें (Save QR)</span>
+                  </Button>
                   <div className="flex items-center gap-2 w-full max-w-xs">
                     <button
                       type="button"
@@ -3510,16 +3593,6 @@ export function CheckoutClient({
                       {copiedUpiId ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-primary" />}
                       <span className="truncate">{directUpiData.upiId}</span>
                     </button>
-                    {nativeUpiQrUrl && (
-                      <a
-                        href={nativeUpiQrUrl}
-                        download={`180pay-upi-${directUpiData.amount}.png`}
-                        className="py-2 px-3 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-semibold text-slate-800 dark:text-zinc-100 flex items-center gap-1.5 hover:border-primary-border transition-colors shrink-0"
-                      >
-                        <Download className="w-3.5 h-3.5 text-primary" />
-                        <span>Save QR</span>
-                      </a>
-                    )}
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] text-primary font-medium">
                     <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
