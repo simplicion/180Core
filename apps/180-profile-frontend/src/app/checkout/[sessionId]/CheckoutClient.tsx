@@ -3348,25 +3348,13 @@ export function CheckoutClient({
                   disabled={topupLoading || paying}
                   className="w-full min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                 >
-                  {isMobileDevice ? <Smartphone className="w-4 h-4" /> : <QrCode className="w-4 h-4" />}
+                  <QrCode className="w-4 h-4" />
                   <span>
                     {topupLoading
                       ? 'Opening UPI...'
-                      : isMobileDevice
-                      ? `Pay ${currencyService.format(activeFinalAmount, activeCurrency)} via UPI`
-                      : `Pay ${currencyService.format(activeFinalAmount, activeCurrency)} via UPI (Scan QR)`}
+                      : `Pay ${currencyService.format(activeFinalAmount, activeCurrency)} via UPI`}
                   </span>
                 </Button>
-
-                <button
-                  type="button"
-                  onClick={() => handleDirectPayment('QR')}
-                  disabled={topupLoading || paying}
-                  className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 hover:border-indigo-400 dark:hover:border-indigo-500 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800/60 text-slate-700 dark:text-zinc-300 font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-2xs"
-                >
-                  <QrCode className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>Show QR Code (Open on Phone)</span>
-                </button>
                 <p className="text-[11px] leading-relaxed text-slate-600 dark:text-zinc-400 text-center px-1">
                   QR कोड से पेमेंट करें और पेमेंट कन्फर्मेशन के लिए वापस आकर UTR नंबर दर्ज करें।
                 </p>
