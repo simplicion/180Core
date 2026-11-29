@@ -1629,7 +1629,6 @@ export function CheckoutClient({
       orderInfo.currency !== chargeCurrency
     ) {
       setTopupLoading(true);
-      toast.loading('Opening payment gateway...', { id: directToastId });
       try {
         if (prewarmingPromiseRef.current) {
           orderInfo = await prewarmingPromiseRef.current;
@@ -1770,7 +1769,6 @@ export function CheckoutClient({
         setTopupLoading(false);
         return;
       }
-      toast.success('Redirecting to PayU Secure Checkout...', { id: directToastId });
       if (window.top && window.top !== window) {
         try {
           window.top.location.href = orderInfo.payuPaymentUrl;
@@ -3312,16 +3310,20 @@ export function CheckoutClient({
               <Button
                 onClick={() => handleDirectPayment('GATEWAY')}
                 disabled={topupLoading || paying}
-                className={`w-full min-h-[46px] rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] ${
+                className={`w-full min-h-[46px] rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   isDirectUpiAvailable
                     ? 'border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs'
-                    : 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-blue-600/20'
+                    : 'bg-primary hover:bg-primary-hover text-primary-foreground shadow-sm'
                 }`}
               >
-                <CreditCard className="w-4 h-4 text-slate-600 dark:text-zinc-400" />
+                {topupLoading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <CreditCard className="w-4 h-4" />
+                )}
                 <span>
                   {topupLoading
-                    ? 'Opening Payment Gateway...'
+                    ? 'Processing...'
                     : activeGatewayBrand === 'STRIPE'
                     ? `Pay ${currencyService.format(chargeAmount, chargeCurrency)} via Stripe (Cards)`
                     : `Pay ${currencyService.format(activeFinalAmount, activeCurrency)} via 180 Pay`}
