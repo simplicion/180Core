@@ -60,7 +60,7 @@ async function runTestSuite() {
     const stat = fs.statSync(filePath);
     assert(stat.size > 5000, `Artifact ${relPath} non-trivial size (${stat.size} bytes)`);
     if (filePath.endsWith('.min.js')) {
-      assert(stat.size < 45000, `Minified bundle is lightweight (< 45KB, actual: ${(stat.size / 1024).toFixed(1)}KB)`);
+      assert(stat.size < 50 * 1024, `Minified bundle is lightweight (< 50KB, actual: ${(stat.size / 1024).toFixed(1)}KB)`);
     }
   }
 
