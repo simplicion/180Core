@@ -512,6 +512,7 @@ export function CheckoutClient({
   // ─── Speculative Zero-Latency Order Pre-Warming Cache ────────────────────────
   const prewarmedOrderRef = React.useRef<{
     orderId: string;
+    payuPaymentUrl?: string;
     amountPaise: number;
     currency: string;
     keyId: string;
@@ -1493,6 +1494,7 @@ export function CheckoutClient({
           const orderInfo = data.data || data;
           const orderObj = {
             orderId: orderInfo.orderId,
+            payuPaymentUrl: orderInfo.payuPaymentUrl,
             amountPaise: orderInfo.amountPaise,
             currency: orderInfo.currency || chargeCurrency,
             keyId: orderInfo.keyId,
@@ -1659,6 +1661,7 @@ export function CheckoutClient({
           orderInfo = data.data || data;
           prewarmedOrderRef.current = {
             orderId: orderInfo.orderId,
+            payuPaymentUrl: orderInfo.payuPaymentUrl,
             amountPaise: orderInfo.amountPaise,
             currency: orderInfo.currency || chargeCurrency,
             keyId: orderInfo.keyId,
@@ -1761,8 +1764,23 @@ export function CheckoutClient({
       return;
     }
 
-    if (orderInfo?.gatewayType === 'PAYU' && orderInfo?.payuPaymentUrl) {
+    if (orderInfo?.gatewayType === 'PAYU') {
+      if (!orderInfo.payuPaymentUrl) {
+        toast.error('PayU checkout link could not be generated. Please try again.', { id: directToastId });
+        setTopupLoading(false);
+        return;
+      }
       toast.success('Redirecting to PayU Secure Checkout...', { id: directToastId });
+      if (window.top && window.top !== window) {
+        try {
+          window.top.location.href = orderInfo.payuPaymentUrl;
+          return;
+        } catch {
+          window.open(orderInfo.payuPaymentUrl, '_blank', 'noopener,noreferrer');
+          setTopupLoading(false);
+          return;
+        }
+      }
       window.location.href = orderInfo.payuPaymentUrl;
       return;
     }
