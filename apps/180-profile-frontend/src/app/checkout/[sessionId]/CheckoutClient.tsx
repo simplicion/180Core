@@ -1148,13 +1148,11 @@ export function CheckoutClient({
     };
     successPayloadRef.current = liveSuccessPayload;
 
-    // Graceful view period: Keep the confirmed bottom sheet visible for ~2.8 seconds
-    // (or 3.5s if merchant redirectUrl configured) before auto-dismissing,
-    // or dismiss immediately if user taps "Done" / "Continue to Merchant".
+    // Auto-close after 500ms so the user doesn't need to tap Done
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     closeTimeoutRef.current = setTimeout(() => {
       notifyParentAndClose(liveSuccessPayload, liveSuccessPayloadPay, formattedReturnUrl);
-    }, formattedReturnUrl ? 3500 : 2800);
+    }, 500);
   }, [completed, session, sessionId, activeFinalAmount, activeCurrency, onSuccess, notifyParentAndClose]);
 
   const checkStatusRef = React.useRef(false);
@@ -2302,33 +2300,25 @@ export function CheckoutClient({
           </div>
         )}
 
-        {/* Action Button: Return / Continue / Done */}
-        <div className="pt-2 max-w-sm mx-auto space-y-2">
-          {hasRedirect ? (
-            <>
-              <a
-                href={session?.returnUrl || fulfillment?.redirectUrl}
-                onClick={(e) => {
-                  e.preventDefault();
-                  notifyParentAndClose(undefined, undefined, session?.returnUrl || fulfillment?.redirectUrl);
-                }}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold text-xs transition-all shadow-sm cursor-pointer"
-              >
-                <span>Continue to {session?.app?.name || 'Merchant'}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-              <p className="text-[11px] text-slate-500">Redirecting automatically in a few seconds...</p>
-            </>
-          ) : (
-            <button
-              type="button"
-              onClick={handleReturnToApp}
+        {/* Action / Redirect Status (auto-closes after 500ms, no Done button) */}
+        {hasRedirect ? (
+          <div className="pt-2 max-w-sm mx-auto space-y-2">
+            <a
+              href={session?.returnUrl || fulfillment?.redirectUrl}
+              onClick={(e) => {
+                e.preventDefault();
+                notifyParentAndClose(undefined, undefined, session?.returnUrl || fulfillment?.redirectUrl);
+              }}
               className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold text-xs transition-all shadow-sm cursor-pointer"
             >
-              <span>Done</span>
-            </button>
-          )}
-        </div>
+              <span>Continue to {session?.app?.name || 'Merchant'}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <p className="text-[11px] text-slate-500">Redirecting automatically...</p>
+          </div>
+        ) : (
+          <p className="text-[11px] text-slate-500 pt-1">Closing automatically...</p>
+        )}
       </div>
     );
   }
