@@ -595,8 +595,8 @@ function getOrCreateResidentSheet(): ResidentSheetElements {
     width: 100%;
     height: 100%;
     border: none;
-    background: transparent;
-    opacity: 0;
+    background: #ffffff;
+    opacity: 1;
     transition: opacity 0.2s ease;
   `;
 
@@ -687,11 +687,11 @@ function openInBottomSheet<T>(opts: BottomSheetRunnerOptions<T>): Promise<T> {
   if (needsNavigation) {
     resident.skeleton.style.display = 'flex';
     resident.skeleton.style.opacity = '1';
-    resident.iframe.style.opacity = '0';
+    resident.iframe.style.opacity = '1';
     resident.isLoaded = false;
     resident.currentUrl = opts.url;
-    resident.iframe.src = opts.url;
-    resident.iframe.onload = () => {
+
+    const revealIframe = () => {
       resident.isLoaded = true;
       resident.iframe.style.opacity = '1';
       resident.skeleton.style.opacity = '0';
@@ -699,7 +699,17 @@ function openInBottomSheet<T>(opts: BottomSheetRunnerOptions<T>): Promise<T> {
         if (resident.isLoaded) resident.skeleton.style.display = 'none';
       }, 200);
     };
-  } else if (resident.isLoaded) {
+
+    resident.iframe.onload = revealIframe;
+    resident.iframe.src = opts.url;
+
+    // Safety fallback: never leave the modal stuck on a black/loading overlay
+    setTimeout(() => {
+      if (!resident.isLoaded) {
+        revealIframe();
+      }
+    }, 2500);
+  } else {
     resident.skeleton.style.display = 'none';
     resident.iframe.style.opacity = '1';
   }

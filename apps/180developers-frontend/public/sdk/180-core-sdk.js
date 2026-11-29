@@ -358,15 +358,15 @@
       }, 10000);
 
       var iframe = document.createElement('iframe');
-      iframe.src = options.url;
       iframe.allow = 'clipboard-write; payment; geolocation';
-      iframe.style.cssText = 'width: 100%; height: 100%; border: none; background: transparent; opacity: 0; transition: opacity 0.2s ease;';
+      iframe.style.cssText = 'width: 100%; height: 100%; border: none; background: #ffffff; opacity: 1; transition: opacity 0.2s ease;';
       iframe.onload = function () {
         if (loadTimer) clearTimeout(loadTimer);
         spinner.style.opacity = '0';
         iframe.style.opacity = '1';
         setTimeout(function () { if (spinner.parentNode) spinner.remove(); }, 200);
       };
+      iframe.src = options.url;
       iframe.onerror = function () {
         if (loadTimer) clearTimeout(loadTimer);
         var isLocal = options.url && options.url.indexOf('localhost:3009') !== -1;
