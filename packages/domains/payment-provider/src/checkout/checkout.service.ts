@@ -227,10 +227,11 @@ export function parseIndianBankUpiAlert(rawText: string): ParsedBankUpiAlert {
 }
 
 /**
- * Validates whether a 12-digit string adheres to the official NPCI UPI UTR standard:
- * Digit 1: Year digit
- * Digits 2-4: Julian Day of the year (001-366) within an acceptable window (+/- 5 days)
- * Digits 5-12: Sequence digits (8 numeric characters)
+ * Validates whether a 12-digit string is a well-formed UPI Reference / UTR number.
+ * Indian banks and PSPs issue 12-digit numeric RRNs/UTRs across multiple formats
+ * (both NPCI YDDDxxxxxxxx and bank-prefixed 12-digit RRNs such as 788700144895),
+ * so we validate exact 12-digit numeric format and reject obvious dummy sequences
+ * while relying on unique UTR indexing to prevent replay.
  */
 export function validateNpciUtr(utr: string): { isValid: boolean; reason?: string } {
   if (!utr || typeof utr !== 'string') {
@@ -242,40 +243,14 @@ export function validateNpciUtr(utr: string): { isValid: boolean; reason?: strin
     return { isValid: false, reason: 'UPI Reference Number (UTR) must be exactly 12 numeric digits' };
   }
 
-  // Reject obvious dummy/repeating sequences
-  if (/^(\d)\1{11}$/.test(clean) || clean === '123456789012' || clean === '012345678901') {
+  // Reject obvious dummy/repeating/sequential sequences
+  if (
+    /^(\d)\1{11}$/.test(clean) ||
+    clean === '123456789012' ||
+    clean === '012345678901' ||
+    clean === '987654321098'
+  ) {
     return { isValid: false, reason: 'Invalid or repetitive UTR sequence detected' };
-  }
-
-  const now = new Date();
-  const currentYearLastDigit = String(now.getUTCFullYear()).slice(-1);
-  const utrYearDigit = clean.charAt(0);
-
-  // Allow current year digit or adjacent year digit strictly during first 7 days of January
-  const prevYearLastDigit = String(now.getUTCFullYear() - 1).slice(-1);
-  const startOfYear = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));
-  const currentJulianDay = Math.floor((now.getTime() - startOfYear.getTime()) / (24 * 60 * 60 * 1000)) + 1;
-
-  if (utrYearDigit !== currentYearLastDigit) {
-    if (utrYearDigit === prevYearLastDigit) {
-      if (currentJulianDay > 7) {
-        return { isValid: false, reason: `UTR year identifier (${utrYearDigit}) is from a previous calendar cycle` };
-      }
-    } else {
-      return { isValid: false, reason: `UTR year identifier (${utrYearDigit}) does not match active cycle` };
-    }
-  }
-
-  const utrJulianDay = parseInt(clean.substring(1, 4), 10);
-
-  if (isNaN(utrJulianDay) || utrJulianDay < 1 || utrJulianDay > 366) {
-    return { isValid: false, reason: 'UTR Julian day is outside valid calendar range (001-366)' };
-  }
-
-  // Check tolerance window (within last 7 days or 1 day future for clock skew)
-  const dayDifference = currentJulianDay - utrJulianDay;
-  if (dayDifference < -1 || dayDifference > 7) {
-    return { isValid: false, reason: 'UTR timestamp is outside acceptable validity window' };
   }
 
   return { isValid: true };

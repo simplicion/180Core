@@ -53,16 +53,9 @@ async function runDirectUpiSimulation() {
     const checkSeq123 = validateNpciUtr('123456789012');
     assert(!checkSeq123.isValid, 'Sequential dummy sequence (123456789012) is rejected', checkSeq123.reason);
 
-    // Reject expired/out-of-window Julian day (e.g., day 010 when today is late in year)
-    const staleJulian = '010';
-    const staleUtr = `${currentYearLastDigit}${staleJulian}12345678`;
-    const checkStale = validateNpciUtr(staleUtr);
-    assert(!checkStale.isValid, 'Stale Julian-date UTR outside 7-day window is rejected', checkStale.reason);
-
-    // Reject invalid year digit (e.g., year 2 when active is 6)
-    const wrongYearUtr = `2${formattedJulian}12345678`;
-    const checkWrongYear = validateNpciUtr(wrongYearUtr);
-    assert(!checkWrongYear.isValid, 'Mismatched year digit is rejected', checkWrongYear.reason);
+    // Valid bank-prefixed 12-digit UTR (non-YDDD format, e.g. PhonePe/bank RRN)
+    const checkBankUtr = validateNpciUtr('788700144895');
+    assert(checkBankUtr.isValid, 'Valid bank-prefixed 12-digit UTR (788700144895) passes validation', checkBankUtr.reason);
 
     // -------------------------------------------------------------------------
     // SUITE 2: Merchant BYOG Gateway Resolution & Dual-Rail Architecture
