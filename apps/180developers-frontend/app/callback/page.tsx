@@ -112,7 +112,7 @@ export default function CallbackPage() {
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-[var(--background)] text-[var(--foreground)]">
       <div className="w-full max-w-md p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xl text-center space-y-6">
-        <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+        <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-primary-subtle text-primary border border-primary-border">
           <ShieldCheck className="w-8 h-8" />
         </div>
 
@@ -125,7 +125,7 @@ export default function CallbackPage() {
             <p className="text-sm text-[var(--muted-foreground)]">{error}</p>
             <button
               onClick={() => router.replace('/')}
-              className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+              className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-primary hover:bg-primary-subtle0 text-white transition-colors"
             >
               Return to Developer Portal
             </button>
@@ -137,7 +137,7 @@ export default function CallbackPage() {
               Exchanging your authorization credentials with 180 Identity.
             </p>
             <div className="flex justify-center pt-2">
-              <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
             </div>
           </div>
         )}

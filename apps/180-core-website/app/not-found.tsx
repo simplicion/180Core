@@ -21,7 +21,7 @@ export default function NotFound() {
         Return to the home page or jump straight to the 180 Core documentation hub.
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-        <Button asChild className="h-11 rounded-xl px-5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+        <Button asChild className="h-11 rounded-xl px-5 bg-primary hover:bg-primary text-white text-xs font-bold">
           <Link href="/">
             <Home className="h-4 w-4 mr-2" />
             <span>Return Home</span>

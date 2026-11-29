@@ -198,7 +198,7 @@ export const AICreditProgressWidget: React.FC<AICreditProgressWidgetProps> = ({
     ? "from-rose-500 to-red-600"
     : usedPct > 85
     ? "from-amber-500 to-rose-500"
-    : "from-indigo-500 via-indigo-600 to-purple-500";
+    : "bg-primary-subtle0 via-indigo-600 to-purple-500";
 
   return (
     <>
@@ -233,7 +233,7 @@ export const AICreditProgressWidget: React.FC<AICreditProgressWidgetProps> = ({
                 e.stopPropagation();
                 setIsDrawerOpen(true);
               }}
-              className="px-2 py-0.5 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-medium text-[10px] transition-all flex items-center gap-0.5 shadow-xs hover:shadow active:scale-95 cursor-pointer"
+              className="px-2 py-0.5 rounded-full bg-primary hover:bg-primary dark:bg-primary dark:hover:bg-primary-subtle0 text-white font-medium text-[10px] transition-all flex items-center gap-0.5 shadow-xs hover:shadow active:scale-95 cursor-pointer"
               title="Top up AI Platform Credits"
             >
               <Plus className="w-2.5 h-2.5" />
@@ -249,14 +249,14 @@ export const AICreditProgressWidget: React.FC<AICreditProgressWidgetProps> = ({
           onClick={() => setIsDrawerOpen(true)}
           role="button"
           title={`${monthlyUsed.toLocaleString()} used of ${totalCredits.toLocaleString()} total credits (${formattedUsedPct}) • Click to open AI Platform Credits Hub`}
-          className={`w-full bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 rounded-xl p-2.5 select-none text-xs shadow-xs transition-colors cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800 ${className}`}
+          className={`w-full bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 rounded-xl p-2.5 select-none text-xs shadow-xs transition-colors cursor-pointer hover:border-primary-border dark:hover:border-indigo-800 ${className}`}
         >
           <div className="flex items-center justify-between mb-1.5">
             <div className="flex items-center gap-1.5">
               <AILogoIcon className="w-3.5 h-3.5 shrink-0" />
               <span className="font-semibold text-gray-900 dark:text-zinc-100 text-[11px]">AI Credits</span>
             </div>
-            <span className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 font-bold">
+            <span className="text-[11px] font-mono text-primary dark:text-primary font-bold">
               {formattedUsedPct} used of total
             </span>
           </div>
@@ -275,7 +275,7 @@ export const AICreditProgressWidget: React.FC<AICreditProgressWidgetProps> = ({
           <div 
             onClick={() => setIsDrawerOpen(true)}
             role="button"
-            className="flex items-center space-x-1.5 cursor-pointer hover:text-indigo-600 transition-colors"
+            className="flex items-center space-x-1.5 cursor-pointer hover:text-primary transition-colors"
           >
             <AILogoIcon className="w-3.5 h-3.5 shrink-0" />
             <span>AI Credits:</span>
@@ -284,7 +284,7 @@ export const AICreditProgressWidget: React.FC<AICreditProgressWidgetProps> = ({
           {showRechargeButton && (
             <button
               onClick={() => setIsDrawerOpen(true)}
-              className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium text-[11px] underline cursor-pointer transition-colors"
+              className="text-primary dark:text-primary hover:text-primary dark:hover:text-primary font-medium text-[11px] underline cursor-pointer transition-colors"
             >
               + Top Up
             </button>
@@ -304,7 +304,7 @@ export const AICreditProgressWidget: React.FC<AICreditProgressWidgetProps> = ({
               <AILogo size={28} className="rounded-lg shrink-0 shadow-xs" />
               <div>
                 <span className="font-bold tracking-tight text-gray-900 dark:text-zinc-100 text-xs">AI Platform Credits</span>
-                <span className="ml-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70 uppercase tracking-wider">
+                <span className="ml-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary-subtle text-primary dark:bg-indigo-950/70 dark:text-primary border border-primary-border dark:border-indigo-800/70 uppercase tracking-wider">
                   {accountStatus?.tier || "PRO"}
                 </span>
               </div>
@@ -312,7 +312,7 @@ export const AICreditProgressWidget: React.FC<AICreditProgressWidgetProps> = ({
             {showRechargeButton && (
               <button
                 onClick={() => setIsDrawerOpen(true)}
-                className="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-medium text-[11px] flex items-center gap-1 transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-primary hover:bg-primary dark:bg-primary dark:hover:bg-primary-subtle0 text-white font-medium text-[11px] flex items-center gap-1 transition-all shadow-xs hover:shadow active:scale-95 cursor-pointer"
                 title="Top up AI Credits"
               >
                 <Plus className="w-3 h-3" />

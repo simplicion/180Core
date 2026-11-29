@@ -331,7 +331,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
               onClick={() => { setDomainMode('subdomain'); setErrorMessage(null); }}
               className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                 domainMode === 'subdomain'
-                  ? 'bg-white dark:bg-zinc-800 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-xs'
                   : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
@@ -344,11 +344,11 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
               onClick={() => { setDomainMode('custom_domain'); setErrorMessage(null); }}
               className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                 domainMode === 'custom_domain'
-                  ? 'bg-white dark:bg-zinc-800 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-xs'
                   : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
-              <Globe className="w-3.5 h-3.5 text-indigo-500" />
+              <Globe className="w-3.5 h-3.5 text-primary" />
               <span>Custom Domain</span>
             </button>
           </div>
@@ -363,7 +363,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
                   </label>
                   {checkingAvailability && (
                     <span className="flex items-center gap-1 text-[11px] text-zinc-400">
-                      <LogoLoader className="w-3 h-3 animate-spin text-indigo-500" />
+                      <LogoLoader className="w-3 h-3 animate-spin text-primary" />
                       Checking availability...
                     </span>
                   )}
@@ -402,7 +402,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
               <button
                 type="submit"
                 disabled={loading || checkingAvailability || !availabilityResult?.available}
-                className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                className="w-full py-2.5 px-4 bg-primary hover:bg-primary disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
               >
                 {loading ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <Zap className="w-3.5 h-3.5" />}
                 {checkingAvailability 
@@ -426,14 +426,14 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
                   value={customDomainInput}
                   onChange={(e) => setCustomDomainInput(e.target.value)}
                   placeholder="go.yourbrand.com or yourbrand.com"
-                  className="w-full px-3 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs"
+                  className="w-full px-3 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading || !cleanCustomInput}
-                className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 px-4 bg-primary hover:bg-primary disabled:opacity-50 text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5"
               >
                 {loading ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <Globe className="w-3.5 h-3.5" />}
                 Add Domain & Get DNS Records
@@ -446,7 +446,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
         <div className="space-y-4">
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-primary-subtle dark:bg-indigo-950/60 text-primary dark:text-primary flex items-center justify-center shrink-0">
                 <Globe className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -472,7 +472,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
                 <button
                   onClick={handleVerify}
                   disabled={verifying}
-                  className="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg text-[11px] font-semibold flex items-center gap-1 transition-colors"
+                  className="px-2.5 py-1.5 bg-primary hover:bg-primary disabled:opacity-50 text-white rounded-lg text-[11px] font-semibold flex items-center gap-1 transition-colors"
                 >
                   <RefreshCw className={`w-3 h-3 ${verifying ? 'animate-spin' : ''}`} />
                   Verify
@@ -514,7 +514,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
                   <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono">
                     {activeDomainData.records.map((record, idx) => (
                       <tr key={idx} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/30">
-                        <td className="py-2 px-2.5 font-bold text-indigo-600 dark:text-indigo-400">{record.type}</td>
+                        <td className="py-2 px-2.5 font-bold text-primary dark:text-primary">{record.type}</td>
                         <td className="py-2 px-2.5 text-zinc-700 dark:text-zinc-300">
                           <span className="bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded">
                             {record.name}
@@ -526,7 +526,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
                         <td className="py-2 px-2.5 text-right">
                           <button
                             onClick={() => copyToClipboard(record.value, `rec-${idx}`)}
-                            className="p-1 text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                            className="p-1 text-zinc-400 hover:text-primary dark:hover:text-primary transition-colors"
                             title="Copy Value"
                           >
                             {copiedKey === `rec-${idx}` ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}

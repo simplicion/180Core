@@ -1761,6 +1761,12 @@ export function CheckoutClient({
       return;
     }
 
+    if (orderInfo?.gatewayType === 'PAYU' && orderInfo?.payuPaymentUrl) {
+      toast.success('Redirecting to PayU Secure Checkout...', { id: directToastId });
+      window.location.href = orderInfo.payuPaymentUrl;
+      return;
+    }
+
     // Ensure Razorpay SDK is available
     if (!window.Razorpay) {
       setTopupLoading(true);
@@ -3300,7 +3306,7 @@ export function CheckoutClient({
                     ? 'Opening Payment Gateway...'
                     : activeGatewayBrand === 'STRIPE'
                     ? `Pay ${currencyService.format(chargeAmount, chargeCurrency)} via Stripe (Cards)`
-                    : `Pay ${currencyService.format(activeFinalAmount, activeCurrency)} via Razorpay (Cards / Netbanking)`}
+                    : `Pay ${currencyService.format(activeFinalAmount, activeCurrency)} via 180 Pay`}
                 </span>
               </Button>
             )}

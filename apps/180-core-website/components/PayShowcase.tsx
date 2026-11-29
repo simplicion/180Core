@@ -402,7 +402,7 @@ export function PayShowcase() {
           {[
             { value: '1-Click', label: 'Popup Wallet Checkout', color: 'text-purple-600 dark:text-purple-400' },
             { value: 'HMAC-256', label: '2-Way Signed Webhooks', color: 'text-emerald-600 dark:text-emerald-400' },
-            { value: 'Auto-Topup', label: 'Inline Razorpay Top-Up', color: 'text-blue-600 dark:text-blue-400' },
+            { value: 'Auto-Topup', label: 'Inline Razorpay Top-Up', color: 'text-primary dark:text-primary' },
             { value: 'Zero Code', label: 'Toggle via Console', color: 'text-amber-600 dark:text-amber-400' },
           ].map((stat) => (
             <div
@@ -445,7 +445,7 @@ export function PayShowcase() {
               step: '3',
               title: 'Step 3: Instant Product Unlock',
               desc: 'Your backend validates the signature with your webhook secret and fulfills the order automatically.',
-              accent: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+              accent: 'bg-primary-subtle text-primary dark:text-primary border-primary-border',
             },
           ].map((item) => (
             <Card key={item.step} className="bg-white dark:bg-zinc-950 border-zinc-200/80 dark:border-white/10">
@@ -507,7 +507,7 @@ export function PayShowcase() {
             </div>
             <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10 space-y-1.5">
               <div className="flex items-center gap-1.5 font-bold text-zinc-950 dark:text-white">
-                <Server className="h-3.5 w-3.5 text-blue-500" />
+                <Server className="h-3.5 w-3.5 text-primary" />
                 <span>2. Unified Domain Directory</span>
               </div>
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed font-mono text-[11px]">

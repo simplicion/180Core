@@ -443,7 +443,7 @@ export function PayAppDetail({
         </div>
 
         {/* Interactive Live Sandbox Preview */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-500/5 to-indigo-500/5 border border-purple-500/20 space-y-3">
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-500/5 bg-primary-subtle0/5 border border-purple-500/20 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h4 className="text-xs font-bold text-zinc-950 dark:text-white flex items-center gap-1.5">
@@ -515,7 +515,7 @@ export function PayAppDetail({
           <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>Total Volume</span>
-              <Activity className="w-3.5 h-3.5 text-blue-500" />
+              <Activity className="w-3.5 h-3.5 text-primary" />
             </div>
             <div className="text-lg font-bold text-zinc-950 dark:text-white">
               {paymentAnalytics?.currency || 'INR'} {(paymentAnalytics?.grossVolume || 0).toLocaleString()}
@@ -595,7 +595,7 @@ export function PayAppDetail({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
-                    <Compass className="w-3 h-3 text-blue-500" />
+                    <Compass className="w-3 h-3 text-primary" />
                     <span>Checkouts Started</span>
                   </div>
                   <div className="text-base font-bold text-zinc-900 dark:text-white font-mono">
@@ -666,7 +666,7 @@ export function PayAppDetail({
                   {intentOnlyPct > 0 && (
                     <div
                       style={{ width: `${intentOnlyPct}%` }}
-                      className="bg-blue-500/40 h-full transition-all"
+                      className="bg-primary-subtle0/40 h-full transition-all"
                       title={`Intent Only: ${intentOnlyPct}%`}
                     />
                   )}
@@ -682,7 +682,7 @@ export function PayAppDetail({
                     <span>Gateway Dropped ({gatewayAttemptsCount})</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-blue-500" />
+                    <span className="w-2 h-2 rounded-full bg-primary-subtle0" />
                     <span>Intent Only ({intentOnlyCount})</span>
                   </div>
                 </div>
@@ -732,7 +732,7 @@ export function PayAppDetail({
                           style={{ height: `${heightPct}%` }}
                           className={`w-full rounded-t-md transition-all ${
                             isCurrent
-                              ? 'bg-gradient-to-t from-purple-600 to-indigo-500 shadow-sm'
+                              ? 'bg-gradient-to-t from-purple-600 bg-primary-subtle0 shadow-sm'
                               : 'bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700'
                           }`}
                           title={`${b.month}: ₹${b.val.toLocaleString()}`}
@@ -890,7 +890,7 @@ export function PayAppDetail({
                                 <span>GATEWAY DROPPED</span>
                               </span>
                             ) : isIntentOnly ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                                 <Compass className="w-3 h-3" />
                                 <span>INTENT TO PAY</span>
                               </span>
@@ -1069,7 +1069,7 @@ export function PayAppDetail({
                             payout.status === 'COMPLETED'
                               ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                               : payout.status === 'PROCESSING'
-                              ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                              ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
                               : payout.status === 'FAILED'
                               ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
                               : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'

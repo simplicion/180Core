@@ -262,7 +262,7 @@ export default function DevelopersDirectoryPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Developer Directory & Profiles
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20 font-mono">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-subtle text-primary border border-primary-border font-mono">
               {totalDevs} Registered
             </span>
           </h1>
@@ -280,7 +280,7 @@ export default function DevelopersDirectoryPage() {
               placeholder="Search name, email, phone, ID..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 w-60"
+              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
             />
           </div>
 
@@ -309,7 +309,7 @@ export default function DevelopersDirectoryPage() {
         <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Total Registered</span>
-            <div className="p-2 rounded-xl bg-blue-500/10 text-blue-500">
+            <div className="p-2 rounded-xl bg-primary-subtle text-primary">
               <Users className="h-4 w-4" />
             </div>
           </div>
@@ -317,7 +317,7 @@ export default function DevelopersDirectoryPage() {
             {totalDevs}
           </div>
           <div className="text-[11px] text-zinc-500 mt-1 flex items-center gap-1.5">
-            <span className="text-blue-500 font-semibold font-mono">100% live</span> database studios
+            <span className="text-primary font-semibold font-mono">100% live</span> database studios
           </div>
         </div>
 
@@ -342,7 +342,7 @@ export default function DevelopersDirectoryPage() {
         <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Fleet Applications</span>
-            <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-500">
+            <div className="p-2 rounded-xl bg-primary-subtle text-primary">
               <Layers className="h-4 w-4" />
             </div>
           </div>
@@ -350,7 +350,7 @@ export default function DevelopersDirectoryPage() {
             {totalFleetApps}
           </div>
           <div className="text-[11px] text-zinc-500 mt-1 flex items-center gap-1.5">
-            <span className="text-indigo-500 font-semibold font-mono">
+            <span className="text-primary font-semibold font-mono">
               {(totalFleetApps / (totalDevs || 1)).toFixed(1)}
             </span>{' '}
             apps / developer avg
@@ -403,7 +403,7 @@ export default function DevelopersDirectoryPage() {
             onClick={() => setQuickFilter(chip.id as any)}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
               quickFilter === chip.id
-                ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/20'
+                ? 'bg-primary text-white shadow-sm shadow-sm'
                 : 'bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-white/5'
             }`}
           >
@@ -513,13 +513,13 @@ export default function DevelopersDirectoryPage() {
                   >
                     <td className="py-3.5 px-6">
                       <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-sm shrink-0">
+                        <div className="h-9 w-9 rounded-xl bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-xs shadow-sm shrink-0">
                           {dev.name ? dev.name.slice(0, 2).toUpperCase() : 'DV'}
                         </div>
                         <div>
                           <div className="font-semibold text-zinc-900 dark:text-white flex items-center gap-1.5">
                             {dev.name || 'Anonymous Developer'}
-                            {dev.isVerified && <BadgeCheck className="h-4 w-4 text-blue-500 shrink-0" />}
+                            {dev.isVerified && <BadgeCheck className="h-4 w-4 text-primary shrink-0" />}
                           </div>
                           <div className="text-[11px] text-zinc-500">{dev.email}</div>
                         </div>
@@ -531,8 +531,8 @@ export default function DevelopersDirectoryPage() {
                         onClick={(e) => handleToggleVerify(dev, e)}
                         className={`px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors flex items-center gap-1.5 ${
                           dev.isVerified
-                            ? 'bg-blue-500/10 text-blue-500 border-blue-500/20 hover:bg-rose-500/10 hover:text-rose-500 hover:border-rose-500/20'
-                            : 'bg-zinc-100 dark:bg-white/5 text-zinc-500 border-zinc-200 dark:border-white/10 hover:bg-blue-500/10 hover:text-blue-500 hover:border-blue-500/20'
+                            ? 'bg-primary-subtle text-primary border-primary-border hover:bg-rose-500/10 hover:text-rose-500 hover:border-rose-500/20'
+                            : 'bg-zinc-100 dark:bg-white/5 text-zinc-500 border-zinc-200 dark:border-white/10 hover:bg-primary-subtle hover:text-primary hover:border-primary-border'
                         }`}
                       >
                         <ShieldCheck className="h-3 w-3" />
@@ -572,7 +572,7 @@ export default function DevelopersDirectoryPage() {
                             e.stopPropagation();
                             router.push(`/developers/${dev.id}`);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary-subtle text-primary dark:text-primary hover:bg-primary-subtle transition-colors"
                           title="View Profile & Projects"
                         >
                           <span>Profile & Projects</span>
@@ -605,13 +605,13 @@ export default function DevelopersDirectoryPage() {
               {/* Header */}
               <div className="flex items-center justify-between pb-6 border-b border-zinc-100 dark:border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-sm shadow-md">
                     {selectedDeveloper.name ? selectedDeveloper.name.slice(0, 2).toUpperCase() : 'DV'}
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
                       {selectedDeveloper.name || 'Anonymous Developer'}
-                      {selectedDeveloper.isVerified && <BadgeCheck className="h-4 w-4 text-blue-500" />}
+                      {selectedDeveloper.isVerified && <BadgeCheck className="h-4 w-4 text-primary" />}
                     </h3>
                     <p className="text-xs text-zinc-500">{selectedDeveloper.email}</p>
                   </div>
@@ -628,7 +628,7 @@ export default function DevelopersDirectoryPage() {
               <div className="grid grid-cols-2 gap-3 my-6">
                 <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5">
                   <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
-                    <DollarSign className="h-3.5 w-3.5 text-blue-500" />
+                    <DollarSign className="h-3.5 w-3.5 text-primary" />
                     Total GMV Collected
                   </div>
                   <div className="text-lg font-bold font-mono text-zinc-900 dark:text-white mt-1">
@@ -654,7 +654,7 @@ export default function DevelopersDirectoryPage() {
                     onClick={() => handleToggleVerify(selectedDeveloper)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 ${
                       selectedDeveloper.isVerified
-                        ? 'bg-blue-500/10 text-blue-500 border-blue-500/20'
+                        ? 'bg-primary-subtle text-primary border-primary-border'
                         : 'bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10'
                     }`}
                   >
@@ -676,7 +676,7 @@ export default function DevelopersDirectoryPage() {
 
                   <button
                     onClick={() => router.push(`/developers/${selectedDeveloper.id}`)}
-                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-1.5 transition-colors shadow-sm"
+                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white flex items-center gap-1.5 transition-colors shadow-sm"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Open Full Details Page</span>

@@ -25,7 +25,7 @@ export default function NotFound() {
         <div className="space-y-2.5 pt-2">
           <Link
             href="/"
-            className="w-full py-3 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition-all cursor-pointer"
+            className="w-full py-3 min-h-[44px] rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-sm transition-all cursor-pointer"
           >
             <Home className="w-4 h-4" />
             <span>Return to Executive Pulse</span>

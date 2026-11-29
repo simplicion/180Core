@@ -187,7 +187,7 @@ export function AppModals({
                   id="ack-rot"
                   checked={hasAcknowledgedSecret}
                   onChange={(e) => setHasAcknowledgedSecret(e.target.checked)}
-                  className="w-4 h-4 rounded text-blue-600 cursor-pointer"
+                  className="w-4 h-4 rounded text-primary cursor-pointer"
                 />
                 <label htmlFor="ack-rot" className="text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer">
                   I have copied and safely stored this new secret.
@@ -199,7 +199,7 @@ export function AppModals({
                   setShowRotateModal(false);
                   setNewSecretRevealed(null);
                 }}
-                className="w-full py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-bold text-xs cursor-pointer"
+                className="w-full py-2.5 min-h-[44px] rounded-xl bg-primary hover:bg-primary-subtle0 disabled:opacity-40 text-white font-bold text-xs cursor-pointer"
               >
                 Close
               </Button>
@@ -560,17 +560,17 @@ export function AppModals({
 
               if (isIntentOnly) {
                 return (
-                  <div className="p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/20 space-y-1">
+                  <div className="p-3.5 rounded-2xl bg-primary-subtle border border-primary-border space-y-1">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400 font-bold text-xs">
+                      <div className="flex items-center gap-2 text-primary dark:text-primary font-bold text-xs">
                         <Compass className="w-4 h-4 shrink-0" />
                         <span>Intent to Pay • 180 Pay Drawer Launched</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-800 dark:text-blue-300">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary-subtle text-primary dark:text-primary">
                         ZERO LIABILITY
                       </span>
                     </div>
-                    <p className="text-[11px] text-blue-800/80 dark:text-blue-300/80 leading-relaxed">
+                    <p className="text-[11px] text-primary dark:text-primary/80 leading-relaxed">
                       Customer loaded the 180 Pay bottom sheet showing purchase intent, but closed the drawer before opening the payment gateway.
                     </p>
                   </div>
@@ -721,7 +721,7 @@ export function AppModals({
                               : isGatewayDropped
                               ? 'bg-amber-500 text-white'
                               : isIntentOnly
-                              ? 'bg-blue-500 text-white'
+                              ? 'bg-primary-subtle0 text-white'
                               : 'bg-rose-500 text-white'
                           }`}
                         >

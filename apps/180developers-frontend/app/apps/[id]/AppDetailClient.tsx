@@ -825,7 +825,7 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
                   </h1>
                   {activeView === 'overview' && app.isVerified && <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />}
                   {activeView === 'identity' && (
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${enableAuth ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${enableAuth ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
                       {enableAuth ? 'Active' : 'Disabled'}
                     </span>
                   )}

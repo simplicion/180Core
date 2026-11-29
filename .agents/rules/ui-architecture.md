@@ -1,31 +1,23 @@
-# UI Architecture Rules
+# UI Architecture Rules (`UI_UX.md`)
 
-**Status:** Enforced
+**Status:** Strictly Enforced
 **Applies to:** All frontend applications (`apps/*`) and shared packages (`packages/ui`).
 
-## 1. Component Reusability (Strict)
-- **NEVER** hardcode atomic components like Buttons, Inputs, Cards, or Modals directly inside page files (`page.tsx`, `layout.tsx`).
-- Always import these components from the shared `@workspace/ui` package.
-- If a required variant of a component does not exist in `@workspace/ui`, you must UPDATE the shared component to support the variant rather than hardcoding Tailwind classes locally in the page.
+## 1. Zero Hardcoded CSS & Centralized Tokens
+- **NEVER** duplicate `:root` / `.dark` color variables across `apps/*/app/globals.css`. Every app imports `@import "@workspace/ui/styles/tokens.css";` as its single source of truth.
+- **NEVER** hardcode hex colors, `blue-*` utility classes, or inline `style={{...}}` color/font declarations inside `page.tsx` or `layout.tsx`.
+- All semantic colors (`bg-primary`, `text-primary`, `bg-surface`, `border-border`, `text-muted-foreground`) must resolve through centralized Tailwind + CSS variables.
 
-## 2. Headless UI & Shadcn Methodology
-- Our component architecture follows industry best practices (Shadcn UI style).
-- We use `class-variance-authority` (cva) for defining component variants (e.g., `primary`, `secondary`, `outline`).
-- We use Radix UI primitives for complex accessible components (Dropdowns, Dialogs, Selects).
+## 2. Component Reusability & Folder Structure
+- **Atoms (`packages/ui/src/components/`):** `Button`, `Input`, `Textarea`, `StatusBadge`, `SurfaceCard`.
+- **Molecules (`packages/ui/src/components/`):** `MetricCard`, `PageHeader`, `DataTableShell`, `ConfirmModal`, `PlatformDrawer`, `PlatformModal`, `SkeletonBoundary`.
+- **Organisms (`packages/ui/src/components/`):** `CorporateHeader`, `CorporateFooter`, `MaintenanceLockWall`, `OfflineWall`, `FeatureLock`.
+- **Templates / Pages (`apps/*/app/**/page.tsx`):** Pages compose `@workspace/ui` organisms and molecules with minimal layout flex/grid utilities. If a pattern repeats across 2+ pages, extract it into `@workspace/ui`.
 
-## 3. Atomic Design Principles
-- **Atoms:** (Buttons, Inputs, Badges) live in `packages/ui/src/components`.
-- **Molecules:** (Cards, Form Fields) live in `packages/ui/src/components`.
-- **Organisms:** (Navbars, Footers, Complex Tables) can live in `@workspace/ui` if shared across apps, or in the app's `components/` folder if app-specific.
-- **Templates/Pages:** `page.tsx` should ONLY compose organisms and molecules. `page.tsx` should have minimal Tailwind classes, mostly for layout grids and flexboxes.
+## 3. Headless UI & Shadcn Methodology
+- Use `class-variance-authority` (`cva`) for all component variants (`default`, `primary`, `outline`, `secondary`, `ghost`, `destructive`).
+- Use `@radix-ui/*` primitives for accessible Dialogs, Dropdowns, and Selects.
 
-## 4. Styling Approach
-- Use Tailwind CSS exclusively. No inline styles (`style={{...}}`) unless dynamically calculating values that Tailwind cannot handle.
-
-## 5. Universal Skeleton Loading & Lifecycle Boundaries
-- **NEVER** use generic text spinners (`Loading...`, `Fetching...`) or ad-hoc custom skeleton divs in page components.
-- Always use the centralized, adaptive skeleton system from `@workspace/ui`:
-  - **Single Components:** `<UniversalSkeleton type="kanban" | "table" | "financial" | "projects" | "metrics" | "chat" | "calendar" | "form" | "editor" | "detail" | "activity" />` (or `<AdaptiveSkeleton />`).
-  - **Full Container Lifecycles:** Use `<SkeletonBoundary loading={isLoading} error={error} empty={data.length === 0} skeletonType="table">{children}</SkeletonBoundary>` to handle loading, error alerts, and empty states smoothly without layout shifts (CLS).
-  - Skeletons automatically adapt to dark mode and match the exact pixel geometry of target components.
-
+## 4. Loading, Empty & Error Boundaries
+- **NEVER** use raw `Loading...` strings or ad-hoc skeleton divs in pages.
+- Always use `<UniversalSkeleton />`, `<AdaptiveSkeleton />`, or `<SkeletonBoundary />` from `@workspace/ui`.

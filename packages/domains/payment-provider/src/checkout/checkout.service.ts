@@ -1804,6 +1804,28 @@ export class CheckoutService {
       return stripeMethods;
     }
 
+    // 1b. If Gateway is PAYU
+    if (gatewayType === 'PAYU') {
+      const payuMethods = {
+        gateway: 'PAYU',
+        gatewayBrand: 'PAYU',
+        isIndia,
+        defaultMethod: isIndia ? 'UPI' : 'CARD',
+        priorityOrder: isIndia ? ['UPI', 'CARD', 'NETBANKING'] : ['CARD', 'UPI'],
+        supportsUpi: true,
+        supportsCard: true,
+        supportsNetbanking: true,
+        hasDirectUpi: Boolean(directUpiData),
+        hasPlatformGateway: true,
+        directUpi: directUpiData,
+        cardNetworks: ['VISA', 'MASTERCARD', 'RUPAY', 'AMEX'],
+        banks: [],
+        popularBanks: [],
+      };
+      this.methodsCache.set(cacheKey, { data: payuMethods, expiresAt: Date.now() + 3600 * 1000 });
+      return payuMethods;
+    }
+
     // 2. Gateway is RAZORPAY
     let rzpMethodsData: any = null;
     if (keyId && !keyId.includes('simulated')) {
@@ -2117,6 +2139,96 @@ export class CheckoutService {
         keyId,
         gatewayType: 'STRIPE',
         gatewayBrand: 'STRIPE',
+        hasPlatformGateway: true,
+        hasDirectUpi: Boolean(directUpiPayload),
+        directUpi: directUpiPayload || undefined,
+      };
+    }
+
+    if (gatewayType === 'PAYU') {
+      if (!keyId || !keySecret) {
+        throw new Error('PayU credentials are not configured.');
+      }
+      const tokenRes = await axios.post(
+        'https://accounts.payu.in/oauth/token',
+        new URLSearchParams({
+          grant_type: 'client_credentials',
+          client_id: keyId,
+          client_secret: keySecret,
+          scope: 'create_payment_links',
+        }).toString(),
+        {
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          timeout: 10000,
+        }
+      );
+      const accessToken = tokenRes.data?.access_token;
+      if (!accessToken) {
+        throw new Error('PayU OAuth authorization failed. Please verify Client ID and Client Secret.');
+      }
+
+      const publicBase = await this.resolvePaymentPublicBase((session as any)?.app?.customPayDomain);
+      const txnid = `payu_${sessionId.slice(0, 12)}_${Date.now()}`;
+      const payuAmount = Number((amountSmallestUnit / 100).toFixed(2));
+      const linkRes = await axios.post(
+        'https://oneapi.payu.in/payment-links',
+        {
+          subAmount: payuAmount,
+          isAmountFilledByCustomer: false,
+          description: session.title || '180 Pay Checkout',
+          transactionId: txnid,
+          currency: targetCurrency,
+          successURL: session.returnUrl || `${publicBase}/checkout/${sessionId}?status=success`,
+          failureURL: session.cancelUrl || `${publicBase}/checkout/${sessionId}?status=failed`,
+          customer: {
+            name: sessionMeta.customerName || 'Customer',
+            email: sessionMeta.customerEmail || undefined,
+            phone: sessionMeta.customerPhone || undefined,
+          },
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          timeout: 10000,
+        }
+      );
+
+      const payuData = linkRes.data?.result || linkRes.data || {};
+      const payuLinkId = payuData.invoiceNumber || payuData.id || txnid;
+      const payuPaymentUrl = payuData.paymentLink || payuData.shortUrl || payuData.url;
+      if (!payuPaymentUrl) {
+        throw new Error(linkRes.data?.message || 'PayU did not return a checkout link.');
+      }
+
+      try {
+        await prisma.checkoutSession.update({
+          where: { id: sessionId },
+          data: {
+            metadata: {
+              ...sessionMeta,
+              payuLinkId,
+              payuTransactionId: txnid,
+              payuPaymentUrl,
+              payuAmountSmallestUnit: amountSmallestUnit,
+              payuCurrency: targetCurrency,
+              gateway: 'PAYU',
+            },
+          },
+        });
+      } catch (metaErr: any) {
+        console.warn('[CheckoutService:createDirectOrder] Could not cache PayU metadata:', metaErr?.message);
+      }
+
+      return {
+        orderId: payuLinkId,
+        payuPaymentUrl,
+        amountPaise: amountSmallestUnit,
+        currency: targetCurrency,
+        keyId,
+        gatewayType: 'PAYU',
+        gatewayBrand: 'PAYU',
         hasPlatformGateway: true,
         hasDirectUpi: Boolean(directUpiPayload),
         directUpi: directUpiPayload || undefined,

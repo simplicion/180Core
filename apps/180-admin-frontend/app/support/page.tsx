@@ -150,7 +150,7 @@ export default function SupportDeskPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Universal Support Desk & Bug Tracker
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-subtle text-primary border border-primary-border">
               {openCount} Open Issues
             </span>
           </h1>
@@ -168,7 +168,7 @@ export default function SupportDeskPage() {
               placeholder="Search title, desc, user..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 w-52"
+              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-52"
             />
           </div>
 
@@ -224,10 +224,10 @@ export default function SupportDeskPage() {
         <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Open Tickets</div>
-            <div className="text-2xl font-black font-mono text-blue-500 mt-1">{openCount}</div>
+            <div className="text-2xl font-black font-mono text-primary mt-1">{openCount}</div>
             <div className="text-[11px] text-zinc-500">Awaiting triage</div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+          <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center">
             <LifeBuoy className="h-5 w-5" />
           </div>
         </div>
@@ -312,7 +312,7 @@ export default function SupportDeskPage() {
                       className="hover:bg-zinc-50 dark:hover:bg-white/[0.02] cursor-pointer transition-colors"
                     >
                       <td className="py-3.5 px-6 font-sans">
-                        <div className="font-bold text-blue-500 font-mono">
+                        <div className="font-bold text-primary font-mono">
                           #{t.ticketNumber || t.id.slice(0, 8)}
                         </div>
                         <div className="font-medium text-zinc-900 dark:text-white truncate max-w-[200px]">
@@ -335,7 +335,7 @@ export default function SupportDeskPage() {
                       </td>
                       <td className="py-3.5 px-4 font-sans">
                         {t.attachments && t.attachments.length > 0 ? (
-                          <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20 text-[10px] font-bold flex items-center gap-1 w-fit">
+                          <span className="px-2 py-0.5 rounded-full bg-primary-subtle text-primary border border-primary-border text-[10px] font-bold flex items-center gap-1 w-fit">
                             <ImageIcon className="h-3 w-3" />
                             {t.attachments.length} Image{t.attachments.length > 1 ? 's' : ''}
                           </span>
@@ -361,7 +361,7 @@ export default function SupportDeskPage() {
                               ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                               : isInvestigating
                               ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
-                              : 'bg-blue-500/10 text-blue-500 border border-blue-500/20'
+                              : 'bg-primary-subtle text-primary border border-primary-border'
                           }`}
                         >
                           {t.status}
@@ -375,7 +375,7 @@ export default function SupportDeskPage() {
                             setUpdateStatus(t.status === 'OPEN' ? 'RESOLVED' : t.status);
                             setAdminNotes(t.adminNotes || '');
                           }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition-colors"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-sm transition-colors"
                         >
                           Inspect
                         </button>
@@ -397,7 +397,7 @@ export default function SupportDeskPage() {
               {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
+                  <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
                     <Headphones className="h-5 w-5" />
                   </div>
                   <div>
@@ -421,7 +421,7 @@ export default function SupportDeskPage() {
               {/* Client Environment Telemetry Grid */}
               <div className="mt-6 p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
                 <h4 className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                  <Laptop className="h-4 w-4 text-blue-500" />
+                  <Laptop className="h-4 w-4 text-primary" />
                   Auto-Captured Client Telemetry
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
@@ -431,7 +431,7 @@ export default function SupportDeskPage() {
                       href={selectedTicket.pageUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-500 hover:underline truncate block font-mono text-[11px]"
+                      className="text-primary hover:underline truncate block font-mono text-[11px]"
                     >
                       {selectedTicket.pageUrl || '/'}
                     </a>
@@ -495,7 +495,7 @@ export default function SupportDeskPage() {
               {selectedTicket.attachments && selectedTicket.attachments.length > 0 && (
                 <div className="mt-6 space-y-2">
                   <label className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                    <ImageIcon className="h-4 w-4 text-blue-500" />
+                    <ImageIcon className="h-4 w-4 text-primary" />
                     Attached Screenshots ({selectedTicket.attachments.length} Images - Ctrl+V Pasted)
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -522,7 +522,7 @@ export default function SupportDeskPage() {
                   <button
                     type="button"
                     onClick={handleSendNotification}
-                    className="text-xs text-blue-500 hover:text-blue-400 flex items-center gap-1 font-semibold"
+                    className="text-xs text-primary hover:text-primary flex items-center gap-1 font-semibold"
                   >
                     <Send className="h-3 w-3" />
                     Send Notification Email
@@ -553,7 +553,7 @@ export default function SupportDeskPage() {
                       placeholder="e.g. Fixed telemetry reporting in backend v1.0.4. Developer verified."
                       value={adminNotes}
                       onChange={(e) => setAdminNotes(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
                 </div>
@@ -571,7 +571,7 @@ export default function SupportDeskPage() {
               <button
                 disabled={submitting}
                 onClick={handleUpdateTicket}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/25 transition-all"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all"
               >
                 {submitting ? 'Saving...' : 'Update & Save Resolution'}
               </button>

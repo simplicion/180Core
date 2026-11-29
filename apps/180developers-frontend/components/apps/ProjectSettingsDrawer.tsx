@@ -269,7 +269,7 @@ export function ProjectSettingsDrawer({
                 aria-checked={internalAuth}
                 onClick={handleToggleAuth}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  internalAuth ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                  internalAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
@@ -298,7 +298,7 @@ export function ProjectSettingsDrawer({
             <a
               href="/downloads/180-core.zip"
               download="180-core.zip"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download .zip</span>

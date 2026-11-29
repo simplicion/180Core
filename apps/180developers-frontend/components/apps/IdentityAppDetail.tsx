@@ -81,7 +81,7 @@ export function IdentityAppDetail({
           <div className="flex items-start sm:items-center gap-3">
             <div
               className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
-                enableAuth ? 'bg-blue-500/20 text-blue-500' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400'
+                enableAuth ? 'bg-primary-subtle text-primary' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400'
               }`}
             >
               <Shield className="w-5 h-5" />
@@ -92,7 +92,7 @@ export function IdentityAppDetail({
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
                     enableAuth
-                      ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                      ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
                       : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
                   }`}
                 >
@@ -115,7 +115,7 @@ export function IdentityAppDetail({
               aria-checked={enableAuth}
               onClick={() => setEnableAuth(!enableAuth)}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                enableAuth ? 'bg-blue-600' : 'bg-zinc-200 dark:bg-zinc-700'
+                enableAuth ? 'bg-primary' : 'bg-zinc-200 dark:bg-zinc-700'
               }`}
             >
               <span
@@ -162,7 +162,7 @@ export function IdentityAppDetail({
         <div className="space-y-3">
           {loadingAuthLogs ? (
             <div className="p-8 flex flex-col items-center justify-center space-y-2">
-              <Loader2 className="w-6 h-6 animate-spin text-blue-600 dark:text-blue-400" />
+              <Loader2 className="w-6 h-6 animate-spin text-primary dark:text-primary" />
               <p className="text-xs text-zinc-400">Loading authorized identities...</p>
             </div>
           ) : authLogs && authLogs.logs && authLogs.logs.length > 0 ? (
@@ -209,7 +209,7 @@ export function IdentityAppDetail({
 
                         <td className="px-4 py-3">
                           {appUsername ? (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-semibold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                               @{appUsername}
                             </span>
                           ) : (
@@ -314,14 +314,14 @@ export function IdentityAppDetail({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-blue-500" />
+              <Sliders className="w-4 h-4 text-primary" />
               <span>180 Identity Presentation & UX Modes</span>
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
               180 Identity uses an adaptive in-DOM presentation model that is fully responsive across mobile and desktop.
             </p>
           </div>
-          <span className="self-start sm:self-auto text-[10px] font-mono px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 font-semibold">
+          <span className="self-start sm:self-auto text-[10px] font-mono px-2 py-0.5 rounded-md bg-primary-subtle text-primary dark:text-primary border border-primary-border font-semibold">
             Zero-Config UX
           </span>
         </div>
@@ -330,7 +330,7 @@ export function IdentityAppDetail({
         <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-white/5">
             <div className="flex items-center gap-2">
-              <Shield className="w-3.5 h-3.5 text-blue-500" />
+              <Shield className="w-3.5 h-3.5 text-primary" />
               <span className="text-xs font-bold text-zinc-900 dark:text-white">Adaptive Display Model</span>
             </div>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
@@ -344,11 +344,11 @@ export function IdentityAppDetail({
         </div>
 
         {/* Interactive Live Sandbox Preview */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-500/5 to-purple-500/5 border border-blue-500/20 space-y-3">
+        <div className="p-4 rounded-2xl bg-gradient-to-r bg-primary-subtle0/5 to-purple-500/5 border border-primary-border space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h4 className="text-xs font-bold text-zinc-950 dark:text-white flex items-center gap-1.5">
-                <Play className="w-3.5 h-3.5 text-blue-500" />
+                <Play className="w-3.5 h-3.5 text-primary" />
                 <span>Interactive Live Auth Sandbox</span>
               </h4>
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -364,7 +364,7 @@ export function IdentityAppDetail({
             <button
               type="button"
               onClick={onTestBottomSheet || onTestPopup}
-              className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-subtle0 text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>Launch Sovereign Auth Sheet</span>
@@ -375,7 +375,7 @@ export function IdentityAppDetail({
         {/* Token Lifecycle Configuration */}
         <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-zinc-200 dark:border-white/5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-blue-500" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
             <span className="text-xs font-bold text-zinc-900 dark:text-white">Token Lifecycle & Expiration Preferences</span>
           </div>
 
@@ -383,12 +383,12 @@ export function IdentityAppDetail({
             <div className="space-y-1.5">
               <label className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 flex items-center justify-between">
                 <span>Access Token Lifetime</span>
-                <span className="font-mono text-blue-600 dark:text-blue-400 font-bold">{Math.round(accessTokenTtl / 60)} mins ({accessTokenTtl}s)</span>
+                <span className="font-mono text-primary dark:text-primary font-bold">{Math.round(accessTokenTtl / 60)} mins ({accessTokenTtl}s)</span>
               </label>
               <select
                 value={accessTokenTtl}
                 onChange={(e) => setAccessTokenTtl(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border"
               >
                 <option value={300}>5 minutes (300s) — High Security</option>
                 <option value={900}>15 minutes (900s) — Standard (Recommended)</option>
@@ -425,7 +425,7 @@ export function IdentityAppDetail({
             type="button"
             onClick={onSave}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md flex items-center gap-1.5 cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md flex items-center gap-1.5 cursor-pointer"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Identity Settings</span>

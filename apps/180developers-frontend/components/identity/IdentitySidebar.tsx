@@ -110,7 +110,7 @@ export function IdentitySidebar({
       <div className="p-3.5 border-b border-zinc-200/80 dark:border-white/10 flex items-center justify-between gap-2 shrink-0 min-h-[64px]">
         {isExpanded ? (
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0">
               <Shield className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -124,7 +124,7 @@ export function IdentitySidebar({
             </div>
           </div>
         ) : (
-          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
+          <div className="w-10 h-10 rounded-xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center mx-auto">
             <Shield className="w-5 h-5" />
           </div>
         )}
@@ -239,7 +239,7 @@ export function IdentitySidebar({
           }`}
           title="180 Identity Documentation"
         >
-          <Code2 className="w-4 h-4 shrink-0 text-blue-500" />
+          <Code2 className="w-4 h-4 shrink-0 text-primary" />
           {isExpanded && (
             <div className="flex items-center justify-between flex-1 min-w-0">
               <span className="truncate">Identity Docs</span>

@@ -18,7 +18,7 @@ export default function IdentityIndexRedirectPage() {
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black flex items-center justify-center">
-      <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      <div className="w-6 h-6 border-2 border-primary-border border-t-transparent rounded-full animate-spin" />
     </div>
   );
 }

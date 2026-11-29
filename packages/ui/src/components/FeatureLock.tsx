@@ -65,7 +65,7 @@ export function FeatureLock({
                     {actionHref && actionText && (
                         <div className="mt-6">
                             <Link href={actionHref}>
-                                <Button variant="default" className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-full px-6 shadow-sm shadow-indigo-200 dark:shadow-none transition-all hover:scale-105">
+                                <Button variant="default" className="bg-primary hover:bg-primary text-white rounded-full px-6 shadow-sm shadow-indigo-200 dark:shadow-none transition-all hover:scale-105">
                                     {actionText}
                                 </Button>
                             </Link>

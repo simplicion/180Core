@@ -250,7 +250,7 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
 
   const containerStyle: React.CSSProperties = isGradient
     ? {
-        background: 'linear-gradient(135deg, #2563eb, #4f46e5, #3b82f6, #1d4ed8)',
+        background: 'linear-gradient(135deg, #6d28d9, #4f46e5, #7c3aed, #5b21b6)',
         boxShadow: isBusy
           ? '0 0 0 2px rgba(37, 99, 235, 0.35), 0 6px 20px rgba(37, 99, 235, 0.4)'
           : '0 4px 14px -1px rgba(37, 99, 235, 0.3), 0 2px 4px rgba(0, 0, 0, 0.05)',
@@ -258,8 +258,8 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
     : {
         border: '1.5px solid transparent',
         background: isDark
-          ? 'linear-gradient(#09090b, #09090b) padding-box, linear-gradient(135deg, #2563eb, #4f46e5, #3b82f6, #1d4ed8) border-box'
-          : 'linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(135deg, #2563eb, #4f46e5, #3b82f6, #1d4ed8) border-box',
+          ? 'linear-gradient(#09090b, #09090b) padding-box, linear-gradient(135deg, #6d28d9, #4f46e5, #7c3aed, #5b21b6) border-box'
+          : 'linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(135deg, #6d28d9, #4f46e5, #7c3aed, #5b21b6) border-box',
         backgroundSize: '100% 100%, 250% 250%',
         animation: isBusy ? undefined : 'identity-border-flow 4s ease infinite',
         boxShadow: isBusy
@@ -275,7 +275,7 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
       <div
         className={`relative shrink-0 w-8 h-8 rounded-xl border transition-all duration-200 flex items-center justify-center ${
           isBusy
-            ? 'bg-blue-50/80 border-blue-200 shadow-sm shadow-blue-500/10'
+            ? 'bg-primary-subtle/80 border-primary-border shadow-sm shadow-sm'
             : isDark
               ? 'bg-zinc-900 border-white/10 group-hover:scale-105'
               : 'bg-slate-50 border-slate-200/80 group-hover:scale-105 shadow-xs'
@@ -313,11 +313,11 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
           }`}
         >
           {isProcessing ? (
-            <span className={isGradient ? 'text-white font-bold' : 'text-blue-600 dark:text-blue-400 font-bold'}>
+            <span className={isGradient ? 'text-white font-bold' : 'text-primary dark:text-primary font-bold'}>
               {processingText}
             </span>
           ) : internalOpening ? (
-            <span className={isGradient ? 'text-white font-bold' : 'text-blue-600 dark:text-blue-400 font-bold'}>
+            <span className={isGradient ? 'text-white font-bold' : 'text-primary dark:text-primary font-bold'}>
               {loadingText}
             </span>
           ) : (
@@ -329,7 +329,7 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
           <div
             className={`text-[10px] font-medium mt-0.5 leading-tight truncate ${
               isGradient
-                ? 'text-blue-100'
+                ? 'text-primary'
                 : isDark
                   ? 'text-zinc-400'
                   : 'text-zinc-500'
@@ -350,10 +350,10 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
           isBusy
             ? isGradient
               ? 'text-white'
-              : 'text-blue-600 dark:text-blue-400'
+              : 'text-primary dark:text-primary'
             : isGradient
-              ? 'text-blue-100 group-hover:text-white'
-              : 'text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400'
+              ? 'text-primary group-hover:text-white'
+              : 'text-zinc-400 group-hover:text-primary dark:group-hover:text-primary'
         }`}
       >
         {isBusy ? (

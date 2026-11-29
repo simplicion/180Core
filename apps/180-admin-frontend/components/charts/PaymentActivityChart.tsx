@@ -257,10 +257,10 @@ export function PaymentActivityChart({
 
         <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
           <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
-            <CheckCircle2 className="h-3 w-3 text-blue-500" />
+            <CheckCircle2 className="h-3 w-3 text-primary" />
             <span>Successful Payments</span>
           </div>
-          <div className="text-xl font-bold font-mono text-blue-600 dark:text-blue-400 mt-1">
+          <div className="text-xl font-bold font-mono text-primary dark:text-primary mt-1">
             {totalPeriodPayments}{' '}
             <span className="text-xs font-normal text-zinc-500">captured</span>
           </div>
@@ -268,10 +268,10 @@ export function PaymentActivityChart({
 
         <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
           <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
-            <CreditCard className="h-3 w-3 text-indigo-500" />
+            <CreditCard className="h-3 w-3 text-primary" />
             <span>Total Checkout Attempts</span>
           </div>
-          <div className="text-xl font-bold font-mono text-indigo-500 mt-1">
+          <div className="text-xl font-bold font-mono text-primary mt-1">
             {totalPeriodAttempts}{' '}
             <span className="text-xs font-normal text-zinc-500">sessions</span>
           </div>
@@ -466,7 +466,7 @@ export function PaymentActivityChart({
 
               <div className="flex items-center justify-between gap-4">
                 <span className="text-zinc-400 flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-blue-400" />
+                  <span className="h-2 w-2 rounded-full bg-primary" />
                   Successful Payments:
                 </span>
                 <span className="font-bold font-mono text-white">{hoveredPoint.paymentsCount || 0}</span>
@@ -477,7 +477,7 @@ export function PaymentActivityChart({
                   <span className="h-2 w-2 rounded-full bg-indigo-400" />
                   Sessions Attempted:
                 </span>
-                <span className="font-bold font-mono text-indigo-300">{hoveredPoint.totalAttempts || 0}</span>
+                <span className="font-bold font-mono text-primary">{hoveredPoint.totalAttempts || 0}</span>
               </div>
 
               {hoveredPoint.payoutsCount !== undefined && (

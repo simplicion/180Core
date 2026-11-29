@@ -26,7 +26,7 @@ export default function HelpIcon({ slug = 'general', className, helpText, text }
                     className
                 )}
             >
-                <HelpCircle className="w-[14px] h-[14px] text-gray-400 dark:text-zinc-500 group-hover:text-indigo-500 dark:group-hover:text-zinc-200 transition-colors" />
+                <HelpCircle className="w-[14px] h-[14px] text-gray-400 dark:text-zinc-500 group-hover:text-primary dark:group-hover:text-zinc-200 transition-colors" />
             </a>
 
             {showTooltip && (

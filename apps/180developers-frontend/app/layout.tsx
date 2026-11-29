@@ -99,7 +99,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white antialiased transition-colors duration-200">
+      <body className="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col selection:bg-primary selection:text-white antialiased transition-colors duration-200">
         <Toaster
           position="top-right"
           toastOptions={{

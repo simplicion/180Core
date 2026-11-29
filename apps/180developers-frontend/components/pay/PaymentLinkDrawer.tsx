@@ -318,8 +318,8 @@ export function PaymentLinkDrawer({
       onClose={onClose}
       title={currentLink ? 'Manage Payment Link & QR Code' : 'Create Payment Link & QR Code'}
       icon={activeTab === 'QR' ? QrCode : LinkIcon}
-      iconColorClass="text-indigo-600 dark:text-indigo-400"
-      iconBgClass="bg-indigo-500/10"
+      iconColorClass="text-primary dark:text-primary"
+      iconBgClass="bg-primary-subtle"
       maxWidthClass="max-w-2xl"
       subHeader={
         <div className="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-white/10 mt-2">
@@ -344,7 +344,7 @@ export function PaymentLinkDrawer({
                 : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            <QrCode className="w-3.5 h-3.5 text-indigo-500" />
+            <QrCode className="w-3.5 h-3.5 text-primary" />
             <span>Instant QR Code</span>
           </button>
         </div>
@@ -359,7 +359,7 @@ export function PaymentLinkDrawer({
               onClick={handleDownloadDirectQR}
               className="rounded-xl border-zinc-200 dark:border-white/10 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-indigo-500" />
+              <Download className="w-3.5 h-3.5 text-primary" />
               <span>Get QR Code</span>
             </Button>
             <Button
@@ -383,7 +383,7 @@ export function PaymentLinkDrawer({
                 type="button"
                 onClick={handleSubmit}
                 disabled={saving}
-                className="rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-4 cursor-pointer"
+                className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs px-4 cursor-pointer"
               >
                 {saving ? 'Saving...' : currentLink ? 'Update Link' : 'Save & Generate QR'}
               </Button>
@@ -392,7 +392,7 @@ export function PaymentLinkDrawer({
                 type="button"
                 onClick={handleSubmit}
                 disabled={saving}
-                className="rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-4 cursor-pointer"
+                className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs px-4 cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save & Activate'}
               </Button>
@@ -428,11 +428,11 @@ export function PaymentLinkDrawer({
                   <span className="text-[10px] font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
                     Views
                   </span>
-                  <span className="text-[9px] font-medium text-indigo-500 bg-indigo-500/10 px-1 rounded" title="Visitor stayed 3 seconds or longer">
+                  <span className="text-[9px] font-medium text-primary bg-primary-subtle px-1 rounded" title="Visitor stayed 3 seconds or longer">
                     3s+
                   </span>
                 </div>
-                <span className="font-bold text-indigo-600 dark:text-indigo-400 font-mono text-sm" title="Qualified views where user stayed >= 3s">
+                <span className="font-bold text-primary dark:text-primary font-mono text-sm" title="Qualified views where user stayed >= 3s">
                   {currentLink.qualifiedViewsCount ?? currentLink.metadata?.qualifiedViewsCount ?? 0}
                   <span className="text-[11px] font-normal text-zinc-400"> / {currentLink.viewsCount ?? currentLink.metadata?.viewsCount ?? 0}</span>
                 </span>
@@ -451,7 +451,7 @@ export function PaymentLinkDrawer({
               placeholder="e.g. Masterclass VIP Ticket or Support Donation"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
 
@@ -465,7 +465,7 @@ export function PaymentLinkDrawer({
               placeholder="Optional brief description of what the customer is purchasing..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
 
@@ -480,12 +480,12 @@ export function PaymentLinkDrawer({
                 onClick={() => setAmountType('FIXED')}
                 className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                   amountType === 'FIXED'
-                    ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 ring-1 ring-indigo-600'
+                    ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-1 ring-indigo-600'
                     : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:border-zinc-300'
                 }`}
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <DollarSign className={`w-4 h-4 ${amountType === 'FIXED' ? 'text-indigo-600' : 'text-zinc-400'}`} />
+                  <DollarSign className={`w-4 h-4 ${amountType === 'FIXED' ? 'text-primary' : 'text-zinc-400'}`} />
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">Fixed Price</span>
                 </div>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">
@@ -498,12 +498,12 @@ export function PaymentLinkDrawer({
                 onClick={() => setAmountType('CUSTOM')}
                 className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                   amountType === 'CUSTOM'
-                    ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 ring-1 ring-indigo-600'
+                    ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-1 ring-indigo-600'
                     : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:border-zinc-300'
                 }`}
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <Sparkles className={`w-4 h-4 ${amountType === 'CUSTOM' ? 'text-indigo-600' : 'text-zinc-400'}`} />
+                  <Sparkles className={`w-4 h-4 ${amountType === 'CUSTOM' ? 'text-primary' : 'text-zinc-400'}`} />
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">Customer Enters Amount</span>
                 </div>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">
@@ -531,7 +531,7 @@ export function PaymentLinkDrawer({
                     step="any"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm font-mono font-bold text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm font-mono font-bold text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
               </div>
@@ -550,14 +550,14 @@ export function PaymentLinkDrawer({
             <div>
               <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5 flex items-center justify-between">
                 <span>Currency</span>
-                <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
+                <span className="text-[10px] font-semibold text-primary dark:text-primary">
                   Global Currencies
                 </span>
               </label>
               <button
                 type="button"
                 onClick={() => setIsCurrencyModalOpen(true)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 text-sm text-zinc-950 dark:text-white flex items-center justify-between transition-all cursor-pointer shadow-2xs group focus:outline-none focus:ring-2 focus:ring-indigo-500 active:scale-[0.99]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 text-sm text-zinc-950 dark:text-white flex items-center justify-between transition-all cursor-pointer shadow-2xs group focus:outline-none focus:ring-2 focus:ring-primary active:scale-[0.99]"
                 title="Change Currency"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -581,7 +581,7 @@ export function PaymentLinkDrawer({
           {/* Regional Multi-Pricing Configuration Box */}
           <div className="p-3.5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/40 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
                 <Globe className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -605,7 +605,7 @@ export function PaymentLinkDrawer({
               variant="outline"
               size="sm"
               onClick={() => onOpenMultiPricing && onOpenMultiPricing(multiPricingConfig)}
-              className="rounded-xl text-xs font-semibold shrink-0 cursor-pointer border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40"
+              className="rounded-xl text-xs font-semibold shrink-0 cursor-pointer border-primary-border dark:border-primary-border text-primary dark:text-primary hover:bg-primary-subtle dark:hover:bg-primary-subtle"
             >
               {multiPricingConfig.enabled ? 'Edit Rules' : 'Add Rules'}
             </Button>
@@ -622,7 +622,7 @@ export function PaymentLinkDrawer({
                 placeholder="e.g. coffee-tip or vip-pass"
                 value={customSlug}
                 onChange={(e) => setCustomSlug(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
             <div>
@@ -634,14 +634,14 @@ export function PaymentLinkDrawer({
                 placeholder="e.g. 50 (Leave blank for unlimited)"
                 value={maxPurchases}
                 onChange={(e) => setMaxPurchases(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>
 
           {/* Digital Fulfillment Assets */}
-          <div className="p-4 rounded-2xl border border-indigo-500/20 bg-indigo-500/5 space-y-3">
-            <span className="text-xs font-bold text-indigo-400 flex items-center gap-1.5">
+          <div className="p-4 rounded-2xl border border-primary-border bg-primary-subtle0/5 space-y-3">
+            <span className="text-xs font-bold text-primary flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5" />
               Instant Digital Delivery (Revealed Only After Payment)
             </span>
@@ -687,7 +687,7 @@ export function PaymentLinkDrawer({
               <h3 className="text-base font-black text-zinc-950 dark:text-white">
                 {title || '180 Payment Link'}
               </h3>
-              <p className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">
+              <p className="text-xs font-mono font-bold text-primary dark:text-primary">
                 {amountType === 'FIXED'
                   ? `${currMeta.symbol} ${parseFloat(amount || '0').toFixed(2)} (${currency})`
                   : 'Customer Chooses Amount'}

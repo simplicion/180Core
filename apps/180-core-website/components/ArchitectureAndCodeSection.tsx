@@ -116,7 +116,7 @@ export function ArchitectureAndCodeSection() {
     <section className="border-y border-zinc-200/80 dark:border-white/10 bg-white/60 dark:bg-zinc-950/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-12">
         <div className="max-w-2xl space-y-3">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary dark:text-primary">
             Developer Experience
           </span>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
@@ -139,7 +139,7 @@ export function ArchitectureAndCodeSection() {
                     onClick={() => setActiveTab(tabId)}
                     className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                       activeTab === tabId
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-primary text-white'
                         : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -171,7 +171,7 @@ export function ArchitectureAndCodeSection() {
             <CardContent className="p-0">
               <div className="flex items-center justify-between px-4 py-2 border-b border-white/5 text-[11px] font-mono text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Terminal className="h-3.5 w-3.5 text-blue-400" />
+                  <Terminal className="h-3.5 w-3.5 text-primary" />
                   {snippet.filename}
                 </span>
                 <span className="inline-flex items-center gap-1 text-zinc-500">
@@ -192,10 +192,10 @@ export function ArchitectureAndCodeSection() {
               return (
                 <Card
                   key={item.title}
-                  className="group interactive-lift bg-white dark:bg-zinc-950 border-zinc-200/80 dark:border-white/10 hover:border-blue-500/35 hover:shadow-md shadow-sm"
+                  className="group interactive-lift bg-white dark:bg-zinc-950 border-zinc-200/80 dark:border-white/10 hover:border-primary-border hover:shadow-md shadow-sm"
                 >
                   <CardContent className="p-5 flex items-start gap-3.5">
-                    <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                    <div className="h-10 w-10 rounded-xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="space-y-1">

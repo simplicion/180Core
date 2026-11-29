@@ -135,7 +135,7 @@ export default function PayoutsSettlementDeskPage() {
             className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${
               b.isUpi
                 ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20'
-                : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
+                : 'bg-primary-subtle text-primary dark:text-primary border-primary-border'
             }`}
           >
             {b.isUpi ? <QrCode className="h-3.5 w-3.5" /> : <Building2 className="h-3.5 w-3.5" />}
@@ -543,7 +543,7 @@ export default function PayoutsSettlementDeskPage() {
               placeholder="Search developer, UTR, app, UPI..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 w-64"
+              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-64"
             />
           </div>
 
@@ -589,12 +589,12 @@ export default function PayoutsSettlementDeskPage() {
         <div className="interactive-lift p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">In Banking Dispatch (Processing)</div>
-            <div className="text-2xl font-black font-mono text-blue-500 mt-1">
+            <div className="text-2xl font-black font-mono text-primary mt-1">
               {formatMoney(processingVolumeNative, 'INR')}
             </div>
             <div className="text-[11px] text-zinc-500">Approved, awaiting UTR reference confirmation</div>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+          <div className="h-12 w-12 rounded-2xl bg-primary-subtle text-primary flex items-center justify-center">
             <Landmark className="h-6 w-6" />
           </div>
         </div>
@@ -689,7 +689,7 @@ export default function PayoutsSettlementDeskPage() {
                                   className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
                                     b.isUpi
                                       ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20'
-                                      : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
+                                      : 'bg-primary-subtle text-primary dark:text-primary border-primary-border'
                                   }`}
                                 >
                                   {b.isUpi ? 'UPI' : 'BANK'}
@@ -762,7 +762,7 @@ export default function PayoutsSettlementDeskPage() {
                             isPaid
                               ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                               : isProcessing
-                              ? 'bg-blue-500/10 text-blue-500 border border-blue-500/20'
+                              ? 'bg-primary-subtle text-primary border border-primary-border'
                               : isPending
                               ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
                               : 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
@@ -783,7 +783,7 @@ export default function PayoutsSettlementDeskPage() {
                                   setSelectedPayout(payout);
                                   setActionType('APPROVE');
                                 }}
-                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition-colors"
+                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-sm transition-colors"
                                 title="Compliance Approve"
                               >
                                 Approve
@@ -840,7 +840,7 @@ export default function PayoutsSettlementDeskPage() {
                                     href={payout.accountDetails?.proofUrl || payout.proofUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-[10px] text-blue-500 hover:underline font-sans"
+                                    className="inline-flex items-center gap-1 text-[10px] text-primary hover:underline font-sans"
                                   >
                                     <ExternalLink className="h-2.5 w-2.5" />
                                     <span>View Proof</span>
@@ -886,7 +886,7 @@ export default function PayoutsSettlementDeskPage() {
           <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
                   <Check className="h-5 w-5" />
                 </div>
                 <div>
@@ -913,7 +913,7 @@ export default function PayoutsSettlementDeskPage() {
                   placeholder="e.g. Identity and KYC verified. Transferred to treasury bank batch."
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
             </div>
@@ -928,7 +928,7 @@ export default function PayoutsSettlementDeskPage() {
               <button
                 disabled={submitting}
                 onClick={handleApprove}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/25 transition-all"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all"
               >
                 {submitting ? 'Approving...' : 'Confirm Approval'}
               </button>
@@ -1083,7 +1083,7 @@ export default function PayoutsSettlementDeskPage() {
           <div className="w-full max-w-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-5 my-8">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center">
                   <Pencil className="h-5 w-5" />
                 </div>
                 <div>
@@ -1118,7 +1118,7 @@ export default function PayoutsSettlementDeskPage() {
                     min="0"
                     value={editAmount}
                     onChange={(e) => setEditAmount(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
                 <div>
@@ -1128,7 +1128,7 @@ export default function PayoutsSettlementDeskPage() {
                   <select
                     value={editCurrency}
                     onChange={(e) => setEditCurrency(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     <option value="INR">INR (₹)</option>
                     <option value="USD">USD ($)</option>
@@ -1144,7 +1144,7 @@ export default function PayoutsSettlementDeskPage() {
                   <select
                     value={editStatus}
                     onChange={(e) => setEditStatus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     <option value="PENDING_REVIEW">PENDING_REVIEW</option>
                     <option value="APPROVED">APPROVED</option>
@@ -1166,7 +1166,7 @@ export default function PayoutsSettlementDeskPage() {
                     placeholder="e.g. 397297240545"
                     value={utrReference}
                     onChange={(e) => setUtrReference(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
                 <div>
@@ -1178,7 +1178,7 @@ export default function PayoutsSettlementDeskPage() {
                     placeholder="https://..."
                     value={proofUrl}
                     onChange={(e) => setProofUrl(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
               </div>
@@ -1206,7 +1206,7 @@ export default function PayoutsSettlementDeskPage() {
                       onClick={() => setEditMethod('BANK_TRANSFER')}
                       className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors ${
                         editMethod === 'BANK_TRANSFER'
-                          ? 'bg-blue-600 text-white'
+                          ? 'bg-primary text-white'
                           : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                       }`}
                     >
@@ -1224,7 +1224,7 @@ export default function PayoutsSettlementDeskPage() {
                     value={editHolderName}
                     onChange={(e) => setEditHolderName(e.target.value)}
                     placeholder="Legal beneficiary name"
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -1252,7 +1252,7 @@ export default function PayoutsSettlementDeskPage() {
                         value={editBankName}
                         onChange={(e) => setEditBankName(e.target.value)}
                         placeholder="e.g. Direct Bank / SBI"
-                        className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                        className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                     <div>
@@ -1264,7 +1264,7 @@ export default function PayoutsSettlementDeskPage() {
                         value={editAccountNumber}
                         onChange={(e) => setEditAccountNumber(e.target.value)}
                         placeholder="Account number"
-                        className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                        className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                     <div>
@@ -1276,7 +1276,7 @@ export default function PayoutsSettlementDeskPage() {
                         value={editIfscCode}
                         onChange={(e) => setEditIfscCode(e.target.value.toUpperCase())}
                         placeholder="e.g. SBIN0000731"
-                        className="w-full px-3.5 py-2.5 rounded-xl font-mono uppercase text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                        className="w-full px-3.5 py-2.5 rounded-xl font-mono uppercase text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -1293,7 +1293,7 @@ export default function PayoutsSettlementDeskPage() {
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
                   placeholder="Internal settlement note or developer remark..."
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 
@@ -1323,7 +1323,7 @@ export default function PayoutsSettlementDeskPage() {
                 type="button"
                 disabled={submitting}
                 onClick={handleSaveEdit}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white shadow-md shadow-blue-500/25 transition-all"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 disabled:opacity-50 text-white shadow-md shadow-sm transition-all"
               >
                 {submitting ? 'Saving...' : 'Save Changes'}
               </button>

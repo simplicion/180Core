@@ -82,7 +82,7 @@ export function FloatingSupportWidget() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Open Sovereign Telemetry Support Desk"
           title="Open Sovereign Telemetry Support Desk"
-          className="group relative flex items-center justify-center h-14 w-14 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white shadow-xl shadow-blue-500/25 border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 min-h-[44px] min-w-[44px]"
+          className="group relative flex items-center justify-center h-14 w-14 rounded-2xl bg-gradient-to-tr bg-primary via-indigo-600 to-purple-600 hover:bg-primary-subtle0 hover:to-purple-500 text-white shadow-xl shadow-sm border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 min-h-[44px] min-w-[44px]"
         >
           {isOpen ? (
             <X className="h-6 w-6 transition-transform duration-200 group-hover:rotate-90" />
@@ -104,7 +104,7 @@ export function FloatingSupportWidget() {
           {/* Header */}
           <div className="p-4 bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-100 dark:border-white/5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
+              <div className="h-8 w-8 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
                 <Headphones className="h-4 w-4" />
               </div>
               <div>
@@ -150,7 +150,7 @@ export function FloatingSupportWidget() {
                   <Link
                     href="/support"
                     onClick={() => setIsOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-1.5 shadow-md shadow-blue-500/20"
+                    className="px-4 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white flex items-center gap-1.5 shadow-md shadow-sm"
                   >
                     <span>View Support Desk</span>
                     <ExternalLink className="h-3 w-3" />
@@ -169,7 +169,7 @@ export function FloatingSupportWidget() {
                     placeholder="e.g. Settlement latency or Checkout API 500"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -217,7 +217,7 @@ export function FloatingSupportWidget() {
                     placeholder="operator@180core.cloud"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -231,19 +231,19 @@ export function FloatingSupportWidget() {
                     placeholder="Describe the anomaly, error code, or telemetry logs..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none"
+                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                   />
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-blue-500/5 border border-blue-500/10 text-[10px] text-zinc-500 flex items-center justify-between">
+                <div className="p-2.5 rounded-xl bg-primary-subtle0/5 border border-primary-border text-[10px] text-zinc-500 flex items-center justify-between">
                   <span>Captures active route & client headers</span>
-                  <span className="font-mono text-blue-500 font-bold">Auto-Attached</span>
+                  <span className="font-mono text-primary font-bold">Auto-Attached</span>
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white shadow-md shadow-blue-500/25 transition-all flex items-center justify-center gap-2 min-h-[44px]"
+                  className="w-full py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 disabled:opacity-50 text-white shadow-md shadow-sm transition-all flex items-center justify-center gap-2 min-h-[44px]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>{submitting ? 'Dispatching Telemetry...' : 'Submit Support Ticket'}</span>
@@ -258,7 +258,7 @@ export function FloatingSupportWidget() {
             <Link
               href="/support"
               onClick={() => setIsOpen(false)}
-              className="text-blue-500 hover:text-blue-400 font-bold flex items-center gap-1"
+              className="text-primary hover:text-primary font-bold flex items-center gap-1"
             >
               <span>Support Desk</span>
               <ExternalLink className="h-3 w-3" />

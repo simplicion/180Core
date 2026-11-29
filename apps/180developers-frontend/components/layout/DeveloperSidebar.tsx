@@ -152,7 +152,7 @@ export function DeveloperSidebar({
   const getBadgeClasses = (color: NavToolItem['badgeColor'] = 'zinc') => {
     switch (color) {
       case 'blue':
-        return 'bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+        return 'bg-primary-subtle dark:bg-primary text-primary dark:text-primary border-primary-border dark:border-primary';
       case 'emerald':
         return 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
       case 'purple':

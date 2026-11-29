@@ -277,7 +277,7 @@ export function IdentityShowcase() {
     <div className="space-y-20 py-12 md:py-16 animate-page-enter">
       {/* Breadcrumb & Hero */}
       <section className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
         <div className="flex items-center justify-center gap-2 text-xs">
           <Link
@@ -288,12 +288,12 @@ export function IdentityShowcase() {
             <span>180 Core</span>
           </Link>
           <span className="text-zinc-400">•</span>
-          <span className="font-semibold text-blue-600 dark:text-blue-400">Products</span>
+          <span className="font-semibold text-primary dark:text-primary">Products</span>
           <span className="text-zinc-400">•</span>
           <span className="text-zinc-500 dark:text-zinc-400">180 Identity</span>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-subtle border border-primary-border text-primary dark:text-primary text-xs font-semibold">
           <Shield className="h-3.5 w-3.5" />
           <span>Universal Authentication Protocol</span>
         </div>
@@ -301,7 +301,7 @@ export function IdentityShowcase() {
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-950 dark:text-white leading-[1.08]">
           Universal Authentication.{' '}
           <br />
-          <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-300 dark:to-purple-300 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r text-primary text-primary text-primary text-primary text-primary text-primary bg-clip-text text-transparent">
             One-Tap WhatsApp &amp; Google SSO.
           </span>
         </h1>
@@ -317,7 +317,7 @@ export function IdentityShowcase() {
             size="lg"
             onClick={handleLaunchAuth}
             disabled={isOpeningIdentity}
-            className="w-full sm:w-auto h-12 rounded-2xl px-6 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/25"
+            className="w-full sm:w-auto h-12 rounded-2xl px-6 bg-primary hover:bg-primary text-white font-bold text-xs shadow-lg shadow-sm"
           >
             <Key className="h-4 w-4 mr-2" />
             <span>{isOpeningIdentity ? 'Connecting...' : 'Launch Live 180 Identity Popup'}</span>
@@ -342,7 +342,7 @@ export function IdentityShowcase() {
             className="w-full sm:w-auto h-12 rounded-2xl px-6 text-xs font-semibold"
           >
             <a href={docsLink('identity-verify')} target="_blank" rel="noopener noreferrer">
-              <Code2 className="h-4 w-4 mr-2 text-blue-600 dark:text-blue-400" />
+              <Code2 className="h-4 w-4 mr-2 text-primary dark:text-primary" />
               <span>Verification Docs</span>
               <ArrowRight className="h-3.5 w-3.5 ml-1.5 text-zinc-400" />
             </a>
@@ -353,7 +353,7 @@ export function IdentityShowcase() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 text-left">
           {[
             { value: 'RS256', label: 'Asymmetric JWKS Keys', color: 'text-zinc-950 dark:text-white' },
-            { value: '1-Tap', label: 'WhatsApp & Google Login', color: 'text-blue-600 dark:text-blue-400' },
+            { value: '1-Tap', label: 'WhatsApp & Google Login', color: 'text-primary dark:text-primary' },
             { value: 'OIDC 1.0', label: 'Standard Spec Compliant', color: 'text-emerald-600 dark:text-emerald-400' },
             { value: 'PKCE', label: 'Mobile & SPA Security', color: 'text-purple-600 dark:text-purple-400' },
           ].map((stat) => (
@@ -385,7 +385,7 @@ export function IdentityShowcase() {
             return (
               <Card key={item.title} className="bg-white dark:bg-zinc-950 border-zinc-200/80 dark:border-white/10">
                 <CardContent className="p-6 space-y-3">
-                  <div className="h-11 w-11 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <div className="h-11 w-11 rounded-2xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="text-base font-bold text-zinc-950 dark:text-white">{item.title}</h3>
@@ -479,7 +479,7 @@ export function IdentityShowcase() {
                 onClick={() => setActiveCodeTab(tab)}
                 className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   activeCodeTab === tab
-                    ? 'bg-blue-600 text-white shadow-sm'
+                    ? 'bg-primary text-white shadow-sm'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
@@ -545,7 +545,7 @@ export function IdentityShowcase() {
               {authPayload.status && (
                 <div>
                   <span className="text-zinc-500">Status:</span>{' '}
-                  <span className="text-blue-500 font-bold">{authPayload.status}</span>
+                  <span className="text-primary font-bold">{authPayload.status}</span>
                 </div>
               )}
               {authPayload.code && (
@@ -558,7 +558,7 @@ export function IdentityShowcase() {
             <Button
               type="button"
               onClick={() => setShowDemoModal(false)}
-              className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs"
+              className="w-full h-11 rounded-xl bg-primary hover:bg-primary text-white font-bold text-xs"
             >
               Done &amp; Return
             </Button>

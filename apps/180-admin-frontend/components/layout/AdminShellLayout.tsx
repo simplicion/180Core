@@ -53,7 +53,7 @@ const NAV_ITEMS: NavItem[] = [
     href: '/support',
     icon: Headphones,
     badge: 'Live',
-    badgeColor: 'bg-blue-500/10 text-blue-500 border border-blue-500/20',
+    badgeColor: 'bg-primary-subtle text-primary border border-primary-border',
   },
   {
     name: 'Gateways & Feature Flags',
@@ -112,7 +112,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <div className="min-h-screen flex bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen flex bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 selection:bg-primary selection:text-white">
       {/* Mobile Drawer Backdrop */}
       {isMobileMenuOpen && (
         <div
@@ -130,13 +130,13 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
         {/* Brand Header */}
         <div className="h-16 px-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-black text-sm shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr bg-primary bg-primary-subtle0 flex items-center justify-center text-white font-black text-sm shadow-lg shadow-sm group-hover:scale-105 transition-transform">
               180
             </div>
             <div>
               <div className="font-bold text-sm tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
                 180 CORE
-                <span className="text-[10px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                <span className="text-[10px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded bg-primary-subtle text-primary border border-primary-border">
                   ADMIN
                 </span>
               </div>
@@ -178,7 +178,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
                 href={item.href}
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all group min-h-[44px] ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20 font-semibold'
+                    ? 'bg-primary text-white shadow-md shadow-sm font-semibold'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900/60'
                 }`}
               >
@@ -263,7 +263,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
             ) : pathname.startsWith('/developers') ? (
               <>
                 <ChevronRight className="h-3.5 w-3.5 text-zinc-400 hidden sm:inline" />
-                <Link href="/developers" className="hover:text-blue-500 transition-colors">
+                <Link href="/developers" className="hover:text-primary transition-colors">
                   Developers
                 </Link>
                 {pathname.includes('/projects/') ? (
@@ -271,7 +271,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
                     <ChevronRight className="h-3.5 w-3.5 text-zinc-400 hidden sm:inline" />
                     <Link
                       href={`/developers/${pathname.split('/')[2]}`}
-                      className="hover:text-blue-500 transition-colors"
+                      className="hover:text-primary transition-colors"
                     >
                       Developer Profile
                     </Link>
@@ -302,7 +302,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
               title="Refresh Live Telemetry"
               className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
             >
-              <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin text-blue-500' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin text-primary' : ''}`} />
             </button>
 
             <button

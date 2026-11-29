@@ -417,7 +417,7 @@ export function PaymentQRModal({
         {/* Header */}
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-primary-subtle text-primary dark:text-primary flex items-center justify-center shrink-0">
               <QrCode className="w-5 h-5" />
             </div>
             <div>
@@ -463,7 +463,7 @@ export function PaymentQRModal({
               onClick={() => setActiveTab('LINK')}
               className={`flex-1 py-2 px-3 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeTab === 'LINK'
-                  ? 'bg-white dark:bg-zinc-800 text-indigo-600 dark:text-white shadow-xs font-bold'
+                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-white shadow-xs font-bold'
                   : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300'
               }`}
             >
@@ -477,7 +477,7 @@ export function PaymentQRModal({
             onClick={() => setActiveTab('CUSTOM')}
             className={`flex-1 py-2 px-3 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'CUSTOM'
-                ? 'bg-white dark:bg-zinc-800 text-indigo-600 dark:text-white shadow-xs font-bold'
+                ? 'bg-white dark:bg-zinc-800 text-primary dark:text-white shadow-xs font-bold'
                 : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300'
             }`}
           >
@@ -522,7 +522,7 @@ export function PaymentQRModal({
               <div className="text-sm font-bold text-zinc-950 dark:text-white truncate max-w-xs">
                 {activeTab === 'LINK' && link ? link.title : payeeName || 'Direct Pay'}
               </div>
-              <div className="text-xs font-mono font-extrabold text-indigo-600 dark:text-indigo-400">
+              <div className="text-xs font-mono font-extrabold text-primary dark:text-primary">
                 {currency === 'INR' ? '₹' : currency} {parseFloat(amount) > 0 ? parseFloat(amount).toFixed(2) : 'Open Amount'}
               </div>
 
@@ -534,8 +534,8 @@ export function PaymentQRModal({
               )}
 
               {activeTab === 'LINK' && (
-                <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 pt-0.5">
-                  <CreditCard className="w-3.5 h-3.5 text-indigo-500" />
+                <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-primary dark:text-primary pt-0.5">
+                  <CreditCard className="w-3.5 h-3.5 text-primary" />
                   <span>180 Pay Mobile Bottom Sheet</span>
                 </div>
               )}
@@ -634,10 +634,10 @@ export function PaymentQRModal({
             {/* Link Mode Info */}
             {activeTab === 'LINK' && (
               <div className="p-4 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-white/10 space-y-3 text-xs">
-                <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-start gap-2.5">
-                  <CreditCard className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+                <div className="p-3 rounded-xl bg-primary-subtle border border-primary-border flex items-start gap-2.5">
+                  <CreditCard className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
-                    <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                    <div className="text-xs font-bold text-primary dark:text-primary">
                       180 Pay Mobile Bottom Sheet
                     </div>
                     <p className="text-[11px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -658,7 +658,7 @@ export function PaymentQRModal({
                         href={`${publicBase}/link/${link.slug}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 font-mono text-[11px]"
+                        className="text-primary dark:text-primary hover:underline flex items-center gap-1 font-mono text-[11px]"
                       >
                         <span>Preview Bottom Sheet</span>
                         <ExternalLink className="w-3 h-3" />
@@ -680,7 +680,7 @@ export function PaymentQRModal({
                   value={customUrl}
                   onChange={(e) => setCustomUrl(e.target.value)}
                   placeholder="https://... or payment intent"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary font-mono"
                 />
               </div>
             )}
@@ -696,7 +696,7 @@ export function PaymentQRModal({
                   onClick={() => setQrTheme('clean')}
                   className={`p-2 rounded-xl border text-center text-xs font-medium cursor-pointer transition-colors ${
                     qrTheme === 'clean'
-                      ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300 font-bold'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-primary dark:text-primary font-bold'
                       : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
                   }`}
                 >
@@ -707,7 +707,7 @@ export function PaymentQRModal({
                   onClick={() => setQrTheme('brand')}
                   className={`p-2 rounded-xl border text-center text-xs font-medium cursor-pointer transition-colors ${
                     qrTheme === 'brand'
-                      ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300 font-bold'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-primary dark:text-primary font-bold'
                       : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
                   }`}
                 >
@@ -718,7 +718,7 @@ export function PaymentQRModal({
                   onClick={() => setQrTheme('dark')}
                   className={`p-2 rounded-xl border text-center text-xs font-medium cursor-pointer transition-colors ${
                     qrTheme === 'dark'
-                      ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300 font-bold'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-primary dark:text-primary font-bold'
                       : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
                   }`}
                 >
@@ -733,7 +733,7 @@ export function PaymentQRModal({
                 <Button
                   type="button"
                   onClick={handleDownloadPNG}
-                  className="rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 py-2.5 shadow-md shadow-indigo-500/20"
+                  className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs flex items-center justify-center gap-1.5 py-2.5 shadow-md shadow-sm"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Standee</span>

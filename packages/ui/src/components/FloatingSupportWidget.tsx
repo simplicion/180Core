@@ -361,7 +361,7 @@ export function FloatingSupportWidget({
           )}
           title="Open Quick Support"
         >
-          <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-purple-600 via-fuchsia-600 to-indigo-500 flex items-center justify-center text-white shrink-0 shadow-sm">
+          <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-purple-600 via-fuchsia-600 bg-primary-subtle0 flex items-center justify-center text-white shrink-0 shadow-sm">
             <LifeBuoy className="w-3 h-3 text-white" />
           </div>
           <span>Quick Support</span>
@@ -380,7 +380,7 @@ export function FloatingSupportWidget({
           {/* Header */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 via-fuchsia-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-purple-500/25 shrink-0">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 via-fuchsia-600 bg-primary-subtle0 flex items-center justify-center text-white shadow-md shadow-purple-500/25 shrink-0">
                 <LifeBuoy className="w-4 h-4 text-white" />
               </div>
               <div className="flex items-center gap-2 flex-wrap">

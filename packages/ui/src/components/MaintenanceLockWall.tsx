@@ -237,7 +237,7 @@ export function MaintenanceLockWall({
       {/* Background Decorative Mesh & Glow */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent rounded-full blur-3xl opacity-70" />
-        <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-t from-blue-500/10 via-indigo-500/5 to-transparent rounded-full blur-3xl opacity-50" />
+        <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-t bg-primary-subtle bg-primary-subtle0/5 to-transparent rounded-full blur-3xl opacity-50" />
       </div>
 
       <div className="relative z-10 max-w-xl w-full p-6 sm:p-10 rounded-3xl sm:rounded-[32px] border border-zinc-200/80 dark:border-white/10 bg-white/90 dark:bg-[#101012]/90 backdrop-blur-xl shadow-2xl text-center space-y-6">

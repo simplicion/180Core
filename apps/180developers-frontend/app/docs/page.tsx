@@ -122,7 +122,7 @@ function DocsContent() {
               placeholder="Search documentation..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs focus:outline-none focus:border-primary-border transition-colors"
             />
           </div>
 
@@ -145,7 +145,7 @@ function DocsContent() {
                         onClick={() => selectSection(item.id)}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-left ${
                           activeSection === item.id
-                            ? 'bg-indigo-600 text-white shadow-sm'
+                            ? 'bg-primary text-white shadow-sm'
                             : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-white'
                         }`}
                       >
@@ -155,7 +155,7 @@ function DocsContent() {
                             className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold ${
                               activeSection === item.id
                                 ? 'bg-white/20 text-white'
-                                : 'bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border border-indigo-500/20'
+                                : 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
                             }`}
                           >
                             {item.badge}
@@ -201,7 +201,7 @@ function DocsContent() {
         {activeSection === 'overview' && (
           <article className="space-y-6">
             <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-primary dark:text-primary uppercase tracking-wider">
                 Getting Started
               </span>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
@@ -219,7 +219,7 @@ function DocsContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose pt-2">
                 <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2 shadow-xs">
-                  <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm">
+                  <div className="flex items-center gap-2 text-primary dark:text-primary font-bold text-sm">
                     <Shield className="w-4 h-4" /> 180 Identity & Verify
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">
@@ -249,7 +249,7 @@ function DocsContent() {
         {activeSection === 'quickstart' && (
           <article className="space-y-6">
             <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-primary dark:text-primary uppercase tracking-wider">
                 Getting Started
               </span>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
@@ -349,28 +349,28 @@ export function CheckoutButton() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                     <span className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-indigo-500" /> Income Tax PAN
+                      <FileText className="w-3.5 h-3.5 text-primary" /> Income Tax PAN
                     </span>
                     <p className="text-[11px] text-zinc-500">10-Digit PAN validation, registered legal name, father's name, and Aadhaar seeding status.</p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                     <span className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
-                      <CreditCard className="w-3.5 h-3.5 text-indigo-500" /> MoRTH Driving License & RC
+                      <CreditCard className="w-3.5 h-3.5 text-primary" /> MoRTH Driving License & RC
                     </span>
                     <p className="text-[11px] text-zinc-500">Parivahan registry check: validity dates, vehicle classes (LMV, MCWG), and Vehicle RC fitness.</p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                     <span className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-indigo-500" /> Bank IMPS Penny Drop & UPI
+                      <Building2 className="w-3.5 h-3.5 text-primary" /> Bank IMPS Penny Drop & UPI
                     </span>
                     <p className="text-[11px] text-zinc-500">Razorpay fund validation deposits ₹1 into user account to retrieve official bank holder name.</p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
                     <span className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
-                      <Eye className="w-3.5 h-3.5 text-indigo-500" /> ArcFace AI Biometrics
+                      <Eye className="w-3.5 h-3.5 text-primary" /> ArcFace AI Biometrics
                     </span>
                     <p className="text-[11px] text-zinc-500">512-D normalized vector cosine similarity comparing live camera selfie to ID card photos with eye-blink liveness.</p>
                   </div>
@@ -544,7 +544,7 @@ app.post('/api/webhooks/180', express.raw({ type: 'application/json' }), (req, r
           activeSection === 'api-reference') && (
           <article className="space-y-6">
             <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-primary dark:text-primary uppercase tracking-wider">
                 Specification & Reference
               </span>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
@@ -562,7 +562,7 @@ app.post('/api/webhooks/180', express.raw({ type: 'application/json' }), (req, r
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/products/identity"
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 rounded-xl bg-primary text-white font-bold text-xs flex items-center gap-1.5 shadow-sm"
                 >
                   <Shield className="w-3.5 h-3.5" /> 180 Identity Hub
                 </Link>
@@ -593,7 +593,7 @@ export default function DocsPage() {
       fallback={
         <div className="min-h-screen bg-zinc-50 dark:bg-black flex items-center justify-center">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-8 h-8 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin" />
+            <div className="w-8 h-8 rounded-full border-2 border-primary-border border-t-transparent animate-spin" />
             <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Loading Documentation...</p>
           </div>
         </div>

@@ -1146,8 +1146,8 @@ function DeveloperDashboardContent() {
         <div className="fixed inset-0 marketing-grid-bg pointer-events-none z-0 opacity-80" />
 
         {/* Subtle Ambient Gradient Orbs */}
-        <div className="fixed top-0 right-0 w-[450px] h-[450px] bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="fixed bottom-0 left-0 w-[450px] h-[450px] bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="fixed top-0 right-0 w-[450px] h-[450px] bg-primary-subtle0/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="fixed bottom-0 left-0 w-[450px] h-[450px] bg-primary-subtle0/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* Top Header Bar */}
         <header className="relative z-20 w-full px-4 sm:px-8 py-3.5 flex items-center justify-between border-b border-zinc-200/70 dark:border-white/5 bg-white/70 dark:bg-black/40 backdrop-blur-md">
@@ -1280,7 +1280,7 @@ function DeveloperDashboardContent() {
                     placeholder="Filter applications by name or client_id..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-blue-500 shadow-xs"
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-primary-border shadow-xs"
                   />
                 </div>
 
@@ -1345,7 +1345,7 @@ function DeveloperDashboardContent() {
               {/* Applications Grid */}
               {filteredApps.length === 0 ? (
                 <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-12 text-center space-y-4 shadow-xs">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 mx-auto flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-primary-subtle dark:bg-primary-subtle border border-primary dark:border-primary-border text-primary dark:text-primary mx-auto flex items-center justify-center">
                     <Key className="w-6 h-6" />
                   </div>
                   <div className="space-y-1">
@@ -1361,7 +1361,7 @@ function DeveloperDashboardContent() {
                   <Button
                     onClick={handleOpenCreateModal}
                     size="sm"
-                    className="rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-500/20"
+                    className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md shadow-sm"
                   >
                     <Plus className="w-4 h-4 mr-1.5" />
                     <span>Register First App</span>
@@ -1395,7 +1395,7 @@ function DeveloperDashboardContent() {
                                 className="w-10 h-10 rounded-2xl object-cover border border-zinc-200 dark:border-white/10 shrink-0"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+                              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr bg-primary bg-primary text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
                                 {app.name[0]?.toUpperCase() || 'A'}
                               </div>
                             )}
@@ -1445,10 +1445,10 @@ function DeveloperDashboardContent() {
                                 e.stopPropagation();
                                 router.push(`/apps/${getAppSlug(app)}/identity/users`);
                               }}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-blue-50/80 hover:bg-blue-600 dark:bg-blue-950/60 dark:hover:bg-blue-600 text-blue-600 hover:text-white dark:text-blue-300 dark:hover:text-white border border-blue-200 dark:border-blue-800 hover:border-blue-600 shadow-xs transition-all cursor-pointer group/cta shrink-0 whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-primary-subtle/80 hover:bg-primary dark:bg-primary dark:hover:bg-primary text-primary hover:text-white dark:text-primary dark:hover:text-white border border-primary-border dark:border-primary hover:border-primary-border shadow-xs transition-all cursor-pointer group/cta shrink-0 whitespace-nowrap"
                               title="Open 180 Identity Dashboard"
                             >
-                              <Shield className="w-3.5 h-3.5 text-blue-600 group-hover/cta:text-white dark:text-blue-400 transition-colors shrink-0" />
+                              <Shield className="w-3.5 h-3.5 text-primary group-hover/cta:text-white dark:text-primary transition-colors shrink-0" />
                               <span>180 Identity</span>
                             </button>
                           )}
@@ -1525,8 +1525,8 @@ function DeveloperDashboardContent() {
         onClose={() => setShowCreateModal(false)}
         title="Register New Project"
         icon={Plus}
-        iconBgClass="bg-blue-500/10"
-        iconColorClass="text-blue-600 dark:text-blue-400"
+        iconBgClass="bg-primary-subtle"
+        iconColorClass="text-primary dark:text-primary"
         maxWidthClass="max-w-xl"
       >
         <form onSubmit={handleCreateApp} className="space-y-4">
@@ -1540,7 +1540,7 @@ function DeveloperDashboardContent() {
               placeholder="e.g. Acme Mobile App or SaaS Dashboard"
               value={appName}
               onChange={(e) => setAppName(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border transition-colors"
             />
           </div>
 
@@ -1551,7 +1551,7 @@ function DeveloperDashboardContent() {
               placeholder="Short summary of what this project does"
               value={appDescription}
               onChange={(e) => setAppDescription(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border transition-colors"
             />
           </div>
 
@@ -1569,7 +1569,7 @@ function DeveloperDashboardContent() {
               rows={3}
               value={redirectUrisInput}
               onChange={(e) => setRedirectUrisInput(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-primary-border transition-colors"
               placeholder="https://myapp.com/callback&#10;http://localhost:3000/callback"
             />
           </div>
@@ -1583,7 +1583,7 @@ function DeveloperDashboardContent() {
               rows={2}
               value={allowedOriginsInput}
               onChange={(e) => setAllowedOriginsInput(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-primary-border transition-colors"
               placeholder="https://myapp.com&#10;http://localhost:3000"
             />
           </div>
@@ -1602,7 +1602,7 @@ function DeveloperDashboardContent() {
             <Button
               type="submit"
               disabled={isCreating}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
             >
               {isCreating ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <Plus className="w-4 h-4" />}
               <span>Register Project</span>
@@ -1699,7 +1699,7 @@ function DeveloperDashboardContent() {
               <Button
                 type="button"
                 onClick={handleDownloadCredentials}
-                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-500/20 cursor-pointer min-h-[44px] flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md shadow-sm cursor-pointer min-h-[44px] flex items-center justify-center gap-2 transition-all"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Credentials (.env)</span>
@@ -1807,11 +1807,11 @@ function DeveloperDashboardContent() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Starter Plan Card */}
-            <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 space-y-4 flex flex-col justify-between hover:border-blue-500/40 transition-all">
+            <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 space-y-4 flex flex-col justify-between hover:border-primary-border transition-all">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">Starter Plan</span>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-primary-subtle text-primary dark:text-primary">
                     5 Projects
                   </span>
                 </div>
@@ -1846,11 +1846,11 @@ function DeveloperDashboardContent() {
             </div>
 
             {/* Pro Plan Card */}
-            <div className="p-5 rounded-2xl border border-blue-500/30 bg-blue-500/5 dark:bg-blue-500/10 space-y-4 flex flex-col justify-between hover:border-blue-500 transition-all">
+            <div className="p-5 rounded-2xl border border-primary-border bg-primary-subtle0/5 dark:bg-primary-subtle space-y-4 flex flex-col justify-between hover:border-primary-border transition-all">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">Pro Plan</span>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-primary text-white">
                     10 Projects
                   </span>
                 </div>
@@ -1877,7 +1877,7 @@ function DeveloperDashboardContent() {
               <Button
                 onClick={() => handleSubscribeWith180Pay('PRO')}
                 disabled={subscribingTier !== null || isOpeningPay}
-                className="w-full py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white cursor-pointer flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20 min-h-[38px]"
+                className="w-full py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white cursor-pointer flex items-center justify-center gap-1.5 shadow-md shadow-sm min-h-[38px]"
               >
                 <Wallet className="w-3.5 h-3.5" />
                 <span>{subscribingTier === 'PRO' ? 'Opening 180 Pay...' : 'Upgrade to Pro ($5)'}</span>
@@ -1892,7 +1892,7 @@ function DeveloperDashboardContent() {
                 href={ENTERPRISE_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+                className="font-bold text-primary dark:text-primary hover:underline inline-flex items-center gap-1"
               >
                 <span>Contact Enterprise</span>
                 <ExternalLink className="w-3 h-3" />
@@ -1973,7 +1973,7 @@ export default function DeveloperDashboardPage() {
     <React.Suspense
       fallback={
         <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-4">
-          <LogoLoader size={40} className="w-10 h-10 text-blue-600 animate-spin" />
+          <LogoLoader size={40} className="w-10 h-10 text-primary animate-spin" />
           <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Loading Developer Portal...</p>
         </div>
       }

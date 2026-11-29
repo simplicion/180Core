@@ -58,7 +58,7 @@ export default function ApiPlaygroundTab({
               onClick={() => setPlaygroundSubTab('userinfo')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 playgroundSubTab === 'userinfo'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-primary text-white'
                   : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
               }`}
             >
@@ -69,7 +69,7 @@ export default function ApiPlaygroundTab({
               onClick={() => setPlaygroundSubTab('pkce')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 playgroundSubTab === 'pkce'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-primary text-white'
                   : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
               }`}
             >
@@ -80,7 +80,7 @@ export default function ApiPlaygroundTab({
               onClick={() => setPlaygroundSubTab('token')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 playgroundSubTab === 'token'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-primary text-white'
                   : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
               }`}
             >
@@ -114,7 +114,7 @@ export default function ApiPlaygroundTab({
                 onClick={handleRunPlaygroundTest}
                 disabled={playgroundLoading}
                 size="sm"
-                className="rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer"
+                className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs cursor-pointer"
               >
                 {playgroundLoading ? (
                   <LogoLoader className="w-4 h-4 animate-spin text-white" />
@@ -137,8 +137,8 @@ export default function ApiPlaygroundTab({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <p className="text-xs text-zinc-500">
-                Generate cryptographic <code className="font-mono text-blue-500">code_verifier</code> and{' '}
-                <code className="font-mono text-blue-500">code_challenge</code> for public clients (Flutter, React Native, SPAs).
+                Generate cryptographic <code className="font-mono text-primary">code_verifier</code> and{' '}
+                <code className="font-mono text-primary">code_challenge</code> for public clients (Flutter, React Native, SPAs).
               </p>
               <Button
                 onClick={handleGeneratePkce}
@@ -158,7 +158,7 @@ export default function ApiPlaygroundTab({
                 </div>
                 <div className="p-3 rounded-xl bg-zinc-950 text-zinc-200 border border-white/5">
                   <span className="text-[10px] text-zinc-500 block font-sans">code_challenge (SHA256 URL-Safe)</span>
-                  <span className="text-blue-400 select-all">{pkceChallenge}</span>
+                  <span className="text-primary select-all">{pkceChallenge}</span>
                 </div>
               </div>
             )}

@@ -70,7 +70,7 @@ export function SecurityShowcase() {
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-950 dark:text-white leading-[1.08]">
           Built on Open Standards.{' '}
-          <span className="bg-gradient-to-r from-emerald-500 via-blue-600 to-indigo-600 dark:from-emerald-400 dark:via-blue-400 dark:to-indigo-300 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-emerald-500 via-primary to-indigo-600 dark:from-emerald-400 dark:via-primary dark:to-indigo-300 bg-clip-text text-transparent">
             Verifiable by Design.
           </span>
         </h1>
@@ -106,7 +106,7 @@ export function SecurityShowcase() {
           <CardContent className="p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary dark:text-primary">
                   Public Cryptographic Endpoints
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-zinc-950 dark:text-white">
@@ -120,7 +120,7 @@ export function SecurityShowcase() {
                     <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
                   </a>
                 </Button>
-                <Button asChild className="h-11 rounded-xl px-4 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white">
+                <Button asChild className="h-11 rounded-xl px-4 text-xs font-bold bg-primary hover:bg-primary text-white">
                   <a href={developerLink('/dashboard')} target="_blank" rel="noopener noreferrer">
                     <span>Developer Console</span>
                   </a>
@@ -135,11 +135,11 @@ export function SecurityShowcase() {
                   href={`${API_URL}${ep.path}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10 hover:border-blue-500/40 transition-colors flex items-center justify-between gap-3"
+                  className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10 hover:border-primary-border transition-colors flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-zinc-950 dark:text-white">{ep.label}</div>
-                    <div className="text-[11px] font-mono text-blue-600 dark:text-blue-400 truncate mt-0.5">
+                    <div className="text-[11px] font-mono text-primary dark:text-primary truncate mt-0.5">
                       {ep.path}
                     </div>
                   </div>

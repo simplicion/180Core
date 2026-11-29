@@ -205,14 +205,14 @@ export default function Navbar() {
               onClick={() => setProductsDropdownOpen(!productsDropdownOpen)}
               className={`flex items-center gap-1.5 py-2 transition-colors cursor-pointer ${
                 productsDropdownOpen
-                  ? 'text-blue-600 dark:text-blue-400 font-bold'
+                  ? 'text-primary dark:text-primary font-bold'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
               }`}
             >
               <span>Products</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  productsDropdownOpen ? 'rotate-180 text-blue-600 dark:text-blue-400' : 'opacity-60'
+                  productsDropdownOpen ? 'rotate-180 text-primary dark:text-primary' : 'opacity-60'
                 }`}
               />
             </button>
@@ -228,13 +228,13 @@ export default function Navbar() {
                     onClick={() => setProductsDropdownOpen(false)}
                     className="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-900/80 transition-colors group"
                   >
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <div className="w-9 h-9 rounded-xl bg-primary-subtle dark:bg-primary border border-primary-border dark:border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                       <Shield className="w-4.5 h-4.5" />
                     </div>
                     <div>
                       <div className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
                         <span>180 Identity</span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30">
+                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-primary-subtle dark:bg-primary text-primary dark:text-primary border border-primary-border dark:border-primary-border">
                           Auth &amp; SSO
                         </span>
                       </div>
@@ -276,7 +276,7 @@ export default function Navbar() {
             href="/docs"
             className={`py-2 transition-colors flex items-center gap-1 cursor-pointer ${
               pathname.startsWith('/docs')
-                ? 'text-blue-600 dark:text-blue-400 font-bold'
+                ? 'text-primary dark:text-primary font-bold'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
@@ -299,7 +299,7 @@ export default function Navbar() {
                 title="Account Menu & Dashboard"
                 aria-label="User Profile Menu"
               >
-                <div className="w-6 h-6 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+                <div className="w-6 h-6 rounded-lg bg-primary text-white font-bold text-xs flex items-center justify-center shadow-xs">
                   {(userProfile?.name || userProfile?.email || 'D')[0].toUpperCase()}
                 </div>
                 <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform ${userDropdownOpen ? 'rotate-180' : ''}`} />
@@ -340,7 +340,7 @@ export default function Navbar() {
                     onClick={() => setUserDropdownOpen(false)}
                     className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
                   >
-                    <Terminal className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    <Terminal className="w-4 h-4 text-primary dark:text-primary" />
                     <span>Applications Dashboard</span>
                   </Link>
 
@@ -374,7 +374,7 @@ export default function Navbar() {
               onClick={() => launch180Identity({ clientId: CORE_CLIENT_ID, onSuccess: () => checkAuth() })}
               disabled={isOpeningIdentity}
               size="sm"
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/20 active:scale-95 transition-all flex items-center gap-2 cursor-pointer min-h-[38px]"
+              className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md shadow-sm active:scale-95 transition-all flex items-center gap-2 cursor-pointer min-h-[38px]"
             >
               <span>{isOpeningIdentity ? 'Connecting...' : 'Sign In with 180 ID'}</span>
               <ArrowRight className="w-3.5 h-3.5 opacity-80" />
@@ -409,10 +409,10 @@ export default function Navbar() {
               className="flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5"
             >
               <div className="flex items-center gap-2.5">
-                <Shield className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <Shield className="w-4 h-4 text-primary dark:text-primary" />
                 <span>180 Identity (Auth &amp; SSO)</span>
               </div>
-              <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold">OIDC 1.0</span>
+              <span className="text-[10px] text-primary dark:text-primary font-bold">OIDC 1.0</span>
             </a>
 
             <a
@@ -438,7 +438,7 @@ export default function Navbar() {
             className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5 min-h-[44px]"
           >
             <div className="flex items-center gap-3">
-              <Code2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <Code2 className="w-4 h-4 text-primary dark:text-primary" />
               <span>Docs</span>
             </div>
             <ExternalLink className="w-3 h-3 text-zinc-400" />
@@ -449,7 +449,7 @@ export default function Navbar() {
             {isAuthenticated ? (
               <div className="space-y-2.5">
                 <div className="flex items-center gap-3 px-3 py-2.5 bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-white/10">
-                  <div className="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-primary text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
                     {(userProfile?.name || userProfile?.email || 'D')[0].toUpperCase()}
                   </div>
                   <div className="truncate">
@@ -479,7 +479,7 @@ export default function Navbar() {
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md cursor-pointer"
                 >
                   <Terminal className="w-4 h-4" />
                   <span>Applications Dashboard</span>
@@ -501,7 +501,7 @@ export default function Navbar() {
                   launch180Identity({ clientId: CORE_CLIENT_ID, onSuccess: () => checkAuth() });
                 }}
                 disabled={isOpeningIdentity}
-                className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{isOpeningIdentity ? 'Connecting...' : 'Sign In with 180 ID'}</span>
                 <ArrowRight className="w-4 h-4" />

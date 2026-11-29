@@ -177,7 +177,7 @@ export default function TransactionsLedgerPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Master Transaction & Sovereign Ledger Explorer
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-subtle text-primary border border-primary-border">
               {transactions.length} Records
             </span>
           </h1>
@@ -195,7 +195,7 @@ export default function TransactionsLedgerPage() {
               placeholder="Search session ID, customer, app..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 w-60"
+              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
             />
           </div>
 
@@ -239,10 +239,10 @@ export default function TransactionsLedgerPage() {
         <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Checkout Conversion Rate</div>
-            <div className="text-2xl font-black font-mono text-blue-500 mt-1">{successRate}%</div>
+            <div className="text-2xl font-black font-mono text-primary mt-1">{successRate}%</div>
             <div className="text-[11px] text-zinc-500">Based on {totalInitiated} initiated sessions</div>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+          <div className="h-12 w-12 rounded-2xl bg-primary-subtle text-primary flex items-center justify-center">
             <Radio className="h-6 w-6" />
           </div>
         </div>
@@ -415,7 +415,7 @@ export default function TransactionsLedgerPage() {
                   </div>
                   <div className="flex justify-between py-2 border-b border-zinc-100 dark:border-white/5">
                     <span className="text-zinc-500">Payment Gateway</span>
-                    <span className="font-mono text-blue-500">{selectedTx.gateway || '180 Pay Standard'}</span>
+                    <span className="font-mono text-primary">{selectedTx.gateway || '180 Pay Standard'}</span>
                   </div>
                   <div className="flex justify-between py-2 border-b border-zinc-100 dark:border-white/5">
                     <span className="text-zinc-500">Payment Instrument</span>
@@ -461,7 +461,7 @@ export default function TransactionsLedgerPage() {
                   onClick={handleRetriggerWebhook}
                   className="w-1/2 py-2.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center justify-center gap-2"
                 >
-                  <Send className="h-3.5 w-3.5 text-blue-500" />
+                  <Send className="h-3.5 w-3.5 text-primary" />
                   <span>{retriggering ? 'Dispatching...' : 'Re-trigger Webhook'}</span>
                 </button>
 

@@ -80,6 +80,12 @@ export * from './components/AICreditDrawer';
 export * from './components/PlatformDrawer';
 export * from './components/OneEightyCoreLogo';
 export * from './components/FloatingSupportWidget';
+export * from './components/CorporateHeader';
+export * from './components/CorporateFooter';
+export * from './components/PageHeader';
+export * from './components/MetricCard';
+export * from './components/StatusBadge';
+export * from './components/DataTableShell';
 
 // Shared Location & Currency Services & Modals
 export * from './lib/countries-data';

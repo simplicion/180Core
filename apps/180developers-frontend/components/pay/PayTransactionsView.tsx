@@ -121,7 +121,7 @@ export function PayTransactionsView() {
         );
       case 'INTENT_ONLY':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
             <Compass className="w-3 h-3" />
             <span>INTENT TO PAY</span>
           </span>
@@ -232,17 +232,17 @@ export function PayTransactionsView() {
 
               if (isIntentOnly) {
                 return (
-                  <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 space-y-1">
+                  <div className="p-4 rounded-2xl bg-primary-subtle border border-primary-border space-y-1">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400 font-bold text-xs">
+                      <div className="flex items-center gap-2 text-primary dark:text-primary font-bold text-xs">
                         <Compass className="w-4 h-4 shrink-0" />
                         <span>Intent to Pay • 180 Pay Drawer Launched</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-800 dark:text-blue-300">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary-subtle text-primary dark:text-primary">
                         ZERO LIABILITY
                       </span>
                     </div>
-                    <p className="text-[11px] text-blue-800/80 dark:text-blue-300/80 leading-relaxed">
+                    <p className="text-[11px] text-primary dark:text-primary/80 leading-relaxed">
                       Customer loaded the 180 Pay bottom sheet showing purchase intent, but closed the drawer before clicking Pay or opening the payment gateway.
                     </p>
                   </div>
@@ -395,7 +395,7 @@ export function PayTransactionsView() {
                               : isGatewayDropped
                               ? 'bg-amber-500 text-white'
                               : isIntentOnly
-                              ? 'bg-blue-500 text-white'
+                              ? 'bg-primary-subtle0 text-white'
                               : 'bg-rose-500 text-white'
                           }`}
                         >

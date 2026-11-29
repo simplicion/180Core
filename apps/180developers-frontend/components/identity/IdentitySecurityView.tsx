@@ -75,7 +75,7 @@ export function IdentitySecurityView() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <Lock className="w-4 h-4 text-blue-500" />
+              <Lock className="w-4 h-4 text-primary" />
               <span>Identity Security, Auth Methods & Token Policies</span>
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -97,12 +97,12 @@ export function IdentitySecurityView() {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-blue-500" />
+              <ShieldCheck className="w-4 h-4 text-primary" />
               <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                 Authentication Providers & Login Methods
               </h3>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold border border-blue-500/20">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-primary-subtle text-primary dark:text-primary font-semibold border border-primary-border">
               Sovereign Auth Modes
             </span>
           </div>
@@ -114,7 +114,7 @@ export function IdentitySecurityView() {
             {/* 1. Email Authentication (Always Active) */}
             <div className="p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -134,7 +134,7 @@ export function IdentitySecurityView() {
 
               {/* Locked Active Toggle */}
               <div className="shrink-0" title="Email authentication is mandatory and cannot be disabled">
-                <div className="relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent bg-blue-600 opacity-60 cursor-not-allowed">
+                <div className="relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent bg-primary opacity-60 cursor-not-allowed">
                   <span className="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0" />
                 </div>
               </div>
@@ -191,7 +191,7 @@ export function IdentitySecurityView() {
                 aria-checked={enableGoogleAuth}
                 onClick={() => setEnableGoogleAuth(!enableGoogleAuth)}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  enableGoogleAuth ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                  enableGoogleAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
                 title={enableGoogleAuth ? 'Disable Google Sign-In' : 'Enable Google Sign-In'}
               >
@@ -239,7 +239,7 @@ export function IdentitySecurityView() {
                 aria-checked={enableLinkedInAuth}
                 onClick={() => setEnableLinkedInAuth(!enableLinkedInAuth)}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  enableLinkedInAuth ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                  enableLinkedInAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
                 title={enableLinkedInAuth ? 'Disable LinkedIn Sign-In' : 'Enable LinkedIn Sign-In'}
               >
@@ -291,7 +291,7 @@ export function IdentitySecurityView() {
                 aria-checked={enableGitHubAuth}
                 onClick={() => setEnableGitHubAuth(!enableGitHubAuth)}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  enableGitHubAuth ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                  enableGitHubAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
                 title={enableGitHubAuth ? 'Disable GitHub Sign-In' : 'Enable GitHub Sign-In'}
               >
@@ -366,7 +366,7 @@ export function IdentitySecurityView() {
         {/* 2. Token Lifecycle & Expiration Configuration */}
         <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-zinc-200 dark:border-white/5">
-            <Clock className="w-4 h-4 text-blue-500" />
+            <Clock className="w-4 h-4 text-primary" />
             <span className="text-xs font-bold text-zinc-900 dark:text-white">Token Lifespan Policies</span>
           </div>
 
@@ -405,7 +405,7 @@ export function IdentitySecurityView() {
           </div>
 
           <div className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-start gap-1.5 pt-1">
-            <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-blue-500" />
+            <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-primary" />
             <span>
               All tokens are signed using standard RS256 asymmetric cryptographic keys verifiable via your public JWKS endpoint.
             </span>

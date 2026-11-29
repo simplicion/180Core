@@ -32,7 +32,7 @@ export default function ErrorPage({
         <Button
           type="button"
           onClick={() => reset()}
-          className="h-11 rounded-xl px-5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold"
+          className="h-11 rounded-xl px-5 bg-primary hover:bg-primary text-white text-xs font-bold"
         >
           <RefreshCw className="h-4 w-4 mr-2" />
           <span>Try Again</span>

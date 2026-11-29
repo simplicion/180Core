@@ -134,14 +134,14 @@ export function VoiceRecorder({ onRecordingComplete, onDiscard }: VoiceRecorderP
 
     if (audioBlob) {
         return (
-            <div className="flex items-center gap-3 bg-indigo-50 dark:bg-zinc-900 border border-indigo-100 dark:border-zinc-800 rounded-full py-1.5 px-3">
-                <button type="button" onClick={togglePlay} className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 transition-colors">
+            <div className="flex items-center gap-3 bg-primary-subtle dark:bg-zinc-900 border border-indigo-100 dark:border-zinc-800 rounded-full py-1.5 px-3">
+                <button type="button" onClick={togglePlay} className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary transition-colors">
                     {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
                 </button>
                 <div className="flex-1 h-1.5 bg-indigo-200 dark:bg-zinc-700 rounded-full overflow-hidden">
-                    <div className="h-full bg-indigo-600 rounded-full" style={{ width: '100%' }} />
+                    <div className="h-full bg-primary rounded-full" style={{ width: '100%' }} />
                 </div>
-                <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 w-10">{formatTime(recordingTime)}</span>
+                <span className="text-xs font-semibold text-primary dark:text-primary w-10">{formatTime(recordingTime)}</span>
                 <button type="button" onClick={discardRecording} className="text-gray-400 hover:text-red-500 transition-colors">
                     <Trash2 className="w-4 h-4" />
                 </button>
@@ -184,8 +184,8 @@ export function VoiceRecorder({ onRecordingComplete, onDiscard }: VoiceRecorderP
                 className={clsx(
                     "w-10 h-10 rounded-full flex items-center justify-center transition-all touch-none select-none",
                     isRecording && !isLocked ? "bg-red-500 text-white scale-125 shadow-xl ml-4" : 
-                    isRecording && isLocked ? "bg-indigo-600 text-white ml-4" : 
-                    "bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 hover:bg-indigo-50 dark:hover:bg-zinc-700 hover:text-indigo-600 dark:hover:text-zinc-100"
+                    isRecording && isLocked ? "bg-primary text-white ml-4" : 
+                    "bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 hover:bg-primary-subtle dark:hover:bg-zinc-700 hover:text-primary dark:hover:text-zinc-100"
                 )}
                 title="Hold to record voice message"
             >

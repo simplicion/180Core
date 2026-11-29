@@ -228,7 +228,7 @@ export function IdentityUsersView() {
             <div
               className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
                 enableAuth
-                  ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20 shadow-xs'
+                  ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border shadow-xs'
                   : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border border-zinc-200 dark:border-zinc-700'
               }`}
             >
@@ -260,7 +260,7 @@ export function IdentityUsersView() {
             <button
               type="button"
               onClick={onPreviewBottomSheet}
-              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-xs font-semibold text-white shadow-xs flex items-center gap-2 cursor-pointer transition-all duration-150"
+              className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary active:scale-95 text-xs font-semibold text-white shadow-xs flex items-center gap-2 cursor-pointer transition-all duration-150"
               title="Preview Sovereign Auth Bottom Sheet"
             >
               <Smartphone className="w-4 h-4" />
@@ -278,7 +278,7 @@ export function IdentityUsersView() {
                 disabled={saving}
                 onClick={handleToggleAuth}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-60 ${
-                  enableAuth ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                  enableAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
                 title={enableAuth ? 'Disable 180 Identity' : 'Enable 180 Identity'}
               >
@@ -301,7 +301,7 @@ export function IdentityUsersView() {
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Total Authenticated Users
             </span>
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-primary-subtle text-primary dark:text-primary flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
@@ -404,7 +404,7 @@ export function IdentityUsersView() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-blue-500" />
+              <TrendingUp className="w-4 h-4 text-primary" />
               <span>Userbase Growth & Monthly Ingestion Analytics</span>
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -413,7 +413,7 @@ export function IdentityUsersView() {
           </div>
           <div className="flex items-center gap-3 text-xs">
             <div className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-sm bg-blue-500" />
+              <span className="w-3 h-3 rounded-sm bg-primary-subtle0" />
               <span className="text-zinc-600 dark:text-zinc-300 font-medium">Cumulative Total</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -443,19 +443,19 @@ export function IdentityUsersView() {
                       {/* Tooltip */}
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-12 z-20 pointer-events-none bg-zinc-900 dark:bg-zinc-800 text-white text-[11px] font-mono px-2.5 py-1.5 rounded-lg shadow-xl whitespace-nowrap border border-white/10">
                         <div>{item.month}</div>
-                        <div className="text-blue-400 font-bold">{item.totalCumulative} total users</div>
-                        <div className="text-indigo-300">{item.newUsers} new registrations</div>
+                        <div className="text-primary font-bold">{item.totalCumulative} total users</div>
+                        <div className="text-primary">{item.newUsers} new registrations</div>
                       </div>
 
                       {/* Cumulative Bar & New Signups Bar */}
                       <div className="w-full max-w-[48px] flex items-end justify-center gap-1 h-full">
                         <div
                           style={{ height: `${barHeightPct}%` }}
-                          className="w-1/2 rounded-t-lg bg-gradient-to-t from-blue-600 to-blue-400 dark:from-blue-700 dark:to-blue-500 transition-all duration-500 shadow-xs"
+                          className="w-1/2 rounded-t-lg bg-gradient-to-t bg-primary to-primary dark:bg-primary dark:bg-primary-subtle0 transition-all duration-500 shadow-xs"
                         />
                         <div
                           style={{ height: `${newHeightPct}%` }}
-                          className="w-1/2 rounded-t-lg bg-indigo-500/40 dark:bg-indigo-400/30 transition-all duration-500"
+                          className="w-1/2 rounded-t-lg bg-primary-subtle0/40 dark:bg-indigo-400/30 transition-all duration-500"
                         />
                       </div>
 
@@ -486,7 +486,7 @@ export function IdentityUsersView() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <Users className="w-4 h-4 text-blue-500" />
+              <Users className="w-4 h-4 text-primary" />
               <span>Registered Users Directory</span>
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -563,7 +563,7 @@ export function IdentityUsersView() {
                 }}
                 className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   methodFilter === m
-                    ? 'bg-blue-600 text-white shadow-xs'
+                    ? 'bg-primary text-white shadow-xs'
                     : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
@@ -611,7 +611,7 @@ export function IdentityUsersView() {
                         {/* User & Identity */}
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center font-bold text-blue-600 dark:text-blue-400 text-xs overflow-hidden shrink-0">
+                            <div className="w-8 h-8 rounded-full bg-primary-subtle border border-primary-border flex items-center justify-center font-bold text-primary dark:text-primary text-xs overflow-hidden shrink-0">
                               {log.user?.avatar ? (
                                 <img src={log.user.avatar} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -649,7 +649,7 @@ export function IdentityUsersView() {
                         {/* App Username */}
                         <td className="px-4 py-3">
                           {appUsername ? (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-semibold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                               @{appUsername}
                             </span>
                           ) : (
@@ -814,7 +814,7 @@ export function IdentityUsersView() {
                     setStatusFilter('ALL');
                     setMethodFilter('ALL');
                   }}
-                  className="text-xs font-semibold text-blue-600 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-primary hover:underline cursor-pointer"
                 >
                   Reset all filters
                 </button>
@@ -839,7 +839,7 @@ export function IdentityUsersView() {
             {/* Drawer Header */}
             <div className="p-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center font-bold text-blue-600 dark:text-blue-400 text-lg overflow-hidden shrink-0">
+                <div className="w-12 h-12 rounded-full bg-primary-subtle border border-primary-border flex items-center justify-center font-bold text-primary dark:text-primary text-lg overflow-hidden shrink-0">
                   {selectedUser.user?.avatar ? (
                     <img src={selectedUser.user.avatar} alt="" className="w-full h-full object-cover" />
                   ) : (
@@ -908,7 +908,7 @@ export function IdentityUsersView() {
 
                   <div>
                     <span className="text-[10px] text-zinc-400 block">App-Scoped Username</span>
-                    <div className="mt-0.5 font-bold text-indigo-500">
+                    <div className="mt-0.5 font-bold text-primary">
                       @{selectedUser.user?.appScopedUsername || selectedUser.user?.username || '—'}
                     </div>
                   </div>
@@ -1021,7 +1021,7 @@ export function IdentityUsersView() {
                     {selectedUser.scopes?.map((scope: string) => (
                       <span
                         key={scope}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-primary-subtle text-primary dark:text-primary border border-primary-border"
                       >
                         {scope}
                       </span>

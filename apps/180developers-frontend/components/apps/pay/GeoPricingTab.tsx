@@ -306,7 +306,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-primary-subtle dark:bg-primary-subtle border border-primary-border dark:border-primary-border text-primary dark:text-primary">
                 <Globe className="h-5 w-5" />
               </span>
               <h2 className="text-xl font-bold text-zinc-950 dark:text-white tracking-tight">
@@ -318,7 +318,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </div>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Automatically calculate Purchasing Power Parity (PPP) discounts based on the visitor&apos;s country header (
-              <code className="text-xs font-mono bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 px-1.5 py-0.5 rounded text-indigo-700 dark:text-indigo-300">
+              <code className="text-xs font-mono bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 px-1.5 py-0.5 rounded text-primary dark:text-primary">
                 CF-IPCountry
               </code>
               ). Increase international revenue by making checkout affordable in developing economies while maintaining full price in high-income markets.
@@ -352,7 +352,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
               className={
                 pppEnabled
                   ? 'border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-medium cursor-pointer shadow-xs rounded-xl'
-                  : 'bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white text-xs font-medium cursor-pointer shadow-xs rounded-xl'
+                  : 'bg-primary hover:bg-primary dark:bg-primary-subtle0 dark:hover:bg-primary-hover text-white text-xs font-medium cursor-pointer shadow-xs rounded-xl'
               }
             >
               {togglingPPP ? 'Updating...' : pppEnabled ? 'Disable PPP' : 'Enable Automated PPP'}
@@ -397,7 +397,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                   step="0.01"
                   value={simBaseAmount}
                   onChange={(e) => setSimBaseAmount(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
                   placeholder="49.00"
                 />
               </div>
@@ -408,7 +408,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
               <select
                 value={simBaseCurrency}
                 onChange={(e) => setSimBaseCurrency(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
               >
                 <option value="USD">USD - US Dollar</option>
                 <option value="EUR">EUR - Euro</option>
@@ -421,7 +421,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
               <select
                 value={simCountry}
                 onChange={(e) => setSimCountry(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
               >
                 {directory.length > 0 ? (
                   directory.map((c) => (
@@ -446,15 +446,15 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
           {/* Arrow / Transition Divider */}
           <div className="flex md:flex-col items-center justify-center text-zinc-400 gap-2">
             <div className="hidden md:block w-px h-12 bg-zinc-200 dark:bg-white/10" />
-            <ArrowRight className="h-5 w-5 text-indigo-500 dark:text-indigo-400" />
+            <ArrowRight className="h-5 w-5 text-primary dark:text-primary" />
             <div className="hidden md:block w-px h-12 bg-zinc-200 dark:bg-white/10" />
           </div>
 
           {/* Calculated Output Card */}
-          <div className="rounded-2xl border border-indigo-200 dark:border-indigo-500/20 bg-indigo-50/50 dark:bg-indigo-950/20 p-6 flex flex-col justify-between space-y-6">
+          <div className="rounded-2xl border border-primary-border dark:border-primary-border bg-primary-subtle/50 dark:bg-indigo-950/20 p-6 flex flex-col justify-between space-y-6">
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-primary dark:text-primary">
                   Localized Customer Price
                 </span>
                 {simResult?.isOverride ? (
@@ -489,7 +489,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-indigo-200/60 dark:border-white/10 text-xs text-zinc-600 dark:text-zinc-400 space-y-2">
+            <div className="pt-4 border-t border-primary-border dark:border-white/10 text-xs text-zinc-600 dark:text-zinc-400 space-y-2">
               <div className="flex justify-between">
                 <span>Target Market:</span>
                 <span className="text-zinc-950 dark:text-zinc-200 font-bold">{getCountryName(simCountry)}</span>
@@ -530,9 +530,9 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-indigo-200/80 dark:border-indigo-500/20 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-1.5">
-            <div className="text-xs font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider">Tier 2: Upper Middle</div>
-            <div className="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">30% Off</div>
+          <div className="p-5 rounded-2xl border border-primary-border dark:border-primary-border bg-primary-subtle/40 dark:bg-indigo-950/20 space-y-1.5">
+            <div className="text-xs font-bold text-primary dark:text-primary uppercase tracking-wider">Tier 2: Upper Middle</div>
+            <div className="text-2xl font-extrabold text-primary dark:text-primary">30% Off</div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
               Poland, Chile, Malaysia, Hungary, Romania, Croatia
             </p>
@@ -567,7 +567,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
           </div>
           <Button
             onClick={() => setShowCreateModal(true)}
-            className="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white shadow-xs text-xs font-medium cursor-pointer rounded-xl"
+            className="bg-primary hover:bg-primary dark:bg-primary-subtle0 dark:hover:bg-primary-hover text-white shadow-xs text-xs font-medium cursor-pointer rounded-xl"
             size="sm"
           >
             <Plus className="h-4 w-4 mr-1.5" />
@@ -579,7 +579,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
           <div className="py-16 text-center text-zinc-500 dark:text-zinc-400 text-sm">Loading custom overrides...</div>
         ) : rules.length === 0 ? (
           <div className="py-16 text-center rounded-2xl border-2 border-dashed border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/20 p-8 space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-2">
+            <div className="w-12 h-12 rounded-2xl bg-primary-subtle dark:bg-primary-subtle border border-primary-border dark:border-primary-border text-primary dark:text-primary flex items-center justify-center mx-auto mb-2">
               <Globe className="h-6 w-6" />
             </div>
             <h4 className="text-sm font-bold text-zinc-900 dark:text-white">No Custom Overrides Defined</h4>
@@ -640,7 +640,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleOpenEditRule(rule)}
-                            className="text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 h-8 w-8 p-0 cursor-pointer rounded-xl"
+                            className="text-zinc-400 hover:text-primary dark:hover:text-primary hover:bg-primary-subtle dark:hover:bg-primary-subtle h-8 w-8 p-0 cursor-pointer rounded-xl"
                             title="Edit Country Override"
                           >
                             <Edit2 className="h-4 w-4" />
@@ -671,7 +671,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
           <div className="w-full max-w-md rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/10 pb-4">
               <h3 className="font-bold text-zinc-950 dark:text-white flex items-center gap-2 text-base">
-                <Globe className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <Globe className="h-4 w-4 text-primary dark:text-primary" />
                 {editingRuleId ? 'Edit Country Override' : 'Add Country Override'}
               </h3>
               <button
@@ -697,7 +697,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                     const found = directory.find((c) => c.code === code);
                     if (found) setRuleCurrency(found.currency);
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
                 >
                   {directory.length > 0 ? (
                     directory.map((c) => (
@@ -725,7 +725,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                     onClick={() => setRuleType('PERCENT')}
                     className={`py-2 px-3 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                       ruleType === 'PERCENT'
-                        ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                        ? 'border-primary-border bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary shadow-xs'
                         : 'border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
                   >
@@ -737,7 +737,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                     onClick={() => setRuleType('FIXED')}
                     className={`py-2 px-3 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                       ruleType === 'FIXED'
-                        ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                        ? 'border-primary-border bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary shadow-xs'
                         : 'border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
                   >
@@ -756,7 +756,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                     max="99"
                     value={ruleDiscountPercent}
                     onChange={(e) => setRuleDiscountPercent(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
                     placeholder="e.g. 50"
                   />
                 </div>
@@ -769,7 +769,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                       step="0.01"
                       value={ruleFixedAmount}
                       onChange={(e) => setRuleFixedAmount(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-zinc-900 transition-all font-medium"
                       placeholder="1499"
                     />
                   </div>
@@ -779,7 +779,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                       type="text"
                       value={ruleCurrency}
                       onChange={(e) => setRuleCurrency(e.target.value.toUpperCase())}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-zinc-900 transition-all font-mono font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white uppercase focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-zinc-900 transition-all font-mono font-medium"
                       placeholder="INR"
                     />
                   </div>
@@ -803,7 +803,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
                   type="submit"
                   disabled={savingRule}
                   size="sm"
-                  className="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white font-medium text-xs cursor-pointer shadow-xs rounded-xl"
+                  className="bg-primary hover:bg-primary dark:bg-primary-subtle0 dark:hover:bg-primary-hover text-white font-medium text-xs cursor-pointer shadow-xs rounded-xl"
                 >
                   {savingRule ? 'Saving...' : 'Save Override'}
                 </Button>

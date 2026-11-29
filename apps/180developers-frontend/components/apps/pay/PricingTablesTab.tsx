@@ -1658,7 +1658,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     onClick={() => setPreviewThemeOverride('dark')}
                     className={`p-1.5 rounded-lg transition-all ${
                       previewThemeOverride === 'dark'
-                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-indigo-400 shadow-xs' : 'bg-white text-indigo-600 shadow-xs')
+                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-primary shadow-xs' : 'bg-white text-primary shadow-xs')
                         : (effectiveCanvasIsDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-950')
                     }`}
                     title="Force Obsidian Dark Mode"
@@ -1860,7 +1860,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                             plan.isPopular
                               ? effectiveCanvasIsDark
                                 ? 'border-2 bg-gradient-to-b from-white/[0.04] via-zinc-900/90 to-zinc-950 shadow-xl'
-                                : 'border-2 bg-gradient-to-b from-indigo-50/50 via-white to-white shadow-xl'
+                                : 'border-2 bg-gradient-to-b bg-primary-subtle/50 via-white to-white shadow-xl'
                               : effectiveCanvasIsDark
                               ? 'border border-white/10 bg-zinc-900/70 hover:border-white/20'
                               : 'border border-zinc-200 bg-white hover:border-zinc-300 shadow-xs hover:shadow-md'

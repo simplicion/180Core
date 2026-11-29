@@ -37,7 +37,7 @@ export function WordPressIntegrationDrawer({
         {/* Header */}
         <div className="p-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-500/20 shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary flex items-center justify-center border border-primary-border shadow-sm">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
               </svg>
@@ -67,12 +67,12 @@ export function WordPressIntegrationDrawer({
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-6">
           {/* Official Flagship Plugin Download Banner */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-emerald-500/10 dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-emerald-950/30 border border-indigo-500/30 dark:border-indigo-500/30 shadow-sm space-y-3">
+          <div className="p-4 rounded-2xl bg-gradient-to-r bg-primary-subtle via-purple-500/10 to-emerald-500/10 dark:bg-primary-subtle dark:via-purple-950/30 dark:to-emerald-950/30 border border-primary-border dark:border-primary-border shadow-sm space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-zinc-900 dark:text-white">180 Core Official WordPress Plugin</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500 text-white">v1.0.0 Unified</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary-subtle0 text-white">v1.0.0 Unified</span>
                 </div>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400">
                   Single plugin for WordPress & WooCommerce. Install once, enter your project credentials, and toggle 180 Identity or 180 Pay on/off.
@@ -82,7 +82,7 @@ export function WordPressIntegrationDrawer({
               <a
                 href="/downloads/180-core.zip"
                 download="180-core.zip"
-                className="shrink-0 inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition-all shadow-md hover:shadow-indigo-500/20 active:scale-[0.98]"
+                className="shrink-0 inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs transition-all shadow-md hover:shadow-sm active:scale-[0.98]"
               >
                 <Download className="w-4 h-4" />
                 <span>Download 180-core.zip</span>
@@ -108,7 +108,7 @@ export function WordPressIntegrationDrawer({
                   onClick={() => setActiveStep(s.step)}
                   className={`p-3 rounded-xl border text-left transition-all ${
                     activeStep === s.step
-                      ? 'border-indigo-500 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
+                      ? 'border-primary-border bg-primary-subtle text-primary dark:text-primary'
                       : 'border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/50 text-zinc-600 dark:text-zinc-400'
                   }`}
                 >
@@ -127,7 +127,7 @@ export function WordPressIntegrationDrawer({
                     <span>Upload 180-core.zip to WordPress</span>
                   </h4>
                   <ol className="list-decimal list-inside space-y-1.5 pl-1">
-                    <li>Download the official <a href={downloadUrl} download="180-core.zip" className="text-indigo-500 font-semibold underline">180-core.zip</a> plugin above.</li>
+                    <li>Download the official <a href={downloadUrl} download="180-core.zip" className="text-primary font-semibold underline">180-core.zip</a> plugin above.</li>
                     <li>Log in to your WordPress Dashboard as Administrator.</li>
                     <li>Go to <span className="font-semibold">Plugins → Add New → Upload Plugin</span>.</li>
                     <li>Choose <span className="font-semibold">180-core.zip</span> and click <span className="font-semibold">Install Now</span>.</li>
@@ -153,7 +153,7 @@ export function WordPressIntegrationDrawer({
               {activeStep === 3 && (
                 <div className="space-y-2">
                   <h4 className="font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-blue-500" />
+                    <ShieldCheck className="w-4 h-4 text-primary" />
                     <span>Enable 180 Identity (SSO Login)</span>
                   </h4>
                   <p>In WordPress Admin under <span className="font-semibold">180 Core → 180 Identity</span>:</p>

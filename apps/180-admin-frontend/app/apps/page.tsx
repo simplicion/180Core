@@ -148,7 +148,7 @@ export default function AppsFleetPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Global App Fleet & Policy Center
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 font-mono">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-subtle text-primary border border-primary-border font-mono">
               {totalApps} Applications
             </span>
           </h1>
@@ -166,7 +166,7 @@ export default function AppsFleetPage() {
               placeholder="Search app, client ID, owner..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 w-60"
+              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
             />
           </div>
 
@@ -195,7 +195,7 @@ export default function AppsFleetPage() {
         <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Total App Fleet</span>
-            <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-500">
+            <div className="p-2 rounded-xl bg-primary-subtle text-primary">
               <Layers className="h-4 w-4" />
             </div>
           </div>
@@ -203,7 +203,7 @@ export default function AppsFleetPage() {
             {totalApps}
           </div>
           <div className="text-[11px] text-zinc-500 mt-1 flex items-center gap-1.5">
-            <span className="text-indigo-500 font-semibold font-mono">100% genuine</span> OAuth 2.1 apps
+            <span className="text-primary font-semibold font-mono">100% genuine</span> OAuth 2.1 apps
           </div>
         </div>
 
@@ -228,18 +228,18 @@ export default function AppsFleetPage() {
         <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">180 Pay Enabled</span>
-            <div className="p-2 rounded-xl bg-blue-500/10 text-blue-500">
+            <div className="p-2 rounded-xl bg-primary-subtle text-primary">
               <CreditCard className="h-4 w-4" />
             </div>
           </div>
           <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white mt-3">
             {payApps}{' '}
-            <span className="text-xs font-medium text-blue-500 font-sans">
+            <span className="text-xs font-medium text-primary font-sans">
               ({Math.round((payApps / (totalApps || 1)) * 100)}%)
             </span>
           </div>
           <div className="text-[11px] text-zinc-500 mt-1 flex items-center gap-1.5">
-            <span className="text-blue-500 font-semibold font-mono">{payApps}</span> checkout enabled
+            <span className="text-primary font-semibold font-mono">{payApps}</span> checkout enabled
           </div>
         </div>
 
@@ -282,7 +282,7 @@ export default function AppsFleetPage() {
             onClick={() => setQuickFilter(chip.id as any)}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
               quickFilter === chip.id
-                ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/20'
+                ? 'bg-primary text-white shadow-sm shadow-sm'
                 : 'bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-white/5'
             }`}
           >
@@ -313,7 +313,7 @@ export default function AppsFleetPage() {
                 {/* Header: Icon, Name, Status Badge */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-indigo-500 to-blue-600 flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
+                    <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr bg-primary-subtle0 bg-primary flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
                       {app.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
@@ -347,7 +347,7 @@ export default function AppsFleetPage() {
                       </span>
                       <button
                         onClick={() => handleRotateSecret(app)}
-                        className="text-[10px] text-blue-500 hover:underline flex items-center gap-1"
+                        className="text-[10px] text-primary hover:underline flex items-center gap-1"
                       >
                         <RotateCw className="h-2.5 w-2.5" />
                         Rotate Secret
@@ -361,7 +361,7 @@ export default function AppsFleetPage() {
                   <div className="flex items-center justify-between text-xs px-1 text-zinc-500">
                     <button
                       onClick={() => setGatewayDrawerApp(app)}
-                      className="flex items-center gap-1.5 text-blue-500 hover:underline"
+                      className="flex items-center gap-1.5 text-primary hover:underline"
                     >
                       <CreditCard className="h-3 w-3" />
                       Gateway Config
@@ -410,7 +410,7 @@ export default function AppsFleetPage() {
           <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
+                <div className="h-9 w-9 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
                   <Key className="h-4 w-4" />
                 </div>
                 <div>
@@ -432,7 +432,7 @@ export default function AppsFleetPage() {
                   <span className="truncate">{generatedSecret}</span>
                   <button
                     onClick={() => copyToClipboard(generatedSecret)}
-                    className="p-1.5 rounded-lg bg-blue-600 text-white shrink-0"
+                    className="p-1.5 rounded-lg bg-primary text-white shrink-0"
                   >
                     {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
@@ -484,7 +484,7 @@ export default function AppsFleetPage() {
                   </div>
                   <div className="flex justify-between py-2 border-b border-zinc-100 dark:border-white/5">
                     <span className="text-zinc-500">Universal Auth Enabled</span>
-                    <span className="font-bold text-blue-500">YES</span>
+                    <span className="font-bold text-primary">YES</span>
                   </div>
                   <div className="flex justify-between py-2 border-b border-zinc-100 dark:border-white/5">
                     <span className="text-zinc-500">Custom BYOG Key</span>

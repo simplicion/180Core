@@ -136,7 +136,7 @@ export default function AdminOverviewPage() {
                 onClick={() => setTimeRange(r)}
                 className={`px-2.5 py-1.5 rounded-lg font-semibold text-[11px] transition-all min-h-[36px] ${
                   timeRange === r
-                    ? 'bg-blue-600 text-white shadow-sm'
+                    ? 'bg-primary text-white shadow-sm'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
@@ -166,7 +166,7 @@ export default function AdminOverviewPage() {
 
           <Link
             href="/treasury"
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/20 transition-all flex items-center gap-1.5 min-h-[40px]"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all flex items-center gap-1.5 min-h-[40px]"
           >
             <span>Treasury</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -203,9 +203,9 @@ export default function AdminOverviewPage() {
           )}
 
           {overview.openTicketsCount > 0 && (
-            <div className="p-4 rounded-2xl bg-blue-500/5 border border-blue-500/20 flex items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-primary-subtle0/5 border border-primary-border flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500 shrink-0">
+                <div className="h-10 w-10 rounded-xl bg-primary-subtle flex items-center justify-center text-primary shrink-0">
                   <Headphones className="h-5 w-5" />
                 </div>
                 <div>
@@ -219,7 +219,7 @@ export default function AdminOverviewPage() {
               </div>
               <Link
                 href="/support"
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition-colors shrink-0"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white transition-colors shrink-0"
               >
                 Open Desk
               </Link>
@@ -243,7 +243,7 @@ export default function AdminOverviewPage() {
             <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Platform GMV ({timeRange})</span>
-                <DollarSign className="h-4 w-4 text-blue-500" />
+                <DollarSign className="h-4 w-4 text-primary" />
               </div>
               <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white mt-3">
                 {currencySymbol}
@@ -276,7 +276,7 @@ export default function AdminOverviewPage() {
             <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>180 Pay Captured Payments</span>
-                <CreditCard className="h-4 w-4 text-indigo-500" />
+                <CreditCard className="h-4 w-4 text-primary" />
               </div>
               <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white mt-3">
                 {overview.totalPaymentsCount}{' '}
@@ -291,9 +291,9 @@ export default function AdminOverviewPage() {
             <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Net Platform Take-Rate</span>
-                <Sparkles className="h-4 w-4 text-indigo-500" />
+                <Sparkles className="h-4 w-4 text-primary" />
               </div>
-              <div className="text-2xl font-black font-mono text-indigo-600 dark:text-indigo-400 mt-3">
+              <div className="text-2xl font-black font-mono text-primary dark:text-primary mt-3">
                 {currencySymbol}
                 {overview.platformFeesEarned.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
@@ -320,7 +320,7 @@ export default function AdminOverviewPage() {
             <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Global App Fleet</span>
-                <Layers className="h-4 w-4 text-blue-500" />
+                <Layers className="h-4 w-4 text-primary" />
               </div>
               <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white mt-3">
                 {overview.activeApps || 0}{' '}
@@ -391,10 +391,10 @@ export default function AdminOverviewPage() {
         <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
             <div className="flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-blue-500" />
+              <Cpu className="h-4 w-4 text-primary" />
               <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Fleet Integration Matrix</h3>
             </div>
-            <Link href="/apps" className="text-xs text-blue-500 hover:underline">
+            <Link href="/apps" className="text-xs text-primary hover:underline">
               Fleet Desk
             </Link>
           </div>
@@ -415,7 +415,7 @@ export default function AdminOverviewPage() {
 
             <div className="flex items-center justify-between">
               <span className="text-zinc-500 flex items-center gap-2">
-                <Globe className="h-3.5 w-3.5 text-indigo-500" />
+                <Globe className="h-3.5 w-3.5 text-primary" />
                 180 Sovereign Auth SSO
               </span>
               <span className="font-mono font-bold text-zinc-900 dark:text-white">
@@ -465,7 +465,7 @@ export default function AdminOverviewPage() {
               <Coins className="h-4 w-4 text-emerald-500" />
               <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Multi-Currency Distribution</h3>
             </div>
-            <Link href="/treasury" className="text-xs text-blue-500 hover:underline">
+            <Link href="/treasury" className="text-xs text-primary hover:underline">
               Treasury
             </Link>
           </div>
@@ -509,7 +509,7 @@ export default function AdminOverviewPage() {
               <UserCheck className="h-4 w-4 text-amber-500" />
               <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Top Developer Studios</h3>
             </div>
-            <Link href="/developers" className="text-xs text-blue-500 hover:underline">
+            <Link href="/developers" className="text-xs text-primary hover:underline">
               All Devs
             </Link>
           </div>
@@ -525,11 +525,11 @@ export default function AdminOverviewPage() {
                   className="flex items-center justify-between p-2 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-colors group"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="h-7 w-7 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-[10px] shrink-0">
+                    <div className="h-7 w-7 rounded-lg bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-[10px] shrink-0">
                       {(dev.name || 'D').charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <div className="font-semibold text-xs text-zinc-900 dark:text-white group-hover:text-blue-500 transition-colors flex items-center gap-1.5">
+                      <div className="font-semibold text-xs text-zinc-900 dark:text-white group-hover:text-primary transition-colors flex items-center gap-1.5">
                         <span className="truncate max-w-[120px]">{dev.name}</span>
                         {dev.isVerified && <CheckCircle2 className="h-3 w-3 text-emerald-500 shrink-0" />}
                       </div>
@@ -562,10 +562,10 @@ export default function AdminOverviewPage() {
         <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
             <div className="flex items-center gap-2">
-              <Layers className="h-4 w-4 text-blue-500" />
+              <Layers className="h-4 w-4 text-primary" />
               <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Volume Leaderboard</h3>
             </div>
-            <Link href="/apps" className="text-xs text-blue-500 hover:underline">
+            <Link href="/apps" className="text-xs text-primary hover:underline">
               View Fleet
             </Link>
           </div>
@@ -587,7 +587,7 @@ export default function AdminOverviewPage() {
                   </div>
                   <div className="h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
                     <div
-                      className="h-full bg-blue-600 rounded-full transition-all duration-500"
+                      className="h-full bg-primary rounded-full transition-all duration-500"
                       style={{ width: `${Math.min(100, app.volumeShare || 0)}%` }}
                     />
                   </div>
@@ -604,7 +604,7 @@ export default function AdminOverviewPage() {
               <Sparkles className="h-4 w-4 text-emerald-500" />
               <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Live Sovereign Transactions</h3>
             </div>
-            <Link href="/transactions" className="text-xs text-blue-500 hover:underline">
+            <Link href="/transactions" className="text-xs text-primary hover:underline">
               Full Ledger
             </Link>
           </div>

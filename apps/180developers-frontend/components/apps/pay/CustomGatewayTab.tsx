@@ -463,15 +463,15 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                 </div>
 
                 {bankListener && (
-                  <div className="sm:col-span-2 rounded-xl border border-indigo-500/20 bg-indigo-500/[0.04] dark:bg-indigo-500/[0.06] p-4 space-y-3 mt-1">
+                  <div className="sm:col-span-2 rounded-xl border border-primary-border bg-primary-subtle0/[0.04] dark:bg-primary-subtle0/[0.06] p-4 space-y-3 mt-1">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <BellRing className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                        <BellRing className="w-4 h-4 text-primary dark:text-primary" />
                         <span className="text-xs font-bold text-zinc-950 dark:text-white">
                           Zero-Typing Bank Alert Auto-Verification (Method A &amp; Method B)
                         </span>
                       </div>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                         Instant 2s Match
                       </span>
                     </div>
@@ -723,7 +723,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
         <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/50 p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 flex items-center gap-2">
-              <Globe className="w-4 h-4 text-indigo-500" />
+              <Globe className="w-4 h-4 text-primary" />
               <span>Custom Checkout Subdomain (KYC Domain Whitelisting)</span>
             </h3>
             <span
@@ -759,7 +759,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                   type="button"
                   onClick={handleVerifyDomain}
                   disabled={verifyingDomain || !payDomain}
-                  className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-3.5 py-2 rounded-xl font-medium flex items-center gap-1.5 shadow-sm"
+                  className="bg-primary hover:bg-primary-subtle0 text-white text-xs px-3.5 py-2 rounded-xl font-medium flex items-center gap-1.5 shadow-sm"
                 >
                   {verifyingDomain ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
                   <span>Verify DNS</span>
@@ -768,9 +768,9 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
             </div>
 
             {/* DNS Instructions Card */}
-            <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/5 p-4 space-y-3 text-xs">
+            <div className="rounded-xl border border-primary-border bg-primary-subtle0/5 p-4 space-y-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-indigo-400 flex items-center gap-1.5">
+                <span className="font-bold text-primary flex items-center gap-1.5">
                   <HelpCircle className="w-3.5 h-3.5" />
                   Required DNS Record (Cloudflare / Namecheap / GoDaddy)
                 </span>

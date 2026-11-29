@@ -154,13 +154,13 @@ export function DeveloperOnboardingChart({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
+            <div className="h-8 w-8 rounded-xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
               <UserPlus className="h-4 w-4" />
             </div>
             <div>
               <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 Developer & User Onboarding Velocity
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-subtle text-primary border border-primary-border">
                   Live Registrations
                 </span>
               </h3>
@@ -179,7 +179,7 @@ export function DeveloperOnboardingChart({
               onClick={() => setMetricMode('developers')}
               className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
                 metricMode === 'developers'
-                  ? 'bg-blue-600 text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -189,7 +189,7 @@ export function DeveloperOnboardingChart({
               onClick={() => setMetricMode('users')}
               className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
                 metricMode === 'users'
-                  ? 'bg-blue-600 text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -199,7 +199,7 @@ export function DeveloperOnboardingChart({
               onClick={() => setMetricMode('apps')}
               className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
                 metricMode === 'apps'
-                  ? 'bg-blue-600 text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -246,7 +246,7 @@ export function DeveloperOnboardingChart({
             onClick={() => setIsCumulative(!isCumulative)}
             className={`px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all flex items-center gap-1.5 ${
               isCumulative
-                ? 'bg-indigo-500/10 text-indigo-500 border-indigo-500/30 font-bold'
+                ? 'bg-primary-subtle text-primary border-primary-border font-bold'
                 : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-white/10'
             }`}
           >
@@ -260,7 +260,7 @@ export function DeveloperOnboardingChart({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
         <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
           <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
-            <Users className="h-3 w-3 text-blue-500" />
+            <Users className="h-3 w-3 text-primary" />
             <span>Total Onboarded ({timeRangeLabel})</span>
           </div>
           <div className="text-xl font-bold font-mono text-zinc-900 dark:text-white mt-1">
@@ -295,10 +295,10 @@ export function DeveloperOnboardingChart({
 
         <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
           <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
-            <Sparkles className="h-3 w-3 text-indigo-500" />
+            <Sparkles className="h-3 w-3 text-primary" />
             <span>Active Sampling</span>
           </div>
-          <div className="text-xl font-bold font-mono text-indigo-500 mt-1">
+          <div className="text-xl font-bold font-mono text-primary mt-1">
             {pointsCount}{' '}
             <span className="text-xs font-normal text-zinc-500">{granularity} data points</span>
           </div>
@@ -320,14 +320,14 @@ export function DeveloperOnboardingChart({
           >
             <defs>
               <linearGradient id={`blueArea_${gradientId}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.35" />
-                <stop offset="60%" stopColor="#3b82f6" stopOpacity="0.10" />
-                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.0" />
+                <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.35" />
+                <stop offset="60%" stopColor="#7c3aed" stopOpacity="0.10" />
+                <stop offset="100%" stopColor="#7c3aed" stopOpacity="0.0" />
               </linearGradient>
 
               <linearGradient id={`barGrad_${gradientId}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#2563eb" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="#6d28d9" stopOpacity="0.3" />
               </linearGradient>
             </defs>
 
@@ -383,7 +383,7 @@ export function DeveloperOnboardingChart({
               <path
                 d={linePath}
                 fill="none"
-                stroke="#3b82f6"
+                stroke="#7c3aed"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -399,7 +399,7 @@ export function DeveloperOnboardingChart({
                   cx={c.x}
                   cy={c.y}
                   r={isSelected ? 6 : pointsCount > 35 ? 0 : 3}
-                  fill={isSelected ? '#60a5fa' : '#3b82f6'}
+                  fill={isSelected ? '#60a5fa' : '#7c3aed'}
                   stroke="#ffffff"
                   strokeWidth={isSelected ? 2.5 : 1.5}
                   className="transition-all duration-150"
@@ -433,7 +433,7 @@ export function DeveloperOnboardingChart({
                   y1={padTop}
                   x2={hoveredCoord.x}
                   y2={padTop + plotHeight}
-                  stroke="#3b82f6"
+                  stroke="#7c3aed"
                   strokeWidth="1.5"
                   strokeDasharray="3 3"
                   className="opacity-70"
@@ -442,7 +442,7 @@ export function DeveloperOnboardingChart({
                   cx={hoveredCoord.x}
                   cy={hoveredCoord.y}
                   r="7"
-                  fill="#3b82f6"
+                  fill="#7c3aed"
                   stroke="#ffffff"
                   strokeWidth="3"
                   className="animate-pulse"
@@ -469,7 +469,7 @@ export function DeveloperOnboardingChart({
 
               <div className="flex items-center justify-between gap-4">
                 <span className="text-zinc-400 flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-blue-500" />
+                  <span className="h-2 w-2 rounded-full bg-primary-subtle0" />
                   New Developers:
                 </span>
                 <span className="font-bold font-mono text-white">+{hoveredPoint.newDevelopers}</span>
@@ -480,7 +480,7 @@ export function DeveloperOnboardingChart({
                   <span className="h-2 w-2 rounded-full bg-indigo-400" />
                   New Sovereign Users:
                 </span>
-                <span className="font-bold font-mono text-indigo-300">+{hoveredPoint.newUsers}</span>
+                <span className="font-bold font-mono text-primary">+{hoveredPoint.newUsers}</span>
               </div>
 
               <div className="flex items-center justify-between gap-4">

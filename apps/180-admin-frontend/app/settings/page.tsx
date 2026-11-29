@@ -143,14 +143,37 @@ export default function SecurityAuditLogsPage() {
   };
 
   const handleToggleGatewayFlag = async (field: string, value: any) => {
-    const updated = { ...gatewaySettings, [field]: value };
+    const updated: any = { ...gatewaySettings, [field]: value, enableStripe: false };
+
+    // Enforce single-active-rail mutual exclusion to prevent race conditions
+    if (field === 'enableDirectUpi' && value === true) {
+      updated.enableDirectUpi = true;
+      updated.enableRazorpay = false;
+      updated.enablePayU = false;
+      updated.defaultGateway = 'DIRECT_UPI';
+    } else if (field === 'enableRazorpay' && value === true) {
+      updated.enableRazorpay = true;
+      updated.enableDirectUpi = false;
+      updated.enablePayU = false;
+      updated.defaultGateway = 'RAZORPAY';
+    } else if (field === 'enablePayU' && value === true) {
+      updated.enablePayU = true;
+      updated.enableDirectUpi = false;
+      updated.enableRazorpay = false;
+      updated.defaultGateway = 'PAYU';
+    } else if (field === 'defaultGateway') {
+      updated.enableDirectUpi = value === 'DIRECT_UPI';
+      updated.enableRazorpay = value === 'RAZORPAY';
+      updated.enablePayU = value === 'PAYU';
+    }
+
     setGatewaySettings(updated);
     try {
       setSavingGateways(true);
       const res = await adminApi.updateGatewaySettings(updated);
       if (res.success) {
         if (res.data) setGatewaySettings(res.data);
-        toast.success(`Platform setting updated: ${field}`);
+        toast.success(`Active payment rail updated`);
       }
     } catch (err: any) {
       toast.error(err.message || 'Failed to update gateway feature flag');
@@ -227,7 +250,7 @@ export default function SecurityAuditLogsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setIsInviteModalOpen(true)}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/20 transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all flex items-center gap-2"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Add Operator</span>
@@ -254,7 +277,7 @@ export default function SecurityAuditLogsPage() {
       {/* Security Health Status Overview (4 Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
-          <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
+          <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
             <Key className="h-5 w-5" />
           </div>
           <div>
@@ -314,15 +337,14 @@ export default function SecurityAuditLogsPage() {
               disabled={savingGateways}
               className="bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-xl px-2.5 py-1 text-xs font-bold text-zinc-800 dark:text-zinc-200 focus:outline-hidden"
             >
-              <option value="RAZORPAY">Razorpay (India Primary)</option>
-              <option value="STRIPE">Stripe (Global Primary)</option>
-              <option value="PAYU">PayU (India Secondary)</option>
-              <option value="DIRECT_UPI">Direct UPI (Native Only)</option>
+              <option value="RAZORPAY">Razorpay (Primary Aggregator)</option>
+              <option value="PAYU">PayU (India OAuth2)</option>
+              <option value="DIRECT_UPI">Direct Native UPI</option>
             </select>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Direct UPI Intent Switch */}
           <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
             <div className="flex items-center justify-between">
@@ -345,7 +367,7 @@ export default function SecurityAuditLogsPage() {
               Allows developers to accept payments directly into their own bank accounts via UPI without aggregator keys.
             </p>
             <div className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-200/50 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 w-fit">
-              {gatewaySettings.enableDirectUpi ? 'ENABLED PLATFORM-WIDE' : 'DISABLED'}
+              {gatewaySettings.enableDirectUpi ? 'ACTIVE RAIL' : 'DISABLED'}
             </div>
           </div>
 
@@ -357,7 +379,7 @@ export default function SecurityAuditLogsPage() {
                 type="button"
                 onClick={() => handleToggleGatewayFlag('enableRazorpay', !gatewaySettings.enableRazorpay)}
                 className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                  gatewaySettings.enableRazorpay ? 'bg-blue-500' : 'bg-zinc-300 dark:bg-zinc-700'
+                  gatewaySettings.enableRazorpay ? 'bg-emerald-500' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
@@ -371,33 +393,7 @@ export default function SecurityAuditLogsPage() {
               Provides standard Indian aggregated checkout via cards, netbanking, wallets, and recurring mandate subscriptions.
             </p>
             <div className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-200/50 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 w-fit">
-              {gatewaySettings.enableRazorpay ? 'ACTIVE RAZORPAY' : 'SUSPENDED'}
-            </div>
-          </div>
-
-          {/* Stripe Platform Gateway Switch */}
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-zinc-900 dark:text-white">Stripe Gateway</span>
-              <button
-                type="button"
-                onClick={() => handleToggleGatewayFlag('enableStripe', !gatewaySettings.enableStripe)}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                  gatewaySettings.enableStripe ? 'bg-purple-500' : 'bg-zinc-300 dark:bg-zinc-700'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
-                    gatewaySettings.enableStripe ? 'translate-x-4' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-            </div>
-            <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Provides international multi-currency processing for cross-border cards and global enterprise checkouts.
-            </p>
-            <div className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-200/50 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 w-fit">
-              {gatewaySettings.enableStripe ? 'ACTIVE STRIPE' : 'SUSPENDED'}
+              {gatewaySettings.enableRazorpay ? 'ACTIVE RAIL' : 'SUSPENDED'}
             </div>
           </div>
 
@@ -423,7 +419,7 @@ export default function SecurityAuditLogsPage() {
               Secondary payment aggregator for Indian cards, UPI Intent failover, and high-volume merchant processing.
             </p>
             <div className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-200/50 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 w-fit">
-              {gatewaySettings.enablePayU ? 'STANDBY PAYU' : 'OFFLINE'}
+              {gatewaySettings.enablePayU ? 'ACTIVE RAIL' : 'OFFLINE'}
             </div>
           </div>
         </div>
@@ -433,7 +429,7 @@ export default function SecurityAuditLogsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                <Globe className="h-3.5 w-3.5 text-blue-500" />
+                <Globe className="h-3.5 w-3.5 text-primary" />
                 <span>Live Gateway Credentials &amp; Active Payment Domain (Failover)</span>
               </h4>
               <p className="text-[11px] text-zinc-500 mt-0.5">
@@ -460,7 +456,7 @@ export default function SecurityAuditLogsPage() {
               placeholder="e.g. pay.180core.cloud or pay.yourdomain.com"
               value={gatewaySettings.paymentDomain || ''}
               onChange={(e) => setGatewaySettings({ ...gatewaySettings, paymentDomain: e.target.value })}
-              className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-primary"
             />
             <p className="text-[11px] text-zinc-500">
               Whitelisted automatically for 180 Pay checkout sessions. Switch to a new domain anytime if a gateway flags or blocks the previous domain.
@@ -532,10 +528,10 @@ export default function SecurityAuditLogsPage() {
               </div>
               <div className="space-y-2">
                 <div>
-                  <label className="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Merchant Key</label>
+                  <label className="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Client ID / Merchant Key</label>
                   <input
                     type="text"
-                    placeholder="Enter PayU Merchant Key"
+                    placeholder="Enter PayU Client ID or Merchant Key"
                     value={gatewaySettings.payuMerchantKey || ''}
                     onChange={(e) => setGatewaySettings({ ...gatewaySettings, payuMerchantKey: e.target.value })}
                     className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
@@ -543,11 +539,11 @@ export default function SecurityAuditLogsPage() {
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold text-zinc-500 uppercase mb-1">
-                    Merchant Salt {gatewaySettings.hasPayuSalt ? '(leave blank to keep existing)' : ''}
+                    Client Secret / Merchant Salt {gatewaySettings.hasPayuSalt ? '(leave blank to keep existing)' : ''}
                   </label>
                   <input
                     type="password"
-                    placeholder={gatewaySettings.hasPayuSalt ? '••••••••••••••••' : 'Enter PayU Merchant Salt'}
+                    placeholder={gatewaySettings.hasPayuSalt ? '••••••••••••••••' : 'Enter PayU Client Secret or Merchant Salt'}
                     value={payuMerchantSaltInput}
                     onChange={(e) => setPayuMerchantSaltInput(e.target.value)}
                     className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
@@ -563,7 +559,7 @@ export default function SecurityAuditLogsPage() {
       <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-4 p-6">
         <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/5">
           <div className="flex items-center gap-2">
-            <UserCheck className="h-4 w-4 text-blue-500" />
+            <UserCheck className="h-4 w-4 text-primary" />
             <h3 className="text-sm font-bold text-zinc-900 dark:text-white">Platform Admin Operators & Roles</h3>
           </div>
           <span className="text-[11px] text-zinc-500">{operators.length} Active Operators</span>
@@ -582,7 +578,7 @@ export default function SecurityAuditLogsPage() {
                     op.role === 'SUPERADMIN'
                       ? 'bg-purple-500/10 text-purple-500 border border-purple-500/20'
                       : op.role === 'AUDITOR'
-                      ? 'bg-blue-500/10 text-blue-500 border border-blue-500/20'
+                      ? 'bg-primary-subtle text-primary border border-primary-border'
                       : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                   }`}
                 >
@@ -619,7 +615,7 @@ export default function SecurityAuditLogsPage() {
               placeholder="Search action or target ID..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 w-56"
+              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-56"
             />
           </div>
         </div>
@@ -653,7 +649,7 @@ export default function SecurityAuditLogsPage() {
                       {log.adminEmail || 'admin@180core.cloud'}
                     </td>
                     <td className="py-3.5 px-4 font-sans">
-                      <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                      <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-primary-subtle text-primary border border-primary-border">
                         {log.action}
                       </span>
                     </td>
@@ -678,7 +674,7 @@ export default function SecurityAuditLogsPage() {
           <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
                   <UserPlus className="h-5 w-5" />
                 </div>
                 <div>
@@ -699,7 +695,7 @@ export default function SecurityAuditLogsPage() {
                   placeholder="e.g. John Doe"
                   value={inviteName}
                   onChange={(e) => setInviteName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   required
                 />
               </div>
@@ -711,7 +707,7 @@ export default function SecurityAuditLogsPage() {
                   placeholder="e.g. jdoe@180core.cloud"
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   required
                 />
               </div>
@@ -740,7 +736,7 @@ export default function SecurityAuditLogsPage() {
               <button
                 disabled={inviting}
                 onClick={handleAddOperator}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/25 transition-all"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all"
               >
                 {inviting ? 'Inviting...' : 'Send Operator Invite'}
               </button>

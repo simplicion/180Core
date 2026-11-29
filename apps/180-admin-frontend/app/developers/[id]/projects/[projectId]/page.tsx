@@ -19,7 +19,7 @@ export default async function DeveloperProjectDetailPage({ params }: PageProps) 
     <Suspense
       fallback={
         <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4">
-          <LogoLoader size={36} className="w-9 h-9 text-blue-500 animate-spin" />
+          <LogoLoader size={36} className="w-9 h-9 text-primary animate-spin" />
           <p className="text-xs text-slate-400 font-medium mt-3">Loading project telemetry...</p>
         </div>
       }

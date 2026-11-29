@@ -162,7 +162,7 @@ export function IdentityLogsView() {
                             {log.userEmail || log.user?.email || log.userId}
                           </span>
                           {(log.appScopedUsername || log.user?.appScopedUsername) && (
-                            <span className="text-indigo-500 text-[10px] font-semibold">
+                            <span className="text-primary text-[10px] font-semibold">
                               @{log.appScopedUsername || log.user?.appScopedUsername}
                             </span>
                           )}

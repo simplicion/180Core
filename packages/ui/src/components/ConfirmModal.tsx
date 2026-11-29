@@ -78,10 +78,10 @@ export function ConfirmModal({
             Icon: AlertTriangle
         },
         info: {
-            bg: 'bg-blue-50',
-            border: 'border-blue-100',
-            icon: 'text-blue-600',
-            btn: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
+            bg: 'bg-primary-subtle',
+            border: 'border-primary',
+            icon: 'text-primary',
+            btn: 'bg-primary hover:bg-primary focus:ring-primary',
             Icon: Info
         },
         success: {

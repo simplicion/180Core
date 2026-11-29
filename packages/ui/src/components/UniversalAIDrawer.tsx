@@ -55,8 +55,8 @@ const MODE_CONFIG: Record<AIDrawerMode, {
     form: {
         title: 'AI Form Architect',
         subtitle: 'Live Dynamic Question & Theme Engine',
-        icon: <Layers className="w-4 h-4 text-violet-300" />,
-        themeGradient: 'from-violet-600 via-indigo-600 to-purple-600',
+        icon: <Layers className="w-4 h-4 text-primary" />,
+        themeGradient: 'bg-primary via-indigo-600 to-purple-600',
         welcomeText: (name) => `Hello! I am your **180 Core AI Form Architect**.\n\nI have full live awareness of your form${name ? ` **"${name}"**` : ''}. Instruct me to generate new questions, change color themes, add 5-star ratings or resume uploads, or split your form into multi-step pages.`,
         quickPrompts: [
             { label: 'Client Onboarding', prompt: 'Build a comprehensive Client Onboarding form with contact info, company size, budget range, timeline, and requirements' },
@@ -71,8 +71,8 @@ const MODE_CONFIG: Record<AIDrawerMode, {
     website: {
         title: 'AI Website Architect',
         subtitle: 'Live Landing Page & AST Synthesizer',
-        icon: <Globe className="w-4 h-4 text-indigo-300" />,
-        themeGradient: 'from-indigo-600 via-blue-600 to-purple-600',
+        icon: <Globe className="w-4 h-4 text-primary" />,
+        themeGradient: 'bg-primary via-primary to-purple-600',
         welcomeText: (name) => `Hello! I am your **180 Core AI Website Architect**.\n\nI have full live awareness of your website canvas${name ? ` **"${name}"**` : ''}. Instruct me to generate complete landing pages, change visual themes, add pricing matrices, or insert customer testimonials.`,
         quickPrompts: [
             { label: 'SaaS Landing Page', prompt: 'Generate a high-converting modern dark-mode SaaS landing page with hero, 3 feature cards, pricing tiers, and contact CTA' },
@@ -103,7 +103,7 @@ const MODE_CONFIG: Record<AIDrawerMode, {
         title: 'Orbit Copilot',
         subtitle: 'Powered by Orbit Intelligence',
         icon: <Sparkles className="w-4 h-4 text-amber-300" />,
-        themeGradient: 'from-indigo-600 via-purple-600 to-pink-600',
+        themeGradient: 'bg-primary via-purple-600 to-pink-600',
         welcomeText: () => `Hello! I am your **Orbit Copilot**.\n\nHow can I help you automate, design, or execute today?`,
         quickPrompts: [
             { label: 'Summarize Context', prompt: 'Summarize the key objectives and action items for this workspace.' },
@@ -379,11 +379,11 @@ export function UniversalAIDrawer({
                     className={clsx(
                         "absolute left-0 top-0 bottom-0 w-2.5 -translate-x-1/2 cursor-col-resize z-50",
                         "group flex items-center justify-center transition-colors",
-                        isResizing ? "bg-indigo-500/40" : "hover:bg-indigo-500/20"
+                        isResizing ? "bg-primary-subtle0/40" : "hover:bg-primary-subtle"
                     )}
                     title="Drag to resize drawer width"
                 >
-                    <div className="w-1 h-8 rounded-full bg-zinc-400/50 dark:bg-zinc-600/50 group-hover:bg-indigo-500 transition-colors flex items-center justify-center">
+                    <div className="w-1 h-8 rounded-full bg-zinc-400/50 dark:bg-zinc-600/50 group-hover:bg-primary-subtle0 transition-colors flex items-center justify-center">
                         <div className="w-0.5 h-4 bg-white/70 rounded-full" />
                     </div>
                 </div>
@@ -391,7 +391,7 @@ export function UniversalAIDrawer({
                 {/* Header: Title, Live Sync Status, Preset Widths, Close */}
                 <div className="flex-shrink-0 px-4 py-3.5 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                        <AILogo size={32} className="rounded-xl flex-shrink-0 shadow-md shadow-indigo-500/20" />
+                        <AILogo size={32} className="rounded-xl flex-shrink-0 shadow-md shadow-sm" />
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
                                 <h3 className="text-xs font-black tracking-tight text-zinc-900 dark:text-zinc-100 uppercase truncate">
@@ -469,7 +469,7 @@ export function UniversalAIDrawer({
                             type="button"
                             onClick={() => handleSendPrompt(qp.prompt)}
                             disabled={isLoading}
-                            className="px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700/80 hover:border-indigo-500/50 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all flex-shrink-0 whitespace-nowrap shadow-2xs"
+                            className="px-2.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700/80 hover:border-primary-border hover:bg-primary-subtle dark:hover:bg-primary-subtle hover:text-primary dark:hover:text-primary transition-all flex-shrink-0 whitespace-nowrap shadow-2xs"
                         >
                             {qp.label}
                         </button>
@@ -494,7 +494,7 @@ export function UniversalAIDrawer({
                                 className={clsx(
                                     "rounded-2xl p-3.5 text-xs max-w-[88%] leading-relaxed space-y-2 group relative shadow-2xs",
                                     msg.sender === 'user'
-                                        ? "bg-gradient-to-br from-indigo-600 to-violet-600 text-white rounded-tr-xs"
+                                        ? "bg-gradient-to-br bg-primary bg-primary text-white rounded-tr-xs"
                                         : "bg-zinc-100/90 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 rounded-tl-xs border border-zinc-200/70 dark:border-zinc-800"
                                 )}
                             >
@@ -530,7 +530,7 @@ export function UniversalAIDrawer({
                     ))}
 
                     {isLoading && (
-                        <div className="flex gap-2.5 items-center text-xs text-indigo-600 dark:text-indigo-400">
+                        <div className="flex gap-2.5 items-center text-xs text-primary dark:text-primary">
                             <AILogo size={24} className="rounded-lg shadow-xs flex-shrink-0 animate-pulse" />
                             <div className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3 flex items-center gap-2">
                                 <span className="animate-pulse font-medium">Synthesizing live changes with {aiStatus.model}...</span>
@@ -543,7 +543,7 @@ export function UniversalAIDrawer({
 
                 {/* Bottom Input Box Area */}
                 <div className="flex-shrink-0 p-3.5 bg-zinc-50/90 dark:bg-zinc-900/90 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-2">
-                    <div className="relative rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-300/80 dark:border-zinc-700 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all shadow-inner">
+                    <div className="relative rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-300/80 dark:border-zinc-700 focus-within:border-primary-border focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all shadow-inner">
                         <textarea
                             ref={textareaRef}
                             value={inputPrompt}
@@ -573,7 +573,7 @@ export function UniversalAIDrawer({
                                     "flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-md transition-all",
                                     !inputPrompt.trim() || isLoading
                                         ? "bg-zinc-300 dark:bg-zinc-800 text-zinc-500 cursor-not-allowed"
-                                        : clsx("bg-gradient-to-r hover:scale-102 active:scale-98 shadow-indigo-500/20 cursor-pointer", config.themeGradient)
+                                        : clsx("bg-gradient-to-r hover:scale-102 active:scale-98 shadow-sm cursor-pointer", config.themeGradient)
                                 )}
                             >
                                 {isLoading ? (
@@ -644,15 +644,15 @@ function DrawerCodeBlock({ codeText }: { codeText: string }) {
                 const payload = parsed.payload || {};
                 const targetName = payload.name || payload.title || payload.description || '';
                 return (
-                    <div className="my-2 p-3 rounded-xl bg-gradient-to-r from-zinc-900 via-indigo-950 to-zinc-900 border border-indigo-500/40 text-white shadow-md flex items-center justify-between gap-3">
+                    <div className="my-2 p-3 rounded-xl bg-gradient-to-r from-zinc-900 via-indigo-950 to-zinc-900 border border-primary-border text-white shadow-md flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-indigo-600/30 border border-indigo-500/50 flex items-center justify-center text-indigo-300">
+                            <div className="w-7 h-7 rounded-lg bg-primary/30 border border-primary-border flex items-center justify-center text-primary">
                                 <Sparkles className="w-3.5 h-3.5" />
                             </div>
                             <div>
                                 <div className="text-[11px] font-bold capitalize text-zinc-100 flex items-center gap-1.5">
                                     <span>{actionName}</span>
-                                    {targetName && <span className="text-indigo-300 font-semibold">"{targetName}"</span>}
+                                    {targetName && <span className="text-primary font-semibold">"{targetName}"</span>}
                                 </div>
                                 <div className="text-[10px] text-zinc-400">Autonomous Canvas Update</div>
                             </div>
@@ -677,7 +677,7 @@ function DrawerCodeBlock({ codeText }: { codeText: string }) {
         <div className="my-2.5 rounded-xl overflow-hidden border border-zinc-700 dark:border-zinc-800 bg-zinc-900 text-zinc-100 font-mono text-[11px] shadow-sm">
             <div className="flex items-center justify-between px-3 py-1 bg-zinc-800/90 border-b border-zinc-700/80 text-zinc-400 text-[10px]">
                 <div className="flex items-center gap-1.5">
-                    <Code2 className="w-3 h-3 text-indigo-400" />
+                    <Code2 className="w-3 h-3 text-primary" />
                     <span className="uppercase tracking-wider font-semibold text-zinc-300">{language}</span>
                 </div>
                 <button
@@ -718,7 +718,7 @@ function DrawerMarkdownSection({ text }: { text: string }) {
                     <ul key={`ul-${elements.length}`} className="my-1.5 space-y-1 pl-1">
                         {currentList.items.map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-zinc-700 dark:text-zinc-300">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-primary-subtle0 mt-1.5 shrink-0" />
                                 <div className="flex-1 min-w-0">{item}</div>
                             </li>
                         ))}
@@ -729,7 +729,7 @@ function DrawerMarkdownSection({ text }: { text: string }) {
                     <ol key={`ol-${elements.length}`} className="my-1.5 space-y-1 pl-1">
                         {currentList.items.map((item, i) => (
                             <li key={i} className="flex items-start gap-2 text-zinc-700 dark:text-zinc-300">
-                                <span className="font-bold text-indigo-600 dark:text-indigo-400 text-[11px] mt-0.5 shrink-0 min-w-[16px]">{i + 1}.</span>
+                                <span className="font-bold text-primary dark:text-primary text-[11px] mt-0.5 shrink-0 min-w-[16px]">{i + 1}.</span>
                                 <div className="flex-1 min-w-0">{item}</div>
                             </li>
                         ))}
@@ -752,7 +752,7 @@ function DrawerMarkdownSection({ text }: { text: string }) {
         if (trimmed.startsWith('#### ')) {
             flushList();
             elements.push(
-                <h5 key={`h4-${lineIndex}`} className="font-bold text-zinc-900 dark:text-zinc-100 text-[11px] mt-2.5 mb-1 uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                <h5 key={`h4-${lineIndex}`} className="font-bold text-zinc-900 dark:text-zinc-100 text-[11px] mt-2.5 mb-1 uppercase tracking-wider text-primary dark:text-primary">
                     {formatDrawerMarkdownInline(trimmed.slice(5))}
                 </h5>
             );
@@ -790,7 +790,7 @@ function DrawerMarkdownSection({ text }: { text: string }) {
         if (trimmed.startsWith('> ')) {
             flushList();
             elements.push(
-                <div key={`quote-${lineIndex}`} className="my-2 p-2.5 border-l-3 border-indigo-500 bg-indigo-50/60 dark:bg-indigo-950/40 rounded-r-lg text-zinc-700 dark:text-zinc-300 italic text-[11px]">
+                <div key={`quote-${lineIndex}`} className="my-2 p-2.5 border-l-3 border-primary-border bg-primary-subtle/60 dark:bg-primary-subtle rounded-r-lg text-zinc-700 dark:text-zinc-300 italic text-[11px]">
                     {formatDrawerMarkdownInline(trimmed.slice(2))}
                 </div>
             );
@@ -872,7 +872,7 @@ function formatDrawerMarkdownInline(text: string): React.ReactNode {
         if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
             const inner = part.slice(1, -1);
             return (
-                <code key={index} className="px-1.5 py-0.5 mx-0.5 rounded-md bg-zinc-200/80 dark:bg-zinc-800 text-indigo-600 dark:text-indigo-400 font-mono text-[11px] font-semibold border border-zinc-300/60 dark:border-zinc-700/60 shadow-2xs">
+                <code key={index} className="px-1.5 py-0.5 mx-0.5 rounded-md bg-zinc-200/80 dark:bg-zinc-800 text-primary dark:text-primary font-mono text-[11px] font-semibold border border-zinc-300/60 dark:border-zinc-700/60 shadow-2xs">
                     {inner}
                 </code>
             );
@@ -900,7 +900,7 @@ function formatDrawerMarkdownInline(text: string): React.ReactNode {
                     href={linkMatch[2]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold inline-flex items-center gap-0.5"
+                    className="text-primary dark:text-primary hover:underline font-semibold inline-flex items-center gap-0.5"
                 >
                     <span>{linkMatch[1]}</span>
                 </a>

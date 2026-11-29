@@ -43,11 +43,11 @@ export function AppCard({
   // Accent styles map
   const colorMap = {
     blue: {
-      activeBorder: 'border-blue-500/40 hover:border-blue-500/70',
-      activeBg: 'bg-blue-500/5 hover:bg-blue-500/10',
-      iconActive: 'bg-blue-500/20 text-blue-600 dark:text-blue-400',
-      badgeActive: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-      actionText: 'text-blue-600 dark:text-blue-400',
+      activeBorder: 'border-primary-border hover:border-primary-border',
+      activeBg: 'bg-primary-subtle0/5 hover:bg-primary-subtle',
+      iconActive: 'bg-primary-subtle text-primary dark:text-primary',
+      badgeActive: 'bg-primary-subtle text-primary dark:text-primary border-primary-border',
+      actionText: 'text-primary dark:text-primary',
     },
     purple: {
       activeBorder: 'border-purple-500/40 hover:border-purple-500/70',
@@ -71,11 +71,11 @@ export function AppCard({
       actionText: 'text-amber-600 dark:text-amber-400',
     },
     indigo: {
-      activeBorder: 'border-indigo-500/40 hover:border-indigo-500/70',
-      activeBg: 'bg-indigo-500/5 hover:bg-indigo-500/10',
-      iconActive: 'bg-indigo-500/20 text-indigo-600 dark:text-indigo-400',
-      badgeActive: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
-      actionText: 'text-indigo-600 dark:text-indigo-400',
+      activeBorder: 'border-primary-border hover:border-primary-border',
+      activeBg: 'bg-primary-subtle0/5 hover:bg-primary-subtle',
+      iconActive: 'bg-primary-subtle text-primary dark:text-primary',
+      badgeActive: 'bg-primary-subtle text-primary dark:text-primary border-primary-border',
+      actionText: 'text-primary dark:text-primary',
     },
     rose: {
       activeBorder: 'border-rose-500/40 hover:border-rose-500/70',

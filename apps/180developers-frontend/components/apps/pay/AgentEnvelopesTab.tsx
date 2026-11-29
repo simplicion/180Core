@@ -333,7 +333,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
   return (
     <div className="space-y-8">
       {/* 1. COMING SOON GRAND HERO BANNER */}
-      <div className="relative overflow-hidden rounded-3xl border border-purple-500/30 bg-gradient-to-br from-purple-500/[0.08] via-indigo-500/[0.04] to-cyan-500/[0.06] p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-purple-500/[0.03]">
+      <div className="relative overflow-hidden rounded-3xl border border-purple-500/30 bg-gradient-to-br from-purple-500/[0.08] bg-primary-subtle0/[0.04] to-cyan-500/[0.06] p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-purple-500/[0.03]">
         <div className="absolute top-0 right-0 -mt-16 -mr-16 w-72 h-72 rounded-full bg-purple-500/10 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 -mb-16 w-60 h-60 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none" />
 

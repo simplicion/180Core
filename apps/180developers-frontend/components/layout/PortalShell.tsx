@@ -71,7 +71,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
               href={WEBSITE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-zinc-900 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="font-semibold text-zinc-900 dark:text-zinc-300 hover:text-primary dark:hover:text-primary transition-colors"
             >
               180 Core
             </a>

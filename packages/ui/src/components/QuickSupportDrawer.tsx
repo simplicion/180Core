@@ -326,13 +326,13 @@ export function QuickSupportDrawer({
                 onDrop={handleDrop}
                 className={clsx(
                     "w-[420px] max-w-[calc(100vw-32px)] bg-white dark:bg-zinc-950 rounded-2xl shadow-2xl border flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200",
-                    isDragging ? "border-indigo-500 ring-2 ring-indigo-500/20" : "border-zinc-200 dark:border-zinc-800"
+                    isDragging ? "border-primary-border ring-2 ring-indigo-500/20" : "border-zinc-200 dark:border-zinc-800"
                 )}
             >
                 {/* Header */}
                 <div className="p-4 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 flex items-center justify-between">
                     <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-600 to-rose-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 border border-white/20 shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br bg-primary to-rose-600 text-white flex items-center justify-center shadow-md shadow-sm border border-white/20 shrink-0">
                             <LifeBuoy className="w-4 h-4 text-white" />
                         </div>
                         <div className="flex items-center gap-2 flex-wrap">

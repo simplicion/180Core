@@ -58,7 +58,7 @@ export function PillarsShowcase() {
     <section id="products" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary dark:text-primary">
             Sovereign Identity Architecture
           </span>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
@@ -78,7 +78,7 @@ export function PillarsShowcase() {
             onClick={() => setFocus('IDENTITY')}
             className={`h-11 rounded-xl px-4 text-xs font-bold ${
               focus === 'IDENTITY'
-                ? 'bg-blue-600 text-white hover:bg-blue-500 hover:text-white shadow-md'
+                ? 'bg-primary text-white hover:bg-primary hover:text-white shadow-md'
                 : 'text-zinc-600 dark:text-zinc-400'
             }`}
           >
@@ -107,16 +107,16 @@ export function PillarsShowcase() {
         <Card
           className={`group interactive-lift flex flex-col justify-between bg-white dark:bg-zinc-950 ${
             focus === 'IDENTITY'
-              ? 'border-blue-500/40 ring-2 ring-blue-500/15'
+              ? 'border-primary ring-2 ring-primary'
               : 'border-zinc-200/80 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/20'
           }`}
         >
           <CardHeader className="space-y-4">
             <div className="flex items-center justify-between">
-              <div className="h-12 w-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <div className="h-12 w-12 rounded-2xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <Shield className="h-6 w-6" />
               </div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                 Pillar 01
               </span>
             </div>
@@ -133,7 +133,7 @@ export function PillarsShowcase() {
           <CardContent className="space-y-3">
             {IDENTITY_POINTS.map((point) => (
               <div key={point.title} className="flex items-start gap-2.5 text-xs leading-relaxed">
-                <CheckCircle2 className="h-4 w-4 text-blue-500 shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <p className="text-zinc-600 dark:text-zinc-400">
                   <strong className="text-zinc-950 dark:text-white">{point.title}:</strong> {point.detail}
                 </p>
@@ -144,7 +144,7 @@ export function PillarsShowcase() {
           <CardFooter>
             <Button
               asChild
-              className="w-full h-12 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-600/20"
+              className="w-full h-12 rounded-2xl bg-primary hover:bg-primary text-white text-xs font-bold shadow-md shadow-sm"
             >
               <Link href="/identity">
                 <span>Explore 180 Identity</span>

@@ -199,7 +199,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
     ? "from-rose-500 to-red-600"
     : usedPct > 85
     ? "from-amber-500 to-rose-500"
-    : "from-purple-500 via-indigo-600 to-blue-500";
+    : "from-purple-500 via-indigo-600 bg-primary-subtle0";
 
   return createPortal(
     <AnimatePresence>
@@ -226,7 +226,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
             {/* Drawer Header */}
             <div className="p-5 md:p-6 border-b border-gray-100 dark:border-zinc-800 flex items-start justify-between shrink-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 p-0.5 shadow-md flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 bg-primary p-0.5 shadow-md flex items-center justify-center shrink-0">
                   <div className="w-full h-full bg-white dark:bg-zinc-900 rounded-[14px] flex items-center justify-center">
                     <AILogoIcon className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   </div>

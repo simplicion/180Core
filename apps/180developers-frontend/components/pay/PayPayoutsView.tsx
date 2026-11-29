@@ -445,17 +445,17 @@ export function PayPayoutsView() {
       case 'REFUND':
         return {
           label: 'Refund / Reversal',
-          icon: <RotateCw className="w-3.5 h-3.5 text-blue-500" />,
-          badgeClass: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-          amountClass: amount >= 0 ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold',
+          icon: <RotateCw className="w-3.5 h-3.5 text-primary" />,
+          badgeClass: 'bg-primary-subtle text-primary dark:text-primary border-primary-border',
+          amountClass: amount >= 0 ? 'text-primary dark:text-primary font-bold' : 'text-rose-600 dark:text-rose-400 font-bold',
           prefix: amount >= 0 ? '+' : '',
         };
       case 'TOPUP':
         return {
           label: 'Wallet Top-up',
-          icon: <Coins className="w-3.5 h-3.5 text-indigo-500" />,
-          badgeClass: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
-          amountClass: 'text-indigo-600 dark:text-indigo-400 font-bold',
+          icon: <Coins className="w-3.5 h-3.5 text-primary" />,
+          badgeClass: 'bg-primary-subtle text-primary dark:text-primary border-primary-border',
+          amountClass: 'text-primary dark:text-primary font-bold',
           prefix: '+',
         };
       default:
@@ -752,7 +752,7 @@ export function PayPayoutsView() {
                     href={disputePayout.accountDetails.proofUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-500 hover:underline inline-flex items-center gap-1 font-sans text-[11px]"
+                    className="text-primary hover:underline inline-flex items-center gap-1 font-sans text-[11px]"
                   >
                     <ExternalLink className="w-3 h-3" />
                     <span>View Proof Link</span>
@@ -828,7 +828,7 @@ export function PayPayoutsView() {
                   PAID
                 </span>
                 {latestSettledPayout.accountDetails?.receivedConfirmed && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border flex items-center gap-1">
                     <Check className="w-2.5 h-2.5" />
                     <span>Confirmed by You</span>
                   </span>
@@ -855,7 +855,7 @@ export function PayPayoutsView() {
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center gap-1.5 transition-all shadow-xs"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-blue-500" />
+                <ExternalLink className="w-3.5 h-3.5 text-primary" />
                 <span>View Proof</span>
               </a>
             )}
@@ -956,10 +956,10 @@ export function PayPayoutsView() {
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <Receipt className="w-3.5 h-3.5 text-blue-500" />
+                  <Receipt className="w-3.5 h-3.5 text-primary" />
                   <span>Total Received</span>
                 </span>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                   Gross
                 </span>
               </div>
@@ -1071,8 +1071,8 @@ export function PayPayoutsView() {
               <span>Settlement Breakdown</span>
             </span>
             <div className="flex items-center gap-3 font-mono text-[11px] flex-wrap">
-              <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-semibold">
-                <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span className="flex items-center gap-1.5 text-primary dark:text-primary font-semibold">
+                <span className="w-2 h-2 rounded-full bg-primary-subtle0"></span>
                 <span>Gross: {formatCurrency(grossVolume)}</span>
               </span>
               <span className="flex items-center gap-1.5 text-purple-600 dark:text-purple-400 font-semibold">
@@ -1343,7 +1343,7 @@ export function PayPayoutsView() {
                                 <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                                   isUpi
                                     ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
-                                    : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                                    : 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
                                 }`}>
                                   {isUpi ? 'UPI' : 'BANK'}
                                 </span>
@@ -1382,7 +1382,7 @@ export function PayPayoutsView() {
                                   href={p.accountDetails.proofUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[10px] text-blue-500 hover:underline font-sans mt-0.5"
+                                  className="inline-flex items-center gap-1 text-[10px] text-primary hover:underline font-sans mt-0.5"
                                 >
                                   <ExternalLink className="w-2.5 h-2.5" />
                                   <span>View Proof</span>

@@ -37,7 +37,7 @@ const FORMAT_CONFIG: Record<ExportFormat, { label: string; ext: string; desc: st
     ext: '.docx',
     desc: 'Editable Microsoft Word format',
     icon: FileText,
-    color: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60'
+    color: 'text-primary dark:text-primary bg-primary-subtle dark:bg-primary'
   },
   csv: {
     label: 'CSV Data File',
@@ -95,7 +95,7 @@ export function ExportDropdown({
   }[size];
 
   const variantClasses = {
-    primary: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20',
+    primary: 'bg-primary hover:bg-primary text-white shadow-sm shadow-sm',
     secondary: 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60',
     outline: 'bg-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700',
     ghost: 'bg-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
@@ -108,13 +108,13 @@ export function ExportDropdown({
         onClick={() => !disabled && setIsOpen(!isOpen)}
         disabled={disabled || exportingFormat !== null}
         className={clsx(
-          "inline-flex items-center justify-center font-medium transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+          "inline-flex items-center justify-center font-medium transition-all focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
           sizeClasses,
           variantClasses
         )}
       >
         {exportingFormat ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-500" />
+          <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
         ) : (
           <Download className="w-3.5 h-3.5" />
         )}
@@ -158,7 +158,7 @@ export function ExportDropdown({
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-primary dark:group-hover:text-primary transition-colors">
                         {cfg.label}
                       </span>
                       <span className="text-[10px] font-mono text-zinc-400 px-1 py-0.2 bg-zinc-100 dark:bg-zinc-800 rounded">

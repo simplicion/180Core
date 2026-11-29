@@ -2696,26 +2696,46 @@ router.put('/gateways/settings', async (req: Request, res: Response) => {
       credentialUpdates.payuMerchantSalt = encryptGatewaySecret(String(payuMerchantSalt).trim());
     }
 
+    // Enforce single-active-rail mutual exclusion to prevent race conditions
+    let resolvedDefault = defaultGateway ? String(defaultGateway).toUpperCase() : undefined;
+    let flagUpdates: Record<string, any> = { enableStripe: false };
+
+    if (resolvedDefault === 'PAYU' || (enablePayU === true && enableRazorpay !== true && enableDirectUpi !== true)) {
+      resolvedDefault = 'PAYU';
+      flagUpdates = { enableDirectUpi: false, enableRazorpay: false, enableStripe: false, enablePayU: true, defaultGateway: 'PAYU' };
+    } else if (resolvedDefault === 'DIRECT_UPI' || (enableDirectUpi === true && enableRazorpay !== true && enablePayU !== true)) {
+      resolvedDefault = 'DIRECT_UPI';
+      flagUpdates = { enableDirectUpi: true, enableRazorpay: false, enableStripe: false, enablePayU: false, defaultGateway: 'DIRECT_UPI' };
+    } else if (resolvedDefault === 'RAZORPAY' || enableRazorpay === true) {
+      resolvedDefault = 'RAZORPAY';
+      flagUpdates = { enableDirectUpi: false, enableRazorpay: true, enableStripe: false, enablePayU: false, defaultGateway: 'RAZORPAY' };
+    } else if (enableDirectUpi !== undefined || enableRazorpay !== undefined || enablePayU !== undefined) {
+      flagUpdates = {
+        ...(enableDirectUpi !== undefined ? { enableDirectUpi: Boolean(enableDirectUpi) } : {}),
+        ...(enableRazorpay !== undefined ? { enableRazorpay: Boolean(enableRazorpay) } : {}),
+        enableStripe: false,
+        ...(enablePayU !== undefined ? { enablePayU: Boolean(enablePayU) } : {}),
+        ...(resolvedDefault ? { defaultGateway: resolvedDefault } : {}),
+      };
+    }
+
     const updated = await (corePrisma as any).platformGatewaySettings.upsert({
       where: { id: 'global' },
       create: {
         id: 'global',
-        enableDirectUpi: enableDirectUpi !== undefined ? Boolean(enableDirectUpi) : true,
-        enableRazorpay: enableRazorpay !== undefined ? Boolean(enableRazorpay) : true,
-        enableStripe: enableStripe !== undefined ? Boolean(enableStripe) : true,
-        enablePayU: enablePayU !== undefined ? Boolean(enablePayU) : true,
-        defaultGateway: defaultGateway || 'RAZORPAY',
+        enableDirectUpi: false,
+        enableRazorpay: true,
+        enableStripe: false,
+        enablePayU: false,
+        defaultGateway: 'RAZORPAY',
+        ...flagUpdates,
         allowDeveloperByog: allowDeveloperByog !== undefined ? Boolean(allowDeveloperByog) : true,
         directUpiAutoCaptureLimit: directUpiAutoCaptureLimit ? Number(directUpiAutoCaptureLimit) : 50000.0,
         ...credentialUpdates,
         updatedBy: updatedBy || 'admin@180core.cloud',
       },
       update: {
-        ...(enableDirectUpi !== undefined ? { enableDirectUpi: Boolean(enableDirectUpi) } : {}),
-        ...(enableRazorpay !== undefined ? { enableRazorpay: Boolean(enableRazorpay) } : {}),
-        ...(enableStripe !== undefined ? { enableStripe: Boolean(enableStripe) } : {}),
-        ...(enablePayU !== undefined ? { enablePayU: Boolean(enablePayU) } : {}),
-        ...(defaultGateway ? { defaultGateway: String(defaultGateway) } : {}),
+        ...flagUpdates,
         ...(allowDeveloperByog !== undefined ? { allowDeveloperByog: Boolean(allowDeveloperByog) } : {}),
         ...(directUpiAutoCaptureLimit !== undefined ? { directUpiAutoCaptureLimit: Number(directUpiAutoCaptureLimit) } : {}),
         ...credentialUpdates,

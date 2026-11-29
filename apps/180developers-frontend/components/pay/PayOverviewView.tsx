@@ -393,7 +393,7 @@ export function PayOverviewView() {
   return (
     <div className="space-y-6">
       {/* Payment Rails & Receiving UPI Quick Configuration Banner */}
-      <div className="rounded-2xl border border-purple-500/20 bg-gradient-to-r from-purple-500/[0.07] via-indigo-500/[0.04] to-transparent p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+      <div className="rounded-2xl border border-purple-500/20 bg-gradient-to-r from-purple-500/[0.07] bg-primary-subtle0/[0.04] to-transparent p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
             <Landmark className="w-5 h-5" />
@@ -509,7 +509,7 @@ export function PayOverviewView() {
           <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span className="font-semibold text-zinc-700 dark:text-zinc-300">Checkouts Started</span>
-              <Compass className="w-3.5 h-3.5 text-blue-500" />
+              <Compass className="w-3.5 h-3.5 text-primary" />
             </div>
             <div className="text-xl font-bold text-zinc-900 dark:text-white font-mono">
               {formatAmount(totalIntentsVolume, baseCurrency)}
@@ -523,9 +523,9 @@ export function PayOverviewView() {
           <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span className="font-semibold text-zinc-700 dark:text-zinc-300">Proceeded to Pay</span>
-              <TrendingUp className="w-3.5 h-3.5 text-indigo-500" />
+              <TrendingUp className="w-3.5 h-3.5 text-primary" />
             </div>
-            <div className="text-xl font-bold text-indigo-600 dark:text-indigo-400 font-mono">
+            <div className="text-xl font-bold text-primary dark:text-primary font-mono">
               {formatAmount(gatewayInvocationsVolume, baseCurrency)}
             </div>
             <p className="text-[10px] text-zinc-400 font-mono">
@@ -576,7 +576,7 @@ export function PayOverviewView() {
               {intentOnlyPct > 0 && (
                 <div
                   style={{ width: `${intentOnlyPct}%` }}
-                  className="bg-blue-500/40 dark:bg-blue-500/50 h-full transition-all duration-500"
+                  className="bg-primary-subtle0/40 dark:bg-primary-subtle0/50 h-full transition-all duration-500"
                   title={`Opened Checkout Only: ${intentOnlyCount} (${intentOnlyPct}%)`}
                 />
               )}
@@ -594,9 +594,9 @@ export function PayOverviewView() {
                 <span className="text-rose-600 dark:text-rose-400 font-bold">{gatewayDropPct}%</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-500/60 shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-primary-subtle0/60 shrink-0" />
                 <span className="font-semibold text-zinc-900 dark:text-white">Opened Checkout Only ({intentOnlyCount}):</span>
-                <span className="text-blue-600 dark:text-blue-400 font-bold">{intentOnlyPct}%</span>
+                <span className="text-primary dark:text-primary font-bold">{intentOnlyPct}%</span>
               </div>
             </div>
           </div>
