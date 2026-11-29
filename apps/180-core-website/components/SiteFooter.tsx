@@ -8,8 +8,16 @@ export function SiteFooter() {
   return (
     <CorporateFooter
       watermarkText="180 CORE"
-      copyrightText={`© ${new Date().getFullYear()} 180 Core Infrastructure. All rights reserved.`}
+      copyrightText={`© ${new Date().getFullYear()} SIMPLICION PRIVATE LIMITED (180 Core). All rights reserved.`}
       statusText="180core.cloud operational"
+      contactInfo={{
+        legalName: 'SIMPLICION PRIVATE LIMITED',
+        cin: 'CIN: U62099DL2026PTC469027',
+        address:
+          'DPT 808B, F-79 & 80, DLF Prime Tower, Okhla Industrial Area Phase-I, New Delhi, South Delhi - 110020, Delhi, India',
+        phone: '+91 9381420546',
+        email: 'simplicion.com@gmail.com',
+      }}
       columns={[
         {
           title: 'Product',
@@ -47,8 +55,9 @@ export function SiteFooter() {
           ],
         },
         {
-          title: 'Governance',
+          title: 'Company',
           links: [
+            { label: 'Contact Us', href: '/contact' },
             { label: 'Encryption Standards', href: '/security' },
             { label: 'Webhook Signatures', href: '/security' },
             { label: 'Domain Whitelisting', href: '/security' },
