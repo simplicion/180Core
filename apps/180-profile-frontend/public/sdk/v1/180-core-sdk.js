@@ -628,7 +628,9 @@
           if (raw) {
             var cachedConfig = JSON.parse(raw);
             if (cachedConfig.name) params += '&appName=' + encodeURIComponent(cachedConfig.name);
-            if (cachedConfig.logoUrl) params += '&appLogo=' + encodeURIComponent(cachedConfig.logoUrl);
+            if (cachedConfig.logoUrl && cachedConfig.logoUrl.indexOf('data:') !== 0 && cachedConfig.logoUrl.length < 500) {
+              params += '&appLogo=' + encodeURIComponent(cachedConfig.logoUrl);
+            }
             if (cachedConfig.enableGoogleAuth !== undefined) params += '&google=' + (cachedConfig.enableGoogleAuth ? '1' : '0');
             if (cachedConfig.enableLinkedInAuth !== undefined) params += '&linkedin=' + (cachedConfig.enableLinkedInAuth ? '1' : '0');
             if (cachedConfig.enableGitHubAuth !== undefined) params += '&github=' + (cachedConfig.enableGitHubAuth ? '1' : '0');
