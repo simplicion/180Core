@@ -55,7 +55,8 @@ async function run() {
     const res = await fetch(`${PAY_BASE}/link/hlo-312c609c`);
     assert.equal(res.status, 200);
     const html = await res.text();
-    assert(!html.includes('404 - Page Not Found'), 'Returned 404 HTML instead of Payment Link page');
+    assert(html.includes('180 Pay — Secure Checkout'), 'Missing 180 Pay title on Payment Link page');
+    assert(!html.includes('<h1>404 - Page Not Found</h1>'), 'Returned 404 HTML instead of Payment Link page');
   });
 
   await check('Pay /thankyou returns 200', async () => {
