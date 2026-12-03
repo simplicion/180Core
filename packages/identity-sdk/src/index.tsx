@@ -220,7 +220,7 @@ const getPayServerUrl = (customUrl?: string, envMode?: EnvironmentMode): string 
   if (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_180_PAY_URL) {
     return process.env.NEXT_PUBLIC_180_PAY_URL;
   }
-  return 'https://profile.180core.cloud';
+  return 'https://pay.vaishora.com';
 };
 
 /**
