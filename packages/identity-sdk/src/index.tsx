@@ -206,7 +206,11 @@ const getAuthApiServerUrl = (customUrl?: string, envMode?: EnvironmentMode): str
 };
 
 const getPayServerUrl = (customUrl?: string, envMode?: EnvironmentMode): string => {
-  if (customUrl) return customUrl;
+  if (customUrl) {
+    return /^https?:\/\/profile\.180core\.cloud\/?$/i.test(customUrl.trim())
+      ? 'https://pay.vaishora.com'
+      : customUrl;
+  }
   const mode = resolveEnvironmentMode(envMode);
   if (mode === 'development') {
     if (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_180_PAY_DEV_URL) {

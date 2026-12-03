@@ -714,7 +714,8 @@
     checkout: function (options) {
       options = options || {};
       var env = resolveEnvironmentMode(options.environment);
-      var payServer = options.payServerUrl || (env === 'production' ? 'https://pay.vaishora.com' : DEFAULT_PAY_SERVER);
+      var rawPayServer = options.payServerUrl || (env === 'production' ? 'https://pay.vaishora.com' : DEFAULT_PAY_SERVER);
+      var payServer = /^https?:\/\/profile\.180core\.cloud\/?$/i.test(rawPayServer) ? 'https://pay.vaishora.com' : rawPayServer;
       var isSandboxOpt = Boolean(
         (options.description && options.description.toLowerCase().indexOf('sandbox') !== -1) ||
         (options.description && options.description.toLowerCase().indexOf('demo') !== -1) ||

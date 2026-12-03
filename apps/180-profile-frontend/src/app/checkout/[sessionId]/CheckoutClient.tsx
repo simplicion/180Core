@@ -1691,6 +1691,89 @@ export function CheckoutClient({
 
 
 
+    // Permanent Razorpay Domain Fix: When embedded inside a 3rd-party developer's iframe,
+    // launch Razorpay Checkout in a top-level pay.vaishora.com popup so Razorpay always sees
+    // the whitelisted vaishora.com origin instead of the developer's domain.
+    const targetRailHint =
+      typeof preferredRail === 'string' && (preferredRail === 'UPI' || preferredRail === 'QR' || preferredRail === 'GATEWAY')
+        ? preferredRail
+        : undefined;
+    const isEmbeddedIframe = typeof window !== 'undefined' && window.self !== window.top;
+    const isPopupMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('popup') === '1';
+    const willUseGateway = targetRailHint === 'GATEWAY' || (!targetRailHint && !isDirectUpiAvailable);
+
+    if (isEmbeddedIframe && !isPopupMode && willUseGateway && activeGatewayBrand === 'RAZORPAY') {
+      const targetId = session?.id || sessionId;
+      const popupOrigin = window.location.hostname.includes('localhost')
+        ? window.location.origin
+        : 'https://pay.vaishora.com';
+      const popupUrl = `${popupOrigin}/checkout/${encodeURIComponent(targetId)}?autoPayGateway=1&popup=1`;
+      const popupWin = window.open(
+        popupUrl,
+        '180pay_razorpay_checkout',
+        'width=480,height=740,scrollbars=yes,resizable=yes'
+      );
+      if (popupWin) {
+        setTopupLoading(true);
+        const popupToastId = 'direct-pay-action';
+        toast.loading('Complete payment in the secure Razorpay window...', { id: popupToastId });
+
+        let settled = false;
+        let pollTimer: ReturnType<typeof setInterval> | null = null;
+
+        const cleanupPopupSync = () => {
+          if (pollTimer) clearInterval(pollTimer);
+          window.removeEventListener('message', onPopupMessage);
+        };
+
+        const onPopupMessage = async (event: MessageEvent) => {
+          if (settled) return;
+          if (event.data?.type === '180_PAYMENT_SUCCESS' || event.data?.type === '180_PAY_SUCCESS') {
+            settled = true;
+            cleanupPopupSync();
+            toast.dismiss(popupToastId);
+            setTopupLoading(false);
+            handlePaymentCompletion({
+              transactionId: event.data.transactionId,
+              creditedUserBalance: event.data.creditedUserBalance,
+              customReturnUrl: event.data.returnUrl,
+            });
+          } else if (event.data?.type === '180_PAYMENT_CANCELLED' || event.data?.type === '180_CHECKOUT_CLOSE') {
+            settled = true;
+            cleanupPopupSync();
+            toast.dismiss(popupToastId);
+            setTopupLoading(false);
+          }
+        };
+
+        window.addEventListener('message', onPopupMessage);
+
+        pollTimer = setInterval(async () => {
+          if (settled) return;
+          const isDone = await checkSessionStatus(true);
+          if (isDone) {
+            settled = true;
+            cleanupPopupSync();
+            toast.dismiss(popupToastId);
+            setTopupLoading(false);
+            return;
+          }
+          if (popupWin.closed) {
+            const finalCheck = await checkSessionStatus(true);
+            settled = true;
+            cleanupPopupSync();
+            toast.dismiss(popupToastId);
+            setTopupLoading(false);
+            if (!finalCheck) {
+              toast('Payment window closed. You can try again anytime.');
+            }
+          }
+        }, 1500);
+
+        return;
+      }
+    }
+
     let orderInfo: any = prewarmedOrderRef.current;
     const directToastId = 'direct-pay-action';
 
@@ -2104,6 +2187,17 @@ export function CheckoutClient({
       setTopupLoading(false);
     }
   };
+
+  const autoPayTriggeredRef = React.useRef(false);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !session || loading || completed || paying || topupLoading) return;
+    if (autoPayTriggeredRef.current) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('autoPayGateway') === '1') {
+      autoPayTriggeredRef.current = true;
+      handleDirectPayment('GATEWAY');
+    }
+  }, [session, loading, completed, paying, topupLoading]);
 
 
   // ─── 180 Pay Maintenance Lock Screen ────────────────────────────────────
