@@ -91,7 +91,8 @@ jobs:
       - name: Install Monorepo Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Prisma DB Push (AWS RDS Postgres)
+      - name: Run Prisma DB Push (Postgres)
+        continue-on-error: true
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL || secrets.CORE_DATABASE_URL }}
           CORE_DATABASE_URL: ${{ secrets.DATABASE_URL || secrets.CORE_DATABASE_URL }}
