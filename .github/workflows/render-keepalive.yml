@@ -13,8 +13,8 @@ jobs:
     steps:
       - name: Ping Render Origin & Edge Health
         run: |
-          echo "Pinging https://one80core-backend.onrender.com/health ..."
-          curl -sf --max-time 30 https://one80core-backend.onrender.com/health || true
+          echo "Pinging https://one80core-backend-qh7n.onrender.com/health ..."
+          curl -sf --max-time 30 https://one80core-backend-qh7n.onrender.com/health || true
           echo ""
           echo "Pinging https://api.180core.cloud/health ..."
           curl -sf --max-time 30 https://api.180core.cloud/health || true
