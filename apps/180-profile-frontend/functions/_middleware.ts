@@ -73,10 +73,28 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return respondWithFrameHeaders(new URL(pathname, context.request.url));
   }
 
-  // 2. 180 PAY (pay.180core.cloud / 180pay.* / ?app=pay)
+  // 2. 180 PAY (pay.180core.cloud / pay.vaishora.com / 180pay.* / ?app=pay)
   if (hostname.startsWith('pay.') || hostname.startsWith('180pay.') || appParam === 'pay') {
     if (pathname.startsWith('/checkout/manage-subscription')) {
       return respondWithFrameHeaders(new URL('/checkout/manage-subscription/default', context.request.url));
+    }
+    if (pathname.startsWith('/checkout/')) {
+      return respondWithFrameHeaders(new URL('/checkout/default', context.request.url));
+    }
+    if (pathname.startsWith('/link/')) {
+      return respondWithFrameHeaders(new URL('/link/default', context.request.url));
+    }
+    if (pathname.startsWith('/pay/l/')) {
+      return respondWithFrameHeaders(new URL('/pay/l/default', context.request.url));
+    }
+    if (pathname.startsWith('/embed/pricing/')) {
+      return respondWithFrameHeaders(new URL('/embed/pricing/default', context.request.url));
+    }
+    if (pathname.startsWith('/portal/session/')) {
+      return respondWithFrameHeaders(new URL('/portal/session/default', context.request.url));
+    }
+    if (pathname.startsWith('/portal/')) {
+      return respondWithFrameHeaders(new URL('/portal/default', context.request.url));
     }
     if (
       pathname.startsWith('/checkout') ||
@@ -90,8 +108,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     if (pathname === '/' || pathname === '') {
       return respondWithFrameHeaders(new URL('/checkout/default', context.request.url));
     }
-    const cleanPath = pathname.replace(/^\//, '');
-    return respondWithFrameHeaders(new URL(`/checkout/${cleanPath}`, context.request.url));
+    return respondWithFrameHeaders(new URL('/checkout/default', context.request.url));
   }
 
   // 3. 180 PROFILE (profile.180core.cloud / 180profile.* / default)
