@@ -87,6 +87,7 @@ export function isAuthorizedPlatformOrigin(
     '180profile.com',
     '180pay.com',
     '180developers.com',
+    'vaishora.com',
     '.vercel.app',
   ];
   if (platformSuffixes.some((s) => cleanOrigin.endsWith(s) || cleanOrigin.includes(`.${s}`))) {
@@ -113,8 +114,8 @@ export class CheckoutApiController {
     } catch (err: any) {
       return res.status(200).json({
         success: true,
-        paymentDomain: 'profile.180core.cloud',
-        publicBase: process.env.PROFILE_FRONTEND_URL || 'https://profile.180core.cloud',
+        paymentDomain: 'pay.vaishora.com',
+        publicBase: process.env.PUBLIC_URL || 'https://pay.vaishora.com',
       });
     }
   }

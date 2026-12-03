@@ -1521,11 +1521,10 @@ export class CheckoutService {
     }
 
     return (
+      process.env.PAY_PUBLIC_URL ||
       process.env.PUBLIC_URL ||
       process.env.NEXT_PUBLIC_PUBLIC_BASE ||
-      process.env.PROFILE_FRONTEND_URL ||
-      process.env.NEXT_PUBLIC_PROFILE_URL ||
-      'https://profile.180core.cloud'
+      'https://pay.vaishora.com'
     ).replace(/\/+$/, '');
   }
 

@@ -3365,13 +3365,14 @@ export function CheckoutClient({
 
             {/* 180 Pay Gateway Rail */}
             {isGatewayAvailable && (
-              <Button
+              <button
+                type="button"
                 onClick={() => handleDirectPayment('GATEWAY')}
                 disabled={topupLoading || paying}
-                className={`w-full min-h-[46px] rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`w-full min-h-[46px] rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-60 ${
                   isDirectUpiAvailable
                     ? 'border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs'
-                    : 'bg-primary hover:bg-primary-hover text-primary-foreground shadow-sm'
+                    : 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20'
                 }`}
               >
                 {topupLoading ? (
@@ -3386,7 +3387,7 @@ export function CheckoutClient({
                     ? `Pay ${currencyService.format(chargeAmount, chargeCurrency)} via Stripe (Cards)`
                     : `Pay ${currencyService.format(activeFinalAmount, activeCurrency)} via 180 Pay`}
                 </span>
-              </Button>
+              </button>
             )}
 
             {/* If neither was marked explicit, fallback safely to standard gateway pay */}
