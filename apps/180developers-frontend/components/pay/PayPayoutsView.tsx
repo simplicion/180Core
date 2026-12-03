@@ -125,12 +125,12 @@ export function PayPayoutsView() {
   // 1. Gross Volume Received from Customer Payments
   const grossVolume = Number(paymentAnalytics?.grossVolume ?? (payoutBalance || 0));
 
-  // 2. 180 Pay Platform Fee: 1.5%
-  const feePercent = paymentAnalytics?.platformFeePercent ?? 1.5;
+  // 2. 180 Pay Platform Fee: 10%
+  const feePercent = paymentAnalytics?.platformFeePercent ?? 10;
   const whatWeKeep =
     paymentAnalytics?.totalPlatformFee ?? (Math.round(grossVolume * (feePercent / 100) * 100) / 100);
 
-  // 3. What Merchant Earns Net (98.5% Net Revenue before withdrawals)
+  // 3. What Merchant Earns Net (90% Net Revenue before withdrawals)
   const whatYouEarnNet =
     paymentAnalytics?.netMerchantVolume ?? (Math.round((grossVolume - whatWeKeep) * 100) / 100);
 
@@ -917,7 +917,7 @@ export function PayPayoutsView() {
               </h2>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
                 <Percent className="w-3 h-3" />
-                <span>1.5% Platform Split Fee</span>
+                <span>{feePercent}% Platform Split Fee</span>
               </span>
             </div>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
@@ -977,7 +977,7 @@ export function PayPayoutsView() {
             </div>
           </div>
 
-          {/* Card 2: 180 PAY KEEPS (1.5%) */}
+          {/* Card 2: 180 PAY KEEPS (10%) */}
           <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-500/5 via-zinc-50 to-transparent dark:from-purple-950/20 dark:via-zinc-900/60 dark:to-transparent border border-purple-500/20 space-y-3 relative overflow-hidden group hover:border-purple-500/30 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
@@ -986,7 +986,7 @@ export function PayPayoutsView() {
                   <span>180 Pay Split</span>
                 </span>
                 <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-                  1.5% Fee
+                  {feePercent}% Fee
                 </span>
               </div>
               <div className="mt-3">
@@ -1077,7 +1077,7 @@ export function PayPayoutsView() {
               </span>
               <span className="flex items-center gap-1.5 text-purple-600 dark:text-purple-400 font-semibold">
                 <span className="w-2 h-2 rounded-full bg-purple-500"></span>
-                <span>Fee (1.5%): -{formatCurrency(whatWeKeep)}</span>
+                <span>Fee ({feePercent}%): -{formatCurrency(whatWeKeep)}</span>
               </span>
               <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-semibold">
                 <span className="w-2 h-2 rounded-full bg-amber-500"></span>
@@ -1117,7 +1117,7 @@ export function PayPayoutsView() {
             <div
               className="h-full bg-purple-600 transition-all duration-500"
               style={{ width: `${grossVolume > 0 ? (whatWeKeep / grossVolume) * 100 : 1.5}%` }}
-              title="180 Pay Platform Fee (1.5%)"
+              title={`180 Pay Platform Fee (${feePercent}%)`}
             />
           </div>
         </div>

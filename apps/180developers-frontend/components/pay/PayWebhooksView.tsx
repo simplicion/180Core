@@ -101,8 +101,8 @@ export function PayWebhooksView() {
         customerEmail: 'alex.dev@example.com',
         customerName: 'Alex Dev',
         paymentMethod: 'card_visa',
-        platformFeeAmount: Number((defaultAmount * 0.015).toFixed(2)),
-        netPayoutAmount: Number((defaultAmount * 0.985).toFixed(2)),
+        platformFeeAmount: Number((defaultAmount * 0.10).toFixed(2)),
+        netPayoutAmount: Number((defaultAmount * 0.90).toFixed(2)),
         metadata: {
           orderId: `ord_${Date.now().toString(36)}`,
           planName: 'Enterprise Growth Tier',

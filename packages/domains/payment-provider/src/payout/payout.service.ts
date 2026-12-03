@@ -49,13 +49,13 @@ export class PayoutService {
     }
 
     // 2. Calculate true available withdrawable balance
-    // Net volume (Gross - 1.5% Fee) MINUS any existing non-rejected payouts
+    // Net volume (Gross - 10% Fee) MINUS any existing non-rejected payouts
     const checkouts = await prisma.checkoutSession.findMany({
       where: { appId, status: { in: ['CAPTURED', 'SUCCESS'] } },
       select: { amount: true },
     });
     const grossVolume = checkouts.reduce((sum, c) => sum + c.amount, 0);
-    const platformFee = Math.round(grossVolume * 0.015 * 100) / 100;
+    const platformFee = Math.round(grossVolume * 0.10 * 100) / 100;
     const netMerchantVolume = Math.round((grossVolume - platformFee) * 100) / 100;
 
     const existingPayouts = await prisma.payoutRequest.findMany({
@@ -153,7 +153,7 @@ export class PayoutService {
     });
 
     const grossVolume = Math.round(checkouts.reduce((sum, c) => sum + c.amount, 0) * 100) / 100;
-    const platformFee = Math.round(grossVolume * 0.015 * 100) / 100;
+    const platformFee = Math.round(grossVolume * 0.10 * 100) / 100;
     const netMerchantVolume = Math.round((grossVolume - platformFee) * 100) / 100;
 
     // 2. Fetch all Payout Requests

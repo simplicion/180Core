@@ -1117,8 +1117,8 @@ export class DeveloperApiController {
         };
       });
 
-      const platformFeePercent = 1.5;
-      const totalPlatformFee = Math.round(grossVolume * 0.015 * 100) / 100;
+      const platformFeePercent = 10;
+      const totalPlatformFee = Math.round(grossVolume * 0.10 * 100) / 100;
       const netMerchantVolume = Math.round((grossVolume - totalPlatformFee) * 100) / 100;
 
       // Payouts calculation: Total Withdrawn, Paid Out, and Pending Settlements
@@ -1144,7 +1144,7 @@ export class DeveloperApiController {
       const roundedTotalPendingPayouts = Math.round(totalPendingPayouts * 100) / 100;
 
       // Net available balance ready for instant payout:
-      // Net Merchant Volume (Gross - 1.5% Fee) MINUS Total Withdrawn
+      // Net Merchant Volume (Gross - 10% Fee) MINUS Total Withdrawn
       const withdrawableBalance = Math.max(0, Math.round((netMerchantVolume - roundedTotalWithdrawn) * 100) / 100);
       const pendingSettlements = Math.max(0, Math.round((grossVolume - rawWalletBalance) * 100) / 100);
 

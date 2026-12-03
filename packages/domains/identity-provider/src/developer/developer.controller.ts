@@ -658,8 +658,8 @@ export class DeveloperController {
                         customerEmail: 'alex.dev@example.com',
                         customerName: 'Alex Dev',
                         paymentMethod: 'card_visa',
-                        platformFeeAmount: Number((amount * 0.015).toFixed(2)),
-                        netPayoutAmount: Number((amount * 0.985).toFixed(2)),
+                        platformFeeAmount: Number((amount * 0.10).toFixed(2)),
+                        netPayoutAmount: Number((amount * 0.90).toFixed(2)),
                         metadata: {
                             orderId: `ord_${Date.now().toString(36)}`,
                             planName: 'Enterprise Growth Tier',
