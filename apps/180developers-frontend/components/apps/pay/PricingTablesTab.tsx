@@ -518,13 +518,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
     let snippet = '';
 
     if (type === 'wc') {
-      snippet = `<!-- 180 Pay Web Component -->\n<script src="${publicBase}/sdk/v1/180-core-sdk.js" async></script>\n<one-eighty-pricing-table\n  app-id="${appId}"\n  theme="${config.theme}"\n  accent-color="${config.accentColor}">\n</one-eighty-pricing-table>`;
+      snippet = `<!-- 180 Pay Web Component (Auto-Updating CDN Script) -->\n<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>\n<one-eighty-pricing-table\n  app-id="${appId}"\n  theme="${config.theme}"\n  accent-color="${config.accentColor}">\n</one-eighty-pricing-table>`;
     } else if (type === 'iframe') {
-      snippet = `<!-- 180 Pay Responsive IFrame Embed -->\n<iframe\n  src="${publicBase}/embed/pricing/${appId}"\n  width="100%"\n  height="720"\n  frameborder="0"\n  scrolling="no"\n  style="border:none;border-radius:24px;overflow:hidden;"\n></iframe>`;
+      snippet = `<!-- 180 Pay Responsive IFrame Embed -->\n<iframe\n  src="https://pay.vaishora.com/embed/pricing/${appId}"\n  width="100%"\n  height="720"\n  frameborder="0"\n  scrolling="no"\n  style="border:none;border-radius:24px;overflow:hidden;"\n></iframe>`;
     } else if (type === 'react') {
-      snippet = `// React / Next.js Component\nimport { OneEightyPricingTable } from '@workspace/identity-sdk';\n\nexport function PricingSection() {\n  return (\n    <OneEightyPricingTable\n      appId="${appId}"\n      theme="${config.theme}"\n      accentColor="${config.accentColor}"\n    />\n  );\n}`;
+      snippet = `<!-- React / Next.js / HTML (Add CDN script once, no npm install) -->\n<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>\n<one-eighty-pricing-table app-id="${appId}" theme="${config.theme}" accent-color="${config.accentColor}"></one-eighty-pricing-table>`;
     } else {
-      snippet = `${publicBase}/embed/pricing/${appId}`;
+      snippet = `https://pay.vaishora.com/embed/pricing/${appId}`;
     }
 
     navigator.clipboard.writeText(snippet);
@@ -1330,11 +1330,11 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         <div className="flex items-center gap-2">
                           <Sparkles className="w-4 h-4 text-purple-500" />
                           <h4 className="text-xs font-bold text-zinc-950 dark:text-white">
-                            React / Next.js Component
+                            Next.js / React Drop-In (CDN Script)
                           </h4>
                         </div>
                         <p className="text-[11px] text-zinc-500">
-                          Type-safe import from <code>@workspace/identity-sdk</code>.
+                          Load <code>180-core-sdk.min.js</code> once — zero npm install, auto-updates automatically.
                         </p>
                       </div>
                       <Button
@@ -1347,7 +1347,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                       </Button>
                     </div>
                     <pre className="p-3 rounded-xl bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto">
-                      {`import { OneEightyPricingTable } from '@workspace/identity-sdk';\n\n<OneEightyPricingTable appId="${appId}" theme="${config.theme}" accentColor="${config.accentColor}" />`}
+                      {`<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>\n\n<one-eighty-pricing-table app-id="${appId}" theme="${config.theme}" accent-color="${config.accentColor}"></one-eighty-pricing-table>`}
                     </pre>
                   </div>
                 </div>

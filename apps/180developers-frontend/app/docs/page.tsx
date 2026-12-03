@@ -239,7 +239,7 @@ function DocsContent() {
 
               <h3 className="text-base font-bold text-zinc-950 dark:text-white pt-4">Zero-Custom-Screen Architecture</h3>
               <p>
-                Relying applications do not need to design, code, or maintain login or checkout screens. The official <code className="text-xs bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded">@workspace/identity-sdk</code> provides turnkey bottom sheets (80% viewport) and popups that handle end-to-end user workflows and post signed responses back to your app.
+                Relying applications do not need to install any npm package or design/maintain login or checkout screens. Simply include the official auto-updating CDN <code className="text-xs bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded">&lt;script&gt;</code> tag (<code className="text-xs bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded">180-core-sdk.min.js</code>), which provides turnkey bottom sheets (80% viewport) and popups that handle end-to-end user workflows and post signed responses back to your app.
               </p>
             </div>
           </article>
@@ -256,62 +256,62 @@ function DocsContent() {
                 5-Minute Quickstart
               </h1>
               <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Install the SDK and integrate 180 Identity or 180 Pay with single-line hooks.
+                Drop in one auto-updating CDN script tag — no npm install or package bundling required.
               </p>
             </div>
 
             <div className="space-y-6 text-xs sm:text-sm">
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">1. Install Client SDK</h3>
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 flex items-center justify-between text-zinc-300 font-mono text-xs">
-                  <span>npm install @workspace/identity-sdk</span>
+                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">1. Add the Auto-Updating CDN Script (No Install Required)</h3>
+                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 flex items-center justify-between gap-2 text-zinc-300 font-mono text-xs overflow-x-auto">
+                  <span>{`<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>`}</span>
                   <button
-                    onClick={() => copyToClipboard('npm install @workspace/identity-sdk', 'install')}
-                    className="text-zinc-400 hover:text-white cursor-pointer"
+                    onClick={() => copyToClipboard('<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>', 'install')}
+                    className="text-zinc-400 hover:text-white cursor-pointer shrink-0"
                   >
                     {copiedKey === 'install' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
+                <p className="text-xs text-zinc-500">
+                  Always loads the latest 180 Pay &amp; Identity SDK automatically (also mirrored at{' '}
+                  <code>https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js</code> and{' '}
+                  <code>https://developer.180core.cloud/sdk/v1/180-core-sdk.min.js</code>).
+                </p>
               </div>
 
               <div className="space-y-2">
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">2. Launch 180 Identity SSO</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 relative font-mono text-xs text-zinc-300 overflow-x-auto">
-                  <pre>{`import { use180Identity } from '@workspace/identity-sdk';
+                  <pre>{`<!-- Add once in <head> or layout -->
+<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js" async></script>
 
-export function LoginButton() {
-  const { launch180Identity } = use180Identity('YOUR_CLIENT_ID');
-
-  return (
-    <button onClick={() => launch180Identity({
+<script>
+  function handleSignIn() {
+    window.OneEighty.auth.signIn({
+      clientId: 'YOUR_CLIENT_ID',
+      uxMode: 'bottom_sheet',
       onSuccess: (res) => console.log('Logged in:', res.user)
-    })}>
-      Sign In with 180
-    </button>
-  );
-}`}</pre>
+    });
+  }
+</script>`}</pre>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">3. Launch 180 Pay Checkout</h3>
+                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">3. Launch 180 Pay Checkout (Bottom Sheet)</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 relative font-mono text-xs text-zinc-300 overflow-x-auto">
-                  <pre>{`import { use180Pay } from '@workspace/identity-sdk';
+                  <pre>{`<!-- Add once in <head> or layout (auto-updates automatically) -->
+<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>
 
-export function CheckoutButton() {
-  const { launch180Pay } = use180Pay();
-
-  return (
-    <button onClick={() => launch180Pay({
-      amount: 49.00,
-      currency: 'USD',
-      title: 'Pro Subscription',
-      onSuccess: (res) => console.log('Payment complete:', res.sessionId)
-    })}>
-      Pay with 180 Pay
-    </button>
-  );
-}`}</pre>
+<script>
+  function handlePay(sessionId) {
+    window.OneEighty.pay.checkout({
+      sessionId: sessionId, // created via POST /api/v1/checkout/sessions
+      uxMode: 'bottom_sheet',
+      onSuccess: (res) => console.log('Payment complete:', res.transactionId)
+    });
+  }
+</script>`}</pre>
                 </div>
               </div>
             </div>
@@ -407,15 +407,19 @@ console.log(data.status); // "APPROVED"`}</pre>
               <div className="space-y-2">
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">One-Liner Client SDK Bottom Sheet</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
-                  <pre>{`import { OneEightyVerify } from '@workspace/identity-sdk';
+                  <pre>{`<!-- Include CDN SDK once in <head> -->
+<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js" async></script>
 
-// Automatically opens 80% screen adaptive resident verification sheet
-OneEightyVerify.launch({
-  documents: ['PAN', 'DRIVING_LICENSE', 'BANK_ACCOUNT', 'FACE_MATCH'],
-  onSuccess: (profile) => {
-    console.log('Verified Citizen Profile:', profile);
-  }
-});`}</pre>
+<script>
+  // Automatically opens 80% screen adaptive resident verification sheet
+  window.OneEighty.verify.launch({
+    clientId: 'YOUR_CLIENT_ID',
+    documents: ['PAN', 'DRIVING_LICENSE', 'BANK_ACCOUNT', 'FACE_MATCH'],
+    onSuccess: (profile) => {
+      console.log('Verified Citizen Profile:', profile);
+    }
+  });
+</script>`}</pre>
                 </div>
               </div>
             </div>
@@ -443,26 +447,23 @@ OneEightyVerify.launch({
               </p>
 
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">Launch Universal Checkout (React)</h3>
+                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">Launch Universal Checkout via CDN Script (React / Next.js / HTML)</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
-                  <pre>{`import { use180Pay } from '@workspace/identity-sdk';
+                  <pre>{`<!-- 1. Load the auto-updating CDN script in index.html / layout.tsx (NO npm install) -->
+<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>
 
-export function BuyProduct() {
-  const { launch180Pay } = use180Pay();
-
-  const handleCheckout = () => {
-    launch180Pay({
-      amount: 49.00,
-      currency: 'USD',
-      title: 'Pro Developer Plan',
-      orderId: 'ord_12345',
-      onSuccess: (res) => {
-        alert('Order completed: ' + res.transactionId);
-      }
-    });
-  };
-
-  return <button onClick={handleCheckout}>Pay with 180 Pay</button>;
+// 2. Trigger 180 Pay Bottom Sheet from any button click
+function handleCheckout(sessionId) {
+  window.OneEighty.pay.checkout({
+    sessionId: sessionId,
+    amount: 149,
+    currency: 'INR',
+    title: 'Pro Developer Plan',
+    uxMode: 'bottom_sheet',
+    onSuccess: (res) => {
+      alert('Order completed: ' + res.transactionId);
+    }
+  });
 }`}</pre>
                 </div>
               </div>
@@ -471,7 +472,7 @@ export function BuyProduct() {
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">HTML / Web Component Drop-In</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Drop-in Web Component for static HTML or Shopify -->
-<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.js"></script>
+<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>
 
 <one-eighty-pay-button
   amount="49.00"

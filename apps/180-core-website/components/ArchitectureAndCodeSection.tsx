@@ -9,37 +9,41 @@ type TabId = 'auth' | 'verify' | 'elements' | 'webhook';
 
 const CODE_SNIPPETS: Record<TabId, { label: string; filename: string; code: string }> = {
   auth: {
-    label: '180 Identity SDK',
-    filename: 'auth.ts',
-    code: `import { OneEighty } from '@workspace/identity-sdk';
+    label: '180 Identity CDN',
+    filename: 'auth.html',
+    code: `<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js" async></script>
 
-await OneEighty.signIn({
-  clientId: process.env.NEXT_PUBLIC_180_CLIENT_ID!,
-  uxMode: 'bottom_sheet', // 'bottom_sheet' | 'popup' | 'redirect'
-  onSuccess: ({ tokens, user }) => {
-    console.log('Verified RS256 Access Token:', tokens.accessToken);
-    console.log('User:', user.email);
-  },
-});`,
+<script>
+  await window.OneEighty.signIn({
+    clientId: 'YOUR_180_CLIENT_ID',
+    uxMode: 'bottom_sheet', // 'bottom_sheet' | 'popup' | 'redirect'
+    onSuccess: ({ tokens, user }) => {
+      console.log('Verified RS256 Access Token:', tokens.accessToken);
+      console.log('User:', user.email);
+    },
+  });
+</script>`,
   },
   verify: {
-    label: '180 Verify SDK',
-    filename: 'verify.ts',
-    code: `import { OneEightyVerify } from '@workspace/identity-sdk';
+    label: '180 Verify CDN',
+    filename: 'verify.html',
+    code: `<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js" async></script>
 
-await OneEightyVerify.launch({
-  clientId: process.env.NEXT_PUBLIC_180_CLIENT_ID!,
-  documents: ['PAN', 'DRIVING_LICENSE', 'BANK_ACCOUNT', 'FACE_MATCH'],
-  onSuccess: (session) => {
-    console.log('Verified Citizen KYC:', session.status);
-    console.log('Session ID:', session.sessionId);
-  },
-});`,
+<script>
+  await window.OneEightyVerify.launch({
+    clientId: 'YOUR_180_CLIENT_ID',
+    documents: ['PAN', 'DRIVING_LICENSE', 'BANK_ACCOUNT', 'FACE_MATCH'],
+    onSuccess: (session) => {
+      console.log('Verified Citizen KYC:', session.status);
+      console.log('Session ID:', session.sessionId);
+    },
+  });
+</script>`,
   },
   elements: {
-    label: 'Web Components',
+    label: '180 Pay CDN',
     filename: 'index.html',
-    code: `<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js"></script>
+    code: `<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>
 
 <one-eighty-auth-button
   client-id="180_client_your_app_id"
@@ -47,11 +51,12 @@ await OneEightyVerify.launch({
   label="Sign in with 180"
 ></one-eighty-auth-button>
 
-<one-eighty-verify-button
+<one-eighty-pay-button
   client-id="180_client_your_app_id"
-  documents="PAN,DRIVING_LICENSE,FACE_MATCH"
-  label="Verify Identity with 180"
-></one-eighty-verify-button>`,
+  amount="149"
+  currency="INR"
+  title="Pro Plan"
+></one-eighty-pay-button>`,
   },
   webhook: {
     label: 'HMAC Webhooks',
