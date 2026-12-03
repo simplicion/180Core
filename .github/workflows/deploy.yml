@@ -22,6 +22,7 @@ jobs:
       website: ${{ steps.filter.outputs.website }}
       developers: ${{ steps.filter.outputs.developers }}
       profile: ${{ steps.filter.outputs.profile }}
+      pay: ${{ steps.filter.outputs.pay }}
       admin: ${{ steps.filter.outputs.admin }}
       global: ${{ steps.filter.outputs.global }}
     steps:
@@ -55,6 +56,10 @@ jobs:
               - 'scripts/bind-cloudflare-pages-domain.py'
             profile:
               - 'apps/180-profile-frontend/**'
+              - 'packages/identity-sdk/**'
+              - 'packages/ui/**'
+            pay:
+              - 'apps/180-pay-frontend/**'
               - 'packages/identity-sdk/**'
               - 'packages/ui/**'
             admin:
@@ -313,6 +318,60 @@ jobs:
           fi
           cd apps/180-profile-frontend
           npx --yes wrangler pages deploy out --project-name=180workspace-profile --commit-dirty=true
+
+  deploy-pay-frontend:
+    name: Deploy Dedicated 180 Pay Portal (Cloudflare Pages)
+    needs: detect-changes
+    if: needs.detect-changes.outputs.pay == 'true' || needs.detect-changes.outputs.global == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9.0.0
+
+      - name: Setup Node.js (v20)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install Monorepo Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Sovereign SDK Mirror
+        run: pnpm build:sdk
+
+      - name: Run 180 Pay Frontend Tests
+        run: npx tsx apps/180-pay-frontend/src/__tests__/pay_frontend.test.ts
+
+      - name: Build Dedicated 180 Pay Frontend (Static Export)
+        env:
+          NODE_ENV: production
+          CF_PAGES: 'true'
+          NEXT_PUBLIC_CORE_BACKEND_URL: 'https://api.180core.cloud'
+          NEXT_PUBLIC_CORE_API_URL: 'https://api.180core.cloud'
+          NEXT_PUBLIC_DEVELOPERS_URL: 'https://developer.180core.cloud'
+        run: pnpm --filter 180-pay-frontend build
+
+      - name: Deploy to Cloudflare Pages (180workspace-pay)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] && [ -z "$CLOUDFLARE_API_KEY" ]; then
+            echo "Neither CLOUDFLARE_API_TOKEN nor CLOUDFLARE_API_KEY configured. Skipping Cloudflare Pages upload."
+            exit 0
+          fi
+          cd apps/180-pay-frontend
+          npx --yes wrangler pages deploy out --project-name=180workspace-pay --commit-dirty=true
 
   deploy-admin-frontend:
     name: Deploy Super Admin Platform (Cloudflare Pages)

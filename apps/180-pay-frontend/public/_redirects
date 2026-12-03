@@ -1,0 +1,20 @@
+# 180 Pay Static Export Rewrites
+/checkout/manage-subscription/*.txt  /checkout/manage-subscription/default.txt  200
+/checkout/manage-subscription/*      /checkout/manage-subscription/default      200
+/checkout/*.txt                      /checkout/default.txt                      200
+/checkout/*                          /checkout/default                          200
+
+/link/*.txt                          /link/default.txt                          200
+/link/*                              /link/default                              200
+/pay/l/*.txt                         /pay/l/default.txt                         200
+/pay/l/*                             /pay/l/default                             200
+
+/embed/pricing/*.txt                 /embed/pricing/default.txt                 200
+/embed/pricing/*                     /embed/pricing/default                     200
+
+/portal/session/*.txt                /portal/session/default.txt                200
+/portal/session/*                    /portal/session/default                    200
+/portal/*.txt                        /portal/default.txt                        200
+/portal/*                            /portal/default                            200
+
+/thankyou                            /thankyou                                  200
