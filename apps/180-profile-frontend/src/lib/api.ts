@@ -44,6 +44,7 @@ function isPlatformPaymentHost(host: string): boolean {
     '180trafficdirector.pro',
     '180pay.com',
     '180profile.com',
+    'vaishora.com',
   ];
   return platformPaymentSuffixes.some(
     (s) => host === s || host.endsWith(`.${s}`)
