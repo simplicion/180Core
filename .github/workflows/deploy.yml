@@ -311,7 +311,8 @@ jobs:
             echo "ℹ️ Neither CLOUDFLARE_API_TOKEN nor CLOUDFLARE_API_KEY configured. Skipping Cloudflare Pages upload."
             exit 0
           fi
-          npx --yes wrangler pages deploy apps/180-profile-frontend/out --project-name=180workspace-profile --commit-dirty=true
+          cd apps/180-profile-frontend
+          npx --yes wrangler pages deploy out --project-name=180workspace-profile --commit-dirty=true
 
   deploy-admin-frontend:
     name: Deploy Super Admin Platform (Cloudflare Pages)
