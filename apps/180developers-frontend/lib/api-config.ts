@@ -21,13 +21,12 @@ export const getApiBase = (): string => {
  * In production, uses https://profile.180core.cloud.
  */
 export const getPublicBase = (): string => {
+  const envUrl = process.env.NEXT_PUBLIC_PAY_URL || process.env.NEXT_PUBLIC_PROFILE_URL || '';
   if (typeof window === 'undefined') {
-    return process.env.NEXT_PUBLIC_PROFILE_URL || 'http://localhost:3009';
+    return envUrl || 'http://localhost:3011';
   }
   const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  return isLocal
-    ? 'http://localhost:3009'
-    : (process.env.NEXT_PUBLIC_PROFILE_URL || 'https://profile.180core.cloud');
+  return isLocal ? (envUrl || 'http://localhost:3011') : envUrl;
 };
 
 /**

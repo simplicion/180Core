@@ -264,18 +264,18 @@ function DocsContent() {
               <div className="space-y-2">
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">1. Add the Auto-Updating CDN Script (No Install Required)</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 flex items-center justify-between gap-2 text-zinc-300 font-mono text-xs overflow-x-auto">
-                  <span>{`<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>`}</span>
+                  <span>{`<script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>`}</span>
                   <button
-                    onClick={() => copyToClipboard('<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>', 'install')}
+                    onClick={() => copyToClipboard(`<script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>`, 'install')}
                     className="text-zinc-400 hover:text-white cursor-pointer shrink-0"
                   >
                     {copiedKey === 'install' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
                 <p className="text-xs text-zinc-500">
-                  Always loads the latest 180 Pay &amp; Identity SDK automatically (also mirrored at{' '}
-                  <code>https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js</code> and{' '}
-                  <code>https://developer.180core.cloud/sdk/v1/180-core-sdk.min.js</code>).
+                  Always loads the latest 180 Pay &amp; Identity SDK automatically (mirrored on{' '}
+                  <code>{`${process.env.NEXT_PUBLIC_PROFILE_URL || ''}/sdk/v1/180-core-sdk.min.js`}</code> and{' '}
+                  <code>{`${process.env.NEXT_PUBLIC_DEVELOPERS_URL || ''}/sdk/v1/180-core-sdk.min.js`}</code>).
                 </p>
               </div>
 
@@ -283,7 +283,7 @@ function DocsContent() {
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">2. Launch 180 Identity SSO</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 relative font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Add once in <head> or layout -->
-<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js" async></script>
+<script src="${process.env.NEXT_PUBLIC_PROFILE_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
 <script>
   function handleSignIn() {
@@ -301,7 +301,7 @@ function DocsContent() {
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">3. Launch 180 Pay Checkout (Bottom Sheet)</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 relative font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Add once in <head> or layout (auto-updates automatically) -->
-<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>
+<script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
 <script>
   function handlePay(sessionId) {
@@ -408,7 +408,7 @@ console.log(data.status); // "APPROVED"`}</pre>
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">One-Liner Client SDK Bottom Sheet</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Include CDN SDK once in <head> -->
-<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js" async></script>
+<script src="${process.env.NEXT_PUBLIC_PROFILE_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
 <script>
   // Automatically opens 80% screen adaptive resident verification sheet
@@ -450,7 +450,7 @@ console.log(data.status); // "APPROVED"`}</pre>
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">Launch Universal Checkout via CDN Script (React / Next.js / HTML)</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- 1. Load the auto-updating CDN script in index.html / layout.tsx (NO npm install) -->
-<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>
+<script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
 // 2. Trigger 180 Pay Bottom Sheet from any button click
 function handleCheckout(sessionId) {
@@ -472,7 +472,7 @@ function handleCheckout(sessionId) {
                 <h3 className="font-bold text-sm text-zinc-950 dark:text-white">HTML / Web Component Drop-In</h3>
                 <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Drop-in Web Component for static HTML or Shopify -->
-<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>
+<script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
 <one-eighty-pay-button
   amount="49.00"

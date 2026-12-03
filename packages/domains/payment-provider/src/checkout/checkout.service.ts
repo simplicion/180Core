@@ -1524,7 +1524,9 @@ export class CheckoutService {
       process.env.PAY_PUBLIC_URL ||
       process.env.PUBLIC_URL ||
       process.env.NEXT_PUBLIC_PUBLIC_BASE ||
-      'https://pay.vaishora.com'
+      process.env.NEXT_PUBLIC_PAY_URL ||
+      process.env.PROFILE_FRONTEND_URL ||
+      ''
     ).replace(/\/+$/, '');
   }
 

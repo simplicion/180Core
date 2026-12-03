@@ -7,11 +7,14 @@ import toast from 'react-hot-toast';
 
 type TabId = 'auth' | 'verify' | 'elements' | 'webhook';
 
+const PAY_CDN_BASE = process.env.NEXT_PUBLIC_PAY_URL || '';
+const PROFILE_CDN_BASE = process.env.NEXT_PUBLIC_PROFILE_URL || '';
+
 const CODE_SNIPPETS: Record<TabId, { label: string; filename: string; code: string }> = {
   auth: {
     label: '180 Identity CDN',
     filename: 'auth.html',
-    code: `<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js" async></script>
+    code: `<script src="${PROFILE_CDN_BASE}/sdk/v1/180-core-sdk.min.js" async></script>
 
 <script>
   await window.OneEighty.signIn({
@@ -27,7 +30,7 @@ const CODE_SNIPPETS: Record<TabId, { label: string; filename: string; code: stri
   verify: {
     label: '180 Verify CDN',
     filename: 'verify.html',
-    code: `<script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.min.js" async></script>
+    code: `<script src="${PROFILE_CDN_BASE}/sdk/v1/180-core-sdk.min.js" async></script>
 
 <script>
   await window.OneEightyVerify.launch({
@@ -43,7 +46,7 @@ const CODE_SNIPPETS: Record<TabId, { label: string; filename: string; code: stri
   elements: {
     label: '180 Pay CDN',
     filename: 'index.html',
-    code: `<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>
+    code: `<script src="${PAY_CDN_BASE}/sdk/v1/180-core-sdk.min.js" async></script>
 
 <one-eighty-auth-button
   client-id="180_client_your_app_id"

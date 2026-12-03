@@ -246,6 +246,8 @@ jobs:
           NEXT_PUBLIC_CORE_BACKEND_URL: 'https://api.180core.cloud'
           NEXT_PUBLIC_API_URL: 'https://api.180core.cloud'
           NEXT_PUBLIC_PROFILE_URL: 'https://profile.180core.cloud'
+          NEXT_PUBLIC_PAY_URL: 'https://pay.vaishora.com'
+          NEXT_PUBLIC_DEVELOPERS_URL: 'https://developer.180core.cloud'
           NEXT_PUBLIC_WEBSITE_URL: 'https://180core.cloud'
         run: pnpm --filter 180developers-frontend build
 
@@ -297,6 +299,8 @@ jobs:
           NEXT_PUBLIC_CORE_BACKEND_URL: 'https://api.180core.cloud'
           NEXT_PUBLIC_CORE_API_URL: 'https://api.180core.cloud'
           NEXT_PUBLIC_DEVELOPERS_URL: 'https://developer.180core.cloud'
+          NEXT_PUBLIC_PAY_URL: 'https://pay.vaishora.com'
+          NEXT_PUBLIC_PROFILE_URL: 'https://profile.180core.cloud'
           NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
           NEXT_PUBLIC_LINKEDIN_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_LINKEDIN_CLIENT_ID }}
           NEXT_PUBLIC_GITHUB_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_GITHUB_CLIENT_ID }}
@@ -357,6 +361,8 @@ jobs:
           NEXT_PUBLIC_CORE_BACKEND_URL: 'https://api.180core.cloud'
           NEXT_PUBLIC_CORE_API_URL: 'https://api.180core.cloud'
           NEXT_PUBLIC_DEVELOPERS_URL: 'https://developer.180core.cloud'
+          NEXT_PUBLIC_PAY_URL: 'https://pay.vaishora.com'
+          NEXT_PUBLIC_PROFILE_URL: 'https://profile.180core.cloud'
         run: pnpm --filter 180-pay-frontend build
 
       - name: Deploy to Cloudflare Pages (180workspace-pay)
@@ -454,6 +460,7 @@ jobs:
           NEXT_PUBLIC_SITE_URL: 'https://180core.cloud'
           NEXT_PUBLIC_DEVELOPERS_URL: 'https://developer.180core.cloud'
           NEXT_PUBLIC_PROFILE_URL: 'https://profile.180core.cloud'
+          NEXT_PUBLIC_PAY_URL: 'https://pay.vaishora.com'
           NEXT_PUBLIC_DOCS_URL: 'https://developer.180core.cloud/docs'
           NEXT_PUBLIC_API_URL: 'https://api.180core.cloud'
         run: pnpm --filter 180-core-website build

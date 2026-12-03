@@ -1706,7 +1706,7 @@ export function CheckoutClient({
       const targetId = session?.id || sessionId;
       const popupOrigin = window.location.hostname.includes('localhost')
         ? window.location.origin
-        : 'https://pay.vaishora.com';
+        : (process.env.NEXT_PUBLIC_PAY_URL || window.location.origin);
       const popupUrl = `${popupOrigin}/checkout/${encodeURIComponent(targetId)}?autoPayGateway=1&popup=1`;
       const popupWin = window.open(
         popupUrl,

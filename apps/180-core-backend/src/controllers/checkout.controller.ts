@@ -112,10 +112,11 @@ export class CheckoutApiController {
         publicBase,
       });
     } catch (err: any) {
+      const envPublic = (process.env.PAY_PUBLIC_URL || process.env.PUBLIC_URL || process.env.NEXT_PUBLIC_PAY_URL || '').replace(/\/+$/, '');
       return res.status(200).json({
         success: true,
-        paymentDomain: 'pay.vaishora.com',
-        publicBase: process.env.PUBLIC_URL || 'https://pay.vaishora.com',
+        paymentDomain: envPublic.replace(/^https?:\/\//i, ''),
+        publicBase: envPublic,
       });
     }
   }

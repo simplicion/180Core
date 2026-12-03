@@ -518,13 +518,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
     let snippet = '';
 
     if (type === 'wc') {
-      snippet = `<!-- 180 Pay Web Component (Auto-Updating CDN Script) -->\n<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>\n<one-eighty-pricing-table\n  app-id="${appId}"\n  theme="${config.theme}"\n  accent-color="${config.accentColor}">\n</one-eighty-pricing-table>`;
+      snippet = `<!-- 180 Pay Web Component (Auto-Updating CDN Script) -->\n<script src="${publicBase}/sdk/v1/180-core-sdk.min.js" async></script>\n<one-eighty-pricing-table\n  app-id="${appId}"\n  theme="${config.theme}"\n  accent-color="${config.accentColor}">\n</one-eighty-pricing-table>`;
     } else if (type === 'iframe') {
-      snippet = `<!-- 180 Pay Responsive IFrame Embed -->\n<iframe\n  src="https://pay.vaishora.com/embed/pricing/${appId}"\n  width="100%"\n  height="720"\n  frameborder="0"\n  scrolling="no"\n  style="border:none;border-radius:24px;overflow:hidden;"\n></iframe>`;
+      snippet = `<!-- 180 Pay Responsive IFrame Embed -->\n<iframe\n  src="${publicBase}/embed/pricing/${appId}"\n  width="100%"\n  height="720"\n  frameborder="0"\n  scrolling="no"\n  style="border:none;border-radius:24px;overflow:hidden;"\n></iframe>`;
     } else if (type === 'react') {
-      snippet = `<!-- React / Next.js / HTML (Add CDN script once, no npm install) -->\n<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>\n<one-eighty-pricing-table app-id="${appId}" theme="${config.theme}" accent-color="${config.accentColor}"></one-eighty-pricing-table>`;
+      snippet = `<!-- React / Next.js / HTML (Add CDN script once, no npm install) -->\n<script src="${publicBase}/sdk/v1/180-core-sdk.min.js" async></script>\n<one-eighty-pricing-table app-id="${appId}" theme="${config.theme}" accent-color="${config.accentColor}"></one-eighty-pricing-table>`;
     } else {
-      snippet = `https://pay.vaishora.com/embed/pricing/${appId}`;
+      snippet = `${publicBase}/embed/pricing/${appId}`;
     }
 
     navigator.clipboard.writeText(snippet);
@@ -1347,7 +1347,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                       </Button>
                     </div>
                     <pre className="p-3 rounded-xl bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto">
-                      {`<script src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js" async></script>\n\n<one-eighty-pricing-table app-id="${appId}" theme="${config.theme}" accent-color="${config.accentColor}"></one-eighty-pricing-table>`}
+                      {`<script src="${getPublicBase()}/sdk/v1/180-core-sdk.min.js" async></script>\n\n<one-eighty-pricing-table app-id="${appId}" theme="${config.theme}" accent-color="${config.accentColor}"></one-eighty-pricing-table>`}
                     </pre>
                   </div>
                 </div>
