@@ -69,7 +69,7 @@
 
   var activeEnv = resolveEnvironmentMode();
   var DEFAULT_AUTH_SERVER = activeEnv === 'production' ? 'https://profile.180core.cloud' : 'http://localhost:3009';
-  var DEFAULT_PAY_SERVER = activeEnv === 'production' ? 'https://profile.180core.cloud' : 'http://localhost:3009';
+  var DEFAULT_PAY_SERVER = activeEnv === 'production' ? 'https://pay.vaishora.com' : 'http://localhost:3009';
   var DEFAULT_API_SERVER = activeEnv === 'production' ? 'https://api.180core.cloud' : 'http://localhost:4003';
 
   // ─── INTELLIGENT DEVICE & VIEWPORT DETECTOR ───────────────────────────────
@@ -714,7 +714,7 @@
     checkout: function (options) {
       options = options || {};
       var env = resolveEnvironmentMode(options.environment);
-      var payServer = options.payServerUrl || (env === 'production' ? 'https://profile.180core.cloud' : DEFAULT_PAY_SERVER);
+      var payServer = options.payServerUrl || (env === 'production' ? 'https://pay.vaishora.com' : DEFAULT_PAY_SERVER);
       var isSandboxOpt = Boolean(
         (options.description && options.description.toLowerCase().indexOf('sandbox') !== -1) ||
         (options.description && options.description.toLowerCase().indexOf('demo') !== -1) ||
