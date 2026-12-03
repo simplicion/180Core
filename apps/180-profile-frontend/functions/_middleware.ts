@@ -97,11 +97,21 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       return respondWithFrameHeaders(new URL('/portal/default', context.request.url));
     }
     if (
+      pathname.startsWith('/auth') ||
+      pathname === '/wallet' ||
+      pathname === '/security' ||
+      pathname === '/activity' ||
+      pathname === '/settings'
+    ) {
+      return Response.redirect(`https://profile.180core.cloud${pathname}${url.search}`, 307);
+    }
+    if (
       pathname.startsWith('/checkout') ||
       pathname.startsWith('/pay') ||
       pathname.startsWith('/link') ||
       pathname.startsWith('/portal') ||
-      pathname.startsWith('/embed')
+      pathname.startsWith('/embed') ||
+      pathname.startsWith('/thankyou')
     ) {
       return respondWithFrameHeaders(new URL(pathname, context.request.url));
     }
@@ -112,6 +122,13 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   }
 
   // 3. 180 PROFILE (profile.180core.cloud / 180profile.* / default)
+  // Redirect public payment links from profile.180core.cloud to dedicated pay.vaishora.com domain
+  if (
+    hostname === 'profile.180core.cloud' &&
+    (pathname.startsWith('/link/') || pathname.startsWith('/pay/l/'))
+  ) {
+    return Response.redirect(`https://pay.vaishora.com${pathname}${url.search}`, 307);
+  }
   const response = await context.next();
   if (pathname.startsWith('/checkout') || pathname.startsWith('/auth')) {
     const newHeaders = new Headers(response.headers);
