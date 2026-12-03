@@ -1,0 +1,21 @@
+name: Render Backend Keep-Alive
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    name: Ping Render Backend Health
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping Render Origin & Edge Health
+        run: |
+          echo "Pinging https://one80core-backend.onrender.com/health ..."
+          curl -sf --max-time 30 https://one80core-backend.onrender.com/health || true
+          echo ""
+          echo "Pinging https://api.180core.cloud/health ..."
+          curl -sf --max-time 30 https://api.180core.cloud/health || true
+          echo ""
