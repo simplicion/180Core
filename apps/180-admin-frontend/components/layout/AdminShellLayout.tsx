@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { OneEightyCoreLogo } from '@workspace/ui';
 import {
   LayoutDashboard,
   Users,
@@ -129,14 +130,11 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
       >
         {/* Brand Header */}
         <div className="h-16 px-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="h-9 w-9 rounded-none bg-gradient-to-tr bg-primary bg-primary-subtle0 flex items-center justify-center text-white font-black text-sm shadow-none shadow-none group-hover:scale-105 transition-transform">
-              180
-            </div>
-            <div>
-              <div className="font-bold text-sm tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-                180 CORE
-                <span className="text-[10px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded bg-primary-subtle text-primary border border-primary-border">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="flex flex-col gap-0.5">
+              <div className="flex items-center gap-2">
+                <OneEightyCoreLogo variant="compact" height={22} />
+                <span className="text-[10px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded-none bg-primary-subtle text-primary border border-primary-border">
                   ADMIN
                 </span>
               </div>

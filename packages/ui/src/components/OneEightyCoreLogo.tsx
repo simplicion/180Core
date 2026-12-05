@@ -71,6 +71,20 @@ export function OneEightyCoreLogo({
     </svg>
   );
 
+  const coreBadgeClass =
+    theme === 'dark'
+      ? 'text-white border-white/25 bg-white/[0.08] shadow-[0_0_14px_rgba(255,255,255,0.16)]'
+      : theme === 'light'
+      ? 'text-zinc-950 border-zinc-950/20 bg-zinc-950/[0.05]'
+      : 'text-zinc-950 border-zinc-950/20 bg-zinc-950/[0.05] dark:text-white dark:border-white/25 dark:bg-white/[0.08] dark:shadow-[0_0_14px_rgba(255,255,255,0.16)]';
+
+  const glowClass =
+    theme === 'dark'
+      ? 'drop-shadow-[0_0_10px_rgba(255,255,255,0.22)]'
+      : theme === 'light'
+      ? ''
+      : 'dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.22)]';
+
   return (
     <div
       className={clsx(
@@ -83,10 +97,20 @@ export function OneEightyCoreLogo({
       aria-label={alt}
       {...props}
     >
-      {iconSvg}
+      <span className={clsx('inline-flex items-center shrink-0', glowClass)}>
+        {iconSvg}
+      </span>
       {!isIconOnly && (
-        <span>
-          180 <span className="text-primary">Core</span>
+        <span className={clsx('inline-flex items-center gap-1.5', glowClass)}>
+          <span className="font-bold tracking-tight">180</span>
+          <span
+            className={clsx(
+              'font-mono text-[0.68em] font-semibold uppercase tracking-[0.16em] px-1.5 py-[3px] border leading-none',
+              coreBadgeClass
+            )}
+          >
+            Core
+          </span>
         </span>
       )}
     </div>
