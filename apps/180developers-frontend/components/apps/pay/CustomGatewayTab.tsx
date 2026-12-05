@@ -260,7 +260,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
 
   if (loading) {
     return (
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-8 flex items-center justify-center">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-8 flex items-center justify-center">
         <RefreshCw className="w-5 h-5 animate-spin text-purple-600" />
         <span className="text-xs text-zinc-500 ml-2">Loading gateway settings...</span>
       </div>
@@ -270,7 +270,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
   return (
     <div className="space-y-6">
       {/* Overview & Save Bar */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -305,7 +305,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
           </div>
 
           {/* Rail 1: Direct Native UPI */}
-          <div className={`rounded-2xl border transition-all p-5 space-y-4 ${
+          <div className={`rounded-none border transition-all p-5 space-y-4 ${
             enableDirectUpi
               ? 'border-purple-600/50 bg-purple-500/[0.03] dark:bg-purple-500/[0.05]'
               : 'border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/30'
@@ -525,7 +525,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
           </div>
 
           {/* Rail 2: 180 Pay Gateway */}
-          <div className={`rounded-2xl border transition-all p-5 space-y-4 ${
+          <div className={`rounded-none border transition-all p-5 space-y-4 ${
             enablePlatformGateway
               ? 'border-purple-600/50 bg-purple-500/[0.03] dark:bg-purple-500/[0.05]'
               : 'border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/30'
@@ -649,7 +649,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
 
         {/* Custom Gateway Credentials Form (Razorpay or Stripe) */}
         {(gatewayType === 'RAZORPAY' || gatewayType === 'STRIPE') && (
-          <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/50 p-5 space-y-4">
+          <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/50 p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 flex items-center gap-2">
                 <Key className="w-4 h-4 text-purple-600" />
@@ -720,7 +720,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
         )}
 
         {/* Custom Subdomain Section */}
-        <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/50 p-5 space-y-4">
+        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/50 p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 flex items-center gap-2">
               <Globe className="w-4 h-4 text-primary" />

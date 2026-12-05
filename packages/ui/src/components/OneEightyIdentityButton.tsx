@@ -371,7 +371,7 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
     inline-flex items-center gap-3
     min-h-[46px]
     px-4 py-2
-    rounded-2xl
+    rounded-none
     transition-all duration-200 ease-out
     hover:scale-[1.01] active:scale-[0.99]
     cursor-pointer select-none overflow-hidden

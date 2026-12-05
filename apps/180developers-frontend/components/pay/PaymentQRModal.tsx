@@ -413,11 +413,11 @@ export function PaymentQRModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in select-none">
-      <div className="w-full max-w-2xl rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-2xl overflow-y-auto max-h-[92vh]">
+      <div className="w-full max-w-2xl rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none overflow-y-auto max-h-[92vh]">
         {/* Header */}
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-primary-subtle text-primary dark:text-primary flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-none bg-primary-subtle text-primary dark:text-primary flex items-center justify-center shrink-0">
               <QrCode className="w-5 h-5" />
             </div>
             <div>
@@ -443,7 +443,7 @@ export function PaymentQRModal({
         </div>
 
         {/* Tab Selection */}
-        <div className="flex items-center p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/5 text-xs font-semibold">
+        <div className="flex items-center p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/5 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setActiveTab('GATEWAY_UPI')}
@@ -489,8 +489,8 @@ export function PaymentQRModal({
         {/* Body Layout: QR Preview on Left/Top, Controls on Right */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           {/* Left Column: QR Code Display Card */}
-          <div className="flex flex-col items-center justify-center p-6 rounded-3xl border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/40 text-center space-y-4">
-            <div className="p-4 bg-white rounded-2xl shadow-md border border-zinc-200 inline-block relative group">
+          <div className="flex flex-col items-center justify-center p-6 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/40 text-center space-y-4">
+            <div className="p-4 bg-white rounded-none shadow-md border border-zinc-200 inline-block relative group">
               {qrDataUrl ? (
                 <div className="relative">
                   <img
@@ -555,7 +555,7 @@ export function PaymentQRModal({
           <div className="space-y-4">
             {/* Gateway UPI Options */}
             {activeTab === 'GATEWAY_UPI' && (
-              <div className="space-y-3.5 p-4 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-white/10">
+              <div className="space-y-3.5 p-4 rounded-none bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-white/10">
                 <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
@@ -633,7 +633,7 @@ export function PaymentQRModal({
 
             {/* Link Mode Info */}
             {activeTab === 'LINK' && (
-              <div className="p-4 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-white/10 space-y-3 text-xs">
+              <div className="p-4 rounded-none bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-white/10 space-y-3 text-xs">
                 <div className="p-3 rounded-xl bg-primary-subtle border border-primary-border flex items-start gap-2.5">
                   <CreditCard className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
@@ -671,7 +671,7 @@ export function PaymentQRModal({
 
             {/* Custom Mode Input */}
             {activeTab === 'CUSTOM' && (
-              <div className="p-4 rounded-2xl bg-zinc-50/50 dark:bg-zinc-900/30 border border-zinc-200/80 dark:border-white/5 space-y-2">
+              <div className="p-4 rounded-none bg-zinc-50/50 dark:bg-zinc-900/30 border border-zinc-200/80 dark:border-white/5 space-y-2">
                 <label className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 block">
                   Custom Payment URL or Payload
                 </label>

@@ -152,7 +152,7 @@ export function MaintenanceLockWall({
   if (isPaymentMode) {
     return (
       <div
-        className={`relative w-full rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 shadow-2xl flex flex-col items-center text-center space-y-5 animate-in fade-in duration-200 ${className}`}
+        className={`relative w-full rounded-none p-6 sm:p-8 bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 shadow-none flex flex-col items-center text-center space-y-5 animate-in fade-in duration-200 ${className}`}
       >
         {/* Close Button if onDismiss or popup mode */}
         {onDismiss && (
@@ -168,7 +168,7 @@ export function MaintenanceLockWall({
 
         {/* Brand Icon & Glowing Maintenance Lock */}
         <div className="relative">
-          <div className="w-16 h-16 rounded-3xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shadow-lg shadow-amber-500/10">
+          <div className="w-16 h-16 rounded-none bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shadow-lg shadow-amber-500/10">
             <Lock className="w-8 h-8 text-amber-500 animate-pulse" />
           </div>
           <span className="absolute -bottom-1 -right-1 flex h-4 w-4">
@@ -194,7 +194,7 @@ export function MaintenanceLockWall({
         </div>
 
         {/* Security Assurance Pill */}
-        <div className="w-full max-w-sm rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/60 dark:border-white/5 p-3 flex items-center gap-2.5 text-left text-xs text-zinc-600 dark:text-zinc-400">
+        <div className="w-full max-w-sm rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/60 dark:border-white/5 p-3 flex items-center gap-2.5 text-left text-xs text-zinc-600 dark:text-zinc-400">
           <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span>Your cart and balance are fully protected. Zero funds will be deducted.</span>
         </div>
@@ -206,7 +206,7 @@ export function MaintenanceLockWall({
             variant="default"
             onClick={handleRetry}
             disabled={isRetrying}
-            className="w-full rounded-2xl py-2.5 bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer min-h-[42px]"
+            className="w-full rounded-none py-2.5 bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer min-h-[42px]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRetrying ? 'animate-spin' : ''}`} />
             <span>{isRetrying ? 'Checking System...' : 'Check Status'}</span>
@@ -216,7 +216,7 @@ export function MaintenanceLockWall({
             type="button"
             variant="outline"
             onClick={handleClose}
-            className="w-full rounded-2xl py-2.5 border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 font-semibold text-xs transition-all cursor-pointer min-h-[42px]"
+            className="w-full rounded-none py-2.5 border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 font-semibold text-xs transition-all cursor-pointer min-h-[42px]"
           >
             <span>Close Sheet</span>
           </Button>
@@ -231,7 +231,7 @@ export function MaintenanceLockWall({
       className={`${
         fullScreen
           ? 'fixed inset-0 z-50 overflow-y-auto min-h-screen'
-          : 'relative w-full min-h-[500px] rounded-3xl'
+          : 'relative w-full min-h-[500px] rounded-none'
       } bg-zinc-50 dark:bg-black text-zinc-900 dark:text-white flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 transition-colors duration-200`}
     >
       {/* Background Decorative Mesh & Glow */}
@@ -240,7 +240,7 @@ export function MaintenanceLockWall({
         <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-t bg-primary-subtle bg-primary-subtle0/5 to-transparent rounded-full blur-3xl opacity-50" />
       </div>
 
-      <div className="relative z-10 max-w-xl w-full p-6 sm:p-10 rounded-3xl sm:rounded-[32px] border border-zinc-200/80 dark:border-white/10 bg-white/90 dark:bg-[#101012]/90 backdrop-blur-xl shadow-2xl text-center space-y-6">
+      <div className="relative z-10 max-w-xl w-full p-6 sm:p-10 rounded-none sm:rounded-[32px] border border-zinc-200/80 dark:border-white/10 bg-white/90 dark:bg-[#101012]/90 backdrop-blur-xl shadow-none text-center space-y-6">
         {/* Brand Header */}
         <div className="flex items-center justify-center gap-2 pb-1">
           <OneEightyCoreLogo variant="compact" height={28} />
@@ -248,7 +248,7 @@ export function MaintenanceLockWall({
 
         {/* Lock Graphic */}
         <div className="relative inline-flex mx-auto">
-          <div className="w-20 h-20 rounded-3xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shadow-xl shadow-amber-500/10">
+          <div className="w-20 h-20 rounded-none bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shadow-none shadow-amber-500/10">
             <Lock className="w-10 h-10 text-amber-500 animate-pulse" />
           </div>
           <span className="absolute -bottom-1 -right-1 flex h-5 w-5">
@@ -280,7 +280,7 @@ export function MaintenanceLockWall({
 
         {/* Info Grid: Security Guarantee & Window */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-          <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/60 dark:border-white/5 space-y-1">
+          <div className="p-3.5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/60 dark:border-white/5 space-y-1">
             <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white">
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Zero Data Loss</span>
@@ -290,7 +290,7 @@ export function MaintenanceLockWall({
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/60 dark:border-white/5 space-y-1">
+          <div className="p-3.5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/60 dark:border-white/5 space-y-1">
             <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white">
               <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Maintenance Window</span>
@@ -307,7 +307,7 @@ export function MaintenanceLockWall({
             type="button"
             onClick={handleRetry}
             disabled={isRetrying}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-none bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
           >
             <RefreshCw className={`w-4 h-4 ${isRetrying ? 'animate-spin' : ''}`} />
             <span>{isRetrying ? 'Checking System...' : 'Check System Status'}</span>

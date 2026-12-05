@@ -54,7 +54,7 @@ export default function RootLayout({
           position="top-right"
           toastOptions={{
             className:
-              'text-xs font-medium border border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-zinc-950/95 text-zinc-900 dark:text-zinc-100 shadow-xl backdrop-blur-md rounded-2xl',
+              'text-xs font-medium border border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-zinc-950/95 text-zinc-900 dark:text-zinc-100 shadow-none backdrop-blur-md rounded-none',
             duration: 4000,
           }}
         />

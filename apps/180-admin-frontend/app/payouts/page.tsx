@@ -123,7 +123,7 @@ export default function PayoutsSettlementDeskPage() {
     const devEmail = p.app?.user?.email || p.developer?.email || '';
 
     return (
-      <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/10 space-y-3">
+      <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/10 space-y-3">
         <div className="flex items-center justify-between">
           <div>
             <span className="text-[10px] uppercase font-bold tracking-wider text-zinc-400">Withdrawal Amount</span>
@@ -571,7 +571,7 @@ export default function PayoutsSettlementDeskPage() {
 
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="interactive-lift p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
+        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Pending Review Queue</div>
             <div className="text-2xl font-black font-mono text-amber-500 mt-1">
@@ -581,12 +581,12 @@ export default function PayoutsSettlementDeskPage() {
               {pendingCount} requests awaiting verification {pendingVolumeUsd > 0 && `(~$${pendingVolumeUsd.toFixed(2)} USD)`}
             </div>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+          <div className="h-12 w-12 rounded-none bg-amber-500/10 text-amber-500 flex items-center justify-center">
             <Clock className="h-6 w-6" />
           </div>
         </div>
 
-        <div className="interactive-lift p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
+        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">In Banking Dispatch (Processing)</div>
             <div className="text-2xl font-black font-mono text-primary mt-1">
@@ -594,12 +594,12 @@ export default function PayoutsSettlementDeskPage() {
             </div>
             <div className="text-[11px] text-zinc-500">Approved, awaiting UTR reference confirmation</div>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-primary-subtle text-primary flex items-center justify-center">
+          <div className="h-12 w-12 rounded-none bg-primary-subtle text-primary flex items-center justify-center">
             <Landmark className="h-6 w-6" />
           </div>
         </div>
 
-        <div className="interactive-lift p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
+        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Settled to Bank Accounts</div>
             <div className="text-2xl font-black font-mono text-emerald-500 mt-1">
@@ -607,19 +607,19 @@ export default function PayoutsSettlementDeskPage() {
             </div>
             <div className="text-[11px] text-zinc-500">Fully settled with verified bank UTRs</div>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+          <div className="h-12 w-12 rounded-none bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
             <CheckCircle2 className="h-6 w-6" />
           </div>
         </div>
       </div>
 
       {/* Main Payouts Table */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-xs text-zinc-500">Loading payout records...</div>
         ) : filteredPayouts.length === 0 ? (
           <div className="p-16 text-center space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-zinc-100 dark:bg-white/5 text-zinc-400 flex items-center justify-center mx-auto">
+            <div className="h-12 w-12 rounded-none bg-zinc-100 dark:bg-white/5 text-zinc-400 flex items-center justify-center mx-auto">
               <Landmark className="h-6 w-6 stroke-[1.5]" />
             </div>
             <p className="font-semibold text-zinc-700 dark:text-zinc-300">No Settlement Requests</p>
@@ -883,7 +883,7 @@ export default function PayoutsSettlementDeskPage() {
       {/* Approve Modal */}
       {actionType === 'APPROVE' && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
@@ -940,7 +940,7 @@ export default function PayoutsSettlementDeskPage() {
       {/* Settle Modal */}
       {actionType === 'SETTLE' && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">
@@ -1024,7 +1024,7 @@ export default function PayoutsSettlementDeskPage() {
       {/* Reject Modal */}
       {actionType === 'REJECT' && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
@@ -1080,7 +1080,7 @@ export default function PayoutsSettlementDeskPage() {
       {/* Edit Payout Modal */}
       {actionType === 'EDIT' && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="w-full max-w-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-5 my-8">
+          <div className="w-full max-w-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-5 my-8">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center">
@@ -1184,7 +1184,7 @@ export default function PayoutsSettlementDeskPage() {
               </div>
 
               {/* Beneficiary Details Box */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/10 space-y-3">
+              <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/10 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
                     Beneficiary Settlement Details

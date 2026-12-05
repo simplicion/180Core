@@ -97,7 +97,7 @@ function ThankYouContent() {
             <p className="text-xs text-slate-600 dark:text-zinc-400 font-medium">Verifying payment receipt...</p>
           </div>
         ) : (
-          <div className="rounded-3xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-xl shadow-slate-200/40 dark:shadow-none p-6 sm:p-8 space-y-6 animate-in zoom-in-95">
+          <div className="rounded-none border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-none shadow-slate-200/40 dark:shadow-none p-6 sm:p-8 space-y-6 animate-in zoom-in-95">
             {/* Success Icon */}
             <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-8 h-8" />
@@ -117,7 +117,7 @@ function ThankYouContent() {
             </div>
 
             {/* Receipt Summary Card */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/50 p-4 space-y-3 text-xs">
+            <div className="rounded-none border border-slate-200/80 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/50 p-4 space-y-3 text-xs">
               <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-zinc-800/80">
                 <span className="text-slate-600 dark:text-zinc-400 font-medium">Status</span>
                 <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
@@ -163,7 +163,7 @@ function ThankYouContent() {
 
             {/* Digital Fulfillment / License Key */}
             {fulfillment?.fulfillmentMessage && (
-              <div className="rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-4 space-y-2 text-left">
+              <div className="rounded-none border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-4 space-y-2 text-left">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
@@ -191,7 +191,7 @@ function ThankYouContent() {
                   href={fulfillment.fulfillmentFileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-md shadow-indigo-600/20"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-md shadow-indigo-600/20"
                 >
                   <Download className="w-4 h-4" />
                   Download Purchased Asset
@@ -204,7 +204,7 @@ function ThankYouContent() {
               {returnUrl ? (
                 <a
                   href={returnUrl}
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-100 font-semibold text-xs transition-all shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-100 font-semibold text-xs transition-all shadow-sm"
                 >
                   <span>Return to {appName}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -213,7 +213,7 @@ function ThankYouContent() {
 
               <Link
                 href="/"
-                className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-2xl border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800/60 font-semibold text-xs text-slate-700 dark:text-zinc-300 transition-all cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-none border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800/60 font-semibold text-xs text-slate-700 dark:text-zinc-300 transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Profile Home</span>

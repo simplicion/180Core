@@ -522,7 +522,7 @@ export function AppModals({
 
               if (isCaptured) {
                 return (
-                  <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
+                  <div className="p-3.5 rounded-none bg-emerald-500/10 border border-emerald-500/20 space-y-1">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -541,7 +541,7 @@ export function AppModals({
 
               if (isGatewayDropped) {
                 return (
-                  <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-1">
+                  <div className="p-3.5 rounded-none bg-amber-500/10 border border-amber-500/20 space-y-1">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-xs">
                         <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -560,7 +560,7 @@ export function AppModals({
 
               if (isIntentOnly) {
                 return (
-                  <div className="p-3.5 rounded-2xl bg-primary-subtle border border-primary-border space-y-1">
+                  <div className="p-3.5 rounded-none bg-primary-subtle border border-primary-border space-y-1">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-primary dark:text-primary font-bold text-xs">
                         <Compass className="w-4 h-4 shrink-0" />
@@ -578,7 +578,7 @@ export function AppModals({
               }
 
               return (
-                <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-1">
+                <div className="p-3.5 rounded-none bg-rose-500/10 border border-rose-500/20 space-y-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-bold text-xs">
                       <AlertCircle className="w-4 h-4 shrink-0" />
@@ -596,7 +596,7 @@ export function AppModals({
             })()}
 
             {/* Financial Ledger Section */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-white/5">
                 <div>
                   <span className="text-[10px] text-zinc-400 uppercase tracking-wider block font-medium">Session Title</span>
@@ -639,7 +639,7 @@ export function AppModals({
             </div>
 
             {/* Behavioral Checkout Journey Stepper */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <h4 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-purple-500" />
                 <span>Customer Checkout Journey &amp; Audit Trail</span>
@@ -760,7 +760,7 @@ export function AppModals({
             </div>
 
             {/* Client Context, Telemetry & User Details */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <h4 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-purple-500" />
                 <span>Client Telemetry &amp; Device Context</span>
@@ -864,7 +864,7 @@ export function AppModals({
           </p>
 
           {/* Admin Note & Tx Ref Inputs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10">
             <div>
               <label className="block text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 mb-1">
                 Settlement Reference / UTR

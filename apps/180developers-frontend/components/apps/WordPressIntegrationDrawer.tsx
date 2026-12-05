@@ -33,11 +33,11 @@ export function WordPressIntegrationDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+      <div className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none shadow-none overflow-hidden flex flex-col">
         {/* Header */}
         <div className="p-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary flex items-center justify-center border border-primary-border shadow-sm">
+            <div className="w-10 h-10 rounded-none bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary flex items-center justify-center border border-primary-border shadow-sm">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
               </svg>
@@ -67,7 +67,7 @@ export function WordPressIntegrationDrawer({
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-6">
           {/* Official Flagship Plugin Download Banner */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r bg-primary-subtle via-purple-500/10 to-emerald-500/10 dark:bg-primary-subtle dark:via-purple-950/30 dark:to-emerald-950/30 border border-primary-border dark:border-primary-border shadow-sm space-y-3">
+          <div className="p-4 rounded-none bg-gradient-to-r bg-primary-subtle via-purple-500/10 to-emerald-500/10 dark:bg-primary-subtle dark:via-purple-950/30 dark:to-emerald-950/30 border border-primary-border dark:border-primary-border shadow-sm space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -119,7 +119,7 @@ export function WordPressIntegrationDrawer({
             </div>
 
             {/* Step Content */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-700 dark:text-zinc-300">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-700 dark:text-zinc-300">
               {activeStep === 1 && (
                 <div className="space-y-2">
                   <h4 className="font-bold text-zinc-900 dark:text-white flex items-center gap-2">

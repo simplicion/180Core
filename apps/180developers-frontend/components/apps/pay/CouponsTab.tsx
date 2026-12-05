@@ -373,9 +373,9 @@ export function CouponsTab({ appId }: CouponsTabProps) {
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-sm dark:shadow-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-sm dark:shadow-none">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-none bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
             <Tag className="w-5 h-5" />
           </div>
           <div>
@@ -409,19 +409,19 @@ export function CouponsTab({ appId }: CouponsTabProps) {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
           <span className="text-xs text-zinc-500 dark:text-zinc-400">Active Coupons</span>
           <div className="text-2xl font-bold text-zinc-950 dark:text-white mt-1">
             {coupons.filter((c) => c.isActive).length}
           </div>
         </div>
-        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
           <span className="text-xs text-zinc-500 dark:text-zinc-400">Total Redemptions</span>
           <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-1">
             {coupons.reduce((acc, c) => acc + c.redemptionsCount, 0)}
           </div>
         </div>
-        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
           <span className="text-xs text-zinc-500 dark:text-zinc-400">Domain Whitelists Active</span>
           <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
             {coupons.filter((c) => c.allowedOrigins.length > 0).length}
@@ -437,12 +437,12 @@ export function CouponsTab({ appId }: CouponsTabProps) {
           placeholder="Filter coupon codes..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+          className="w-full pl-10 pr-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
         />
       </div>
 
       {/* Coupons Table */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 overflow-hidden shadow-sm">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-12 text-center text-sm text-zinc-500">Loading coupon rules...</div>
         ) : filteredCoupons.length === 0 ? (
@@ -581,7 +581,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
       {/* CREATE COUPON MODAL */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-lg rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-2xl overflow-y-auto max-h-[90vh]">
+          <div className="w-full max-w-lg rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-white/10">
               <div className="flex items-center gap-2">
                 <Tag className="w-5 h-5 text-purple-400" />
@@ -766,7 +766,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
       {/* EDIT COUPON MODAL */}
       {showEditModal && editingCoupon && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-lg rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-2xl overflow-y-auto max-h-[90vh]">
+          <div className="w-full max-w-lg rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-white/10">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
@@ -793,7 +793,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
 
             <form onSubmit={handleSaveEdit} className="space-y-4">
               {/* Active Toggle */}
-              <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 flex items-center justify-between">
+              <div className="p-3.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 flex items-center justify-between">
                 <div>
                   <span className="text-xs font-semibold text-zinc-900 dark:text-white">Coupon Status</span>
                   <p className="text-[11px] text-zinc-500 dark:text-zinc-400">

@@ -476,7 +476,7 @@ export function PayPayoutsView() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <form
             onSubmit={handleRequestPayout}
-            className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95"
+            className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none max-w-md w-full p-6 space-y-4 shadow-none animate-in zoom-in-95"
           >
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
               <span className="font-bold text-sm text-zinc-950 dark:text-white flex items-center gap-2">
@@ -527,7 +527,7 @@ export function PayPayoutsView() {
               </div>
 
               {/* Fee Transparency Callout inside Modal */}
-              <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-1.5 text-[11px]">
+              <div className="p-3.5 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-1.5 text-[11px]">
                 <div className="flex items-center justify-between text-zinc-500">
                   <span>180 Pay Split Fee ({feePercent}%):</span>
                   <span className="font-mono text-purple-600 dark:text-purple-400 font-semibold">
@@ -696,7 +696,7 @@ export function PayPayoutsView() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <form
             onSubmit={handleSubmitDispute}
-            className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95"
+            className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none max-w-lg w-full p-6 space-y-4 shadow-none animate-in zoom-in-95"
           >
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
               <span className="font-bold text-sm text-zinc-950 dark:text-white flex items-center gap-2">
@@ -716,7 +716,7 @@ export function PayPayoutsView() {
             </div>
 
             {/* Payout Details Card */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-2 text-xs">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-zinc-500">Disputed Settlement Amount:</span>
                 <span className="font-mono font-bold text-sm text-zinc-900 dark:text-white">
@@ -814,9 +814,9 @@ export function PayPayoutsView() {
 
       {/* 3. Real-time Settlement Disbursed Notification Banner */}
       {latestSettledPayout && (
-        <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent border border-emerald-500/20 flex flex-col md:flex-row md:items-center justify-between gap-4 animate-in fade-in-50 slide-in-from-top-2">
+        <div className="p-4 sm:p-5 rounded-none bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent border border-emerald-500/20 flex flex-col md:flex-row md:items-center justify-between gap-4 animate-in fade-in-50 slide-in-from-top-2">
           <div className="flex items-start gap-3.5">
-            <div className="p-2.5 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">
+            <div className="p-2.5 rounded-none bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
@@ -906,7 +906,7 @@ export function PayPayoutsView() {
       )}
 
       {/* 4. Balance & Treasury Financial Ledger */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
@@ -952,7 +952,7 @@ export function PayPayoutsView() {
         {/* 4 Key Treasury Financial Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Card 1: TOTAL RECEIVED (GROSS) */}
-          <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-3 relative overflow-hidden group hover:border-zinc-300 dark:hover:border-white/10 transition-colors flex flex-col justify-between">
+          <div className="p-5 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-3 relative overflow-hidden group hover:border-zinc-300 dark:hover:border-white/10 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
@@ -978,7 +978,7 @@ export function PayPayoutsView() {
           </div>
 
           {/* Card 2: 180 PAY KEEPS (10%) */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-500/5 via-zinc-50 to-transparent dark:from-purple-950/20 dark:via-zinc-900/60 dark:to-transparent border border-purple-500/20 space-y-3 relative overflow-hidden group hover:border-purple-500/30 transition-colors flex flex-col justify-between">
+          <div className="p-5 rounded-none bg-gradient-to-br from-purple-500/5 via-zinc-50 to-transparent dark:from-purple-950/20 dark:via-zinc-900/60 dark:to-transparent border border-purple-500/20 space-y-3 relative overflow-hidden group hover:border-purple-500/30 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
@@ -998,7 +998,7 @@ export function PayPayoutsView() {
           </div>
 
           {/* Card 3: TOTAL WITHDRAWAL */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-500/5 via-zinc-50 to-transparent dark:from-amber-950/20 dark:via-zinc-900/60 dark:to-transparent border border-amber-500/20 space-y-3 relative overflow-hidden group hover:border-amber-500/30 transition-colors flex flex-col justify-between">
+          <div className="p-5 rounded-none bg-gradient-to-br from-amber-500/5 via-zinc-50 to-transparent dark:from-amber-950/20 dark:via-zinc-900/60 dark:to-transparent border border-amber-500/20 space-y-3 relative overflow-hidden group hover:border-amber-500/30 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
@@ -1025,7 +1025,7 @@ export function PayPayoutsView() {
           </div>
 
           {/* Card 4: WHAT YOU CAN WITHDRAW */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/30 dark:via-zinc-900/60 dark:to-transparent border border-emerald-500/20 space-y-3 relative overflow-hidden group hover:border-emerald-500/30 transition-colors flex flex-col justify-between">
+          <div className="p-5 rounded-none bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-950/30 dark:via-zinc-900/60 dark:to-transparent border border-emerald-500/20 space-y-3 relative overflow-hidden group hover:border-emerald-500/30 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
@@ -1064,7 +1064,7 @@ export function PayPayoutsView() {
         </div>
 
         {/* Visual Revenue Split & Transparency Strip */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5 space-y-3">
+        <div className="p-4 sm:p-5 rounded-none bg-zinc-50/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <span className="font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
@@ -1196,7 +1196,7 @@ export function PayPayoutsView() {
                   <span className="text-xs">Loading transaction ledger...</span>
                 </div>
               ) : filteredLedger.length > 0 ? (
-                <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-white/5">
+                <div className="overflow-x-auto rounded-none border border-zinc-200 dark:border-white/5">
                   <table className="w-full text-left text-xs font-mono">
                     <thead className="bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 font-semibold font-sans">
                       <tr>
@@ -1264,7 +1264,7 @@ export function PayPayoutsView() {
                   </table>
                 </div>
               ) : (
-                <div className="p-12 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center text-xs text-zinc-500 space-y-1">
+                <div className="p-12 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center text-xs text-zinc-500 space-y-1">
                   <p className="font-semibold text-zinc-700 dark:text-zinc-300">
                     {searchQuery ? 'No matching ledger transactions found.' : 'No transactions recorded yet.'}
                   </p>
@@ -1285,7 +1285,7 @@ export function PayPayoutsView() {
                   <span className="text-xs">Loading payout records...</span>
                 </div>
               ) : filteredPayouts.length > 0 ? (
-                <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-white/5">
+                <div className="overflow-x-auto rounded-none border border-zinc-200 dark:border-white/5">
                   <table className="w-full text-left text-xs font-mono">
                     <thead className="bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 font-semibold font-sans">
                       <tr>
@@ -1436,7 +1436,7 @@ export function PayPayoutsView() {
                   </table>
                 </div>
               ) : (
-                <div className="p-12 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center text-xs text-zinc-500 space-y-1">
+                <div className="p-12 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center text-xs text-zinc-500 space-y-1">
                   <p className="font-semibold text-zinc-700 dark:text-zinc-300">
                     {searchQuery ? 'No matching payout records found.' : 'No payout requests submitted yet.'}
                   </p>

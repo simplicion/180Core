@@ -192,7 +192,7 @@ export default function AppsFleetPage() {
 
       {/* 4-Card Real Metric Summary Ribbon */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Total App Fleet</span>
             <div className="p-2 rounded-xl bg-primary-subtle text-primary">
@@ -207,7 +207,7 @@ export default function AppsFleetPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Operational Status</span>
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
@@ -225,7 +225,7 @@ export default function AppsFleetPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">180 Pay Enabled</span>
             <div className="p-2 rounded-xl bg-primary-subtle text-primary">
@@ -243,7 +243,7 @@ export default function AppsFleetPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Fleet GMV Collected</span>
             <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
@@ -303,7 +303,7 @@ export default function AppsFleetPage() {
           {filteredApps.map((app) => (
             <div
               key={app.id}
-              className={`p-6 rounded-3xl bg-white dark:bg-zinc-950 border transition-all flex flex-col justify-between group ${
+              className={`p-6 rounded-none bg-white dark:bg-zinc-950 border transition-all flex flex-col justify-between group ${
                 app.isActive !== false
                   ? 'border-zinc-200/80 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/20'
                   : 'border-rose-500/30 bg-rose-500/[0.01]'
@@ -313,7 +313,7 @@ export default function AppsFleetPage() {
                 {/* Header: Icon, Name, Status Badge */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr bg-primary-subtle0 bg-primary flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
+                    <div className="h-10 w-10 rounded-none bg-gradient-to-tr bg-primary-subtle0 bg-primary flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
                       {app.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
@@ -407,7 +407,7 @@ export default function AppsFleetPage() {
       {/* Secret Rotation Modal */}
       {secretModalApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-5">
+          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-2.5">
                 <div className="h-9 w-9 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
@@ -425,7 +425,7 @@ export default function AppsFleetPage() {
 
             {generatedSecret ? (
               <div className="space-y-4">
-                <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-500">
+                <div className="p-3.5 rounded-none bg-amber-500/10 border border-amber-500/20 text-xs text-amber-500">
                   Save this secret immediately. It cannot be shown again.
                 </div>
                 <div className="p-3 rounded-xl bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 flex items-center justify-between gap-2 font-mono text-xs select-all text-zinc-900 dark:text-white">
@@ -457,7 +457,7 @@ export default function AppsFleetPage() {
       {/* BYOG Gateway Inspection Drawer */}
       {gatewayDrawerApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-md h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+          <div className="w-full max-w-md h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-none p-6 flex flex-col justify-between overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
                 <div>
@@ -470,7 +470,7 @@ export default function AppsFleetPage() {
               </div>
 
               <div className="mt-6 space-y-4 text-xs">
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-2">
+                <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-2">
                   <div className="text-zinc-500 text-[11px]">Primary Gateway Engine</div>
                   <div className="text-base font-bold text-zinc-900 dark:text-white font-mono">
                     {gatewayDrawerApp.customGatewayType || '180_PAY_HYBRID (Stripe + Razorpay)'}

@@ -91,7 +91,7 @@ export default function HomePage() {
           text="Sign In with 180 Identity"
           subtitle="Universal Sovereign Identity & Prepaid Wallet"
           theme="light"
-          className="shadow-xl hover:shadow-2xl hover:scale-105 transition-all text-sm px-6 py-3 cursor-pointer"
+          className="shadow-none hover:shadow-none hover:scale-105 transition-all text-sm px-6 py-3 cursor-pointer"
         />
       </div>
     );
@@ -131,11 +131,11 @@ export default function HomePage() {
       {/* 2. Overview Main Blocks: Both cards side-by-side in a single row on mobile and desktop */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-6">
         {/* Block 1: Total Wallet Balance Block */}
-        <div className="p-3 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+        <div className="p-3 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
             <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl sm:rounded-none bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs">
                   <Wallet className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
@@ -210,12 +210,12 @@ export default function HomePage() {
         {/* Block 2: Connected Apps Block */}
         <Link
           href="/connected-apps"
-          className="p-3 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer block"
+          className="p-3 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer block"
         >
           <div>
             <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl sm:rounded-none bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0 shadow-2xs">
                   <AppWindow className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
@@ -302,7 +302,7 @@ export default function HomePage() {
       </div>
 
       {/* 3. Recent Activity Snippet */}
-      <section className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs space-y-3 sm:space-y-4">
+      <section className="p-4 sm:p-8 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100">
           <div>
             <h2 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">Recent Activity</h2>
@@ -364,7 +364,7 @@ export default function HomePage() {
         </div>
 
         {/* Desktop Table View (hidden sm:block) */}
-        <div className="hidden sm:block overflow-x-auto border border-slate-200/80 rounded-2xl">
+        <div className="hidden sm:block overflow-x-auto border border-slate-200/80 rounded-none">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-[11px] uppercase font-semibold">
               <tr>

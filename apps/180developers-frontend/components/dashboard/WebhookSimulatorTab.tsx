@@ -53,7 +53,7 @@ export default function WebhookSimulatorTab({
         </p>
       </div>
 
-      <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-5">
+      <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Target Application</label>
@@ -109,7 +109,7 @@ export default function WebhookSimulatorTab({
         </Button>
 
         {simResult && (
-          <div className="p-4 rounded-2xl bg-zinc-950 border border-purple-500/30 space-y-3 font-mono text-xs">
+          <div className="p-4 rounded-none bg-zinc-950 border border-purple-500/30 space-y-3 font-mono text-xs">
             <div className="flex items-center justify-between text-purple-400 font-bold font-sans">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Dispatch Result ({simResult.statusCode} OK)

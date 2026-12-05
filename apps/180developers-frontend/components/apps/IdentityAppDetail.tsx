@@ -76,11 +76,11 @@ export function IdentityAppDetail({
   return (
     <div className="space-y-6">
       {/* 180 Identity Service Status & Enable Toggle Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3">
             <div
-              className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
+              className={`w-10 h-10 rounded-none flex items-center justify-center shrink-0 ${
                 enableAuth ? 'bg-primary-subtle text-primary' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400'
               }`}
             >
@@ -129,7 +129,7 @@ export function IdentityAppDetail({
       </div>
 
       {/* Connected Users & Universal Identities Console */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -166,7 +166,7 @@ export function IdentityAppDetail({
               <p className="text-xs text-zinc-400">Loading authorized identities...</p>
             </div>
           ) : authLogs && authLogs.logs && authLogs.logs.length > 0 ? (
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-white/5">
+            <div className="overflow-x-auto rounded-none border border-zinc-200 dark:border-white/5">
               <table className="w-full text-left text-xs">
                 <thead className="bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 font-semibold">
                   <tr>
@@ -299,7 +299,7 @@ export function IdentityAppDetail({
               </table>
             </div>
           ) : (
-            <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center space-y-2">
+            <div className="p-6 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center space-y-2">
               <p className="text-xs text-zinc-500">No users have signed into this app yet.</p>
               <p className="text-[11px] text-purple-600 dark:text-purple-400 font-medium">
                 Embed the &lt;OneEightyIdentityButton /&gt; or identity SDK to start authenticating users.
@@ -310,7 +310,7 @@ export function IdentityAppDetail({
       </div>
 
       {/* 180 Identity UX Display Modes, Device Defaults & Token Lifecycle */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -327,7 +327,7 @@ export function IdentityAppDetail({
         </div>
 
         {/* Presentation Model */}
-        <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+        <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-white/5">
             <div className="flex items-center gap-2">
               <Shield className="w-3.5 h-3.5 text-primary" />
@@ -344,7 +344,7 @@ export function IdentityAppDetail({
         </div>
 
         {/* Interactive Live Sandbox Preview */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r bg-primary-subtle0/5 to-purple-500/5 border border-primary-border space-y-3">
+        <div className="p-4 rounded-none bg-gradient-to-r bg-primary-subtle0/5 to-purple-500/5 border border-primary-border space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h4 className="text-xs font-bold text-zinc-950 dark:text-white flex items-center gap-1.5">
@@ -373,7 +373,7 @@ export function IdentityAppDetail({
         </div>
 
         {/* Token Lifecycle Configuration */}
-        <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
+        <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-zinc-200 dark:border-white/5">
             <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
             <span className="text-xs font-bold text-zinc-900 dark:text-white">Token Lifecycle & Expiration Preferences</span>

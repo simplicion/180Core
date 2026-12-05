@@ -40,8 +40,8 @@ export default function ResultScreen({ result, embedded, onDone }: Props) {
 
   return (
     <div className="space-y-4" aria-live="polite">
-      <div className={cx('p-5 rounded-3xl border text-center space-y-3', t.card)}>
-        <div className={cx('w-14 h-14 rounded-2xl border flex items-center justify-center mx-auto', t.icon)}>
+      <div className={cx('p-5 rounded-none border text-center space-y-3', t.card)}>
+        <div className={cx('w-14 h-14 rounded-none border flex items-center justify-center mx-auto', t.icon)}>
           <head.Icon className="w-8 h-8" aria-hidden />
         </div>
         <div>
@@ -61,7 +61,7 @@ export default function ResultScreen({ result, embedded, onDone }: Props) {
       </div>
 
       {(checks.length > 0 || face || live) && (
-        <div className="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-2">
+        <div className="p-4 rounded-none bg-zinc-900/70 border border-zinc-800 space-y-2">
           <h3 className="text-xs font-bold text-zinc-300">What we checked</h3>
           <ul className="space-y-1.5">
             {checks.map((c) => (

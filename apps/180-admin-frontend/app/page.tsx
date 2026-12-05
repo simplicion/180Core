@@ -178,7 +178,7 @@ export default function AdminOverviewPage() {
       {!loading && (overview.pendingPayoutsCount > 0 || overview.openTicketsCount > 0) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {overview.pendingPayoutsCount > 0 && (
-            <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex items-center justify-between gap-4">
+            <div className="p-4 rounded-none bg-amber-500/5 border border-amber-500/20 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 shrink-0">
                   <ArrowDownToLine className="h-5 w-5" />
@@ -203,7 +203,7 @@ export default function AdminOverviewPage() {
           )}
 
           {overview.openTicketsCount > 0 && (
-            <div className="p-4 rounded-2xl bg-primary-subtle0/5 border border-primary-border flex items-center justify-between gap-4">
+            <div className="p-4 rounded-none bg-primary-subtle0/5 border border-primary-border flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-primary-subtle flex items-center justify-center text-primary shrink-0">
                   <Headphones className="h-5 w-5" />
@@ -232,7 +232,7 @@ export default function AdminOverviewPage() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-pulse">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-            <div key={i} className="h-32 rounded-3xl bg-zinc-200 dark:bg-zinc-900" />
+            <div key={i} className="h-32 rounded-none bg-zinc-200 dark:bg-zinc-900" />
           ))}
         </div>
       ) : (
@@ -240,7 +240,7 @@ export default function AdminOverviewPage() {
           {/* Row 1: 180 Pay Financial Telemetry */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Gross Merchandise Value */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Platform GMV ({timeRange})</span>
                 <DollarSign className="h-4 w-4 text-primary" />
@@ -260,7 +260,7 @@ export default function AdminOverviewPage() {
             </div>
 
             {/* 24h Velocity */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>24h Velocity Volume</span>
                 <TrendingUp className="h-4 w-4 text-emerald-500" />
@@ -273,7 +273,7 @@ export default function AdminOverviewPage() {
             </div>
 
             {/* Captured Payments */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>180 Pay Captured Payments</span>
                 <CreditCard className="h-4 w-4 text-primary" />
@@ -288,7 +288,7 @@ export default function AdminOverviewPage() {
             </div>
 
             {/* Net Platform Fee */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Net Platform Take-Rate</span>
                 <Sparkles className="h-4 w-4 text-primary" />
@@ -304,7 +304,7 @@ export default function AdminOverviewPage() {
           {/* Row 2: Developer Ecosystem & Sovereign Users */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Registered Developers */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Registered Developers</span>
                 <UserCheck className="h-4 w-4 text-amber-500" />
@@ -317,7 +317,7 @@ export default function AdminOverviewPage() {
             </div>
 
             {/* Global App Fleet */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Global App Fleet</span>
                 <Layers className="h-4 w-4 text-primary" />
@@ -331,7 +331,7 @@ export default function AdminOverviewPage() {
             </div>
 
             {/* Total Sovereign Users */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Total Sovereign Users</span>
                 <Users className="h-4 w-4 text-emerald-500" />
@@ -344,7 +344,7 @@ export default function AdminOverviewPage() {
             </div>
 
             {/* Settlement Desk */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
               <div className="text-xs text-zinc-500 flex items-center justify-between">
                 <span>Settlement Desk</span>
                 <ArrowDownToLine className="h-4 w-4 text-rose-500" />
@@ -388,7 +388,7 @@ export default function AdminOverviewPage() {
       {/* Deep Ecosystem Telemetry: Fleet Architecture, Multi-Currency Settlement & Top Developers */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Card 1: Fleet Capabilities & Gateways */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
             <div className="flex items-center gap-2">
               <Cpu className="h-4 w-4 text-primary" />
@@ -459,7 +459,7 @@ export default function AdminOverviewPage() {
         </div>
 
         {/* Card 2: Multi-Currency Settlement Breakdown */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
             <div className="flex items-center gap-2">
               <Coins className="h-4 w-4 text-emerald-500" />
@@ -503,7 +503,7 @@ export default function AdminOverviewPage() {
         </div>
 
         {/* Card 3: Top Developers Leaderboard */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
             <div className="flex items-center gap-2">
               <UserCheck className="h-4 w-4 text-amber-500" />
@@ -559,7 +559,7 @@ export default function AdminOverviewPage() {
       {/* Bottom Section: Top Applications Leaderboard & Live Sovereign Transactions */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Top Applications Leaderboard */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
             <div className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-primary" />
@@ -598,7 +598,7 @@ export default function AdminOverviewPage() {
         </div>
 
         {/* Live Transaction Ledger Stream */}
-        <div className="lg:col-span-2 p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <div className="lg:col-span-2 p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-emerald-500" />

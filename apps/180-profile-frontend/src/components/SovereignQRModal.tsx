@@ -35,7 +35,7 @@ export function UniversalQRModal({ isOpen, onClose, userId, userName }: Universa
         </p>
 
         {/* QR Code Container */}
-        <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 inline-block shadow-xs">
+        <div className="p-6 bg-slate-50 rounded-none border border-slate-200 inline-block shadow-xs">
           <div className="w-48 h-48 bg-white p-3 rounded-xl border border-slate-200 mx-auto flex items-center justify-center relative shadow-xs">
             {/* SVG Stylized QR Representation */}
             <svg viewBox="0 0 100 100" className="w-full h-full text-slate-900 fill-current">

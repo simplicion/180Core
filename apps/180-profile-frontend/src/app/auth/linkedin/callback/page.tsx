@@ -82,7 +82,7 @@ function LinkedInCallbackContent() {
 
   return (
     <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-6 text-white text-center">
-      <div className="w-16 h-16 rounded-2xl bg-[#0A66C2]/15 border border-[#0A66C2]/30 flex items-center justify-center mb-6 shadow-xl">
+      <div className="w-16 h-16 rounded-none bg-[#0A66C2]/15 border border-[#0A66C2]/30 flex items-center justify-center mb-6 shadow-none">
         <svg className="w-8 h-8 text-[#0A66C2] fill-current" viewBox="0 0 24 24">
           <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.77v8.37H6.46v-8.37M7.85 6.27a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z" />
         </svg>

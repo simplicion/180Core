@@ -302,11 +302,11 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
   return (
     <div className="space-y-8">
       {/* 1. Top Banner & Automated PPP Toggle */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-primary-subtle dark:bg-primary-subtle border border-primary-border dark:border-primary-border text-primary dark:text-primary">
+              <span className="flex h-9 w-9 items-center justify-center rounded-none bg-primary-subtle dark:bg-primary-subtle border border-primary-border dark:border-primary-border text-primary dark:text-primary">
                 <Globe className="h-5 w-5" />
               </span>
               <h2 className="text-xl font-bold text-zinc-950 dark:text-white tracking-tight">
@@ -325,7 +325,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-zinc-50 dark:bg-zinc-900/60 p-4 rounded-2xl border border-zinc-200 dark:border-white/10">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-zinc-50 dark:bg-zinc-900/60 p-4 rounded-none border border-zinc-200 dark:border-white/10">
             <div>
               <div className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                 Automated World Bank PPP
@@ -362,10 +362,10 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
       </div>
 
       {/* 2. Live Regional Simulator Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400">
+            <span className="flex h-9 w-9 items-center justify-center rounded-none bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400">
               <Sliders className="h-4.5 w-4.5" />
             </span>
             <div>
@@ -451,7 +451,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
           </div>
 
           {/* Calculated Output Card */}
-          <div className="rounded-2xl border border-primary-border dark:border-primary-border bg-primary-subtle/50 dark:bg-indigo-950/20 p-6 flex flex-col justify-between space-y-6">
+          <div className="rounded-none border border-primary-border dark:border-primary-border bg-primary-subtle/50 dark:bg-indigo-950/20 p-6 flex flex-col justify-between space-y-6">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary dark:text-primary">
@@ -508,7 +508,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
       </div>
 
       {/* 3. World Bank PPP Tiers Overview Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <h3 className="text-base font-bold text-zinc-950 dark:text-white">World Bank PPP Discount Benchmark</h3>
@@ -522,7 +522,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/40 space-y-1.5">
+          <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/40 space-y-1.5">
             <div className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Tier 1: High Income</div>
             <div className="text-2xl font-extrabold text-zinc-950 dark:text-white">0% Off</div>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed pt-1">
@@ -530,7 +530,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-primary-border dark:border-primary-border bg-primary-subtle/40 dark:bg-indigo-950/20 space-y-1.5">
+          <div className="p-5 rounded-none border border-primary-border dark:border-primary-border bg-primary-subtle/40 dark:bg-indigo-950/20 space-y-1.5">
             <div className="text-xs font-bold text-primary dark:text-primary uppercase tracking-wider">Tier 2: Upper Middle</div>
             <div className="text-2xl font-extrabold text-primary dark:text-primary">30% Off</div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
@@ -538,7 +538,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-purple-200/80 dark:border-purple-500/20 bg-purple-50/40 dark:bg-purple-950/20 space-y-1.5">
+          <div className="p-5 rounded-none border border-purple-200/80 dark:border-purple-500/20 bg-purple-50/40 dark:bg-purple-950/20 space-y-1.5">
             <div className="text-xs font-bold text-purple-700 dark:text-purple-400 uppercase tracking-wider">Tier 3: Middle Income</div>
             <div className="text-2xl font-extrabold text-purple-700 dark:text-purple-300">50% Off</div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
@@ -546,7 +546,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-emerald-200/80 dark:border-emerald-500/20 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-1.5">
+          <div className="p-5 rounded-none border border-emerald-200/80 dark:border-emerald-500/20 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-1.5">
             <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Tier 4: Growth Markets</div>
             <div className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">60% Off</div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
@@ -557,7 +557,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
       </div>
 
       {/* 4. Custom Country Overrides Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-base font-bold text-zinc-950 dark:text-white">Custom Country Overrides</h3>
@@ -578,8 +578,8 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
         {loading ? (
           <div className="py-16 text-center text-zinc-500 dark:text-zinc-400 text-sm">Loading custom overrides...</div>
         ) : rules.length === 0 ? (
-          <div className="py-16 text-center rounded-2xl border-2 border-dashed border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/20 p-8 space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-primary-subtle dark:bg-primary-subtle border border-primary-border dark:border-primary-border text-primary dark:text-primary flex items-center justify-center mx-auto mb-2">
+          <div className="py-16 text-center rounded-none border-2 border-dashed border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/20 p-8 space-y-3">
+            <div className="w-12 h-12 rounded-none bg-primary-subtle dark:bg-primary-subtle border border-primary-border dark:border-primary-border text-primary dark:text-primary flex items-center justify-center mx-auto mb-2">
               <Globe className="h-6 w-6" />
             </div>
             <h4 className="text-sm font-bold text-zinc-900 dark:text-white">No Custom Overrides Defined</h4>
@@ -588,7 +588,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </p>
           </div>
         ) : (
-          <div className="rounded-2xl border border-zinc-200 dark:border-white/10 overflow-hidden">
+          <div className="rounded-none border border-zinc-200 dark:border-white/10 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-zinc-200 dark:border-white/10 text-xs uppercase font-bold text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-900/60">
@@ -668,7 +668,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
       {/* Add / Edit Country Override Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 shadow-2xl space-y-5">
+          <div className="w-full max-w-md rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 shadow-none space-y-5">
             <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/10 pb-4">
               <h3 className="font-bold text-zinc-950 dark:text-white flex items-center gap-2 text-base">
                 <Globe className="h-4 w-4 text-primary dark:text-primary" />

@@ -39,8 +39,16 @@ import {
   WebhookTestResult,
   TransactionRecord,
 } from './types';
-import { CouponsTab } from './pay/CouponsTab';
-import { PaymentLinksTab } from './pay/PaymentLinksTab';
+import { createLazyView } from '@/lib/lazy';
+
+const CouponsTab = createLazyView(
+  () => import('./pay/CouponsTab').then((m) => m.CouponsTab),
+  'table'
+);
+const PaymentLinksTab = createLazyView(
+  () => import('./pay/PaymentLinksTab').then((m) => m.PaymentLinksTab),
+  'table'
+);
 
 export interface PayAppDetailProps {
   app: DeveloperAppDetail;
@@ -123,11 +131,11 @@ export function PayAppDetail({
   return (
     <div className="space-y-6">
       {/* 180 Pay Service Status & Enable Toggle Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3">
             <div
-              className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
+              className={`w-10 h-10 rounded-none flex items-center justify-center shrink-0 ${
                 enablePay ? 'bg-purple-500/20 text-purple-400' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400'
               }`}
             >
@@ -218,7 +226,7 @@ export function PayAppDetail({
       {activeTab === 'overview' && (
         <>
           {/* Webhook & 2-Way Payment Verification Engine Card */}
-          <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+          <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
               <div>
                 <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -235,7 +243,7 @@ export function PayAppDetail({
         </div>
 
         {/* Informative Banner */}
-        <div className="p-4 rounded-2xl bg-purple-500/5 border border-purple-500/20 text-xs text-purple-950 dark:text-purple-200 space-y-1">
+        <div className="p-4 rounded-none bg-purple-500/5 border border-purple-500/20 text-xs text-purple-950 dark:text-purple-200 space-y-1">
           <p className="font-bold flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
             <span>2-Way Verification Architecture</span>
@@ -301,7 +309,7 @@ export function PayAppDetail({
 
         {/* Test Result Console */}
         {testResult && (
-          <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2.5 font-mono">
+          <div className="p-4 rounded-none bg-zinc-950 border border-zinc-800 space-y-2.5 font-mono">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-zinc-400" />
@@ -347,7 +355,7 @@ export function PayAppDetail({
       </div>
 
       {/* 180 Pay Presentation & Checkout UX Modes Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -363,7 +371,7 @@ export function PayAppDetail({
           </span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
+        <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-zinc-200 dark:border-white/5">
             <CreditCard className="w-3.5 h-3.5 text-purple-500" />
             <span className="text-xs font-bold text-zinc-900 dark:text-white">Supported Display Modes</span>
@@ -443,7 +451,7 @@ export function PayAppDetail({
         </div>
 
         {/* Interactive Live Sandbox Preview */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-500/5 bg-primary-subtle0/5 border border-purple-500/20 space-y-3">
+        <div className="p-4 rounded-none bg-gradient-to-r from-purple-500/5 bg-primary-subtle0/5 border border-purple-500/20 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h4 className="text-xs font-bold text-zinc-950 dark:text-white flex items-center gap-1.5">
@@ -485,7 +493,7 @@ export function PayAppDetail({
       </div>
 
       {/* 180 Pay Revenue & Payment Analytics Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -512,7 +520,7 @@ export function PayAppDetail({
 
         {/* 4 Financial KPI Blocks */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>Total Volume</span>
               <Activity className="w-3.5 h-3.5 text-primary" />
@@ -523,7 +531,7 @@ export function PayAppDetail({
             <p className="text-[10px] text-zinc-400">All-time processed</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>This Month</span>
               <TrendingUp className="w-3.5 h-3.5 text-emerald-500" />
@@ -534,7 +542,7 @@ export function PayAppDetail({
             <p className="text-[10px] text-zinc-400">Current calendar cycle</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>Settlement Pending</span>
               <Clock className="w-3.5 h-3.5 text-amber-500" />
@@ -545,7 +553,7 @@ export function PayAppDetail({
             <p className="text-[10px] text-zinc-400">Awaiting bank settlement</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>Ready for Payout</span>
               <Landmark className="w-3.5 h-3.5 text-purple-500" />
@@ -574,7 +582,7 @@ export function PayAppDetail({
           const intentOnlyPct = totalIntentsCount > 0 ? Math.max(0, 100 - capturedPct - gatewayDropPct) : 0;
 
           return (
-            <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
+            <div className="p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -692,7 +700,7 @@ export function PayAppDetail({
         })()}
 
         {/* Monthly Volume Chart */}
-        <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
+        <div className="p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
@@ -829,7 +837,7 @@ export function PayAppDetail({
 
             if (filteredTxs.length === 0) {
               return (
-                <div className="p-8 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center space-y-1">
+                <div className="p-8 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center space-y-1">
                   <p className="text-xs text-zinc-500">No payment receipts matching your filter criteria.</p>
                   <p className="text-[11px] text-zinc-400">Trigger test transactions in the 180 Pay Drawer above.</p>
                 </div>
@@ -837,7 +845,7 @@ export function PayAppDetail({
             }
 
             return (
-              <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-white/5">
+              <div className="overflow-x-auto rounded-none border border-zinc-200 dark:border-white/5">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 font-semibold">
                     <tr>
@@ -932,7 +940,7 @@ export function PayAppDetail({
       </div>
 
       {/* Earnings & Manual Payouts Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -966,7 +974,7 @@ export function PayAppDetail({
 
         {/* Balance Card with Bank Config */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-purple-500/5 border border-purple-500/20 space-y-2">
+          <div className="p-5 rounded-none bg-purple-500/5 border border-purple-500/20 space-y-2">
             <span className="text-xs font-medium text-purple-600 dark:text-purple-400 uppercase tracking-wider">
               Available For Withdrawal
             </span>
@@ -976,7 +984,7 @@ export function PayAppDetail({
             <p className="text-[11px] text-zinc-500">Net after payment provider transaction fees</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 flex flex-col justify-between space-y-3">
+          <div className="p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 flex flex-col justify-between space-y-3">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
@@ -1037,7 +1045,7 @@ export function PayAppDetail({
               <p className="text-xs text-zinc-400">Loading payout records...</p>
             </div>
           ) : payoutHistory.length > 0 ? (
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-white/5">
+            <div className="overflow-x-auto rounded-none border border-zinc-200 dark:border-white/5">
               <table className="w-full text-left text-xs">
                 <thead className="bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 font-semibold">
                   <tr>

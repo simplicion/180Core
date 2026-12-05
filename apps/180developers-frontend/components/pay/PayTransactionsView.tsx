@@ -147,11 +147,11 @@ export function PayTransactionsView() {
       {/* 1. Transaction Detail & Audit Receipt Modal */}
       {selectedTx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-5 shadow-2xl max-h-[92vh] overflow-y-auto animate-in zoom-in-95">
+          <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none max-w-2xl w-full p-5 sm:p-7 space-y-5 shadow-none max-h-[92vh] overflow-y-auto animate-in zoom-in-95">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-purple-500/10 dark:bg-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                <div className="w-9 h-9 rounded-none bg-purple-500/10 dark:bg-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
                   <Receipt className="w-4 h-4" />
                 </div>
                 <div>
@@ -194,7 +194,7 @@ export function PayTransactionsView() {
 
               if (isCaptured) {
                 return (
-                  <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
+                  <div className="p-4 rounded-none bg-emerald-500/10 border border-emerald-500/20 space-y-1">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -213,7 +213,7 @@ export function PayTransactionsView() {
 
               if (isGatewayDropped) {
                 return (
-                  <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-1">
+                  <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/20 space-y-1">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-xs">
                         <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -232,7 +232,7 @@ export function PayTransactionsView() {
 
               if (isIntentOnly) {
                 return (
-                  <div className="p-4 rounded-2xl bg-primary-subtle border border-primary-border space-y-1">
+                  <div className="p-4 rounded-none bg-primary-subtle border border-primary-border space-y-1">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-primary dark:text-primary font-bold text-xs">
                         <Compass className="w-4 h-4 shrink-0" />
@@ -250,7 +250,7 @@ export function PayTransactionsView() {
               }
 
               return (
-                <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-1">
+                <div className="p-4 rounded-none bg-rose-500/10 border border-rose-500/20 space-y-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-bold text-xs">
                       <AlertCircle className="w-4 h-4 shrink-0" />
@@ -268,7 +268,7 @@ export function PayTransactionsView() {
             })()}
 
             {/* Financial Ledger Section */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-white/5">
                 <div>
                   <span className="text-[10px] text-zinc-400 uppercase tracking-wider block font-medium">Session Item</span>
@@ -313,7 +313,7 @@ export function PayTransactionsView() {
             </div>
 
             {/* Behavioral Checkout Journey Stepper */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <h4 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-purple-500" />
                 <span>Customer Checkout Journey &amp; Audit Trail</span>
@@ -434,7 +434,7 @@ export function PayTransactionsView() {
             </div>
 
             {/* Client Context, Telemetry & User Details */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <h4 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-purple-500" />
                 <span>Client Telemetry &amp; Device Context</span>
@@ -538,7 +538,7 @@ export function PayTransactionsView() {
       )}
 
       {/* 2. Main Ledger Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -614,7 +614,7 @@ export function PayTransactionsView() {
               <p className="text-xs text-zinc-400">Loading payment ledger...</p>
             </div>
           ) : visibleTxs.length > 0 ? (
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-white/5">
+            <div className="overflow-x-auto rounded-none border border-zinc-200 dark:border-white/5">
               <table className="w-full text-left text-xs">
                 <thead className="bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 font-semibold">
                   <tr>
@@ -692,7 +692,7 @@ export function PayTransactionsView() {
               </table>
             </div>
           ) : (
-            <div className="p-8 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center text-xs text-zinc-500">
+            <div className="p-8 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center text-xs text-zinc-500">
               No transactions match your search criteria.
             </div>
           )}

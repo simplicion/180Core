@@ -63,7 +63,7 @@ export function PaymentLinkQRDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in select-none">
-      <div className="w-full max-w-sm rounded-3xl border border-zinc-200 bg-white p-6 space-y-5 shadow-2xl text-center">
+      <div className="w-full max-w-sm rounded-none border border-zinc-200 bg-white p-6 space-y-5 shadow-none text-center">
         <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
           <div className="flex items-center gap-2 text-xs font-bold text-zinc-900">
             <QrCode className="w-4 h-4 text-indigo-600" />
@@ -78,7 +78,7 @@ export function PaymentLinkQRDialog({
           </button>
         </div>
 
-        <div className="p-3 bg-white rounded-2xl border border-zinc-200 inline-block shadow-sm">
+        <div className="p-3 bg-white rounded-none border border-zinc-200 inline-block shadow-sm">
           {qrDataUrl ? (
             <img src={qrDataUrl} alt="Scan to pay" className="w-52 h-52 rounded-lg object-contain mx-auto" />
           ) : (

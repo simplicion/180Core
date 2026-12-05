@@ -134,7 +134,7 @@ export default function BankStep({ sessionId, token, result, onResult, onFatal, 
       <StepTitle title="Verify your bank account" subtitle="We confirm the account holder name matches your documents. No money is debited from you." />
 
       {verified ? (
-        <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/25 space-y-2">
+        <div className="p-4 rounded-none bg-emerald-950/20 border border-emerald-500/25 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
               <Building2 className="w-4 h-4 text-emerald-400" aria-hidden /> Bank account
@@ -176,7 +176,7 @@ export default function BankStep({ sessionId, token, result, onResult, onFatal, 
             ))}
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-3">
+          <div className="p-4 rounded-none bg-zinc-900/70 border border-zinc-800 space-y-3">
             {mode === 'UPI' ? (
               <Field id="bank-vpa" label="UPI ID" error={errs.vpa} hint="Checked in real time with NPCI.">
                 <input

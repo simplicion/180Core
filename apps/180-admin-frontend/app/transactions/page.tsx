@@ -223,7 +223,7 @@ export default function TransactionsLedgerPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Total Captured Volume</div>
             <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white mt-1">
@@ -231,23 +231,23 @@ export default function TransactionsLedgerPage() {
             </div>
             <div className="text-[11px] text-zinc-500">{successCount} successful checkouts</div>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+          <div className="h-12 w-12 rounded-none bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
             <CheckCircle2 className="h-6 w-6" />
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Checkout Conversion Rate</div>
             <div className="text-2xl font-black font-mono text-primary mt-1">{successRate}%</div>
             <div className="text-[11px] text-zinc-500">Based on {totalInitiated} initiated sessions</div>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-primary-subtle text-primary flex items-center justify-center">
+          <div className="h-12 w-12 rounded-none bg-primary-subtle text-primary flex items-center justify-center">
             <Radio className="h-6 w-6" />
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Refunded Transactions</div>
             <div className="text-2xl font-black font-mono text-rose-500 mt-1">
@@ -257,19 +257,19 @@ export default function TransactionsLedgerPage() {
               {refundedCount} reversals processed
             </div>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+          <div className="h-12 w-12 rounded-none bg-rose-500/10 text-rose-500 flex items-center justify-center">
             <RotateCcw className="h-6 w-6" />
           </div>
         </div>
       </div>
 
       {/* Main Ledger Table */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-xs text-zinc-500">Loading sovereign ledger stream...</div>
         ) : transactions.length === 0 ? (
           <div className="p-16 text-center space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-zinc-100 dark:bg-white/5 text-zinc-400 flex items-center justify-center mx-auto">
+            <div className="h-12 w-12 rounded-none bg-zinc-100 dark:bg-white/5 text-zinc-400 flex items-center justify-center mx-auto">
               <CreditCard className="h-6 w-6 stroke-[1.5]" />
             </div>
             <p className="font-semibold text-zinc-700 dark:text-zinc-300">No Transactions Recorded Yet</p>
@@ -366,7 +366,7 @@ export default function TransactionsLedgerPage() {
       {/* Slide-over Inspection Drawer */}
       {selectedTx && (
         <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+          <div className="w-full max-w-lg h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-none p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-zinc-100 dark:border-white/10">
                 <div>
@@ -383,7 +383,7 @@ export default function TransactionsLedgerPage() {
 
               <div className="mt-6 space-y-4 text-xs">
                 {/* Gross Amount Card */}
-                <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-2">
+                <div className="p-5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-2">
                   <div className="text-zinc-500">Gross Processed</div>
                   <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white">
                     {selectedTx.currency || 'USD'} {(selectedTx.amount || 0).toFixed(2)}
@@ -444,7 +444,7 @@ export default function TransactionsLedgerPage() {
                 </div>
 
                 {/* Gateway Metadata / Logs */}
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-1">
+                <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-1">
                   <div className="font-semibold text-zinc-700 dark:text-zinc-300">Gateway Telemetry Logs</div>
                   <div className="font-mono text-[11px] text-zinc-500 break-all">
                     {selectedTx.metadata ? JSON.stringify(selectedTx.metadata, null, 2) : 'status: SUCCESS | signature: VERIFIED_ECDSA'}
@@ -494,7 +494,7 @@ export default function TransactionsLedgerPage() {
       {/* Refund Confirmation Modal */}
       {isRefundModalOpen && selectedTx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
+          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
@@ -511,7 +511,7 @@ export default function TransactionsLedgerPage() {
             </div>
 
             <div className="space-y-4 text-xs">
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-1">
+              <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-1">
                 <div className="text-zinc-500">Refund Amount</div>
                 <div className="text-2xl font-black font-mono text-rose-500">
                   {selectedTx.currency || 'USD'} {(selectedTx.amount || 0).toFixed(2)}

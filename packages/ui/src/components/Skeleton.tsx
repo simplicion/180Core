@@ -123,7 +123,7 @@ export function SkeletonInput({ hasLabel = true, className }: { hasLabel?: boole
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonFinancialTrajectory() {
     return (
-        <div className="card overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl animate-pulse">
+        <div className="card overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-none animate-pulse">
             {/* Header + KPIs */}
             <div className="p-4 sm:p-5 border-b border-zinc-100 dark:border-zinc-800 flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-3">
@@ -252,7 +252,7 @@ export function SkeletonFocusStream({ count = 3 }: { count?: number }) {
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonStatsCard() {
     return (
-        <div className="card p-4 sm:p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl animate-pulse space-y-3">
+        <div className="card p-4 sm:p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-none animate-pulse space-y-3">
             <div className="flex items-center justify-between">
                 <div className="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-800" />
                 <div className="h-3 w-12 bg-zinc-100 dark:bg-zinc-800 rounded" />
@@ -309,7 +309,7 @@ export function SkeletonKanbanCard() {
 
 export function SkeletonKanbanColumn({ cards = 3 }: { cards?: number }) {
     return (
-        <div className="rounded-2xl border p-3.5 min-h-[420px] bg-zinc-50/70 dark:bg-zinc-900/50 border-zinc-200/80 dark:border-zinc-800/80 space-y-3 animate-pulse">
+        <div className="rounded-none border p-3.5 min-h-[420px] bg-zinc-50/70 dark:bg-zinc-900/50 border-zinc-200/80 dark:border-zinc-800/80 space-y-3 animate-pulse">
             <div className="flex items-center justify-between mb-2">
                 <div className="h-4 w-28 bg-zinc-200 dark:bg-zinc-700 rounded-md" />
                 <div className="h-4 w-6 bg-zinc-200 dark:bg-zinc-700 rounded-full" />
@@ -349,7 +349,7 @@ export function SkeletonProjectCard() {
 
 export function SkeletonProjectGrid({ count = 5 }: { count?: number }) {
     return (
-        <div className="card p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl animate-pulse">
+        <div className="card p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-none animate-pulse">
             <div className="flex items-center justify-between mb-5">
                 <div className="h-6 w-48 bg-zinc-200 dark:bg-zinc-700 rounded-md" />
                 <div className="h-4 w-24 bg-zinc-100 dark:bg-zinc-800 rounded" />
@@ -380,7 +380,7 @@ export function SkeletonTableRow({ columns = 5 }: { columns?: number }) {
 
 export function SkeletonTable({ rows = 5, columns = 5 }: { rows?: number; columns?: number }) {
     return (
-        <div className="card overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl animate-pulse">
+        <div className="card overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none animate-pulse">
             <div className="p-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
                 <div className="h-5 w-36 bg-zinc-200 dark:bg-zinc-700 rounded-md" />
                 <div className="h-8 w-48 bg-zinc-100 dark:bg-zinc-800 rounded-lg" />
@@ -438,7 +438,7 @@ export function SkeletonList({ count = 5 }: { count?: number }) {
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonActivityFeed({ count = 5 }: { count?: number }) {
     return (
-        <div className="card p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl space-y-4 animate-pulse">
+        <div className="card p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-none space-y-4 animate-pulse">
             <div className="h-5 w-32 bg-zinc-200 dark:bg-zinc-700 rounded-md mb-2" />
             <div className="space-y-3">
                 {Array.from({ length: count }).map((_, i) => (
@@ -464,7 +464,7 @@ export function SkeletonChatMessage({ isRight = false }: { isRight?: boolean }) 
         <div className={clsx('flex gap-3 items-end animate-pulse', isRight ? 'justify-end' : 'justify-start')}>
             {!isRight && <Skeleton variant="circular" width={32} height={32} />}
             <div className={clsx(
-                'p-3.5 rounded-2xl max-w-[70%] space-y-2',
+                'p-3.5 rounded-none max-w-[70%] space-y-2',
                 isRight ? 'bg-primary-subtle rounded-br-none' : 'bg-zinc-100 dark:bg-zinc-800 rounded-bl-none'
             )}>
                 <div className="h-3.5 bg-zinc-300 dark:bg-zinc-700 rounded w-44" />
@@ -477,7 +477,7 @@ export function SkeletonChatMessage({ isRight = false }: { isRight?: boolean }) 
 
 export function SkeletonChatView({ count = 5 }: { count?: number }) {
     return (
-        <div className="card h-[500px] flex flex-col justify-between p-4 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl animate-pulse">
+        <div className="card h-[500px] flex flex-col justify-between p-4 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none animate-pulse">
             {/* Chat header */}
             <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
                 <div className="flex items-center gap-3">
@@ -514,7 +514,7 @@ export function SkeletonChatView({ count = 5 }: { count?: number }) {
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonCalendarView() {
     return (
-        <div className="card p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl space-y-4 animate-pulse">
+        <div className="card p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none space-y-4 animate-pulse">
             {/* Header controls */}
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -558,7 +558,7 @@ export function SkeletonCalendarView() {
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonDocumentEditor() {
     return (
-        <div className="card p-6 sm:p-8 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl space-y-6 animate-pulse max-w-4xl mx-auto">
+        <div className="card p-6 sm:p-8 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none space-y-6 animate-pulse max-w-4xl mx-auto">
             {/* Editor Toolbar */}
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
@@ -597,7 +597,7 @@ export function SkeletonDocumentEditor() {
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonForm({ fields = 6 }: { fields?: number }) {
     return (
-        <div className="card p-6 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl space-y-5 animate-pulse">
+        <div className="card p-6 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none space-y-5 animate-pulse">
             <div className="space-y-1.5 pb-2 border-b border-zinc-100 dark:border-zinc-800">
                 <Skeleton variant="text" width={160} height={20} />
                 <Skeleton variant="text" width={260} height={12} />
@@ -622,7 +622,7 @@ export function SkeletonForm({ fields = 6 }: { fields?: number }) {
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonDetailModal() {
     return (
-        <div className="card p-6 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl space-y-6 animate-pulse max-w-2xl mx-auto">
+        <div className="card p-6 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none space-y-6 animate-pulse max-w-2xl mx-auto">
             <div className="flex items-start justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800">
                 <div className="space-y-2">
                     <Skeleton variant="text" width={220} height={22} />
@@ -680,7 +680,7 @@ export function SkeletonMediaGrid({ count = 6 }: { count?: number }) {
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonTree({ count = 6 }: { count?: number }) {
     return (
-        <div className="card p-4 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl space-y-3 animate-pulse">
+        <div className="card p-4 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none space-y-3 animate-pulse">
             {Array.from({ length: count }).map((_, i) => {
                 const indent = (i % 3) * 16;
                 return (
@@ -707,7 +707,7 @@ export function SkeletonWorkspace() {
                     <div className="h-7 w-48 bg-zinc-200 dark:bg-zinc-700 rounded-lg" />
                     <div className="h-4 w-72 bg-zinc-100 dark:bg-zinc-800 rounded" />
                 </div>
-                <div className="h-12 w-64 bg-zinc-100 dark:bg-zinc-800 rounded-2xl border border-zinc-200/60 dark:border-zinc-700/60" />
+                <div className="h-12 w-64 bg-zinc-100 dark:bg-zinc-800 rounded-none border border-zinc-200/60 dark:border-zinc-700/60" />
             </div>
 
             {/* 4 Metric Cards */}
@@ -715,7 +715,7 @@ export function SkeletonWorkspace() {
 
             {/* Main Content 2-Column */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 p-5 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 space-y-4">
+                <div className="lg:col-span-2 p-5 bg-white dark:bg-zinc-900 rounded-none border border-zinc-200/80 dark:border-zinc-800 space-y-4">
                     <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
                         <div className="h-5 w-36 bg-zinc-200 dark:bg-zinc-700 rounded" />
                         <div className="h-4 w-20 bg-zinc-100 dark:bg-zinc-800 rounded" />
@@ -731,7 +731,7 @@ export function SkeletonWorkspace() {
                     ))}
                 </div>
 
-                <div className="p-5 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 space-y-4">
+                <div className="p-5 bg-white dark:bg-zinc-900 rounded-none border border-zinc-200/80 dark:border-zinc-800 space-y-4">
                     <div className="h-5 w-32 bg-zinc-200 dark:bg-zinc-700 rounded" />
                     <div className="h-40 bg-zinc-100 dark:bg-zinc-800 rounded-xl" />
                     <div className="space-y-2 pt-2">
@@ -749,7 +749,7 @@ export function SkeletonWorkspace() {
  * ───────────────────────────────────────────────────────────── */
 export function SkeletonCard() {
     return (
-        <div className="card p-4 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl space-y-3 animate-pulse">
+        <div className="card p-4 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none space-y-3 animate-pulse">
             <div className="flex items-center gap-3">
                 <Skeleton variant="circular" width={40} height={40} />
                 <div className="space-y-2 flex-1">
@@ -768,7 +768,7 @@ export function SkeletonCard() {
 
 export function SkeletonChart() {
     return (
-        <div className="card p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl space-y-4 animate-pulse">
+        <div className="card p-5 bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-none space-y-4 animate-pulse">
             <Skeleton variant="text" width="30%" height={16} />
             <div className="flex items-end gap-2 h-[180px] pt-4">
                 {Array.from({ length: 7 }).map((_, i) => (
@@ -802,7 +802,7 @@ export function SkeletonDeveloperSidebar({ className }: { className?: string }) 
             <div className="space-y-6">
                 {/* Logo & Brand Header */}
                 <div className="flex items-center gap-3 px-2 py-1">
-                    <div className="w-9 h-9 rounded-2xl bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center shrink-0" />
+                    <div className="w-9 h-9 rounded-none bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center shrink-0" />
                     <div className="space-y-1">
                         <div className="h-4 w-24 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
                         <div className="h-2.5 w-16 bg-zinc-100 dark:bg-zinc-800/60 rounded" />
@@ -821,7 +821,7 @@ export function SkeletonDeveloperSidebar({ className }: { className?: string }) 
                         <div
                             key={idx}
                             className={clsx(
-                                "flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-all",
+                                "flex items-center gap-3 px-3 py-2.5 rounded-none transition-all",
                                 item.active
                                     ? "bg-zinc-100 dark:bg-white/10"
                                     : "hover:bg-zinc-50 dark:hover:bg-white/5"
@@ -847,7 +847,7 @@ export function SkeletonDeveloperSidebar({ className }: { className?: string }) 
             </div>
 
             {/* User Profile Pill at Bottom */}
-            <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-white/5 flex items-center justify-between">
+            <div className="p-3 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-white/5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0" />
                     <div className="space-y-1">
@@ -877,8 +877,8 @@ export function SkeletonDeveloperHeader({ className }: { className?: string }) {
                 <div className="h-5 w-36 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
             </div>
             <div className="flex items-center gap-3">
-                <div className="hidden sm:block h-9 w-60 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
-                <div className="h-9 w-28 rounded-2xl bg-zinc-900/10 dark:bg-white/10" />
+                <div className="hidden sm:block h-9 w-60 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
+                <div className="h-9 w-28 rounded-none bg-zinc-900/10 dark:bg-white/10" />
                 <div className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-900" />
                 <div className="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800" />
             </div>
@@ -893,14 +893,14 @@ export function SkeletonDeveloperAppCard({ className }: { className?: string }) 
     return (
         <div
             className={clsx(
-                "rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-5 shadow-xs flex flex-col justify-between space-y-4 animate-pulse",
+                "rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-5 shadow-xs flex flex-col justify-between space-y-4 animate-pulse",
                 className
             )}
         >
             <div className="space-y-3.5">
                 <div className="flex items-start justify-between gap-2">
                     <div className="flex items-start gap-2.5 min-w-0">
-                        <div className="w-10 h-10 rounded-2xl bg-zinc-200 dark:bg-zinc-800 shrink-0" />
+                        <div className="w-10 h-10 rounded-none bg-zinc-200 dark:bg-zinc-800 shrink-0" />
                         <div className="space-y-1 min-w-0">
                             <div className="flex items-center gap-1.5">
                                 <div className="h-4 w-24 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
@@ -951,20 +951,20 @@ export function SkeletonDeveloperDashboard() {
                 <main className="p-4 sm:p-6 lg:p-8 max-w-[1600px] mx-auto w-full space-y-6 flex-1">
                     {/* Search & Filter Controls Bar */}
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 animate-pulse">
-                        <div className="flex-1 h-11 rounded-2xl bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 px-4 flex items-center gap-3">
+                        <div className="flex-1 h-11 rounded-none bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 px-4 flex items-center gap-3">
                             <div className="w-4 h-4 rounded bg-zinc-200 dark:bg-zinc-800" />
                             <div className="h-3 w-48 bg-zinc-100 dark:bg-zinc-800/60 rounded" />
                         </div>
-                        <div className="flex items-center gap-1.5 p-1 bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 rounded-2xl h-11">
+                        <div className="flex items-center gap-1.5 p-1 bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 rounded-none h-11">
                             <div className="h-9 w-14 rounded-xl bg-primary/30" />
                             <div className="h-9 w-24 rounded-xl bg-zinc-100 dark:bg-zinc-800" />
                             <div className="h-9 w-24 rounded-xl bg-zinc-100 dark:bg-zinc-800" />
                         </div>
-                        <div className="h-11 w-32 rounded-2xl bg-zinc-900/15 dark:bg-white/15" />
+                        <div className="h-11 w-32 rounded-none bg-zinc-900/15 dark:bg-white/15" />
                     </div>
 
                     {/* Quota / Capacity Banner */}
-                    <div className="rounded-2xl p-4 sm:p-5 border border-amber-500/20 bg-amber-500/5 dark:bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-pulse">
+                    <div className="rounded-none p-4 sm:p-5 border border-amber-500/20 bg-amber-500/5 dark:bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-pulse">
                         <div className="flex items-center gap-3.5">
                             <div className="w-10 h-10 rounded-xl bg-amber-500/15 shrink-0" />
                             <div className="space-y-1.5">
@@ -999,9 +999,9 @@ export function SkeletonAppDetail() {
                     </div>
 
                     {/* App Summary Header Card */}
-                    <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+                    <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
                         <div className="flex items-center gap-4">
-                            <div className="w-14 h-14 rounded-2xl bg-zinc-200 dark:bg-zinc-800 shrink-0" />
+                            <div className="w-14 h-14 rounded-none bg-zinc-200 dark:bg-zinc-800 shrink-0" />
                             <div className="space-y-1.5">
                                 <div className="flex items-center gap-2">
                                     <div className="h-5 w-40 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
@@ -1026,7 +1026,7 @@ export function SkeletonAppDetail() {
                     </div>
 
                     {/* Configuration / Credentials Form Card */}
-                    <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-xs">
+                    <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-xs">
                         <div className="space-y-1.5 pb-4 border-b border-zinc-100 dark:border-white/5">
                             <div className="h-5 w-48 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
                             <div className="h-3 w-80 bg-zinc-100 dark:bg-zinc-800 rounded" />
@@ -1035,22 +1035,22 @@ export function SkeletonAppDetail() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div className="space-y-2">
                                 <div className="h-3 w-24 bg-zinc-200 dark:bg-zinc-800 rounded" />
-                                <div className="h-11 w-full rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
+                                <div className="h-11 w-full rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
                             </div>
                             <div className="space-y-2">
                                 <div className="h-3 w-28 bg-zinc-200 dark:bg-zinc-800 rounded" />
-                                <div className="h-11 w-full rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
+                                <div className="h-11 w-full rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
                             </div>
                         </div>
 
                         <div className="space-y-2">
                             <div className="h-3 w-36 bg-zinc-200 dark:bg-zinc-800 rounded" />
-                            <div className="h-11 w-full rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
+                            <div className="h-11 w-full rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
                         </div>
 
                         <div className="pt-4 border-t border-zinc-100 dark:border-white/5 flex justify-end gap-3">
-                            <div className="h-10 w-24 rounded-2xl bg-zinc-100 dark:bg-zinc-800" />
-                            <div className="h-10 w-32 rounded-2xl bg-primary/30" />
+                            <div className="h-10 w-24 rounded-none bg-zinc-100 dark:bg-zinc-800" />
+                            <div className="h-10 w-32 rounded-none bg-primary/30" />
                         </div>
                     </div>
                 </main>
@@ -1066,7 +1066,7 @@ export function SkeletonProfileDashboard() {
     return (
         <div className="space-y-6 w-full animate-pulse">
             {/* User Welcome Banner */}
-            <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+            <div className="rounded-none border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
                 <div className="flex items-center gap-4">
                     <div className="w-14 h-14 rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0" />
                     <div className="space-y-1.5">
@@ -1080,7 +1080,7 @@ export function SkeletonProfileDashboard() {
             {/* Wallet & Metrics 3-Card Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                 {[1, 2, 3].map((i) => (
-                    <div key={i} className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-3 shadow-xs">
+                    <div key={i} className="rounded-none border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-3 shadow-xs">
                         <div className="flex items-center justify-between">
                             <div className="h-3 w-28 bg-zinc-200 dark:bg-zinc-800 rounded" />
                             <div className="w-8 h-8 rounded-xl bg-zinc-100 dark:bg-zinc-800" />
@@ -1093,13 +1093,13 @@ export function SkeletonProfileDashboard() {
 
             {/* 2-Column Split: Activity + Connected Apps */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xs">
+                <div className="lg:col-span-2 rounded-none border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xs">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                         <div className="h-4 w-36 bg-zinc-200 dark:bg-zinc-800 rounded" />
                         <div className="h-3 w-16 bg-zinc-100 dark:bg-zinc-800 rounded" />
                     </div>
                     {[1, 2, 3, 4].map((j) => (
-                        <div key={j} className="flex items-center justify-between p-3 rounded-2xl bg-slate-50/60 dark:bg-zinc-800/40">
+                        <div key={j} className="flex items-center justify-between p-3 rounded-none bg-slate-50/60 dark:bg-zinc-800/40">
                             <div className="flex items-center gap-3">
                                 <div className="w-9 h-9 rounded-xl bg-zinc-200 dark:bg-zinc-700 shrink-0" />
                                 <div className="space-y-1">
@@ -1112,11 +1112,11 @@ export function SkeletonProfileDashboard() {
                     ))}
                 </div>
 
-                <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xs">
+                <div className="rounded-none border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xs">
                     <div className="h-4 w-32 bg-zinc-200 dark:bg-zinc-800 rounded" />
                     <div className="space-y-3 pt-2">
                         {[1, 2, 3].map((k) => (
-                            <div key={k} className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50/60 dark:bg-zinc-800/40">
+                            <div key={k} className="flex items-center gap-3 p-3 rounded-none bg-slate-50/60 dark:bg-zinc-800/40">
                                 <div className="w-8 h-8 rounded-xl bg-zinc-200 dark:bg-zinc-700 shrink-0" />
                                 <div className="space-y-1 flex-1">
                                     <div className="h-3 w-24 bg-zinc-200 dark:bg-zinc-700 rounded" />
@@ -1139,7 +1139,7 @@ export function SkeletonTransactionsLedger() {
         <div className="space-y-6 w-full animate-pulse">
             {/* Top Balance & Top-Up Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-                <div className="lg:col-span-1 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 flex flex-col justify-between shadow-xs space-y-6">
+                <div className="lg:col-span-1 rounded-none border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 flex flex-col justify-between shadow-xs space-y-6">
                     <div>
                         <div className="flex items-center justify-between">
                             <div className="h-3 w-36 bg-zinc-200 dark:bg-zinc-800 rounded" />
@@ -1154,28 +1154,28 @@ export function SkeletonTransactionsLedger() {
                     </div>
                 </div>
 
-                <div className="lg:col-span-2 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xs">
+                <div className="lg:col-span-2 rounded-none border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xs">
                     <div className="h-4 w-40 bg-zinc-200 dark:bg-zinc-800 rounded" />
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
                         {[1, 2, 3, 4].map((i) => (
                             <div key={i} className="h-10 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-100 dark:border-zinc-800" />
                         ))}
                     </div>
-                    <div className="h-11 w-full rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-100 dark:border-zinc-800" />
+                    <div className="h-11 w-full rounded-none bg-slate-50 dark:bg-zinc-800/60 border border-slate-100 dark:border-zinc-800" />
                 </div>
             </div>
 
             {/* Filter Toolbar */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div className="h-11 flex-1 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10" />
+                <div className="h-11 flex-1 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10" />
                 <div className="flex gap-2">
-                    <div className="h-11 w-32 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10" />
-                    <div className="h-11 w-28 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10" />
+                    <div className="h-11 w-32 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10" />
+                    <div className="h-11 w-28 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10" />
                 </div>
             </div>
 
             {/* Ledger Table */}
-            <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 overflow-hidden shadow-xs">
+            <div className="rounded-none border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 overflow-hidden shadow-xs">
                 <div className="p-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
                     <div className="h-4 w-32 bg-zinc-200 dark:bg-zinc-800 rounded" />
                     <div className="h-3 w-20 bg-zinc-100 dark:bg-zinc-800 rounded" />
@@ -1209,9 +1209,9 @@ export function SkeletonConnectedApps() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8 w-full animate-pulse">
             <div className="lg:col-span-2 space-y-4">
                 {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="p-5 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div key={i} className="p-5 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 rounded-2xl bg-zinc-200 dark:bg-zinc-800 shrink-0" />
+                            <div className="w-12 h-12 rounded-none bg-zinc-200 dark:bg-zinc-800 shrink-0" />
                             <div className="space-y-1.5">
                                 <div className="flex items-center gap-2">
                                     <div className="h-4 w-32 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
@@ -1230,8 +1230,8 @@ export function SkeletonConnectedApps() {
             </div>
 
             <div className="space-y-4">
-                <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 space-y-4 shadow-xs">
-                    <div className="w-10 h-10 rounded-2xl bg-primary-subtle dark:bg-primary-subtle" />
+                <div className="p-6 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 space-y-4 shadow-xs">
+                    <div className="w-10 h-10 rounded-none bg-primary-subtle dark:bg-primary-subtle" />
                     <div className="space-y-1">
                         <div className="h-4 w-32 bg-zinc-200 dark:bg-zinc-800 rounded" />
                         <div className="h-3 w-full bg-zinc-100 dark:bg-zinc-800 rounded" />
@@ -1249,7 +1249,7 @@ export function SkeletonConnectedApps() {
 export function SkeletonProfileSettings() {
     return (
         <div className="max-w-4xl mx-auto space-y-6 w-full animate-pulse">
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 shadow-xs flex items-center gap-5">
+            <div className="p-6 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 shadow-xs flex items-center gap-5">
                 <div className="w-20 h-20 rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0" />
                 <div className="space-y-2">
                     <div className="h-5 w-40 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
@@ -1258,18 +1258,18 @@ export function SkeletonProfileSettings() {
                 </div>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 space-y-5 shadow-xs">
+            <div className="p-6 sm:p-8 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 space-y-5 shadow-xs">
                 <div className="h-4 w-36 bg-zinc-200 dark:bg-zinc-800 rounded pb-2 border-b border-slate-100 dark:border-zinc-800" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {[1, 2, 3, 4].map((i) => (
                         <div key={i} className="space-y-1.5">
                             <div className="h-3 w-20 bg-zinc-200 dark:bg-zinc-800 rounded" />
-                            <div className="h-11 w-full rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-800" />
+                            <div className="h-11 w-full rounded-none bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-800" />
                         </div>
                     ))}
                 </div>
                 <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-end">
-                    <div className="h-10 w-32 rounded-2xl bg-primary/30" />
+                    <div className="h-10 w-32 rounded-none bg-primary/30" />
                 </div>
             </div>
         </div>
@@ -1281,10 +1281,10 @@ export function SkeletonProfileSettings() {
  */
 export function SkeletonCheckout() {
     return (
-        <div className="max-w-md mx-auto p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 shadow-2xl space-y-6 animate-pulse">
+        <div className="max-w-md mx-auto p-6 sm:p-8 rounded-none bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 shadow-none space-y-6 animate-pulse">
             {/* Merchant Header */}
             <div className="flex items-center gap-3 pb-4 border-b border-zinc-100 dark:border-white/5">
-                <div className="w-12 h-12 rounded-2xl bg-zinc-200 dark:bg-zinc-800 shrink-0" />
+                <div className="w-12 h-12 rounded-none bg-zinc-200 dark:bg-zinc-800 shrink-0" />
                 <div className="space-y-1 flex-1">
                     <div className="h-4 w-32 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
                     <div className="h-3 w-40 bg-zinc-100 dark:bg-zinc-800/80 rounded" />
@@ -1293,7 +1293,7 @@ export function SkeletonCheckout() {
             </div>
 
             {/* Order Summary */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-white/5 space-y-3">
                 <div className="flex justify-between items-center">
                     <div className="h-3.5 w-24 bg-zinc-200 dark:bg-zinc-800 rounded" />
                     <div className="h-4 w-16 bg-zinc-200 dark:bg-zinc-700 rounded" />
@@ -1306,19 +1306,19 @@ export function SkeletonCheckout() {
 
             {/* Coupon Code Input */}
             <div className="flex gap-2">
-                <div className="h-11 flex-1 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
-                <div className="h-11 w-20 rounded-2xl bg-zinc-200 dark:bg-zinc-800" />
+                <div className="h-11 flex-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
+                <div className="h-11 w-20 rounded-none bg-zinc-200 dark:bg-zinc-800" />
             </div>
 
             {/* Payment Method Tabs */}
             <div className="grid grid-cols-3 gap-2">
                 {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
+                    <div key={i} className="h-12 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/5" />
                 ))}
             </div>
 
             {/* Pay Button */}
-            <div className="h-12 w-full rounded-2xl bg-primary/40 flex items-center justify-center" />
+            <div className="h-12 w-full rounded-none bg-primary/40 flex items-center justify-center" />
 
             {/* Escrow Guarantee Footer */}
             <div className="flex items-center justify-center gap-2 pt-2">
@@ -1347,7 +1347,7 @@ export function SkeletonBilling() {
                     {/* 3 Tier Pricing Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {[1, 2, 3].map((i) => (
-                            <div key={i} className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-5 shadow-xs">
+                            <div key={i} className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-5 shadow-xs">
                                 <div className="h-4 w-20 bg-zinc-200 dark:bg-zinc-800 rounded" />
                                 <div className="h-8 w-28 bg-zinc-300 dark:bg-zinc-700 rounded-lg" />
                                 <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-white/5">
@@ -1355,7 +1355,7 @@ export function SkeletonBilling() {
                                         <div key={j} className="h-3 w-full bg-zinc-100 dark:bg-zinc-800 rounded" />
                                     ))}
                                 </div>
-                                <div className="h-10 w-full rounded-2xl bg-zinc-900/15 dark:bg-white/15" />
+                                <div className="h-10 w-full rounded-none bg-zinc-900/15 dark:bg-white/15" />
                             </div>
                         ))}
                     </div>
@@ -1378,21 +1378,21 @@ export function SkeletonApiPlayground() {
                     <div className="h-5 w-44 bg-zinc-200 dark:bg-zinc-800 rounded" />
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         {/* Request Builder */}
-                        <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4">
+                        <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4">
                             <div className="flex gap-2">
-                                <div className="h-11 w-24 rounded-2xl bg-zinc-200 dark:bg-zinc-800" />
-                                <div className="h-11 flex-1 rounded-2xl bg-zinc-100 dark:bg-zinc-900" />
-                                <div className="h-11 w-20 rounded-2xl bg-primary/30" />
+                                <div className="h-11 w-24 rounded-none bg-zinc-200 dark:bg-zinc-800" />
+                                <div className="h-11 flex-1 rounded-none bg-zinc-100 dark:bg-zinc-900" />
+                                <div className="h-11 w-20 rounded-none bg-primary/30" />
                             </div>
-                            <div className="h-48 w-full rounded-2xl bg-zinc-50 dark:bg-zinc-900" />
+                            <div className="h-48 w-full rounded-none bg-zinc-50 dark:bg-zinc-900" />
                         </div>
                         {/* Response Inspector */}
-                        <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4">
+                        <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4">
                             <div className="flex items-center justify-between">
                                 <div className="h-4 w-28 bg-zinc-200 dark:bg-zinc-800 rounded" />
                                 <div className="h-4 w-16 rounded-full bg-emerald-100/60 dark:bg-emerald-950/40" />
                             </div>
-                            <div className="h-56 w-full rounded-2xl bg-zinc-50 dark:bg-zinc-900" />
+                            <div className="h-56 w-full rounded-none bg-zinc-50 dark:bg-zinc-900" />
                         </div>
                     </div>
                 </main>
@@ -1412,18 +1412,18 @@ export function SkeletonWebhookSimulator() {
                 <SkeletonDeveloperHeader />
                 <main className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6 flex-1 animate-pulse">
                     <div className="h-5 w-48 bg-zinc-200 dark:bg-zinc-800 rounded" />
-                    <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4">
+                    <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4">
                         <div className="space-y-2">
                             <div className="h-3 w-32 bg-zinc-200 dark:bg-zinc-800 rounded" />
-                            <div className="h-11 w-full rounded-2xl bg-zinc-100 dark:bg-zinc-900" />
+                            <div className="h-11 w-full rounded-none bg-zinc-100 dark:bg-zinc-900" />
                         </div>
                         <div className="flex gap-2">
                             {[1, 2, 3].map((i) => (
                                 <div key={i} className="h-8 w-28 rounded-xl bg-zinc-100 dark:bg-zinc-800" />
                             ))}
                         </div>
-                        <div className="h-40 w-full rounded-2xl bg-zinc-50 dark:bg-zinc-900" />
-                        <div className="h-10 w-36 rounded-2xl bg-primary/30" />
+                        <div className="h-40 w-full rounded-none bg-zinc-50 dark:bg-zinc-900" />
+                        <div className="h-10 w-36 rounded-none bg-primary/30" />
                     </div>
                 </main>
             </div>
@@ -1643,7 +1643,7 @@ export function UniversalSkeleton({
             return <SkeletonCheckout />;
         case 'wallet_card':
             return (
-                <div className={clsx("rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xs animate-pulse", className)}>
+                <div className={clsx("rounded-none border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xs animate-pulse", className)}>
                     <div className="h-3 w-28 bg-zinc-200 dark:bg-zinc-800 rounded" />
                     <div className="h-8 w-36 bg-zinc-200 dark:bg-zinc-700 rounded-lg" />
                     <div className="h-2.5 w-48 bg-zinc-100 dark:bg-zinc-800 rounded" />

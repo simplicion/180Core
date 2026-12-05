@@ -635,7 +635,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
   if (loading) {
     return (
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-8 shadow-sm">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-8 shadow-sm">
         <UniversalSkeleton type="form" />
       </div>
     );
@@ -646,7 +646,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
   return (
     <div className="space-y-6">
       {/* Sleek Top Studio Toolbar */}
-      <div className="rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-3 sm:px-4 shadow-sm dark:shadow-xl">
+      <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-3 sm:px-4 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
@@ -737,7 +737,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
         {(viewMode === 'editor' || viewMode === 'split') && (
           <div className={`${viewMode === 'split' ? 'lg:col-span-6 2xl:col-span-6' : 'w-full'} space-y-4`}>
             {/* Studio Sub-Navigation Tabs right on the Editor */}
-            <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 shadow-xs overflow-x-auto text-xs">
+            <div className="flex items-center gap-1.5 p-1.5 rounded-none bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 shadow-xs overflow-x-auto text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('tiers')}
@@ -809,7 +809,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
             {activeTab === 'tiers' && (
               <>
                 {/* Global Configuration Bar inside Tiers Tab */}
-                <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-5 space-y-4 shadow-sm">
+                <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-5 space-y-4 shadow-sm">
                   <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-white/5">
                     <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-purple-500" />
@@ -883,7 +883,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                 </div>
 
                 {/* Plan Tiers List / Builder Card */}
-                <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4 shadow-sm">
+                <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4 shadow-sm">
                   <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
                     <div>
                       <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
@@ -905,8 +905,8 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
                   {/* Empty State */}
                   {config.planCards.length === 0 ? (
-                    <div className="p-8 sm:p-10 text-center rounded-2xl border-2 border-dashed border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/20 space-y-4">
-                      <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
+                    <div className="p-8 sm:p-10 text-center rounded-none border-2 border-dashed border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/20 space-y-4">
+                      <div className="w-12 h-12 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
                         <Layers className="w-6 h-6" />
                       </div>
                       <div className="max-w-sm mx-auto">
@@ -961,7 +961,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                       return (
                         <div
                           key={card.planCode || idx}
-                          className={`rounded-2xl border p-4 space-y-3 relative group transition-all ${
+                          className={`rounded-none border p-4 space-y-3 relative group transition-all ${
                             card.isPopular
                               ? 'border-purple-500/40 bg-purple-500/[0.03] dark:bg-purple-950/20 shadow-md'
                               : 'border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/50'
@@ -1129,7 +1129,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
             {/* Tab 2: Branding & Appearance */}
             {activeTab === 'styling' && (
-              <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
+              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
                 <div>
                   <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                     Theme & Color Palette
@@ -1153,7 +1153,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         <div
                           key={t.id}
                           onClick={() => setConfig({ ...config, theme: t.id })}
-                          className={`p-3 rounded-2xl border cursor-pointer transition-all ${
+                          className={`p-3 rounded-none border cursor-pointer transition-all ${
                             config.theme === t.id
                               ? 'border-purple-500 bg-purple-500/10 shadow-sm'
                               : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/20'
@@ -1256,7 +1256,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
             {/* Tab 3: Embed Snippets */}
             {activeTab === 'snippets' && (
-              <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
+              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
                 <div>
                   <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                     Embed Snippets & Code Integration
@@ -1268,7 +1268,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
                 <div className="grid grid-cols-1 gap-4">
                   {/* Web Component Snippet */}
-                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-3">
+                  <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-3">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="flex items-center gap-2">
@@ -1296,7 +1296,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   </div>
 
                   {/* Responsive IFrame Snippet */}
-                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-3">
+                  <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-3">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="flex items-center gap-2">
@@ -1324,7 +1324,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   </div>
 
                   {/* React SDK Component Snippet */}
-                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-3">
+                  <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-3">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="flex items-center gap-2">
@@ -1356,7 +1356,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
             {/* Tab 4: Custom CSS */}
             {activeTab === 'custom_css' && (
-              <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4 shadow-sm">
+              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4 shadow-sm">
                 <div>
                   <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                     Custom CSS Overrides
@@ -1378,7 +1378,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
             {/* Tab 5: Headless API & Entitlements Engine */}
             {activeTab === 'api' && (
-              <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
+              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-white/10">
                   <div>
@@ -1411,7 +1411,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                 </div>
 
                 {/* Domain Whitelist Banner */}
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-2">
+                <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Shield className="w-4 h-4 text-emerald-500" />
@@ -1481,7 +1481,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         <span>Copy JSON</span>
                       </button>
                     </div>
-                    <pre className="p-3 rounded-2xl bg-zinc-950 text-zinc-300 font-mono text-[11px] max-h-56 overflow-y-auto border border-white/5">
+                    <pre className="p-3 rounded-none bg-zinc-950 text-zinc-300 font-mono text-[11px] max-h-56 overflow-y-auto border border-white/5">
                       {JSON.stringify(liveHeadlessData, null, 2)}
                     </pre>
                   </div>
@@ -1489,7 +1489,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
                 {/* The 3 Pillars of Gold Standard Entitlements Architecture */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
+                  <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
                     <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold text-xs">
                       1
                     </div>
@@ -1499,7 +1499,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
+                  <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
                     <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-xs">
                       2
                     </div>
@@ -1509,7 +1509,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
+                  <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
                     <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-xs">
                       3
                     </div>
@@ -1555,7 +1555,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
                   {/* Code Block Display */}
                   <div className="relative">
-                    <pre className="p-4 rounded-2xl bg-zinc-950 text-zinc-200 font-mono text-[11px] leading-relaxed overflow-x-auto border border-white/5">
+                    <pre className="p-4 rounded-none bg-zinc-950 text-zinc-200 font-mono text-[11px] leading-relaxed overflow-x-auto border border-white/5">
                       {headlessCodeTab === 'fetch' &&
                         `// Fetch headless pricing data on your whitelisted domain\nconst res = await fetch('${getApiBase()}/api/v1/pricing-tables/${config.clientId || appId}/headless');\nconst { plans, settings } = await res.json();\n\n// Render with your own custom CSS classes & styling\nplans.forEach((plan) => {\n  console.log('Tier:', plan.name, 'Price:', plan.amount, 'Features:', plan.featureKeys);\n  // Direct checkout link that triggers 180 Pay checkout modal:\n  // window.location.href = plan.checkoutUrl;\n});`}
 
@@ -1604,11 +1604,11 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
         {/* Right Column / Full Width: Live Interactive Canvas Preview */}
         {(viewMode === 'preview' || viewMode === 'split') && (
-          <div className={`${viewMode === 'split' ? 'lg:col-span-6 2xl:col-span-6 lg:sticky lg:top-4 self-start' : 'w-full'} rounded-3xl border ${
+          <div className={`${viewMode === 'split' ? 'lg:col-span-6 2xl:col-span-6 lg:sticky lg:top-4 self-start' : 'w-full'} rounded-none border ${
             effectiveCanvasIsDark 
               ? 'border-white/10 bg-zinc-950 text-white' 
-              : 'border-zinc-200 bg-white text-zinc-950 shadow-xl'
-          } p-5 sm:p-6 space-y-5 shadow-2xl relative overflow-hidden lg:max-h-[calc(100vh-80px)] lg:overflow-y-auto transition-colors duration-200`}>
+              : 'border-zinc-200 bg-white text-zinc-950 shadow-none'
+          } p-5 sm:p-6 space-y-5 shadow-none relative overflow-hidden lg:max-h-[calc(100vh-80px)] lg:overflow-y-auto transition-colors duration-200`}>
             {/* Preview Controls Bar */}
             <div className={`flex items-center justify-between pb-4 border-b ${effectiveCanvasIsDark ? 'border-white/10' : 'border-zinc-200'}`}>
               <div className="flex items-center gap-2">
@@ -1717,7 +1717,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
             <div
               className={`mx-auto transition-all duration-300 ${
                 previewDevice === 'mobile'
-                  ? `max-w-[380px] rounded-[36px] border-4 p-4 shadow-2xl overflow-hidden ${
+                  ? `max-w-[380px] rounded-[36px] border-4 p-4 shadow-none overflow-hidden ${
                       effectiveCanvasIsDark ? 'border-zinc-800 bg-zinc-950' : 'border-zinc-300 bg-zinc-50'
                     }`
                   : 'w-full'
@@ -1798,7 +1798,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
                 {/* Cards Preview Grid */}
                 {config.planCards.length === 0 ? (
-                  <div className={`p-8 text-center rounded-2xl border border-dashed text-xs space-y-4 ${
+                  <div className={`p-8 text-center rounded-none border border-dashed text-xs space-y-4 ${
                     effectiveCanvasIsDark ? 'border-white/10 bg-zinc-900/40 text-zinc-400' : 'border-zinc-200 bg-zinc-50 text-zinc-500'
                   }`}>
                     <p className="font-medium">
@@ -1856,11 +1856,11 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                       return (
                         <div
                           key={plan.planCode || pIdx}
-                          className={`relative rounded-2xl p-5 flex flex-col justify-between transition-all ${
+                          className={`relative rounded-none p-5 flex flex-col justify-between transition-all ${
                             plan.isPopular
                               ? effectiveCanvasIsDark
-                                ? 'border-2 bg-gradient-to-b from-white/[0.04] via-zinc-900/90 to-zinc-950 shadow-xl'
-                                : 'border-2 bg-gradient-to-b bg-primary-subtle/50 via-white to-white shadow-xl'
+                                ? 'border-2 bg-gradient-to-b from-white/[0.04] via-zinc-900/90 to-zinc-950 shadow-none'
+                                : 'border-2 bg-gradient-to-b bg-primary-subtle/50 via-white to-white shadow-none'
                               : effectiveCanvasIsDark
                               ? 'border border-white/10 bg-zinc-900/70 hover:border-white/20'
                               : 'border border-zinc-200 bg-white hover:border-zinc-300 shadow-xs hover:shadow-md'
@@ -1992,7 +1992,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
       {/* MODAL 1: Edit or Create Plan Tier */}
       {showCardModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-xl rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-none max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
               <div>
                 <h3 className="text-base font-bold text-zinc-950 dark:text-white">

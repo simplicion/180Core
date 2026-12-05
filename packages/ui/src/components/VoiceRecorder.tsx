@@ -183,7 +183,7 @@ export function VoiceRecorder({ onRecordingComplete, onDiscard }: VoiceRecorderP
                 onPointerCancel={handlePointerUp}
                 className={clsx(
                     "w-10 h-10 rounded-full flex items-center justify-center transition-all touch-none select-none",
-                    isRecording && !isLocked ? "bg-red-500 text-white scale-125 shadow-xl ml-4" : 
+                    isRecording && !isLocked ? "bg-red-500 text-white scale-125 shadow-none ml-4" : 
                     isRecording && isLocked ? "bg-primary text-white ml-4" : 
                     "bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 hover:bg-primary-subtle dark:hover:bg-zinc-700 hover:text-primary dark:hover:text-zinc-100"
                 )}

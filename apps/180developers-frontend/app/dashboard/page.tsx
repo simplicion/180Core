@@ -1631,7 +1631,7 @@ function DeveloperDashboardContent() {
         maxWidthClass="max-w-lg"
       >
         <div className="space-y-4">
-          <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-300 space-y-1">
+          <div className="p-3.5 rounded-none bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-300 space-y-1">
             <div className="font-bold flex items-center gap-1.5">
               <Lock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
               <span>Copy and store your secret safely</span>
@@ -1642,7 +1642,7 @@ function DeveloperDashboardContent() {
           </div>
 
           {/* Unified Credentials Box - All in one single field */}
-          <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden shadow-xs">
+          <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden shadow-xs">
             {/* Header bar with single copy icon */}
             <div className="px-3.5 py-2.5 bg-zinc-900/80 border-b border-white/5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
@@ -1814,7 +1814,7 @@ function DeveloperDashboardContent() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Starter Plan Card */}
-            <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 space-y-4 flex flex-col justify-between hover:border-primary-border transition-all">
+            <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 space-y-4 flex flex-col justify-between hover:border-primary-border transition-all">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">Starter Plan</span>
@@ -1853,7 +1853,7 @@ function DeveloperDashboardContent() {
             </div>
 
             {/* Pro Plan Card */}
-            <div className="p-5 rounded-2xl border border-primary-border bg-primary-subtle0/5 dark:bg-primary-subtle space-y-4 flex flex-col justify-between hover:border-primary-border transition-all">
+            <div className="p-5 rounded-none border border-primary-border bg-primary-subtle0/5 dark:bg-primary-subtle space-y-4 flex flex-col justify-between hover:border-primary-border transition-all">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">Pro Plan</span>

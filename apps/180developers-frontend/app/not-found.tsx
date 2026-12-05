@@ -6,8 +6,8 @@ import { getDocsUrl, DOCS_LINKS } from '@/lib/docs-url';
 export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-4">
-      <div className="max-w-md w-full p-8 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-center space-y-6 shadow-xl dark:shadow-2xl">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-primary-subtle dark:bg-zinc-900 border border-primary dark:border-white/10 flex items-center justify-center text-primary dark:text-primary shadow-sm">
+      <div className="max-w-md w-full p-8 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-center space-y-6 shadow-none dark:shadow-none">
+        <div className="w-14 h-14 mx-auto rounded-none bg-primary-subtle dark:bg-zinc-900 border border-primary dark:border-white/10 flex items-center justify-center text-primary dark:text-primary shadow-sm">
           <Terminal className="w-7 h-7" />
         </div>
 

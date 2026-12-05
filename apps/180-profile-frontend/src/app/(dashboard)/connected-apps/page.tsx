@@ -185,7 +185,7 @@ export default function ConnectedAppsPage() {
           text="Sign In with 180 Identity"
           subtitle="Universal Sovereign Identity & Prepaid Wallet"
           theme="light"
-          className="shadow-xl hover:shadow-2xl hover:scale-105 transition-all text-sm px-6 py-3 cursor-pointer"
+          className="shadow-none hover:shadow-none hover:scale-105 transition-all text-sm px-6 py-3 cursor-pointer"
         />
       </div>
     );
@@ -223,11 +223,11 @@ export default function ConnectedAppsPage() {
               return (
                 <div
                   key={app.id}
-                  className="p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5"
+                  className="p-3.5 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5"
                 >
                   <div className="flex items-start gap-3 sm:gap-4 min-w-0">
                     {/* App Logo */}
-                    <div className="w-10 h-10 sm:w-13 sm:h-13 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80 p-1.5 sm:p-2.5 flex items-center justify-center shrink-0 shadow-2xs group">
+                    <div className="w-10 h-10 sm:w-13 sm:h-13 rounded-xl sm:rounded-none bg-slate-50 border border-slate-200/80 p-1.5 sm:p-2.5 flex items-center justify-center shrink-0 shadow-2xs group">
                       <img
                         src={appLogo}
                         alt={displayName}
@@ -283,8 +283,8 @@ export default function ConnectedAppsPage() {
               );
             })
           ) : (
-            <div className="p-8 sm:p-14 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 text-center space-y-3">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+            <div className="p-8 sm:p-14 rounded-none sm:rounded-none bg-white border border-slate-200 text-center space-y-3">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
                 <AppWindow className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <h3 className="font-bold text-sm sm:text-base text-slate-900">No Connected Applications Yet</h3>

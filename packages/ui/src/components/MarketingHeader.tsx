@@ -86,7 +86,7 @@ export function MarketingHeader({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="absolute top-full left-0 w-full glass border-t border-white/20 dark:border-white/10 p-4 flex flex-col gap-4 md:hidden shadow-xl animate-in slide-in-from-top-2">
+        <div className="absolute top-full left-0 w-full glass border-t border-white/20 dark:border-white/10 p-4 flex flex-col gap-4 md:hidden shadow-none animate-in slide-in-from-top-2">
           <div className="flex flex-col gap-4 text-sm font-semibold text-gray-700 dark:text-gray-300">
             <a href="#features" onClick={() => setMobileMenuOpen(false)} className="p-2 hover:bg-white/50 dark:hover:bg-black/50 rounded-lg transition-colors">Features</a>
             <a href="#about" onClick={() => setMobileMenuOpen(false)} className="p-2 hover:bg-white/50 dark:hover:bg-black/50 rounded-lg transition-colors">About</a>

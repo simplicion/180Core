@@ -221,12 +221,12 @@ export function IdentityUsersView() {
   return (
     <div className="space-y-6">
       {/* ─── 0. 180 IDENTITY ENGINE STATUS & PREVIEW CARD ─────────────────────── */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-5 sm:p-6 shadow-sm dark:shadow-2xl transition-all duration-200">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-5 sm:p-6 shadow-sm dark:shadow-none transition-all duration-200">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Service Information */}
           <div className="flex items-start sm:items-center gap-3.5">
             <div
-              className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
+              className={`w-11 h-11 rounded-none flex items-center justify-center shrink-0 transition-colors duration-200 ${
                 enableAuth
                   ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border shadow-xs'
                   : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border border-zinc-200 dark:border-zinc-700'
@@ -296,7 +296,7 @@ export function IdentityUsersView() {
       {/* ─── 1. TOP METRICS DASHBOARD ────────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Users */}
-        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Total Authenticated Users
@@ -320,7 +320,7 @@ export function IdentityUsersView() {
         </div>
 
         {/* Active Sessions */}
-        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Active Sessions
@@ -344,7 +344,7 @@ export function IdentityUsersView() {
         </div>
 
         {/* Primary Auth Breakdown */}
-        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Identity Providers
@@ -372,7 +372,7 @@ export function IdentityUsersView() {
         </div>
 
         {/* Security & Verification Health */}
-        <div className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Security & Verification
@@ -400,7 +400,7 @@ export function IdentityUsersView() {
       </div>
 
       {/* ─── 2. USER GROWTH ANALYTICS GRAPH ──────────────────────────────────── */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-7 shadow-xs space-y-4">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-7 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -441,7 +441,7 @@ export function IdentityUsersView() {
                   return (
                     <div key={idx} className="flex-1 flex flex-col items-center h-full justify-end group relative">
                       {/* Tooltip */}
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-12 z-20 pointer-events-none bg-zinc-900 dark:bg-zinc-800 text-white text-[11px] font-mono px-2.5 py-1.5 rounded-lg shadow-xl whitespace-nowrap border border-white/10">
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-12 z-20 pointer-events-none bg-zinc-900 dark:bg-zinc-800 text-white text-[11px] font-mono px-2.5 py-1.5 rounded-lg shadow-none whitespace-nowrap border border-white/10">
                         <div>{item.month}</div>
                         <div className="text-primary font-bold">{item.totalCumulative} total users</div>
                         <div className="text-primary">{item.newUsers} new registrations</div>
@@ -481,7 +481,7 @@ export function IdentityUsersView() {
       </div>
 
       {/* ─── 3. USER DIRECTORY & MANAGEMENT ──────────────────────────────────── */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-5 shadow-xs">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-5 shadow-xs">
         {/* Header & Refresh */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
@@ -581,7 +581,7 @@ export function IdentityUsersView() {
               <p className="text-xs text-zinc-400">Loading live user identities...</p>
             </div>
           ) : visibleLogs.length > 0 ? (
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-white/5">
+            <div className="overflow-x-auto rounded-none border border-zinc-200 dark:border-white/5">
               <table className="w-full text-left text-xs">
                 <thead className="bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 font-semibold">
                   <tr>
@@ -804,7 +804,7 @@ export function IdentityUsersView() {
               </table>
             </div>
           ) : (
-            <div className="p-10 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center space-y-2">
+            <div className="p-10 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center space-y-2">
               <p className="text-xs text-zinc-500">No users match your filters or criteria.</p>
               {(searchQuery || statusFilter !== 'ALL' || methodFilter !== 'ALL') && (
                 <button
@@ -835,7 +835,7 @@ export function IdentityUsersView() {
       {/* ─── 4. SLIDE-OVER USER DETAILS DRAWER (MAXIMUM INFORMATION) ────────── */}
       {selectedUser && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs transition-opacity animate-fade-in">
-          <div className="w-full max-w-xl h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-2xl flex flex-col overflow-hidden">
+          <div className="w-full max-w-xl h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-none flex flex-col overflow-hidden">
             {/* Drawer Header */}
             <div className="p-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -891,7 +891,7 @@ export function IdentityUsersView() {
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   Sovereign Identity Credentials
                 </h4>
-                <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5 font-mono">
+                <div className="grid grid-cols-2 gap-3 p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5 font-mono">
                   <div>
                     <span className="text-[10px] text-zinc-400 block">Universal User ID</span>
                     <div className="flex items-center gap-1 mt-0.5 text-zinc-800 dark:text-zinc-200 truncate">
@@ -934,7 +934,7 @@ export function IdentityUsersView() {
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   Authenticators & Security Model
                 </h4>
-                <div className="space-y-2 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5">
+                <div className="space-y-2 p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5">
                   <div className="flex items-center justify-between py-1 border-b border-zinc-200/60 dark:border-white/5">
                     <span className="text-zinc-600 dark:text-zinc-400">Primary Auth Provider</span>
                     <span className="font-semibold text-zinc-950 dark:text-white flex items-center gap-1">
@@ -972,7 +972,7 @@ export function IdentityUsersView() {
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   Contact & Demographics
                 </h4>
-                <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5">
+                <div className="grid grid-cols-2 gap-3 p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5">
                   <div>
                     <span className="text-[10px] text-zinc-400 block">Email Address</span>
                     <div className="mt-0.5 text-zinc-950 dark:text-white font-mono flex items-center gap-1 truncate">
@@ -1016,7 +1016,7 @@ export function IdentityUsersView() {
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   Granted Authorization Scopes
                 </h4>
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5 space-y-2">
+                <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5 space-y-2">
                   <div className="flex flex-wrap gap-1.5">
                     {selectedUser.scopes?.map((scope: string) => (
                       <span
@@ -1039,7 +1039,7 @@ export function IdentityUsersView() {
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>Application Control & Danger Zone</span>
                 </h4>
-                <div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20 space-y-3">
+                <div className="p-4 rounded-none bg-rose-500/5 border border-rose-500/20 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="font-semibold text-zinc-950 dark:text-white">Revoke Active Session</div>
@@ -1116,7 +1116,7 @@ export function IdentityUsersView() {
       {/* ─── 5. SUSPEND CONFIRMATION MODAL ───────────────────────────────────── */}
       {suspendingTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 p-6 space-y-4 shadow-2xl">
+          <div className="w-full max-w-md rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 p-6 space-y-4 shadow-none">
             <div className="flex items-center gap-3 text-rose-500">
               <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center">
                 <ShieldAlert className="w-5 h-5" />
@@ -1175,7 +1175,7 @@ export function IdentityUsersView() {
       {/* ─── 6. DELETE / REMOVE CONFIRMATION MODAL ────────────────────────────── */}
       {deletingTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 p-6 space-y-4 shadow-2xl">
+          <div className="w-full max-w-md rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 p-6 space-y-4 shadow-none">
             <div className="flex items-center gap-3 text-rose-500">
               <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center">
                 <Trash2 className="w-5 h-5" />

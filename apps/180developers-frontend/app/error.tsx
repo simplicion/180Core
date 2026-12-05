@@ -22,8 +22,8 @@ export default function ErrorBoundary({
       aria-live="assertive"
       className="min-h-[70vh] flex items-center justify-center p-4"
     >
-      <div className="max-w-md w-full p-8 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-center space-y-6 shadow-xl dark:shadow-2xl">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400">
+      <div className="max-w-md w-full p-8 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-center space-y-6 shadow-none dark:shadow-none">
+        <div className="w-14 h-14 mx-auto rounded-none bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400">
           <AlertCircle className="w-7 h-7" />
         </div>
 

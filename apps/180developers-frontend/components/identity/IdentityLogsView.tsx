@@ -67,7 +67,7 @@ export function IdentityLogsView() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-5 shadow-xs">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <div className="flex items-center gap-2">
@@ -127,7 +127,7 @@ export function IdentityLogsView() {
               <p className="text-xs text-zinc-400">Streaming authentication events...</p>
             </div>
           ) : visibleLogs.length > 0 ? (
-            <div className="divide-y divide-zinc-200 dark:divide-white/5 rounded-2xl border border-zinc-200 dark:border-white/5 bg-zinc-50/50 dark:bg-zinc-900/30 overflow-hidden font-mono text-xs">
+            <div className="divide-y divide-zinc-200 dark:divide-white/5 rounded-none border border-zinc-200 dark:border-white/5 bg-zinc-50/50 dark:bg-zinc-900/30 overflow-hidden font-mono text-xs">
               {visibleLogs.map((log: any) => {
                 const isSuspended = log.isSuspended || log.severity === 'danger';
                 const isSuccess = log.status === 'ACTIVE_SESSION' || log.severity === 'success';
@@ -199,7 +199,7 @@ export function IdentityLogsView() {
               })}
             </div>
           ) : (
-            <div className="p-8 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center text-xs text-zinc-500">
+            <div className="p-8 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center text-xs text-zinc-500">
               No authentication events logged yet.
             </div>
           )}

@@ -323,7 +323,7 @@ export default function DocumentScanner({ docLabel, requireFace, onCapture, onCa
         <>
           <div
             ref={containerRef}
-            className="relative w-full aspect-[4/3] max-h-[52vh] rounded-2xl overflow-hidden bg-black border border-zinc-800"
+            className="relative w-full aspect-[4/3] max-h-[52vh] rounded-none overflow-hidden bg-black border border-zinc-800"
           >
             <video
               ref={cam.videoRef}
@@ -415,7 +415,7 @@ export default function DocumentScanner({ docLabel, requireFace, onCapture, onCa
 
       {mode === 'preview' && preview && (
         <>
-          <div className="rounded-2xl overflow-hidden border border-zinc-800 bg-black">
+          <div className="rounded-none overflow-hidden border border-zinc-800 bg-black">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={preview.image} alt={`Captured ${docLabel}`} className="w-full h-auto" />
           </div>

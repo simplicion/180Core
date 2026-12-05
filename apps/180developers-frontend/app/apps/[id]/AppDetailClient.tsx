@@ -747,7 +747,7 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
   if (!app) {
     return (
       <div className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 flex items-center justify-center p-4">
-        <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-12 text-center space-y-4 max-w-lg mx-auto shadow-sm dark:shadow-2xl">
+        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-12 text-center space-y-4 max-w-lg mx-auto shadow-sm dark:shadow-none">
           <p className="text-sm text-zinc-600 dark:text-zinc-300">Project not found</p>
           <Link href="/dashboard" className="text-xs text-zinc-900 dark:text-white font-bold hover:underline">
             Return to Projects List
@@ -876,7 +876,7 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 min-h-[44px] flex items-center gap-1.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-sm transition-all cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] flex items-center gap-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-sm transition-all cursor-pointer"
                 >
                   <span>
                     {activeView === 'pay'
@@ -891,7 +891,7 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
                   <button
                     type="button"
                     onClick={() => setIsSettingsDrawerOpen(true)}
-                    className="px-3.5 py-2 min-h-[44px] flex items-center gap-2 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-sm transition-all cursor-pointer group"
+                    className="px-3.5 py-2 min-h-[44px] flex items-center gap-2 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-sm transition-all cursor-pointer group"
                     title="Project Settings"
                     aria-label="Open Project Settings"
                   >

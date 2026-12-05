@@ -39,7 +39,7 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <div className="max-w-md mx-auto py-12 sm:py-16 text-center space-y-4 px-4 flex flex-col items-center">
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto border border-blue-100 shadow-xs">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto border border-blue-100 shadow-xs">
           <User className="w-6 h-6 sm:w-7 sm:h-7" />
         </div>
         <h2 className="text-lg sm:text-xl font-bold text-slate-900">Sign in to view your profile</h2>
@@ -90,10 +90,10 @@ export default function ProfilePage() {
 
       <div className="space-y-4 sm:space-y-6">
         {/* Main Identity Passport Card */}
-        <div className="p-3.5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs space-y-4 sm:space-y-6">
+        <div className="p-3.5 sm:p-8 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-none bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
                 <User className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
@@ -110,32 +110,32 @@ export default function ProfilePage() {
 
           {/* Information Grid: 1 col on mobile, 2 col on tablet, 3 col on desktop */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 text-xs">
-            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-none bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
               <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Full Display Name</span>
               <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">{currentUser.name}</div>
             </div>
 
-            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-none bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
               <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Username</span>
               <div className="text-xs sm:text-sm font-bold text-blue-700 font-mono truncate">@{currentUser.username || (currentUser.email ? currentUser.email.split('@')[0] : 'user')}</div>
             </div>
 
-            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-none bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
               <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Verified Email Address</span>
               <div className="text-xs sm:text-sm font-semibold text-slate-900 truncate">{currentUser.email || 'Not provided'}</div>
             </div>
 
-            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-none bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
               <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider block">WhatsApp Phone Number</span>
               <div className="text-xs sm:text-sm font-semibold text-slate-900 truncate">{currentUser.phone || 'Not linked'}</div>
             </div>
 
-            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-none bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
               <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Date of Birth</span>
               <div className="text-xs sm:text-sm font-semibold text-slate-900">{currentUser.dob ? currentUser.dob : '14 May 1998'}</div>
             </div>
 
-            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-none bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
               <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Universal ID</span>
               <div className="flex items-center justify-between gap-1">
                 <span className="text-xs font-mono text-slate-700 truncate">{currentUser.id}</span>
@@ -153,10 +153,10 @@ export default function ProfilePage() {
         </div>
 
         {/* Active Session & Device Card */}
-        <div className="p-3.5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs space-y-3 sm:space-y-4">
+        <div className="p-3.5 sm:p-8 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs space-y-3 sm:space-y-4">
           <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-none bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
                 <SmartphoneNfc className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
@@ -166,7 +166,7 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-between gap-2">
+          <div className="p-3 sm:p-4 rounded-xl sm:rounded-none bg-slate-50/80 border border-slate-200/80 flex items-center justify-between gap-2">
             <div className="space-y-0.5 text-xs min-w-0">
               <div className="font-bold text-slate-900 flex items-center gap-2">
                 <span className="truncate">Active Browser Session</span>

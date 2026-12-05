@@ -368,7 +368,7 @@ export function UniversalAIDrawer({
                     "fixed top-0 bottom-0 right-0 h-screen z-50 flex flex-col",
                     "bg-white/95 dark:bg-zinc-950/95 backdrop-blur-2xl",
                     "border-l border-zinc-200/80 dark:border-zinc-800",
-                    "shadow-2xl shadow-zinc-950/20 text-zinc-900 dark:text-zinc-100",
+                    "shadow-none shadow-zinc-950/20 text-zinc-900 dark:text-zinc-100",
                     "transition-all duration-75 select-none",
                     isResizing && "select-none cursor-col-resize pointer-events-auto"
                 )}
@@ -492,7 +492,7 @@ export function UniversalAIDrawer({
 
                             <div
                                 className={clsx(
-                                    "rounded-2xl p-3.5 text-xs max-w-[88%] leading-relaxed space-y-2 group relative shadow-2xs",
+                                    "rounded-none p-3.5 text-xs max-w-[88%] leading-relaxed space-y-2 group relative shadow-2xs",
                                     msg.sender === 'user'
                                         ? "bg-gradient-to-br bg-primary bg-primary text-white rounded-tr-xs"
                                         : "bg-zinc-100/90 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 rounded-tl-xs border border-zinc-200/70 dark:border-zinc-800"
@@ -532,7 +532,7 @@ export function UniversalAIDrawer({
                     {isLoading && (
                         <div className="flex gap-2.5 items-center text-xs text-primary dark:text-primary">
                             <AILogo size={24} className="rounded-lg shadow-xs flex-shrink-0 animate-pulse" />
-                            <div className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3 flex items-center gap-2">
+                            <div className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-none p-3 flex items-center gap-2">
                                 <span className="animate-pulse font-medium">Synthesizing live changes with {aiStatus.model}...</span>
                             </div>
                         </div>
@@ -543,7 +543,7 @@ export function UniversalAIDrawer({
 
                 {/* Bottom Input Box Area */}
                 <div className="flex-shrink-0 p-3.5 bg-zinc-50/90 dark:bg-zinc-900/90 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-2">
-                    <div className="relative rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-300/80 dark:border-zinc-700 focus-within:border-primary-border focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all shadow-inner">
+                    <div className="relative rounded-none bg-white dark:bg-zinc-950 border border-zinc-300/80 dark:border-zinc-700 focus-within:border-primary-border focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all shadow-inner">
                         <textarea
                             ref={textareaRef}
                             value={inputPrompt}

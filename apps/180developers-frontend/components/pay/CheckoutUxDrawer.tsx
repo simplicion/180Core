@@ -77,7 +77,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
     >
       <div className="space-y-6">
         {/* Adaptive Display Model Card */}
-        <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+        <div className="p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
           <div className="flex items-center justify-between pb-2.5 border-b border-zinc-200 dark:border-white/5">
             <div className="flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-purple-600 dark:text-purple-400" />
@@ -96,7 +96,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
         </div>
 
         {/* Interactive SDK Experience Tester */}
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-500/5 bg-primary-subtle0/5 to-transparent border border-purple-500/20 space-y-3.5">
+        <div className="p-5 rounded-none bg-gradient-to-br from-purple-500/5 bg-primary-subtle0/5 to-transparent border border-purple-500/20 space-y-3.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
               <Play className="w-3.5 h-3.5 text-purple-500" />

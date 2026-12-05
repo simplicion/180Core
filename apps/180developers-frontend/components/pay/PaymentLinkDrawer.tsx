@@ -405,7 +405,7 @@ export function PaymentLinkDrawer({
       {activeTab === 'LINK' && (
         <form onSubmit={handleSubmit} className="space-y-5">
           {currentLink && (
-            <div className="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/10 text-xs shadow-xs">
+            <div className="grid grid-cols-3 gap-2 p-3.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/10 text-xs shadow-xs">
               <div>
                 <span className="block text-[10px] font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
                   Total Collected
@@ -478,7 +478,7 @@ export function PaymentLinkDrawer({
               <button
                 type="button"
                 onClick={() => setAmountType('FIXED')}
-                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                   amountType === 'FIXED'
                     ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-1 ring-indigo-600'
                     : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:border-zinc-300'
@@ -496,7 +496,7 @@ export function PaymentLinkDrawer({
               <button
                 type="button"
                 onClick={() => setAmountType('CUSTOM')}
-                className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                   amountType === 'CUSTOM'
                     ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-1 ring-indigo-600'
                     : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:border-zinc-300'
@@ -579,7 +579,7 @@ export function PaymentLinkDrawer({
           </div>
 
           {/* Regional Multi-Pricing Configuration Box */}
-          <div className="p-3.5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/40 flex items-center justify-between gap-3">
+          <div className="p-3.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/40 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
                 <Globe className="w-4 h-4" />
@@ -640,7 +640,7 @@ export function PaymentLinkDrawer({
           </div>
 
           {/* Digital Fulfillment Assets */}
-          <div className="p-4 rounded-2xl border border-primary-border bg-primary-subtle0/5 space-y-3">
+          <div className="p-4 rounded-none border border-primary-border bg-primary-subtle0/5 space-y-3">
             <span className="text-xs font-bold text-primary flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5" />
               Instant Digital Delivery (Revealed Only After Payment)
@@ -672,8 +672,8 @@ export function PaymentLinkDrawer({
       {activeTab === 'QR' && (
         <div className="py-2">
           {/* QR Display Card */}
-          <div className="flex flex-col items-center justify-center p-6 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-sm space-y-4">
-            <div className="relative p-4 rounded-2xl bg-white shadow-md border border-zinc-200/80">
+          <div className="flex flex-col items-center justify-center p-6 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-sm space-y-4">
+            <div className="relative p-4 rounded-none bg-white shadow-md border border-zinc-200/80">
               {generatingQr ? (
                 <div className="w-64 h-64 flex items-center justify-center text-xs text-zinc-400">
                   Generating QR Code...

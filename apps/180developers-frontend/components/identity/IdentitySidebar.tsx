@@ -258,7 +258,7 @@ export function IdentitySidebar({
         onMouseEnter={() => isCollapsed && setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className={`hidden lg:block fixed top-0 bottom-0 left-0 z-40 transition-all duration-300 ease-in-out ${
-          isExpanded ? 'w-[280px] shadow-2xl' : 'w-[80px]'
+          isExpanded ? 'w-[280px] shadow-none' : 'w-[80px]'
         }`}
       >
         {sidebarContent}
@@ -271,7 +271,7 @@ export function IdentitySidebar({
             className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
             onClick={onMobileClose}
           />
-          <div className="relative w-72 max-w-[80vw] h-full shadow-2xl z-10 animate-in slide-in-from-left duration-200">
+          <div className="relative w-72 max-w-[80vw] h-full shadow-none z-10 animate-in slide-in-from-left duration-200">
             {sidebarContent}
           </div>
         </div>

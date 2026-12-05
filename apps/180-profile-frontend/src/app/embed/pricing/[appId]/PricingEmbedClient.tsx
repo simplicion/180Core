@@ -330,10 +330,10 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
 
       {/* Empty State when no tiers exist */}
       {cards.length === 0 ? (
-        <div className={`max-w-md mx-auto text-center p-8 rounded-3xl border space-y-3 ${
+        <div className={`max-w-md mx-auto text-center p-8 rounded-none border space-y-3 ${
           isDark ? 'border-white/10 bg-zinc-900/50' : 'border-zinc-200 bg-zinc-50'
         }`}>
-          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mx-auto ${
+          <div className={`w-12 h-12 rounded-none flex items-center justify-center mx-auto ${
             isDark ? 'bg-white/5 border border-white/10 text-zinc-400' : 'bg-white border border-zinc-200 text-zinc-500'
           }`}>
             <Sparkles className="w-6 h-6" />
@@ -391,11 +391,11 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
             return (
               <div
                 key={plan.planCode || index}
-                className={`relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
+                className={`relative rounded-none p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
                   plan.isPopular
                     ? isDark
-                      ? 'border-2 bg-gradient-to-b from-white/[0.04] via-zinc-900/90 to-zinc-950 shadow-2xl'
-                      : 'border-2 bg-gradient-to-b from-indigo-50/50 via-white to-white shadow-xl'
+                      ? 'border-2 bg-gradient-to-b from-white/[0.04] via-zinc-900/90 to-zinc-950 shadow-none'
+                      : 'border-2 bg-gradient-to-b from-indigo-50/50 via-white to-white shadow-none'
                     : isDark
                     ? 'border border-white/10 bg-zinc-900/70 hover:border-white/20'
                     : 'border border-zinc-200 bg-white hover:border-zinc-300 shadow-sm hover:shadow-md'

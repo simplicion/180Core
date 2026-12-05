@@ -367,13 +367,13 @@ export default function DeveloperDetailClient({
     return (
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="h-6 w-32 bg-zinc-200 dark:bg-white/10 rounded-lg animate-pulse" />
-        <div className="h-32 bg-zinc-100 dark:bg-white/5 rounded-3xl animate-pulse" />
+        <div className="h-32 bg-zinc-100 dark:bg-white/5 rounded-none animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="h-28 bg-zinc-100 dark:bg-white/5 rounded-2xl animate-pulse" />
+            <div key={i} className="h-28 bg-zinc-100 dark:bg-white/5 rounded-none animate-pulse" />
           ))}
         </div>
-        <div className="h-80 bg-zinc-100 dark:bg-white/5 rounded-3xl animate-pulse" />
+        <div className="h-80 bg-zinc-100 dark:bg-white/5 rounded-none animate-pulse" />
       </div>
     );
   }
@@ -498,10 +498,10 @@ export default function DeveloperDetailClient({
       </div>
 
       {/* Developer Profile Hero Header Card */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+      <div className="p-6 sm:p-8 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4 sm:gap-6">
-            <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-3xl bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-black text-xl sm:text-2xl shadow-lg shadow-sm shrink-0">
+            <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-none bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-black text-xl sm:text-2xl shadow-lg shadow-sm shrink-0">
               {developer.name ? developer.name.slice(0, 2).toUpperCase() : 'DV'}
             </div>
 
@@ -587,7 +587,7 @@ export default function DeveloperDetailClient({
       {/* 5 Top Summary Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Metric 1: Active Apps / Projects */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Active Projects</span>
             <Layers className="h-4 w-4 text-primary" />
@@ -605,7 +605,7 @@ export default function DeveloperDetailClient({
         </div>
 
         {/* Metric 2: Total Payments Collected (GMV) */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Total Collected (GMV)</span>
             <DollarSign className="h-4 w-4 text-emerald-500" />
@@ -619,7 +619,7 @@ export default function DeveloperDetailClient({
         </div>
 
         {/* Metric 3: Total Payouts Requested */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Total Payouts Requested</span>
             <ArrowDownToLine className="h-4 w-4 text-primary" />
@@ -633,7 +633,7 @@ export default function DeveloperDetailClient({
         </div>
 
         {/* Metric 4: Pending Payout Requests */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Pending Payouts</span>
             <Clock className="h-4 w-4 text-amber-500" />
@@ -647,7 +647,7 @@ export default function DeveloperDetailClient({
         </div>
 
         {/* Metric 5: Sovereign Wallet Escrow */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Sovereign Wallet Escrow</span>
             <Wallet className="h-4 w-4 text-emerald-500" />
@@ -725,7 +725,7 @@ export default function DeveloperDetailClient({
 
         {/* Projects Cards Grid */}
         {filteredProjects.length === 0 ? (
-          <div className="p-12 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 text-center text-xs text-zinc-500">
+          <div className="p-12 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 text-center text-xs text-zinc-500">
             No projects found matching current criteria.
           </div>
         ) : (
@@ -734,13 +734,13 @@ export default function DeveloperDetailClient({
               <div
                 key={project.id}
                 onClick={() => router.push(`/developers/${developer.id}/projects/${project.id}`)}
-                className="group relative p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 hover:border-primary-border dark:hover:border-primary-border shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+                className="group relative p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 hover:border-primary-border dark:hover:border-primary-border shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
               >
                 <div>
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-sm shadow-md shadow-sm shrink-0">
+                      <div className="h-11 w-11 rounded-none bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-sm shadow-md shadow-sm shrink-0">
                         {project.name?.slice(0, 2).toUpperCase() || 'PR'}
                       </div>
                       <div>
@@ -794,7 +794,7 @@ export default function DeveloperDetailClient({
                   </div>
 
                   {/* Project Financial Breakdown Grid */}
-                  <div className="grid grid-cols-2 gap-2.5 mt-5 p-3.5 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 text-xs">
+                  <div className="grid grid-cols-2 gap-2.5 mt-5 p-3.5 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 text-xs">
                     <div>
                       <div className="text-[10px] text-zinc-400">Payments Collected</div>
                       <div className="font-bold font-mono text-zinc-900 dark:text-white text-sm mt-0.5">
@@ -827,7 +827,7 @@ export default function DeveloperDetailClient({
       </div>
 
       {/* Developer Payout Requests & Settlement Desk Ledger */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-4 p-6 sm:p-8">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-4 p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-white/10">
           <div>
             <h3 className="text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
@@ -1005,7 +1005,7 @@ export default function DeveloperDetailClient({
       {/* Settle Payout Modal Dialog */}
       {modalType === 'SETTLE' && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-2xl p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95">
+          <div className="w-full max-w-md rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-none p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <h3 className="font-bold text-base text-zinc-900 dark:text-white flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 text-emerald-500" />
@@ -1019,7 +1019,7 @@ export default function DeveloperDetailClient({
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-1.5 text-xs">
+            <div className="p-3.5 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-1.5 text-xs">
               <div className="flex justify-between">
                 <span className="text-zinc-500">Payout ID:</span>
                 <span className="font-mono text-zinc-900 dark:text-white">#{selectedPayout.id.slice(0, 10)}</span>
@@ -1086,7 +1086,7 @@ export default function DeveloperDetailClient({
       {/* Reject Payout Modal Dialog */}
       {modalType === 'REJECT' && selectedPayout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-2xl p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95">
+          <div className="w-full max-w-md rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-none p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <h3 className="font-bold text-base text-zinc-900 dark:text-white flex items-center gap-2">
                 <XCircle className="h-5 w-5 text-rose-500" />
@@ -1137,10 +1137,10 @@ export default function DeveloperDetailClient({
       {/* Permanent Account Deletion Modal (Suspicious Activity Policy) */}
       {showDeleteModal && developer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity">
-          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-rose-500/30 rounded-3xl shadow-2xl p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-rose-500/30 rounded-none shadow-none p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-rose-500/10 text-rose-500 border border-rose-500/20">
+                <div className="p-3 rounded-none bg-rose-500/10 text-rose-500 border border-rose-500/20">
                   <AlertTriangle className="h-6 w-6" />
                 </div>
                 <div>
@@ -1161,7 +1161,7 @@ export default function DeveloperDetailClient({
               </button>
             </div>
 
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/5 space-y-2 text-xs">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/5 space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-zinc-500">Developer / User:</span>
                 <span className="font-semibold text-zinc-900 dark:text-white">
@@ -1182,7 +1182,7 @@ export default function DeveloperDetailClient({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300 text-xs space-y-1.5">
+            <div className="p-3.5 rounded-none bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300 text-xs space-y-1.5">
               <div className="font-bold flex items-center gap-1.5 text-rose-600 dark:text-rose-400">
                 <ShieldAlert className="h-4 w-4" />
                 Database Purge & Notice Guarantee:

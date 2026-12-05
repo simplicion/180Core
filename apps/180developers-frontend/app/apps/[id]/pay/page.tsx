@@ -63,7 +63,7 @@ export default function PayOverviewPage() {
           <button
             type="button"
             onClick={handleTestCheckout}
-            className="px-3.5 py-1.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+            className="px-3.5 py-1.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
             title="Launch test checkout sheet demo"
           >
             <Smartphone className="w-3.5 h-3.5 text-white" />
@@ -74,7 +74,7 @@ export default function PayOverviewPage() {
           <button
             type="button"
             onClick={openCurrencyModal}
-            className="px-3 py-1.5 rounded-2xl bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 shadow-2xs transition-all cursor-pointer flex items-center gap-2 group active:scale-95"
+            className="px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 shadow-2xs transition-all cursor-pointer flex items-center gap-2 group active:scale-95"
             title="Change Display Currency (Auto-detected from your location, defaults to USD)"
           >
             <span className="text-base leading-none">{activeMeta.flag}</span>
@@ -85,7 +85,7 @@ export default function PayOverviewPage() {
           </button>
 
           {/* Enable / Disable 180 Pay Toggle Button */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 shadow-2xs">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 shadow-2xs">
             <div className="flex items-center gap-1.5">
               <span
                 className={`w-2 h-2 rounded-full transition-colors ${

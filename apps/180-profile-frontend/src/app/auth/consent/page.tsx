@@ -262,7 +262,7 @@ function ConsentForm() {
       />
 
       {/* Logged in User Bar */}
-      <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/90 flex items-center justify-between text-xs">
+      <div className="p-3.5 rounded-none bg-slate-50/80 border border-slate-200/90 flex items-center justify-between text-xs">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-xs text-white shadow-xs">
             {user?.name ? user.name[0].toUpperCase() : 'U'}

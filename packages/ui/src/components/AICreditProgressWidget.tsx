@@ -294,7 +294,7 @@ export const AICreditProgressWidget: React.FC<AICreditProgressWidgetProps> = ({
 
       {/* 4. Full Card Variant (Default) */}
       {effectiveVariant === "card" && (
-        <div className={`w-full bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 rounded-2xl p-4 select-none text-xs shadow-sm dark:shadow-[0_0_40px_rgba(255,255,255,0.05)] transition-colors ${className}`}>
+        <div className={`w-full bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 rounded-none p-4 select-none text-xs shadow-sm dark:shadow-[0_0_40px_rgba(255,255,255,0.05)] transition-colors ${className}`}>
           <div className="flex items-center justify-between mb-3">
             <div 
               onClick={() => setIsDrawerOpen(true)}

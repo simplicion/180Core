@@ -56,7 +56,7 @@ export function AppOverviewDetail({
   return (
     <div className="space-y-8">
       {/* Activated Apps Under this Project */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -100,7 +100,7 @@ export function AppOverviewDetail({
       </div>
 
       {/* Integrations & CMS Plugins Section */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -118,7 +118,7 @@ export function AppOverviewDetail({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Integration 1: WordPress & WooCommerce */}
-          <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 flex flex-col justify-between space-y-5 hover:border-primary-border transition-all">
+          <div className="p-6 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 flex flex-col justify-between space-y-5 hover:border-primary-border transition-all">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-primary-subtle text-primary dark:text-primary flex items-center justify-center font-bold text-lg border border-primary-border">
@@ -178,7 +178,7 @@ export function AppOverviewDetail({
           </div>
 
           {/* Integration 2: Shopify & Headless Checkout */}
-          <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 flex flex-col justify-between space-y-5 hover:border-purple-500/40 transition-all">
+          <div className="p-6 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 flex flex-col justify-between space-y-5 hover:border-purple-500/40 transition-all">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-lg border border-purple-500/20">

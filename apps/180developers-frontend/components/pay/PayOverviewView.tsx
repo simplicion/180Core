@@ -29,7 +29,7 @@ import { useProject } from '@/context/ProjectContext';
 
 function TransactionsSkeleton() {
   return (
-    <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl animate-pulse">
+    <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none animate-pulse">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
@@ -48,7 +48,7 @@ function TransactionsSkeleton() {
         <div className="h-9 w-full sm:w-80 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-white/10" />
       </div>
 
-      <div className="rounded-2xl border border-zinc-200 dark:border-white/5 overflow-hidden">
+      <div className="rounded-none border border-zinc-200 dark:border-white/5 overflow-hidden">
         <div className="h-10 bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/5" />
         <div className="divide-y divide-zinc-200 dark:divide-white/5 p-2 space-y-2">
           {[...Array(5)].map((_, i) => (
@@ -393,9 +393,9 @@ export function PayOverviewView() {
   return (
     <div className="space-y-6">
       {/* Payment Rails & Receiving UPI Quick Configuration Banner */}
-      <div className="rounded-2xl border border-purple-500/20 bg-gradient-to-r from-purple-500/[0.07] bg-primary-subtle0/[0.04] to-transparent p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+      <div className="rounded-none border border-purple-500/20 bg-gradient-to-r from-purple-500/[0.07] bg-primary-subtle0/[0.04] to-transparent p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
             <Landmark className="w-5 h-5" />
           </div>
           <div className="space-y-0.5">
@@ -429,7 +429,7 @@ export function PayOverviewView() {
       </div>
 
       {/* Unified Financial Overview & Conversion Funnel */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-7 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-7 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <div className="flex items-center gap-2">
@@ -489,7 +489,7 @@ export function PayOverviewView() {
         {/* Compact 3-Column Single-Row Metric Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Metric 1: Payments Collected */}
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span className="font-semibold text-zinc-700 dark:text-zinc-300">Payments Collected</span>
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -506,7 +506,7 @@ export function PayOverviewView() {
           </div>
 
           {/* Metric 2: Checkouts Started */}
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span className="font-semibold text-zinc-700 dark:text-zinc-300">Checkouts Started</span>
               <Compass className="w-3.5 h-3.5 text-primary" />
@@ -520,7 +520,7 @@ export function PayOverviewView() {
           </div>
 
           {/* Metric 3: Proceeded to Pay */}
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span className="font-semibold text-zinc-700 dark:text-zinc-300">Proceeded to Pay</span>
               <TrendingUp className="w-3.5 h-3.5 text-primary" />
@@ -535,7 +535,7 @@ export function PayOverviewView() {
         </div>
 
         {/* Behavioral Conversion Funnel Bar (Mathematically Accurate) */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+        <div className="p-4 sm:p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -604,7 +604,7 @@ export function PayOverviewView() {
       </div>
 
       {/* 4. Captured Payments Frequency Graph (Area / Spline Curve with 7d / 30d / 12m filters) */}
-      <div className="rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 overflow-hidden shadow-sm flex flex-col">
+      <div className="rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 overflow-hidden shadow-sm flex flex-col">
         {/* Card Header with Filters */}
         <div className="p-5 sm:p-6 pb-4 border-b border-zinc-200/60 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -688,7 +688,7 @@ export function PayOverviewView() {
               }}
               className="absolute -translate-x-1/2 -translate-y-full pointer-events-none z-20"
             >
-              <div className="bg-zinc-900/95 dark:bg-zinc-800/95 text-white px-3 py-2 rounded-xl shadow-xl border border-white/10 backdrop-blur-md whitespace-nowrap text-xs space-y-0.5">
+              <div className="bg-zinc-900/95 dark:bg-zinc-800/95 text-white px-3 py-2 rounded-xl shadow-none border border-white/10 backdrop-blur-md whitespace-nowrap text-xs space-y-0.5">
                 <div className="text-[10px] text-zinc-400 font-mono flex items-center justify-between gap-3">
                   <span>{hoveredPoint.label}</span>
                   {hoveredPoint.isCurrent && (

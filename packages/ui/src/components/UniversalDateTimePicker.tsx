@@ -305,7 +305,7 @@ export function UniversalDateTimePicker({
 
       {/* Popover Dropdown */}
       {isOpen && (
-        <div className="absolute z-[9999] mt-2 left-0 sm:right-0 sm:left-auto w-[310px] p-3.5 rounded-2xl bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border border-gray-200 dark:border-zinc-800 shadow-2xl animate-in fade-in zoom-in-95 duration-150 space-y-3">
+        <div className="absolute z-[9999] mt-2 left-0 sm:right-0 sm:left-auto w-[310px] p-3.5 rounded-none bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border border-gray-200 dark:border-zinc-800 shadow-none animate-in fade-in zoom-in-95 duration-150 space-y-3">
           
           {/* Quick Presets Bar (for datetime mode) */}
           {mode === 'datetime' && presets.length > 0 && (

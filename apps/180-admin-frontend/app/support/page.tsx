@@ -221,7 +221,7 @@ export default function SupportDeskPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Open Tickets</div>
             <div className="text-2xl font-black font-mono text-primary mt-1">{openCount}</div>
@@ -232,7 +232,7 @@ export default function SupportDeskPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Under Investigation</div>
             <div className="text-2xl font-black font-mono text-amber-500 mt-1">{investigatingCount}</div>
@@ -243,7 +243,7 @@ export default function SupportDeskPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Resolved Cases</div>
             <div className="text-2xl font-black font-mono text-emerald-500 mt-1">{resolvedCount}</div>
@@ -254,7 +254,7 @@ export default function SupportDeskPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Urgent & High Priority</div>
             <div className="text-2xl font-black font-mono text-rose-500 mt-1">{urgentCount}</div>
@@ -267,12 +267,12 @@ export default function SupportDeskPage() {
       </div>
 
       {/* Main Tickets List */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-xs text-zinc-500">Loading support desk tickets...</div>
         ) : filteredTickets.length === 0 ? (
           <div className="p-16 text-center space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-zinc-100 dark:bg-white/5 text-zinc-400 flex items-center justify-center mx-auto">
+            <div className="h-12 w-12 rounded-none bg-zinc-100 dark:bg-white/5 text-zinc-400 flex items-center justify-center mx-auto">
               <Headphones className="h-6 w-6 stroke-[1.5]" />
             </div>
             <p className="font-semibold text-zinc-700 dark:text-zinc-300">No Support Tickets Logged</p>
@@ -392,7 +392,7 @@ export default function SupportDeskPage() {
       {/* Ticket Details Inspection Modal */}
       {selectedTicket && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-3xl max-h-[92vh] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between overflow-y-auto space-y-6">
+          <div className="w-full max-w-3xl max-h-[92vh] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 sm:p-8 shadow-none flex flex-col justify-between overflow-y-auto space-y-6">
             <div>
               {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
@@ -419,7 +419,7 @@ export default function SupportDeskPage() {
               </div>
 
               {/* Client Environment Telemetry Grid */}
-              <div className="mt-6 p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
+              <div className="mt-6 p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
                 <h4 className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                   <Laptop className="h-4 w-4 text-primary" />
                   Auto-Captured Client Telemetry
@@ -486,7 +486,7 @@ export default function SupportDeskPage() {
                   <MessageSquare className="h-4 w-4 text-zinc-400" />
                   Issue Description & Query (Up to 1,000 Lines)
                 </label>
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-xs font-mono whitespace-pre-wrap max-h-60 overflow-y-auto leading-relaxed text-zinc-800 dark:text-zinc-200">
+                <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-xs font-mono whitespace-pre-wrap max-h-60 overflow-y-auto leading-relaxed text-zinc-800 dark:text-zinc-200">
                   {selectedTicket.description}
                 </div>
               </div>
@@ -589,7 +589,7 @@ export default function SupportDeskPage() {
           <img
             src={previewImage}
             alt="Fullscreen Attachment"
-            className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl"
+            className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-none"
           />
         </div>
       )}

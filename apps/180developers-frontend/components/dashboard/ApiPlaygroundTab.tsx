@@ -50,7 +50,7 @@ export default function ApiPlaygroundTab({
       </div>
 
       {/* Playground Controls */}
-      <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-5">
+      <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200/60 dark:border-white/5 pb-4">
           <div className="flex items-center gap-2">
             <button
@@ -126,7 +126,7 @@ export default function ApiPlaygroundTab({
             </div>
 
             {playgroundOutput && (
-              <pre className="p-4 rounded-2xl bg-zinc-950 text-emerald-400 font-mono text-xs border border-white/5 overflow-x-auto select-all">
+              <pre className="p-4 rounded-none bg-zinc-950 text-emerald-400 font-mono text-xs border border-white/5 overflow-x-auto select-all">
                 {JSON.stringify(playgroundOutput, null, 2)}
               </pre>
             )}
@@ -181,7 +181,7 @@ export default function ApiPlaygroundTab({
             </div>
 
             {playgroundOutput && (
-              <pre className="p-4 rounded-2xl bg-zinc-950 text-purple-400 font-mono text-xs border border-white/5 overflow-x-auto select-all">
+              <pre className="p-4 rounded-none bg-zinc-950 text-purple-400 font-mono text-xs border border-white/5 overflow-x-auto select-all">
                 {JSON.stringify(playgroundOutput, null, 2)}
               </pre>
             )}

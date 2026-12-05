@@ -71,7 +71,7 @@ export function CurrencySelectorModal({
 
   const modalNode = (
     <div className={`fixed inset-0 ${zIndex} flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200`}>
-      <div className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 rounded-none shadow-none overflow-hidden flex flex-col max-h-[85vh]">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-zinc-100 dark:border-white/10">
           <div className="flex items-center gap-2.5">
@@ -106,7 +106,7 @@ export function CurrencySelectorModal({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search country, currency (USD, INR, EUR), or ISO code..."
-              className="w-full pl-10 pr-12 py-2.5 bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-white/10 rounded-2xl text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
+              className="w-full pl-10 pr-12 py-2.5 bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-white/10 rounded-none text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
               autoFocus
             />
             {search && (
@@ -181,7 +181,7 @@ export function CurrencySelectorModal({
                     onSelect(curr, c.code);
                     onClose();
                   }}
-                  className={`w-full px-3.5 py-2.5 rounded-2xl flex items-center justify-between text-left transition-all cursor-pointer ${
+                  className={`w-full px-3.5 py-2.5 rounded-none flex items-center justify-between text-left transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-900 dark:text-purple-100 font-bold border border-purple-200/80 dark:border-purple-800/50 shadow-2xs'
                       : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/60 text-zinc-700 dark:text-zinc-300'

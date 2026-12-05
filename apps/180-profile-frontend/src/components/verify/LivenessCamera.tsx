@@ -289,7 +289,7 @@ export default function LivenessCamera({ challenge, onFinished, onAbort }: Props
 
   return (
     <div className="space-y-3">
-      <div ref={containerRef} className="relative w-[min(100%,340px,42vh)] mx-auto aspect-[3/4] rounded-3xl overflow-hidden bg-black border border-zinc-800">
+      <div ref={containerRef} className="relative w-[min(100%,340px,42vh)] mx-auto aspect-[3/4] rounded-none overflow-hidden bg-black border border-zinc-800">
         <video
           ref={cam.videoRef}
           playsInline

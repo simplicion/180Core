@@ -153,7 +153,7 @@ export function ProjectSettingsDrawer({
     >
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* 1. Project Credentials (Client ID & Client Secret) */}
-        <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 space-y-4">
+        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-white">
               <Key className="w-3.5 h-3.5 text-zinc-500" />
@@ -230,7 +230,7 @@ export function ProjectSettingsDrawer({
         </div>
 
         {/* 2. Platform Services: Just name and toggle */}
-        <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 space-y-3">
+        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
               Platform Services
@@ -284,7 +284,7 @@ export function ProjectSettingsDrawer({
         </div>
 
         {/* 3. Plugin: Just name, one line description, download btn, and docs btn */}
-        <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 space-y-3">
+        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 space-y-3">
           <div>
             <h4 className="text-xs font-bold text-zinc-900 dark:text-white">
               180 Core WordPress &amp; WooCommerce Plugin
@@ -401,7 +401,7 @@ export function ProjectSettingsDrawer({
         </div>
 
         {/* 4. Danger Zone */}
-        <div className="rounded-2xl border border-red-200 dark:border-red-500/20 bg-red-50/30 dark:bg-red-950/10 p-4 space-y-3">
+        <div className="rounded-none border border-red-200 dark:border-red-500/20 bg-red-50/30 dark:bg-red-950/10 p-4 space-y-3">
           <div className="flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 text-red-600 dark:text-red-400" />
             <h3 className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">

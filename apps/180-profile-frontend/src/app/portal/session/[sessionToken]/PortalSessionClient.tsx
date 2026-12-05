@@ -229,8 +229,8 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
   if (error || !data) {
     return (
       <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-4">
-        <div className="max-w-md w-full rounded-2xl border border-zinc-800 bg-zinc-900/80 p-8 text-center space-y-4 shadow-2xl backdrop-blur-xl">
-          <div className="h-12 w-12 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto border border-red-500/20">
+        <div className="max-w-md w-full rounded-none border border-zinc-800 bg-zinc-900/80 p-8 text-center space-y-4 shadow-none backdrop-blur-xl">
+          <div className="h-12 w-12 rounded-none bg-red-500/10 text-red-400 flex items-center justify-center mx-auto border border-red-500/20">
             <Lock className="h-6 w-6" />
           </div>
           <h2 className="text-xl font-bold text-white">Session Unavailable</h2>
@@ -305,7 +305,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
       {/* Main Container */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* Customer Identity Card & Optional 180 Profile Bridge */}
-        <div className="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900/80 to-zinc-950 p-6 backdrop-blur-xl shadow-xl">
+        <div className="rounded-none border border-zinc-800 bg-gradient-to-br from-zinc-900/80 to-zinc-950 p-6 backdrop-blur-xl shadow-none">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <span className="text-[11px] uppercase tracking-wider font-semibold text-zinc-400">Signed In As</span>
@@ -362,7 +362,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
                 return (
                   <div
                     key={sub.id}
-                    className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-xl flex flex-col justify-between space-y-4 hover:border-zinc-700 transition-all shadow-md"
+                    className="rounded-none border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-xl flex flex-col justify-between space-y-4 hover:border-zinc-700 transition-all shadow-md"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
@@ -428,7 +428,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
               })}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/40 p-8 text-center text-xs text-zinc-500">
+            <div className="rounded-none border border-dashed border-zinc-800 bg-zinc-950/40 p-8 text-center text-xs text-zinc-500">
               No active recurring subscriptions found for this email address.
             </div>
           )}
@@ -444,7 +444,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
             <p className="text-xs text-zinc-400">Download PDF receipts for your accounting and expense reporting</p>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 backdrop-blur-xl overflow-hidden shadow-xl">
+          <div className="rounded-none border border-zinc-800 bg-zinc-900/60 backdrop-blur-xl overflow-hidden shadow-none">
             {data.invoices && data.invoices.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
@@ -501,7 +501,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
       {/* Subscription Cancellation Modal */}
       {cancellingSubId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl space-y-5">
+          <div className="w-full max-w-md rounded-none border border-zinc-800 bg-zinc-900 p-6 shadow-none space-y-5">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <h3 className="font-semibold text-white flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 text-amber-400" />

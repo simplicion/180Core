@@ -162,7 +162,7 @@ export function Header({ balance, user }: HeaderProps) {
 
                 {/* Dropdown Menu Popover */}
                 {userDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200/90 shadow-xl py-1.5 z-50 animate-in fade-in-0 zoom-in-95 duration-150">
+                  <div className="absolute right-0 mt-2 w-64 rounded-none bg-white border border-slate-200/90 shadow-none py-1.5 z-50 animate-in fade-in-0 zoom-in-95 duration-150">
                     {/* User info card */}
                     <div className="px-4 py-3 border-b border-slate-100 flex items-center gap-3">
                       <div className="w-10 h-10 min-w-[40px] rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 p-[1.5px] overflow-hidden shrink-0">

@@ -217,7 +217,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
 
           {/* Drawer Panel */}
           <motion.div
-            className="relative w-full max-w-xl md:max-w-2xl h-full bg-white dark:bg-zinc-950 border-l border-gray-200 dark:border-zinc-800 shadow-2xl flex flex-col z-10 overflow-hidden text-gray-900 dark:text-zinc-100"
+            className="relative w-full max-w-xl md:max-w-2xl h-full bg-white dark:bg-zinc-950 border-l border-gray-200 dark:border-zinc-800 shadow-none flex flex-col z-10 overflow-hidden text-gray-900 dark:text-zinc-100"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -226,7 +226,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
             {/* Drawer Header */}
             <div className="p-5 md:p-6 border-b border-gray-100 dark:border-zinc-800 flex items-start justify-between shrink-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 bg-primary p-0.5 shadow-md flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-none bg-gradient-to-tr from-purple-600 bg-primary p-0.5 shadow-md flex items-center justify-center shrink-0">
                   <div className="w-full h-full bg-white dark:bg-zinc-900 rounded-[14px] flex items-center justify-center">
                     <AILogoIcon className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   </div>
@@ -270,7 +270,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
             {/* Drawer Body (Scrollable) */}
             <div className="flex-1 min-h-0 overflow-y-auto p-5 md:p-6 space-y-6">
               {/* ── Consolidated AI Balance & Usage Hub ── */}
-              <div className="bg-white dark:bg-zinc-900/70 p-5 md:p-6 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-xs space-y-5">
+              <div className="bg-white dark:bg-zinc-900/70 p-5 md:p-6 rounded-none border border-gray-200 dark:border-zinc-800 shadow-xs space-y-5">
                 
                 {/* Master Header: Available Left & Dollar Equivalent */}
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pb-4 border-b border-gray-100 dark:border-zinc-800/80">
@@ -352,7 +352,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
               </div>
 
               {/* Real-time Operations Ledger */}
-              <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200/80 dark:border-zinc-800 shadow-xs p-5 space-y-3.5">
+              <div className="bg-white dark:bg-zinc-900 rounded-none border border-gray-200/80 dark:border-zinc-800 shadow-xs p-5 space-y-3.5">
                 <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-zinc-800">
                   <div>
                     <h3 className="text-sm font-bold text-gray-900 dark:text-zinc-100">Recent AI Operations Ledger</h3>

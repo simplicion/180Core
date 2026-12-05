@@ -135,7 +135,7 @@ function CheckoutEntryPoint() {
   if (error) {
     return (
       <div className="w-full py-10 text-center space-y-4 font-sans">
-        <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto border border-red-200/50 dark:border-red-900/50">
+        <div className="w-12 h-12 rounded-none bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto border border-red-200/50 dark:border-red-900/50">
           <AlertCircle className="w-6 h-6" />
         </div>
         <div className="space-y-1">
@@ -154,7 +154,7 @@ function CheckoutEntryPoint() {
 
   return (
     <div className="w-full text-center space-y-6 font-sans py-2">
-      <div className="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-100 dark:border-blue-900/50 shadow-2xs">
+      <div className="w-14 h-14 rounded-none bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-100 dark:border-blue-900/50 shadow-2xs">
         <CreditCard className="w-7 h-7" />
       </div>
 
@@ -165,7 +165,7 @@ function CheckoutEntryPoint() {
         </p>
       </div>
 
-      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-left text-xs space-y-2">
+      <div className="p-4 rounded-none bg-slate-50 border border-slate-100 text-left text-xs space-y-2">
         <div className="flex items-center gap-1.5 font-bold text-slate-800">
           <Sparkles className="w-3.5 h-3.5 text-blue-600" />
           <span>Quick SDK Integration:</span>

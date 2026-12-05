@@ -154,7 +154,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
         </div>
 
         {/* Live Pulse Ticker */}
-        <div className="px-5 py-3 mx-4 my-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/5 flex items-center justify-between text-xs">
+        <div className="px-5 py-3 mx-4 my-3 rounded-none bg-zinc-100/70 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/5 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>

@@ -306,7 +306,7 @@ export default function DevelopersDirectoryPage() {
 
       {/* 4-Card Real Metric Summary Ribbon */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Total Registered</span>
             <div className="p-2 rounded-xl bg-primary-subtle text-primary">
@@ -321,7 +321,7 @@ export default function DevelopersDirectoryPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">KYC Verification</span>
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
@@ -339,7 +339,7 @@ export default function DevelopersDirectoryPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Fleet Applications</span>
             <div className="p-2 rounded-xl bg-primary-subtle text-primary">
@@ -357,7 +357,7 @@ export default function DevelopersDirectoryPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Volume (GMV) Collected</span>
             <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
@@ -414,7 +414,7 @@ export default function DevelopersDirectoryPage() {
 
       {/* Background Deletion Queue Active Banner */}
       {bgDeletingUsers.length > 0 && (
-        <div className="p-4.5 rounded-2xl bg-amber-500/10 dark:bg-amber-500/[0.08] border border-amber-500/30 text-amber-900 dark:text-amber-200 shadow-xl shadow-amber-500/5 backdrop-blur-sm animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="p-4.5 rounded-none bg-amber-500/10 dark:bg-amber-500/[0.08] border border-amber-500/30 text-amber-900 dark:text-amber-200 shadow-none shadow-amber-500/5 backdrop-blur-sm animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
@@ -449,7 +449,7 @@ export default function DevelopersDirectoryPage() {
       )}
 
       {/* Main Developers Table */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-xs text-zinc-500">Loading developer registry...</div>
         ) : filteredDevelopers.length === 0 && bgDeletingUsers.length === 0 ? (
@@ -600,12 +600,12 @@ export default function DevelopersDirectoryPage() {
       {/* Developer Deep-Dive Slide-Over Modal */}
       {selectedDeveloper && (
         <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm transition-opacity">
-          <div className="w-full max-w-xl h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+          <div className="w-full max-w-xl h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-none p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
             <div>
               {/* Header */}
               <div className="flex items-center justify-between pb-6 border-b border-zinc-100 dark:border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-sm shadow-md">
+                  <div className="h-11 w-11 rounded-none bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-sm shadow-md">
                     {selectedDeveloper.name ? selectedDeveloper.name.slice(0, 2).toUpperCase() : 'DV'}
                   </div>
                   <div>
@@ -626,7 +626,7 @@ export default function DevelopersDirectoryPage() {
 
               {/* Developer Metadata */}
               <div className="grid grid-cols-2 gap-3 my-6">
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5">
+                <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5">
                   <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
                     <DollarSign className="h-3.5 w-3.5 text-primary" />
                     Total GMV Collected
@@ -635,7 +635,7 @@ export default function DevelopersDirectoryPage() {
                     ${(selectedDeveloper.totalGmv || 0).toFixed(2)}
                   </div>
                 </div>
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5">
+                <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5">
                   <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
                     <Wallet className="h-3.5 w-3.5 text-emerald-500" />
                     Sovereign Wallet
@@ -647,7 +647,7 @@ export default function DevelopersDirectoryPage() {
               </div>
 
               {/* Administrative Quick Actions */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3 mb-6">
+              <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3 mb-6">
                 <h4 className="text-xs font-bold text-zinc-900 dark:text-white">Administrative Actions</h4>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -754,10 +754,10 @@ export default function DevelopersDirectoryPage() {
       {/* Permanent Account Deletion Modal (Suspicious Activity Policy) */}
       {developerToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity">
-          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-rose-500/30 rounded-3xl shadow-2xl p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-rose-500/30 rounded-none shadow-none p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-rose-500/10 text-rose-500 border border-rose-500/20">
+                <div className="p-3 rounded-none bg-rose-500/10 text-rose-500 border border-rose-500/20">
                   <AlertTriangle className="h-6 w-6" />
                 </div>
                 <div>
@@ -778,7 +778,7 @@ export default function DevelopersDirectoryPage() {
               </button>
             </div>
 
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/5 space-y-2 text-xs">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/5 space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-zinc-500">Developer / User:</span>
                 <span className="font-semibold text-zinc-900 dark:text-white">
@@ -799,7 +799,7 @@ export default function DevelopersDirectoryPage() {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300 text-xs space-y-1.5">
+            <div className="p-3.5 rounded-none bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300 text-xs space-y-1.5">
               <div className="font-bold flex items-center gap-1.5 text-rose-600 dark:text-rose-400">
                 <ShieldAlert className="h-4 w-4" />
                 Database Purge & Notice Guarantee:

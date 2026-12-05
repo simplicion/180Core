@@ -41,7 +41,7 @@ export function InvoiceModal({
     >
       <div className="space-y-6 text-slate-800 text-xs pt-1 font-sans">
         {/* Invoice Header Badge */}
-        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+        <div className="p-4 rounded-none bg-slate-50 border border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center font-bold">
               <Receipt className="w-5 h-5" />

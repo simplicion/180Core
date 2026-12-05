@@ -149,7 +149,7 @@ export function DeveloperOnboardingChart({
   const hoveredCoord = hoveredIndex !== null ? coords[hoveredIndex] : null;
 
   return (
-    <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-5">
+    <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-5">
       {/* Chart Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
@@ -258,7 +258,7 @@ export function DeveloperOnboardingChart({
 
       {/* Primary KPI Ribbon above chart */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-        <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
+        <div className="p-3 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
           <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
             <Users className="h-3 w-3 text-primary" />
             <span>Total Onboarded ({timeRangeLabel})</span>
@@ -271,7 +271,7 @@ export function DeveloperOnboardingChart({
           </div>
         </div>
 
-        <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
+        <div className="p-3 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
           <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
             <TrendingUp className="h-3 w-3 text-emerald-500" />
             <span>Cumulative Fleet Total</span>
@@ -282,7 +282,7 @@ export function DeveloperOnboardingChart({
           </div>
         </div>
 
-        <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
+        <div className="p-3 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
           <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
             <Calendar className="h-3 w-3 text-amber-500" />
             <span>Peak Velocity in Window</span>
@@ -293,7 +293,7 @@ export function DeveloperOnboardingChart({
           </div>
         </div>
 
-        <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
+        <div className="p-3 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-white/5">
           <div className="text-[11px] text-zinc-500 flex items-center gap-1.5">
             <Sparkles className="h-3 w-3 text-primary" />
             <span>Active Sampling</span>
@@ -461,7 +461,7 @@ export function DeveloperOnboardingChart({
               top: `${(hoveredCoord.y / svgHeight) * 100}%`,
             }}
           >
-            <div className="bg-zinc-900/95 dark:bg-black/95 text-white border border-white/10 rounded-2xl p-3 shadow-2xl backdrop-blur-md min-w-[200px] space-y-1.5 text-xs">
+            <div className="bg-zinc-900/95 dark:bg-black/95 text-white border border-white/10 rounded-none p-3 shadow-none backdrop-blur-md min-w-[200px] space-y-1.5 text-xs">
               <div className="text-[11px] font-bold text-zinc-400 pb-1 border-b border-white/10 flex items-center justify-between">
                 <span>{hoveredPoint.label}</span>
                 <span className="font-mono text-zinc-500">{hoveredPoint.date}</span>

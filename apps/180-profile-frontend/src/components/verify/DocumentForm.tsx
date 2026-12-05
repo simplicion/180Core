@@ -97,7 +97,7 @@ export default function DocumentForm({ doc, draft, onChange, result, submitting,
     const father = reg?.fatherMatch;
     const fatherPassed = typeof father === 'boolean' ? father : father?.passed;
     return (
-      <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/25 space-y-2">
+      <div className="p-4 rounded-none bg-emerald-950/20 border border-emerald-500/25 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-emerald-400" aria-hidden /> {cfg.label}
@@ -141,7 +141,7 @@ export default function DocumentForm({ doc, draft, onChange, result, submitting,
   }
 
   return (
-    <div className="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 space-y-3">
+    <div className="p-4 rounded-none bg-zinc-900/70 border border-zinc-800 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-bold text-zinc-300 flex items-center gap-1.5 min-w-0">
           <FileText className="w-3.5 h-3.5 text-indigo-400 shrink-0" aria-hidden />

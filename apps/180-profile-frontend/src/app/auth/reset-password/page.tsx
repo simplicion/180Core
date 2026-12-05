@@ -14,7 +14,7 @@ import {
   Mail,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { LogoLoader, Button } from '@workspace/ui';
+import { AdaptiveSkeleton, LogoLoader, Button } from '@workspace/ui';
 import {
   extractOAuthParams,
   buildOAuthQueryString,
@@ -228,7 +228,7 @@ function ResetPasswordContent() {
       {step === 'request' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
+            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
               <KeyRound className="w-5 h-5" />
             </div>
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">Reset Password</h2>
@@ -298,7 +298,7 @@ function ResetPasswordContent() {
       {step === 'otp' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-2">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
+            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
               <ShieldCheck className="w-5 h-5 text-blue-600" />
             </div>
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">
@@ -392,7 +392,7 @@ function ResetPasswordContent() {
       {step === 'password' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
+            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
               <Lock className="w-5 h-5 text-blue-600" />
             </div>
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">Set New Password</h2>
@@ -512,9 +512,8 @@ export default function StandaloneResetPasswordPage() {
   return (
     <Suspense
       fallback={
-        <div className="py-12 text-center space-y-4 max-w-sm mx-auto flex flex-col items-center justify-center">
-          <LogoLoader size={36} className="w-9 h-9 text-blue-600 animate-spin" />
-          <p className="text-xs text-slate-500 font-medium">Loading...</p>
+        <div className="max-w-sm mx-auto py-8">
+          <AdaptiveSkeleton context="form" />
         </div>
       }
     >

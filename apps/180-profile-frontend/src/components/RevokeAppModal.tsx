@@ -41,7 +41,7 @@ export function RevokeAppModal({ app, onClose, onConfirm, loading = false }: Rev
     >
       <div className="space-y-4 text-xs text-slate-600 pt-1">
         {/* App Info Card */}
-        <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+        <div className="flex items-center gap-3.5 p-3 rounded-none bg-slate-50 border border-slate-200">
           <div className="w-12 h-12 rounded-xl bg-white border border-slate-200/80 p-2 flex items-center justify-center shrink-0 shadow-xs">
             <img
               src={getAppLogo(app)}

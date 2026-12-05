@@ -112,7 +112,7 @@ export default function TransactionsPage() {
           text="Sign In with 180 Identity"
           subtitle="Universal Sovereign Identity & Prepaid Wallet"
           theme="light"
-          className="shadow-xl hover:shadow-2xl hover:scale-105 transition-all text-sm px-6 py-3 cursor-pointer"
+          className="shadow-none hover:shadow-none hover:scale-105 transition-all text-sm px-6 py-3 cursor-pointer"
         />
       </div>
     );
@@ -153,7 +153,7 @@ export default function TransactionsPage() {
       {/* Top-Up & Balance Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Balance Card (Left) */}
-        <div className="lg:col-span-1 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 flex flex-col justify-center shadow-xs">
+        <div className="lg:col-span-1 rounded-none sm:rounded-none border border-slate-200 bg-white p-5 sm:p-7 flex flex-col justify-center shadow-xs">
           <div>
             <span className="text-[10px] sm:text-xs font-bold text-slate-500 tracking-wider uppercase block">
               Available Prepaid Funds
@@ -169,7 +169,7 @@ export default function TransactionsPage() {
         </div>
 
         {/* Top-Up Panel (Right) */}
-        <div className="lg:col-span-2 rounded-2xl sm:rounded-3xl p-4 sm:p-7 bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-2 rounded-none sm:rounded-none p-4 sm:p-7 bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3 sm:mb-4">
               <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 tracking-tight">
@@ -249,7 +249,7 @@ export default function TransactionsPage() {
       {/* Transaction History Section */}
       <section
         aria-label="Transaction Ledger"
-        className="rounded-2xl sm:rounded-3xl p-4 sm:p-8 bg-white border border-slate-200 shadow-xs space-y-4 sm:space-y-6"
+        className="rounded-none sm:rounded-none p-4 sm:p-8 bg-white border border-slate-200 shadow-xs space-y-4 sm:space-y-6"
       >
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           <div>
@@ -356,7 +356,7 @@ export default function TransactionsPage() {
         </div>
 
         {/* Desktop Ledger Table (hidden sm:block) */}
-        <div className="hidden sm:block overflow-x-auto border border-slate-200/80 rounded-2xl">
+        <div className="hidden sm:block overflow-x-auto border border-slate-200/80 rounded-none">
           <table className="w-full text-left text-xs text-slate-700">
             <thead className="border-b border-slate-200 bg-slate-50/80 text-slate-500 text-[11px] uppercase tracking-wider font-semibold">
               <tr>

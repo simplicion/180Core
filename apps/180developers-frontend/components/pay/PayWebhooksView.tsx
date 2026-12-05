@@ -429,7 +429,7 @@ async def verify_180_webhook(request: Request):
   return (
     <form onSubmit={handleSave} className="space-y-8">
       {/* 1. Header & Configuration Card */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
             <div className="flex items-center gap-2">
@@ -469,7 +469,7 @@ async def verify_180_webhook(request: Request):
         </div>
 
         {/* Informative Banner */}
-        <div className="p-4 rounded-2xl bg-purple-500/5 border border-purple-500/20 text-xs text-purple-950 dark:text-purple-200 space-y-1.5">
+        <div className="p-4 rounded-none bg-purple-500/5 border border-purple-500/20 text-xs text-purple-950 dark:text-purple-200 space-y-1.5">
           <p className="font-bold flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
             <span>How Backend Payment Verification Works</span>
@@ -591,7 +591,7 @@ async def verify_180_webhook(request: Request):
 
         {/* Live Test Result Telemetry Console */}
         {testResult && (
-          <div className="rounded-2xl bg-zinc-950 border border-zinc-800 overflow-hidden font-mono text-xs shadow-xl">
+          <div className="rounded-none bg-zinc-950 border border-zinc-800 overflow-hidden font-mono text-xs shadow-none">
             {/* Telemetry Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-zinc-900 border-b border-zinc-800">
               <div className="flex items-center gap-2">
@@ -798,7 +798,7 @@ async def verify_180_webhook(request: Request):
       </div>
 
       {/* 2. Verification Protocol & Checklist */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm">
         <div>
           <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
@@ -810,7 +810,7 @@ async def verify_180_webhook(request: Request):
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-1.5">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-white">
               <span className="w-5 h-5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-[10px]">1</span>
               <span>Raw Unparsed Body</span>
@@ -820,7 +820,7 @@ async def verify_180_webhook(request: Request):
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-1.5">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-white">
               <span className="w-5 h-5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-[10px]">2</span>
               <span>Replay Attack Shield (&lt; 300s)</span>
@@ -830,7 +830,7 @@ async def verify_180_webhook(request: Request):
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-1.5">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-white">
               <span className="w-5 h-5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-[10px]">3</span>
               <span>HMAC-SHA256 Signature</span>
@@ -840,7 +840,7 @@ async def verify_180_webhook(request: Request):
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-1.5">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-white">
               <span className="w-5 h-5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-[10px]">4</span>
               <span>Constant-Time Comparison</span>
@@ -853,7 +853,7 @@ async def verify_180_webhook(request: Request):
       </div>
 
       {/* 3. Ready-to-Copy Verification Code Tabs */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -915,7 +915,7 @@ async def verify_180_webhook(request: Request):
         </div>
 
         {/* Code block with copy action */}
-        <div className="relative rounded-2xl bg-zinc-950 border border-zinc-800 overflow-hidden font-mono text-xs">
+        <div className="relative rounded-none bg-zinc-950 border border-zinc-800 overflow-hidden font-mono text-xs">
           <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-900 border-b border-zinc-800 text-zinc-400 text-[11px]">
             <span>{codeSnippets[activeCodeTab].file}</span>
             <button
@@ -944,7 +944,7 @@ async def verify_180_webhook(request: Request):
       </div>
 
       {/* 4. Interactive Sample Event Payloads */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -977,7 +977,7 @@ async def verify_180_webhook(request: Request):
           </div>
         </div>
 
-        <div className="relative rounded-2xl bg-zinc-950 border border-zinc-800 overflow-hidden font-mono text-xs">
+        <div className="relative rounded-none bg-zinc-950 border border-zinc-800 overflow-hidden font-mono text-xs">
           <div className="flex items-center justify-between px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-zinc-400 text-[11px]">
             <span>Event: <strong className="text-purple-400">{activeEventTab}</strong></span>
             <button

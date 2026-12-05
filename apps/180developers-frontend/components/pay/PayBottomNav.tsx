@@ -74,7 +74,7 @@ export function PayBottomNav() {
             className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setShowMoreMenu(false)}
           />
-          <div className="relative bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-white/10 rounded-t-3xl p-5 shadow-2xl space-y-4 max-h-[75vh] overflow-y-auto animate-in slide-in-from-bottom duration-200 z-10 pb-24">
+          <div className="relative bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-white/10 rounded-t-3xl p-5 shadow-none space-y-4 max-h-[75vh] overflow-y-auto animate-in slide-in-from-bottom duration-200 z-10 pb-24">
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
               <span className="font-bold text-sm text-zinc-950 dark:text-white">
                 180 Pay Capabilities

@@ -127,7 +127,7 @@ export function OfflineWall({
         <div className="relative z-20 flex flex-col items-center justify-center max-w-xl mx-auto p-6 md:p-10 text-center">
             {/* Pulsing Offline Indicator Badge */}
             <div className="relative mb-6">
-                <div className="w-20 h-20 rounded-3xl bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shadow-lg shadow-amber-500/10 backdrop-blur-md">
+                <div className="w-20 h-20 rounded-none bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shadow-lg shadow-amber-500/10 backdrop-blur-md">
                     <WifiOff className="w-10 h-10 text-amber-600 dark:text-amber-400 animate-pulse" />
                 </div>
                 <div className="absolute -bottom-1 -right-1 px-2 py-0.5 rounded-full bg-amber-600 text-[10px] font-bold tracking-wider uppercase text-white shadow-sm flex items-center gap-1">
@@ -205,7 +205,7 @@ export function OfflineWall({
     if (fullScreen) {
         return (
             <div className={`fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/80 backdrop-blur-md p-4 overflow-y-auto ${className}`}>
-                <div className="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto">
+                <div className="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-none border border-zinc-200 dark:border-zinc-800 shadow-none overflow-hidden my-auto">
                     {content}
                 </div>
             </div>
@@ -213,7 +213,7 @@ export function OfflineWall({
     }
 
     return (
-        <div className={`relative rounded-3xl overflow-hidden border border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 shadow-sm min-h-[420px] flex items-center justify-center ${className}`}>
+        <div className={`relative rounded-none overflow-hidden border border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 shadow-sm min-h-[420px] flex items-center justify-center ${className}`}>
             {/* Background Content Blurred Layer */}
             {children && (
                 <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden opacity-40 filter blur-[4px] grayscale-[30%]">

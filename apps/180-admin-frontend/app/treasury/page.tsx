@@ -180,7 +180,7 @@ export default function TreasuryPage() {
       {/* High-Level Treasury Balances (4 Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Gross Collected */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Gross Funds Collected (GMV)</span>
             <DollarSign className="h-4 w-4 text-primary" />
@@ -196,7 +196,7 @@ export default function TreasuryPage() {
         </div>
 
         {/* Developer Wallet Liabilities */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Developer Float (Escrow)</span>
             <Building2 className="h-4 w-4 text-purple-500" />
@@ -208,7 +208,7 @@ export default function TreasuryPage() {
         </div>
 
         {/* Pending Settlements */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Requested Settlements</span>
             <ArrowDownToLine className="h-4 w-4 text-amber-500" />
@@ -220,7 +220,7 @@ export default function TreasuryPage() {
         </div>
 
         {/* Platform Net Earnings */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Platform Fee Earnings</span>
             <TrendingUp className="h-4 w-4 text-emerald-500" />
@@ -235,7 +235,7 @@ export default function TreasuryPage() {
       {/* Middle Row: Multi-Currency Breakdown & Gateway Share */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Multi-Currency Volume Distribution */}
-        <div className="lg:col-span-2 p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <div className="lg:col-span-2 p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Coins className="h-4 w-4 text-primary" />
@@ -255,7 +255,7 @@ export default function TreasuryPage() {
               multiCurrencyVolume.map((curr) => (
                 <div
                   key={curr.code}
-                  className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-1"
+                  className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-lg">{curr.flag}</span>
@@ -273,7 +273,7 @@ export default function TreasuryPage() {
           </div>
 
           {/* Tax & TDS Withholding Calculation Card */}
-          <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+          <div className="p-4 rounded-none bg-amber-500/5 border border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
             <div className="space-y-0.5">
               <div className="font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 <Receipt className="h-4 w-4 text-amber-500" />
@@ -299,7 +299,7 @@ export default function TreasuryPage() {
         </div>
 
         {/* Gateway Share Distribution */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex flex-col justify-between space-y-6">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex flex-col justify-between space-y-6">
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/5">
               <div className="flex items-center gap-2">
@@ -343,9 +343,9 @@ export default function TreasuryPage() {
       </div>
 
       {/* Main Breakdown: Tabs for By Developer vs By App */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-zinc-100 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 p-1 rounded-2xl bg-zinc-100 dark:bg-white/5 w-fit">
+          <div className="flex items-center gap-2 p-1 rounded-none bg-zinc-100 dark:bg-white/5 w-fit">
             <button
               onClick={() => setActiveTab('BY_DEVELOPER')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
@@ -517,7 +517,7 @@ export default function TreasuryPage() {
       {/* Fee Tier Adjustment Modal */}
       {isFeeModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
+          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center">
@@ -553,7 +553,7 @@ export default function TreasuryPage() {
                 <p className="text-[11px] text-zinc-400 mt-1">Recommended industry standard: 1.5% to 2.5%</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-1.5 font-mono text-[11px]">
+              <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-1.5 font-mono text-[11px]">
                 <div className="flex justify-between">
                   <span className="text-zinc-500">Projected Monthly Take:</span>
                   <span className="font-bold text-emerald-500">${((totalGmv * feeRate) / 100).toFixed(2)}</span>
@@ -589,7 +589,7 @@ export default function TreasuryPage() {
       {/* Financial Drill-Down Inspection Drawer */}
       {drilldownItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+          <div className="w-full max-w-lg h-full bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-white/10 shadow-none p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-zinc-100 dark:border-white/10">
                 <div>
@@ -606,7 +606,7 @@ export default function TreasuryPage() {
               </div>
 
               <div className="mt-6 space-y-4 text-xs">
-                <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-2">
+                <div className="p-5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-2">
                   <div className="text-zinc-500">Total Lifetime Volume Processed</div>
                   <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white">
                     ${(drilldownItem.totalCollected || drilldownItem.totalGmv || 0).toFixed(2)}

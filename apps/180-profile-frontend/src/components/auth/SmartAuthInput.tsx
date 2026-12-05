@@ -269,7 +269,7 @@ export const SmartAuthInput: React.FC<SmartAuthInputProps> = ({
 
             {/* Searchable Country Dropdown Popover */}
             {isDropdownOpen && (
-              <div className="absolute left-0 top-[46px] z-50 w-72 max-w-[90vw] bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2.5 space-y-2 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute left-0 top-[46px] z-50 w-72 max-w-[90vw] bg-white rounded-none shadow-none border border-slate-200/90 p-2.5 space-y-2 animate-in fade-in zoom-in-95 duration-150">
                 {/* Search Bar */}
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />

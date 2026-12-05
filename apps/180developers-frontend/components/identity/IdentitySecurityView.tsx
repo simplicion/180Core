@@ -70,7 +70,7 @@ export function IdentitySecurityView() {
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-2xl">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
         {/* Header with Title and Save Action */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
@@ -112,7 +112,7 @@ export function IdentitySecurityView() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             {/* 1. Email Authentication (Always Active) */}
-            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4">
+            <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
@@ -141,7 +141,7 @@ export function IdentitySecurityView() {
             </div>
 
             {/* 2. Google Authentication (Configurable) */}
-            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
+            <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shrink-0 shadow-xs">
                   <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -204,7 +204,7 @@ export function IdentitySecurityView() {
             </div>
 
             {/* 3. LinkedIn Authentication (Configurable) */}
-            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
+            <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-[#0A66C2]/10 border border-[#0A66C2]/20 flex items-center justify-center shrink-0 shadow-xs">
                   <svg className="w-5 h-5 text-[#0A66C2] fill-current" viewBox="0 0 24 24">
@@ -252,7 +252,7 @@ export function IdentitySecurityView() {
             </div>
 
             {/* 4. GitHub Authentication (Configurable) */}
-            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
+            <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-white/10 border border-zinc-700 dark:border-white/20 flex items-center justify-center shrink-0 shadow-xs">
                   <svg className="w-5 h-5 text-white fill-current" viewBox="0 0 24 24">
@@ -304,7 +304,7 @@ export function IdentitySecurityView() {
             </div>
 
             {/* 3. WhatsApp OTP Authentication (Coming Soon) */}
-            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between gap-4 opacity-75">
+            <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between gap-4 opacity-75">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <MessageSquare className="w-5 h-5" />
@@ -333,7 +333,7 @@ export function IdentitySecurityView() {
             </div>
 
             {/* 4. SMS OTP Authentication (Coming Soon) */}
-            <div className="p-4 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between gap-4 opacity-75">
+            <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between gap-4 opacity-75">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
                   <Smartphone className="w-5 h-5" />
@@ -364,7 +364,7 @@ export function IdentitySecurityView() {
         </div>
 
         {/* 2. Token Lifecycle & Expiration Configuration */}
-        <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
+        <div className="p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-zinc-200 dark:border-white/5">
             <Clock className="w-4 h-4 text-primary" />
             <span className="text-xs font-bold text-zinc-900 dark:text-white">Token Lifespan Policies</span>

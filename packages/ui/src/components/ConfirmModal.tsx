@@ -98,7 +98,7 @@ export function ConfirmModal({
 
     return createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/60 dark:bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-            <div className="bg-white dark:bg-zinc-950 rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300 border border-gray-100 dark:border-white/10 text-zinc-900 dark:text-zinc-100">
+            <div className="bg-white dark:bg-zinc-950 rounded-none shadow-none w-full max-w-sm overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300 border border-gray-100 dark:border-white/10 text-zinc-900 dark:text-zinc-100">
                 {/* Header/Icon */}
                 <div className="p-6 text-center">
                     <div className={clsx(

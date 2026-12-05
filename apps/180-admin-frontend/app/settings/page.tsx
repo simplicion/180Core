@@ -282,7 +282,7 @@ export default function SecurityAuditLogsPage() {
 
       {/* Security Health Status Overview (4 Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
           <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
             <Key className="h-5 w-5" />
           </div>
@@ -292,7 +292,7 @@ export default function SecurityAuditLogsPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
           <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
             <Database className="h-5 w-5" />
           </div>
@@ -302,7 +302,7 @@ export default function SecurityAuditLogsPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
           <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
             <Lock className="h-5 w-5" />
           </div>
@@ -314,7 +314,7 @@ export default function SecurityAuditLogsPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
           <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
             <Radio className="h-5 w-5" />
           </div>
@@ -326,7 +326,7 @@ export default function SecurityAuditLogsPage() {
       </div>
 
       {/* Payment Rails & Gateway Infrastructure (Feature Flags) */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-6 p-6">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-6 p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-100 dark:border-white/5">
           <div className="flex items-center gap-2.5">
             <Radio className="h-4 w-4 text-emerald-500" />
@@ -352,7 +352,7 @@ export default function SecurityAuditLogsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Direct UPI Intent Switch */}
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-zinc-900 dark:text-white">Direct Native UPI</span>
               <button
@@ -378,7 +378,7 @@ export default function SecurityAuditLogsPage() {
           </div>
 
           {/* Razorpay Platform Gateway Switch */}
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-zinc-900 dark:text-white">Razorpay Gateway</span>
               <button
@@ -404,7 +404,7 @@ export default function SecurityAuditLogsPage() {
           </div>
 
           {/* PayU Platform Gateway Switch */}
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-xs text-zinc-900 dark:text-white">PayU Gateway</span>
               <button
@@ -453,7 +453,7 @@ export default function SecurityAuditLogsPage() {
           </div>
 
           {/* Active Platform Payment Domain */}
-          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-2">
+          <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-2">
             <label className="block text-[11px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider">
               Active Platform Payment Domain
             </label>
@@ -471,7 +471,7 @@ export default function SecurityAuditLogsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Razorpay Live Credentials */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white">Razorpay Live Account</span>
                 <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
@@ -521,7 +521,7 @@ export default function SecurityAuditLogsPage() {
             </div>
 
             {/* PayU Live Credentials */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white">PayU Live Account</span>
                 <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
@@ -562,7 +562,7 @@ export default function SecurityAuditLogsPage() {
       </div>
 
       {/* Admin Operators Team Table */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-4 p-6">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-4 p-6">
         <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/5">
           <div className="flex items-center gap-2">
             <UserCheck className="h-4 w-4 text-primary" />
@@ -575,7 +575,7 @@ export default function SecurityAuditLogsPage() {
           {operators.map((op) => (
             <div
               key={op.id}
-              className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-2 text-xs"
+              className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-2 text-xs"
             >
               <div className="flex items-center justify-between">
                 <span className="font-bold text-zinc-900 dark:text-white">{op.name}</span>
@@ -602,7 +602,7 @@ export default function SecurityAuditLogsPage() {
       </div>
 
       {/* Main Audit Logs Section */}
-      <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-zinc-100 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
@@ -677,7 +677,7 @@ export default function SecurityAuditLogsPage() {
       {/* Invite Admin Operator Modal */}
       {isInviteModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
+          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
@@ -754,7 +754,7 @@ export default function SecurityAuditLogsPage() {
       {/* Security Policies Configuration Modal */}
       {isConfigModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl space-y-6">
+          <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold">
@@ -772,7 +772,7 @@ export default function SecurityAuditLogsPage() {
 
             <div className="space-y-4 text-xs">
               {/* 2FA Toggle */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 flex items-center justify-between">
+              <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 flex items-center justify-between">
                 <div>
                   <div className="font-bold text-zinc-900 dark:text-white">Enforce 2FA for All Administrators</div>
                   <div className="text-[11px] text-zinc-500">Require TOTP or hardware security key for login</div>

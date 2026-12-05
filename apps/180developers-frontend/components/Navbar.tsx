@@ -232,7 +232,7 @@ export default function Navbar() {
               </button>
 
               {userDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-60 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-2xl p-2 space-y-1 z-50 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150">
+                <div className="absolute right-0 top-full mt-2 w-60 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-none p-2 space-y-1 z-50 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150">
                   <div className="px-3 py-2.5 border-b border-zinc-100 dark:border-white/10">
                     <p className="text-xs font-bold text-zinc-950 dark:text-white truncate">
                       {userProfile?.name || 'Developer'}

@@ -356,7 +356,7 @@ export function FloatingSupportWidget({
         <button
           onClick={() => setIsOpen(true)}
           className={clsx(
-            'group fixed z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all text-xs font-semibold cursor-pointer select-none',
+            'group fixed z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white shadow-none hover:shadow-none hover:scale-105 active:scale-95 transition-all text-xs font-semibold cursor-pointer select-none',
             className || (defaultPosition === 'bottom-right' ? 'bottom-5 right-5' : 'bottom-5 left-5')
           )}
           title="Open Quick Support"
@@ -373,7 +373,7 @@ export function FloatingSupportWidget({
         <div
           ref={modalRef}
           className={clsx(
-            'fixed z-50 w-[94vw] sm:w-[440px] max-h-[85vh] flex flex-col rounded-3xl border border-zinc-200/90 dark:border-white/10 bg-white dark:bg-[#121215] shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 select-none p-5 sm:p-6 space-y-4',
+            'fixed z-50 w-[94vw] sm:w-[440px] max-h-[85vh] flex flex-col rounded-none border border-zinc-200/90 dark:border-white/10 bg-white dark:bg-[#121215] shadow-none overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 select-none p-5 sm:p-6 space-y-4',
             defaultPosition === 'bottom-right' ? 'bottom-5 right-5' : 'bottom-5 left-5'
           )}
         >
@@ -465,7 +465,7 @@ export function FloatingSupportWidget({
 
               {/* Textarea Container with Red Accent Outline */}
               <div>
-                <div className="border border-red-500 dark:border-red-500/90 rounded-2xl p-3.5 relative bg-transparent transition-all">
+                <div className="border border-red-500 dark:border-red-500/90 rounded-none p-3.5 relative bg-transparent transition-all">
                   <textarea
                     ref={textareaRef}
                     required
@@ -567,7 +567,7 @@ export function FloatingSupportWidget({
           <img
             src={lightboxImage}
             alt="Attachment Preview"
-            className="max-w-[90vw] max-h-[90vh] rounded-2xl object-contain shadow-2xl border border-white/20"
+            className="max-w-[90vw] max-h-[90vh] rounded-none object-contain shadow-none border border-white/20"
           />
         </div>
       )}

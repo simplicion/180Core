@@ -359,7 +359,7 @@ export function MultiPricingDrawer({
     >
       <div className="space-y-6 pb-6">
         {/* 1. Main Enable Toggle */}
-        <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 flex items-center justify-between">
+        <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 flex items-center justify-between">
           <div className="space-y-0.5">
             <div className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <Globe className="w-4 h-4 text-primary" />
@@ -389,7 +389,7 @@ export function MultiPricingDrawer({
         {enabled && (
           <>
             {/* 2. Resolution Mode */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-primary" />
@@ -456,7 +456,7 @@ export function MultiPricingDrawer({
             </div>
 
             {/* 3. Add / Edit Country Override Box */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 space-y-4 shadow-xs">
+            <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 space-y-4 shadow-xs">
               <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <span className="p-1.5 rounded-lg bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary">
@@ -638,7 +638,7 @@ export function MultiPricingDrawer({
               </div>
 
               {rules.length === 0 ? (
-                <div className="p-8 rounded-2xl border border-dashed border-zinc-200 dark:border-white/10 text-center space-y-2 bg-zinc-50/50 dark:bg-zinc-900/20">
+                <div className="p-8 rounded-none border border-dashed border-zinc-200 dark:border-white/10 text-center space-y-2 bg-zinc-50/50 dark:bg-zinc-900/20">
                   <Globe className="w-8 h-8 text-zinc-400 mx-auto" />
                   <p className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                     No custom country rules defined yet
@@ -656,7 +656,7 @@ export function MultiPricingDrawer({
                   </p>
                 </div>
               ) : (
-                <div className="rounded-2xl border border-zinc-200 dark:border-white/10 overflow-hidden bg-white dark:bg-zinc-950 divide-y divide-zinc-100 dark:divide-white/5">
+                <div className="rounded-none border border-zinc-200 dark:border-white/10 overflow-hidden bg-white dark:bg-zinc-950 divide-y divide-zinc-100 dark:divide-white/5">
                   {rules.map((rule, idx) => (
                     <div
                       key={rule.countryCode}

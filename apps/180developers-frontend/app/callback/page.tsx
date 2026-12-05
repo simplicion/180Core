@@ -111,8 +111,8 @@ export default function CallbackPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-[var(--background)] text-[var(--foreground)]">
-      <div className="w-full max-w-md p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xl text-center space-y-6">
-        <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-primary-subtle text-primary border border-primary-border">
+      <div className="w-full max-w-md p-8 rounded-none border border-[var(--border)] bg-[var(--card)] shadow-none text-center space-y-6">
+        <div className="w-16 h-16 rounded-none mx-auto flex items-center justify-center bg-primary-subtle text-primary border border-primary-border">
           <ShieldCheck className="w-8 h-8" />
         </div>
 

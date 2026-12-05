@@ -82,7 +82,7 @@ export function FloatingSupportWidget() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Open Sovereign Telemetry Support Desk"
           title="Open Sovereign Telemetry Support Desk"
-          className="group relative flex items-center justify-center h-14 w-14 rounded-2xl bg-gradient-to-tr bg-primary via-indigo-600 to-purple-600 hover:bg-primary-subtle0 hover:to-purple-500 text-white shadow-xl shadow-sm border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 min-h-[44px] min-w-[44px]"
+          className="group relative flex items-center justify-center h-14 w-14 rounded-none bg-gradient-to-tr bg-primary via-indigo-600 to-purple-600 hover:bg-primary-subtle0 hover:to-purple-500 text-white shadow-none shadow-sm border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 min-h-[44px] min-w-[44px]"
         >
           {isOpen ? (
             <X className="h-6 w-6 transition-transform duration-200 group-hover:rotate-90" />
@@ -100,7 +100,7 @@ export function FloatingSupportWidget() {
 
       {/* Floating Bottom-Right Modal */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 rounded-3xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 flex flex-col max-h-[85vh]">
+        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-none overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 flex flex-col max-h-[85vh]">
           {/* Header */}
           <div className="p-4 bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-100 dark:border-white/5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -130,7 +130,7 @@ export function FloatingSupportWidget() {
           <div className="p-5 overflow-y-auto space-y-4 text-xs">
             {submittedTicket ? (
               <div className="py-6 text-center space-y-4">
-                <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
+                <div className="h-12 w-12 rounded-none bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
                 <div className="space-y-1">

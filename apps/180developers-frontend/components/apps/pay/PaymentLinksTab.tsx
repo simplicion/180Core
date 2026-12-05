@@ -176,9 +176,9 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-sm dark:shadow-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-sm dark:shadow-none">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center shrink-0">
             <LinkIcon className="w-5 h-5" />
           </div>
           <div>
@@ -223,7 +223,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
           placeholder="Filter payment links..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full pl-10 pr-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
 
@@ -231,7 +231,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
       {loading ? (
         <div className="p-12 text-center text-sm text-zinc-500">Loading payment links...</div>
       ) : filteredLinks.length === 0 ? (
-        <div className="p-12 text-center space-y-3 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
+        <div className="p-12 text-center space-y-3 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
           <Package className="w-10 h-10 text-zinc-400 mx-auto" />
           <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">No payment links created yet</h3>
           <p className="text-xs text-zinc-500 max-w-sm mx-auto">
@@ -251,7 +251,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
             return (
               <div
                 key={link.id}
-                className="p-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 space-y-4 hover:border-zinc-300 dark:hover:border-white/20 transition-colors shadow-sm"
+                className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 space-y-4 hover:border-zinc-300 dark:hover:border-white/20 transition-colors shadow-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div

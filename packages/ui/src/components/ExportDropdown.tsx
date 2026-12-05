@@ -91,7 +91,7 @@ export function ExportDropdown({
   const sizeClasses = {
     sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-xl',
     md: 'px-4 py-2 text-xs font-semibold gap-2 rounded-xl',
-    lg: 'px-5 py-2.5 text-sm font-bold gap-2.5 rounded-2xl'
+    lg: 'px-5 py-2.5 text-sm font-bold gap-2.5 rounded-none'
   }[size];
 
   const variantClasses = {
@@ -125,7 +125,7 @@ export function ExportDropdown({
       {isOpen && (
         <div
           className={clsx(
-            "absolute z-50 mt-2 w-64 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-black/10 dark:shadow-black/40 p-1.5 animate-in fade-in zoom-in-95 duration-150 backdrop-blur-md",
+            "absolute z-50 mt-2 w-64 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-none shadow-black/10 dark:shadow-black/40 p-1.5 animate-in fade-in zoom-in-95 duration-150 backdrop-blur-md",
             align === 'right' ? 'right-0' : 'left-0'
           )}
         >

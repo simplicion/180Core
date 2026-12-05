@@ -195,7 +195,7 @@ export function EditProfileModal({ isOpen, onClose, user, onSave }: EditProfileM
       ) : (
         <form onSubmit={handleVerifyOtpAndSave} className="space-y-5 text-xs text-slate-700 pt-1 font-sans">
           <div className="text-center space-y-1">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-none bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center mx-auto">
               <Lock className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-bold text-slate-900">Enter 6-Digit Verification Code</h3>

@@ -120,7 +120,7 @@ export function BulkActionBar({
                     "backdrop-blur-xl bg-white/95 dark:bg-zinc-950/95",
                     "border border-indigo-100 dark:border-zinc-800",
                     "shadow-[0_20px_50px_rgba(79,70,229,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.8)]",
-                    "rounded-2xl p-3 sm:px-5 sm:py-3.5",
+                    "rounded-none p-3 sm:px-5 sm:py-3.5",
                     "flex flex-wrap items-center justify-between gap-3 sm:gap-4",
                     "animate-in slide-in-from-bottom-6 fade-in duration-300",
                     className
@@ -162,7 +162,7 @@ export function BulkActionBar({
 
                             {/* Presets Popover Dropdown */}
                             {isMenuOpen && (
-                                <div className="absolute left-0 bottom-full mb-2 w-56 bg-white dark:bg-zinc-900 rounded-xl shadow-2xl border border-gray-100 dark:border-zinc-800 p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+                                <div className="absolute left-0 bottom-full mb-2 w-56 bg-white dark:bg-zinc-900 rounded-xl shadow-none border border-gray-100 dark:border-zinc-800 p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
                                     <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
                                         Selection Presets
                                     </div>

@@ -90,7 +90,7 @@ export function AppCard({
 
   const cardContent = (
     <div
-      className={`group relative p-6 rounded-3xl border transition-all duration-300 flex flex-col justify-between space-y-5 hover:shadow-lg hover:scale-[1.01] ${
+      className={`group relative p-6 rounded-none border transition-all duration-300 flex flex-col justify-between space-y-5 hover:shadow-lg hover:scale-[1.01] ${
         isEnabled
           ? `${scheme.activeBg} ${scheme.activeBorder} shadow-sm`
           : 'bg-zinc-50/70 dark:bg-zinc-900/40 border-zinc-200 dark:border-white/10 opacity-75 hover:opacity-100'
@@ -101,7 +101,7 @@ export function AppCard({
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
-              className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 ${
+              className={`w-10 h-10 rounded-none flex items-center justify-center transition-transform group-hover:scale-110 ${
                 isEnabled
                   ? scheme.iconActive
                   : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'

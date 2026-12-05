@@ -236,7 +236,7 @@ export function BankDetailsDrawer({
           <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
             Payout Method
           </label>
-          <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/5">
+          <div className="grid grid-cols-2 gap-2 p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/5">
             <button
               type="button"
               onClick={() => setSettlementMethod('UPI')}

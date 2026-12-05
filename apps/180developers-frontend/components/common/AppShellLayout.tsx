@@ -84,9 +84,9 @@ export function AppShellLayout({
               <div className="h-8 bg-zinc-200 dark:bg-zinc-800 rounded-xl w-48" />
               <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-lg w-72" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-2xl" />
-                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-2xl" />
-                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-2xl" />
+                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-none" />
+                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-none" />
+                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-none" />
               </div>
             </div>
           </main>
@@ -98,8 +98,8 @@ export function AppShellLayout({
   if (!loading && !project) {
     return (
       <div className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 flex items-center justify-center p-4">
-        <div className="max-w-md w-full p-8 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-2xl text-center space-y-5">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center mx-auto">
+        <div className="max-w-md w-full p-8 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-none text-center space-y-5">
+          <div className="w-12 h-12 rounded-none bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center mx-auto">
             <AlertCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1.5">

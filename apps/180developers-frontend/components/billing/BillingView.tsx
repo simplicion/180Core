@@ -224,7 +224,7 @@ export function BillingView() {
 
       {/* 2. Current Subscription & Usage Card */}
       {billingStatus && (
-        <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-xs">
+        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
@@ -316,7 +316,7 @@ export function BillingView() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Card 1: Free Tier */}
         <div
-          className={`rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 interactive-lift ${
+          className={`rounded-none border p-6 sm:p-7 flex flex-col justify-between space-y-6 interactive-lift ${
             billingStatus?.planTier === 'FREE' || billingStatus?.planTier === 'TRIAL' || !billingStatus?.planTier
               ? 'border-zinc-400 dark:border-white/20 bg-zinc-50/50 dark:bg-[#121214] shadow-xs'
               : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012]'
@@ -371,7 +371,7 @@ export function BillingView() {
 
         {/* Card 2: Starter ($2/mo) */}
         <div
-          className={`rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 relative interactive-lift ${
+          className={`rounded-none border p-6 sm:p-7 flex flex-col justify-between space-y-6 relative interactive-lift ${
             billingStatus?.planTier === 'STARTER'
               ? 'border-primary-border dark:border-primary-border bg-primary-subtle0/5 dark:bg-primary-subtle ring-2 ring-primary shadow-md'
               : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] hover:border-zinc-300 dark:hover:border-white/20 transition-all'
@@ -440,7 +440,7 @@ export function BillingView() {
 
         {/* Card 3: Pro ($5/mo) */}
         <div
-          className={`rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 interactive-lift ${
+          className={`rounded-none border p-6 sm:p-7 flex flex-col justify-between space-y-6 interactive-lift ${
             billingStatus?.planTier === 'PRO'
               ? 'border-purple-500 dark:border-purple-500 bg-purple-500/5 dark:bg-purple-500/10 ring-2 ring-purple-500 shadow-md'
               : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] hover:border-zinc-300 dark:hover:border-white/20 transition-all'
@@ -509,7 +509,7 @@ export function BillingView() {
       </div>
 
       {/* 4. Project Capacity Estimator */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-xs">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -545,7 +545,7 @@ export function BillingView() {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-white/5 space-y-1">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-white/5 space-y-1">
               <span className="text-xs text-zinc-500">Selected Capacity</span>
               <div className="text-xl font-bold text-zinc-950 dark:text-white font-mono">
                 {calcProjects} {calcProjects === 1 ? 'Application' : 'Applications'}
@@ -561,7 +561,7 @@ export function BillingView() {
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-white/5 space-y-1">
+            <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-white/5 space-y-1">
               <span className="text-xs text-zinc-500">Recommended Plan</span>
               <div className="text-xl font-bold text-zinc-950 dark:text-white">
                 {calcProjects === 1
@@ -583,7 +583,7 @@ export function BillingView() {
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-primary-subtle/50 dark:bg-primary border border-primary-border dark:border-primary space-y-1 flex flex-col justify-between">
+            <div className="p-4 rounded-none bg-primary-subtle/50 dark:bg-primary border border-primary-border dark:border-primary space-y-1 flex flex-col justify-between">
               <div>
                 <span className="text-xs text-primary dark:text-primary">Action</span>
                 <div className="text-base font-bold text-primary dark:text-primary">
@@ -640,7 +640,7 @@ export function BillingView() {
       </div>
 
       {/* 5. Custom Volume & Enterprise Contact Banner */}
-      <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-gradient-to-r from-purple-500/10 bg-primary-subtle bg-primary-subtle p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-gradient-to-r from-purple-500/10 bg-primary-subtle bg-primary-subtle p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold font-mono">
             <Sparkles className="w-3.5 h-3.5" />

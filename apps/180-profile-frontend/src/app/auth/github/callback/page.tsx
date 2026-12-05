@@ -82,7 +82,7 @@ function GitHubCallbackContent() {
 
   return (
     <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-6 text-white text-center">
-      <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-6 shadow-xl">
+      <div className="w-16 h-16 rounded-none bg-white/10 border border-white/20 flex items-center justify-center mb-6 shadow-none">
         <svg className="w-8 h-8 text-white fill-current" viewBox="0 0 24 24">
           <path
             fillRule="evenodd"

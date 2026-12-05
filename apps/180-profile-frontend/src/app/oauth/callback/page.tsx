@@ -15,7 +15,7 @@ function OAuthCallbackDiagnosticContent() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
-      <div className="max-w-xl w-full bg-slate-900/90 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl space-y-6">
+      <div className="max-w-xl w-full bg-slate-900/90 border border-white/10 rounded-none p-6 sm:p-8 backdrop-blur-xl shadow-none space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
             <ShieldCheck className="w-6 h-6" />

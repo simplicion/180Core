@@ -12,8 +12,8 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body className="bg-zinc-950 text-white min-h-screen flex items-center justify-center p-4">
-        <div className="max-w-md w-full p-8 rounded-3xl bg-zinc-900 border border-white/10 text-center space-y-4 shadow-2xl">
-          <div className="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 mx-auto flex items-center justify-center text-xl font-bold">
+        <div className="max-w-md w-full p-8 rounded-none bg-zinc-900 border border-white/10 text-center space-y-4 shadow-none">
+          <div className="w-12 h-12 rounded-none bg-red-500/10 border border-red-500/20 text-red-400 mx-auto flex items-center justify-center text-xl font-bold">
             !
           </div>
           <h2 className="text-xl font-bold tracking-tight">Something went wrong</h2>

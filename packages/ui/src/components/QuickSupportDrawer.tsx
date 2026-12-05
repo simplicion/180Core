@@ -325,7 +325,7 @@ export function QuickSupportDrawer({
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
                 className={clsx(
-                    "w-[420px] max-w-[calc(100vw-32px)] bg-white dark:bg-zinc-950 rounded-2xl shadow-2xl border flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200",
+                    "w-[420px] max-w-[calc(100vw-32px)] bg-white dark:bg-zinc-950 rounded-none shadow-none border flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200",
                     isDragging ? "border-primary-border ring-2 ring-indigo-500/20" : "border-zinc-200 dark:border-zinc-800"
                 )}
             >
@@ -368,7 +368,7 @@ export function QuickSupportDrawer({
                     {submittedTicket ? (
                         /* Compact Success Confirmation */
                         <div className="py-8 flex flex-col items-center text-center space-y-3 animate-in zoom-in-95 duration-200">
-                            <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm">
+                            <div className="w-12 h-12 rounded-none bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm">
                                 <CheckCircle2 className="w-6 h-6" />
                             </div>
                             <div className="space-y-1">
@@ -527,7 +527,7 @@ export function QuickSupportDrawer({
                     className="fixed inset-0 z-60 bg-black/95 backdrop-blur-xs flex items-center justify-center p-4"
                     onClick={() => setLightboxImage(null)}
                 >
-                    <div className="relative max-w-4xl max-h-[90vh] overflow-hidden rounded-xl shadow-2xl">
+                    <div className="relative max-w-4xl max-h-[90vh] overflow-hidden rounded-xl shadow-none">
                         <img 
                             src={lightboxImage} 
                             alt="Screenshot preview" 

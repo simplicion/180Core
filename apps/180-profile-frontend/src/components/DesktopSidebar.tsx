@@ -72,14 +72,14 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
 
       {/* 2. User Passport Mini Card */}
       {user && (
-        <div className="p-4 mx-3 mt-3 rounded-2xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200/70 dark:border-white/10 shadow-2xs">
+        <div className="p-4 mx-3 mt-3 rounded-none bg-slate-50 dark:bg-zinc-900/60 border border-slate-200/70 dark:border-white/10 shadow-2xs">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-white/10 p-0.5 shadow-xs shrink-0 overflow-hidden">
+            <div className="w-10 h-10 rounded-none bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-white/10 p-0.5 shadow-xs shrink-0 overflow-hidden">
               <img
                 src={resolveUserAvatar(user)}
                 alt={user.name || 'User'}
                 referrerPolicy="no-referrer"
-                className="w-full h-full rounded-2xl object-cover bg-white dark:bg-zinc-900"
+                className="w-full h-full rounded-none object-cover bg-white dark:bg-zinc-900"
                 onError={(e) => {
                   const fallback = getFallbackAvatar(user.name || user.username || user.email || 'User');
                   if (e.currentTarget.src !== fallback) {
@@ -170,7 +170,7 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
 
         {/* 4. Quick Balance & Top-Up Card */}
         <div className="pt-4 px-1">
-          <div className="p-3.5 rounded-2xl bg-zinc-900 dark:bg-zinc-950 text-white border border-zinc-800 dark:border-white/10 shadow-md space-y-3">
+          <div className="p-3.5 rounded-none bg-zinc-900 dark:bg-zinc-950 text-white border border-zinc-800 dark:border-white/10 shadow-md space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
                 <Wallet className="w-3.5 h-3.5 text-zinc-400" />

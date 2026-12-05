@@ -2240,7 +2240,7 @@ export function CheckoutClient({
         </div>
 
         {/* Receipt Details Card */}
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/40 p-4 text-left space-y-2.5 max-w-sm mx-auto text-xs">
+        <div className="rounded-none border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/40 p-4 text-left space-y-2.5 max-w-sm mx-auto text-xs">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-slate-800">
             <span className="text-slate-500 font-medium">Status</span>
             <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
@@ -2272,7 +2272,7 @@ export function CheckoutClient({
 
         {/* Fulfillment Secret Message / License Key */}
         {fulfillment?.fulfillmentMessage && (
-          <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 text-left space-y-2 max-w-sm mx-auto">
+          <div className="rounded-none border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 text-left space-y-2 max-w-sm mx-auto">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -2303,7 +2303,7 @@ export function CheckoutClient({
               href={fulfillment.fulfillmentFileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-lg shadow-indigo-600/20"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-lg shadow-indigo-600/20"
             >
               <Download className="w-4 h-4" />
               Download Digital Asset
@@ -2320,7 +2320,7 @@ export function CheckoutClient({
                 e.preventDefault();
                 notifyParentAndClose(undefined, undefined, session?.returnUrl || fulfillment?.redirectUrl);
               }}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold text-xs transition-all shadow-sm cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold text-xs transition-all shadow-sm cursor-pointer"
             >
               <span>Continue to {session?.app?.name || 'Merchant'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -2342,7 +2342,7 @@ export function CheckoutClient({
         aria-live="assertive"
         className="w-full py-4 space-y-5 font-sans text-left animate-in zoom-in-95"
       >
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-slate-900 relative overflow-hidden">
+        <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/20 text-slate-900 relative overflow-hidden">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
               <ShieldAlert className="w-5 h-5" />
@@ -2481,7 +2481,7 @@ export function CheckoutClient({
           className="w-full py-10 text-center space-y-6 font-sans animate-in zoom-in-95"
         >
           {/* Brand & Security Status */}
-          <div className="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 flex items-center justify-center mx-auto shadow-sm">
+          <div className="w-16 h-16 rounded-none bg-rose-500/10 border border-rose-500/20 text-rose-600 flex items-center justify-center mx-auto shadow-sm">
             <Lock className="w-8 h-8" />
           </div>
 
@@ -2568,7 +2568,7 @@ export function CheckoutClient({
         aria-live="assertive"
         className="w-full py-4 space-y-5 font-sans text-left animate-in zoom-in-95"
       >
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-slate-900 relative overflow-hidden">
+        <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/20 text-slate-900 relative overflow-hidden">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
               <AlertCircle className="w-5 h-5" />
@@ -2733,8 +2733,8 @@ export function CheckoutClient({
           {/* Vendor Header */}
           <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-zinc-800/80 pb-3.5">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 min-w-[44px] min-h-[44px] max-w-[44px] max-h-[44px] rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 p-[1px] shadow-xs shrink-0 overflow-hidden">
-            <div className="w-full h-full bg-white dark:bg-zinc-900 rounded-2xl flex items-center justify-center font-bold text-blue-700 dark:text-blue-400 text-xs overflow-hidden">
+          <div className="w-11 h-11 min-w-[44px] min-h-[44px] max-w-[44px] max-h-[44px] rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 p-[1px] shadow-xs shrink-0 overflow-hidden">
+            <div className="w-full h-full bg-white dark:bg-zinc-900 rounded-none flex items-center justify-center font-bold text-blue-700 dark:text-blue-400 text-xs overflow-hidden">
               {session.app?.logoUrl && !logoFailed ? (
                 <img
                   src={session.app.logoUrl}
@@ -2743,11 +2743,11 @@ export function CheckoutClient({
                   onError={() => setLogoFailed(true)}
                 />
               ) : isTopUpSession ? (
-                <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-emerald-500 rounded-2xl flex items-center justify-center text-white">
+                <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-emerald-500 rounded-none flex items-center justify-center text-white">
                   <Wallet className="w-5 h-5" />
                 </div>
               ) : isDeveloperBilling ? (
-                <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center font-black text-white text-xs tracking-tighter">
+                <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 rounded-none flex items-center justify-center font-black text-white text-xs tracking-tighter">
                   180
                 </div>
               ) : (
@@ -2781,7 +2781,7 @@ export function CheckoutClient({
       </div>
 
       {/* Item Summary */}
-      <div className="bg-white dark:bg-zinc-900/70 rounded-2xl p-4 border border-slate-200/80 dark:border-zinc-800/80 shadow-2xs space-y-2">
+      <div className="bg-white dark:bg-zinc-900/70 rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 shadow-2xs space-y-2">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 mb-1 flex-wrap">
@@ -2857,7 +2857,7 @@ export function CheckoutClient({
                 : 'transform 0.28s cubic-bezier(0.32, 0, 0.67, 0)',
               willChange: 'transform',
             }}
-            className="relative z-10 w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[32px] border-t border-slate-200/90 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[85vh] sm:max-h-[80vh] overflow-hidden p-5 sm:p-6 pb-7 sm:pb-8"
+            className="relative z-10 w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[32px] border-t border-slate-200/90 dark:border-zinc-800 shadow-none flex flex-col max-h-[85vh] sm:max-h-[80vh] overflow-hidden p-5 sm:p-6 pb-7 sm:pb-8"
             role="dialog"
             aria-modal="true"
             aria-labelledby="billing-country-sheet-title"
@@ -3028,7 +3028,7 @@ export function CheckoutClient({
 
       {/* Purchasing Power Parity (PPP) Banner */}
       {!showDirectUpiModal && (session.metadata?.pppApplied || session.geoPricing || session.metadata?.isPpp) && (
-        <div className="rounded-2xl border border-indigo-200/80 dark:border-indigo-800/60 bg-gradient-to-r from-indigo-50/90 to-purple-50/80 dark:from-indigo-950/40 dark:to-purple-950/30 p-3.5 flex items-center justify-between text-xs text-indigo-950 dark:text-indigo-200 shadow-2xs">
+        <div className="rounded-none border border-indigo-200/80 dark:border-indigo-800/60 bg-gradient-to-r from-indigo-50/90 to-purple-50/80 dark:from-indigo-950/40 dark:to-purple-950/30 p-3.5 flex items-center justify-between text-xs text-indigo-950 dark:text-indigo-200 shadow-2xs">
           <div className="flex items-center gap-2.5">
             <div className="h-7 w-7 rounded-lg bg-indigo-600/10 dark:bg-indigo-400/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
               <Globe className="h-4 w-4" />
@@ -3048,7 +3048,7 @@ export function CheckoutClient({
 
       {/* Wallet Balance Status for Top-Up */}
       {!showDirectUpiModal && isTopUpSession && (
-        <div className="bg-slate-50 dark:bg-zinc-800/60 rounded-2xl p-4 border border-slate-200/80 dark:border-zinc-700/80 flex items-center justify-between">
+        <div className="bg-slate-50 dark:bg-zinc-800/60 rounded-none p-4 border border-slate-200/80 dark:border-zinc-700/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200/80 dark:border-blue-800/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
               <Wallet className="w-5 h-5" />
@@ -3074,7 +3074,7 @@ export function CheckoutClient({
         <>
           {/* Select Amount & Custom Amount Selector */}
           {isCustomAmountAllowed && (
-        <div className="bg-white dark:bg-zinc-900/70 rounded-2xl p-4 border border-slate-200/80 dark:border-zinc-800/80 shadow-2xs space-y-3.5">
+        <div className="bg-white dark:bg-zinc-900/70 rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 shadow-2xs space-y-3.5">
           <div>
             <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-2">
               Select Amount ({activeCurrency})
@@ -3152,7 +3152,7 @@ export function CheckoutClient({
       )}
 
       {/* Coupon / Promo Code Box */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/50 p-3.5 space-y-2 shadow-2xs">
+      <div className="rounded-none border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/50 p-3.5 space-y-2 shadow-2xs">
         {session.couponCode ? (
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs text-emerald-800 dark:text-emerald-300 font-semibold">
@@ -3231,7 +3231,7 @@ export function CheckoutClient({
 
       {/* Payment Options: Wallet (Only if Authenticated) */}
       {!isTopUpSession && isAuthenticatedWithWallet && (
-        <div className="rounded-2xl p-4 border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-2.5">
+        <div className="rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-2.5">
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-600 dark:text-zinc-300 flex items-center gap-1.5 font-medium">
               <Wallet className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />

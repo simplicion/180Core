@@ -39,7 +39,7 @@ function AuthScreenSkeleton() {
     <div className="space-y-5 animate-in fade-in duration-200">
       {/* App Header Skeleton */}
       <div className="flex flex-col items-center gap-2.5 pb-2">
-        <div className="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200/60 animate-pulse flex items-center justify-center p-2.5">
+        <div className="w-16 h-16 rounded-none bg-slate-100 border border-slate-200/60 animate-pulse flex items-center justify-center p-2.5">
           <div className="w-8 h-8 rounded-lg bg-slate-200/60" />
         </div>
         <div className="space-y-1.5 flex flex-col items-center">
@@ -1027,7 +1027,7 @@ function LoginFormContent() {
             </div>
           )}
 
-          <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/90 flex items-center justify-between shadow-xs">
+          <div className="p-3.5 rounded-none bg-slate-50/80 border border-slate-200/90 flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full p-[2px] bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-xs shrink-0">
                 <div className="w-full h-full bg-white rounded-full flex items-center justify-center font-bold text-sm text-blue-600 overflow-hidden relative">
@@ -1381,7 +1381,7 @@ function LoginFormContent() {
       {mode === 'otp' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto text-blue-600 mb-2">
+            <div className="w-11 h-11 rounded-none bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto text-blue-600 mb-2">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">Verify Your Email</h2>
@@ -1450,7 +1450,7 @@ function LoginFormContent() {
       {mode === 'password' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto text-blue-600 mb-2">
+            <div className="w-11 h-11 rounded-none bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto text-blue-600 mb-2">
               <KeyRound className="w-5 h-5" />
             </div>
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">Create a Secure Password</h2>
@@ -1505,8 +1505,8 @@ function LoginFormContent() {
       {mode === 'onboarding' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 p-[2px] mx-auto mb-2 shadow-sm">
-              <div className="w-full h-full bg-slate-50 rounded-2xl flex items-center justify-center overflow-hidden relative">
+            <div className="w-12 h-12 rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 p-[2px] mx-auto mb-2 shadow-sm">
+              <div className="w-full h-full bg-slate-50 rounded-none flex items-center justify-center overflow-hidden relative">
                 {onboardAvatarUrl ? (
                   <img
                     src={onboardAvatarUrl}
@@ -1611,7 +1611,7 @@ function LoginFormContent() {
             </div>
 
             {/* 5. 1-Click Location Detector */}
-            <div className="p-3 rounded-2xl bg-blue-50/40 border border-blue-100 space-y-2">
+            <div className="p-3 rounded-none bg-blue-50/40 border border-blue-100 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-blue-600" /> Location
