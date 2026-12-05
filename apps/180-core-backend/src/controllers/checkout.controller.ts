@@ -4,6 +4,7 @@ import { Request, Response } from 'express';
 import os from 'os';
 import { CheckoutService, CouponService, GeoPricingService, WebhookDispatcherService, IdentityWalletService } from '@workspace/payment-provider';
 import { developersPrisma as prisma } from '@workspace/db-180core';
+import { bloomRegistry } from '../lib/bloom-registry';
 
 function getLocalLanIp(): string | undefined {
   if (process.env.NODE_ENV === 'production') return undefined;
@@ -197,12 +198,14 @@ export class CheckoutApiController {
           metadata: effectiveMetadata,
         });
 
-        // If couponCode was passed, attempt application
+        // If couponCode was passed, attempt application (with O(1) Bloom Filter negative-lookup fast path)
         if (couponCode) {
           try {
             const rawOrigin = req.headers.origin || req.headers.referer || '';
-            const app = await prisma.oAuthApp.findUnique({ where: { clientId } });
-            if (app) {
+            const app = bloomRegistry.mightContainClientId(clientId)
+              ? await prisma.oAuthApp.findUnique({ where: { clientId }, select: { id: true } })
+              : null;
+            if (app && bloomRegistry.mightContainCoupon(app.id, String(couponCode))) {
               const validation = await CouponService.validateCoupon({
                 appId: app.id,
                 code: String(couponCode),

@@ -28,6 +28,7 @@ import paymentLinkRoutes from './routes/payment-link.routes';
 import geoPricingRoutes from './routes/geo-pricing.routes';
 import customerPortalRoutes from './routes/customer-portal.routes';
 import agentCheckoutRoutes from './routes/agent-checkout.routes';
+import { bloomRegistry } from './lib/bloom-registry';
 import pricingTableRoutes from './routes/pricing-table.routes';
 import adminRoutes from './routes/admin.routes';
 import supportRoutes from './routes/support.routes';
@@ -385,6 +386,9 @@ server.listen(PORT, '0.0.0.0', async () => {
 
     // 180 Pay Real-Time Auto-Reconciliation Worker (runs every 60s)
     PaymentReconcilerService.start(60 * 1000);
+
+    // Warm up & periodically refresh in-memory Bloom Filters for O(1) negative lookups
+    bloomRegistry.startBackgroundRefresh(5 * 60 * 1000);
   } catch (err: any) {
     console.warn('[180-core-backend] Bootstrapping note:', err.message);
   }

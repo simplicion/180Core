@@ -4,6 +4,7 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { developersPrisma as prisma } from '@workspace/db-180core';
 import { isFirstPartyApp, verifyIdToken } from '@workspace/identity-provider';
+import { bloomRegistry } from '../lib/bloom-registry';
 
 export function verifyJwtToken(token: string): any {
   if (!token || typeof token !== 'string') return null;
@@ -63,10 +64,20 @@ export async function protect(req: Request, res: Response, next: NextFunction) {
     let userId: string | null = null;
     const decoded = verifyJwtToken(token) as any;
     if (decoded) {
+      if (bloomRegistry.mightBeRevokedToken(token)) {
+        const revoked = await prisma.oAuthToken.findUnique({
+          where: { accessToken: token },
+          select: { revokedAt: true },
+        });
+        if (revoked?.revokedAt) {
+          return res.status(401).json({ success: false, error: 'Token has been revoked' });
+        }
+      }
       userId = decoded.id || decoded.sub || decoded.userId || null;
       if (userId && decoded.aud && typeof decoded.aud === 'string' && decoded.aud !== '180-core' && !isFirstPartyApp(decoded.aud)) {
         const app = await prisma.oAuthApp.findFirst({
           where: { OR: [{ clientId: decoded.aud }, { id: decoded.aud }] },
+          select: { id: true, clientId: true },
         });
         if (app && !isFirstPartyApp(app.clientId)) {
           const consent = await prisma.oAuthConsent.findUnique({
@@ -89,7 +100,10 @@ export async function protect(req: Request, res: Response, next: NextFunction) {
       if (dbToken && !dbToken.revokedAt && dbToken.expiresAt > new Date()) {
         let isFirstParty = false;
         try {
-          const app = await prisma.oAuthApp.findUnique({ where: { id: dbToken.appId } });
+          const app = await prisma.oAuthApp.findUnique({
+            where: { id: dbToken.appId },
+            select: { clientId: true },
+          });
           isFirstParty = isFirstPartyApp(app?.clientId);
         } catch (_) {}
 

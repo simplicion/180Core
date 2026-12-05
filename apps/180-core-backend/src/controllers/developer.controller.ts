@@ -1447,19 +1447,26 @@ export class DeveloperApiController {
    */
   static async getAdminAnalytics(req: Request, res: Response) {
     try {
-      const [allPayouts, allCheckouts, appCount] = await Promise.all([
-        prisma.payoutRequest.findMany(),
-        prisma.checkoutSession.findMany({ where: { status: 'CAPTURED' } }),
+      const [paidOutAgg, pendingPayoutAgg, capturedAgg, appCount, pendingCount] = await Promise.all([
+        prisma.payoutRequest.aggregate({
+          where: { status: 'PAID' },
+          _sum: { amount: true },
+        }),
+        prisma.payoutRequest.aggregate({
+          where: { status: { in: ['PENDING_REVIEW', 'APPROVED', 'PROCESSING'] } },
+          _sum: { amount: true },
+        }),
+        prisma.checkoutSession.aggregate({
+          where: { status: 'CAPTURED' },
+          _sum: { amount: true },
+        }),
         prisma.oAuthApp.count(),
+        prisma.payoutRequest.count({ where: { status: 'PENDING_REVIEW' } }),
       ]);
 
-      const totalPlatformVolume = allCheckouts.reduce((s, c) => s + c.amount, 0);
-      const totalPaidOut = allPayouts
-        .filter((p) => p.status === 'PAID')
-        .reduce((s, p) => s + p.amount, 0);
-      const totalPendingPayouts = allPayouts
-        .filter((p) => p.status === 'PENDING_REVIEW' || p.status === 'APPROVED' || p.status === 'PROCESSING')
-        .reduce((s, p) => s + p.amount, 0);
+      const totalPlatformVolume = Number(capturedAgg._sum.amount || 0);
+      const totalPaidOut = Number(paidOutAgg._sum.amount || 0);
+      const totalPendingPayouts = Number(pendingPayoutAgg._sum.amount || 0);
 
       return res.json({
         success: true,
@@ -1468,7 +1475,7 @@ export class DeveloperApiController {
           totalPaidOut: Math.round(totalPaidOut * 100) / 100,
           totalPendingPayouts: Math.round(totalPendingPayouts * 100) / 100,
           totalVendorsCount: appCount,
-          pendingPayoutsCount: allPayouts.filter((p) => p.status === 'PENDING_REVIEW').length,
+          pendingPayoutsCount: pendingCount,
         },
       });
     } catch (err: any) {

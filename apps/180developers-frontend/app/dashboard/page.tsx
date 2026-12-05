@@ -40,7 +40,6 @@ import {
   OneEightyIdentityButton,
 } from '@workspace/ui';
 import { use180Identity, use180Pay } from '@workspace/identity-sdk';
-import { AppLogoUploader } from '@/components/apps/AppLogoUploader';
 import DeveloperSidebar from '@/components/layout/DeveloperSidebar';
 import DeveloperHeader from '@/components/layout/DeveloperHeader';
 import { OneEightyCoreLogo } from '@/components/OneEightyCoreLogo';
@@ -51,6 +50,11 @@ import dynamic from 'next/dynamic';
 
 const ProjectSettingsDrawer = dynamic(
   () => import('@/components/apps').then((mod) => mod.ProjectSettingsDrawer),
+  { ssr: false }
+);
+
+const AppLogoUploader = dynamic(
+  () => import('@/components/apps/AppLogoUploader').then((mod) => mod.AppLogoUploader),
   { ssr: false }
 );
 
