@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import {
+X,
+
   Tag,
   Plus,
   Trash2,
@@ -591,7 +593,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                 onClick={() => setShowCreateModal(false)}
                 className="text-zinc-400 hover:text-white"
               >
-                ✕
+                <X className="w-3.5 h-3.5 inline shrink-0" />
               </button>
             </div>
 
@@ -787,7 +789,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                 }}
                 className="text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-lg p-1 cursor-pointer"
               >
-                ✕
+                <X className="w-3.5 h-3.5 inline shrink-0" />
               </button>
             </div>
 
@@ -991,7 +993,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                 <h3 className="text-base font-bold text-zinc-950 dark:text-white">Redemption Audit Log</h3>
                 <p className="text-xs font-mono text-purple-400">{selectedCoupon.code}</p>
               </div>
-              <button onClick={() => setSelectedCoupon(null)} className="text-zinc-400 hover:text-white">✕</button>
+              <button onClick={() => setSelectedCoupon(null)} className="text-zinc-400 hover:text-white"><X className="w-3.5 h-3.5 inline shrink-0" /></button>
             </div>
 
             {loadingRedemptions ? (

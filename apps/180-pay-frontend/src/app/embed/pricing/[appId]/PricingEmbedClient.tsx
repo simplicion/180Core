@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams } from 'next/navigation';
-import { Check, Sparkles, Shield, ArrowRight, AlertCircle } from 'lucide-react';
+import { Check, X, Sparkles, Shield, ArrowRight, AlertCircle } from 'lucide-react';
 import { Button, LogoLoader } from '@workspace/ui';
 import { CORE_BACKEND_URL } from '@/lib/api';
 
@@ -506,7 +506,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
                                 : (isDark ? 'bg-zinc-800 text-zinc-500' : 'bg-zinc-100 text-zinc-400')
                             }`}
                           >
-                            {isIncluded ? <Check className="w-2.5 h-2.5" /> : '✕'}
+                            {isIncluded ? <Check className="w-2.5 h-2.5" /> : <X className="w-3 h-3 inline shrink-0" />}
                           </div>
                           <div className="min-w-0">
                             <span>{featText}</span>

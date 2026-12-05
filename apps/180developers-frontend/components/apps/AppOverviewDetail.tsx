@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import {
+Check,
+
   Zap,
   Shield,
   CreditCard,
@@ -147,13 +149,13 @@ export function AppOverviewDetail({
 
               <div className="flex flex-wrap gap-2 pt-1">
                 <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-200/60 dark:bg-zinc-800 px-2 py-0.5 rounded">
-                  ✓ Universal Identity SSO
+                  <Check className="w-3.5 h-3.5 inline shrink-0" /> Universal Identity SSO
                 </span>
                 <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-200/60 dark:bg-zinc-800 px-2 py-0.5 rounded">
-                  ✓ 180 Pay Gateway
+                  <Check className="w-3.5 h-3.5 inline shrink-0" /> 180 Pay Gateway
                 </span>
                 <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-200/60 dark:bg-zinc-800 px-2 py-0.5 rounded">
-                  ✓ [180_login] Shortcode
+                  <Check className="w-3.5 h-3.5 inline shrink-0" /> [180_login] Shortcode
                 </span>
               </div>
             </div>
@@ -200,13 +202,13 @@ export function AppOverviewDetail({
 
               <div className="flex flex-wrap gap-2 pt-1">
                 <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-200/60 dark:bg-zinc-800 px-2 py-0.5 rounded">
-                  ✓ Hosted Payment Links
+                  <Check className="w-3.5 h-3.5 inline shrink-0" /> Hosted Payment Links
                 </span>
                 <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-200/60 dark:bg-zinc-800 px-2 py-0.5 rounded">
-                  ✓ Embeddable Pricing Tiers
+                  <Check className="w-3.5 h-3.5 inline shrink-0" /> Embeddable Pricing Tiers
                 </span>
                 <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-200/60 dark:bg-zinc-800 px-2 py-0.5 rounded">
-                  ✓ 1-Click Buy Buttons
+                  <Check className="w-3.5 h-3.5 inline shrink-0" /> 1-Click Buy Buttons
                 </span>
               </div>
             </div>

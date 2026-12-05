@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo, useDeferredValue } from 'react';
 import {
-  Receipt,
+Receipt,
   Search,
   RotateCw,
   Loader2,
@@ -323,7 +323,7 @@ export function PayTransactionsView() {
                 {/* Step 1: 180 Pay Drawer Opened */}
                 <div className="relative text-xs">
                   <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">
-                    ✓
+                    <Check className="w-3.5 h-3.5 inline shrink-0" />
                   </div>
                   <div>
                     <div className="flex items-center justify-between">
@@ -399,7 +399,7 @@ export function PayTransactionsView() {
                               : 'bg-rose-500 text-white'
                           }`}
                         >
-                          {isCaptured ? '✓' : '!'}
+                          {isCaptured ? <Check className="w-3 h-3 inline shrink-0" /> : '!'}
                         </div>
                         <div>
                           <div className="flex items-center justify-between">

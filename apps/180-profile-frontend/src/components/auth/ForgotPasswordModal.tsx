@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import {
+Check,
+
   KeyRound,
   ShieldCheck,
   ArrowRight,
@@ -249,7 +251,7 @@ export function ForgotPasswordModal({
                   : 'bg-emerald-100 text-emerald-700'
               }`}
             >
-              {step === 'request' ? '1' : '✓'}
+              {step === 'request' ? '1' : <Check className="w-3 h-3 inline shrink-0" />}
             </span>
             <span>Email</span>
           </span>
@@ -264,7 +266,7 @@ export function ForgotPasswordModal({
                   : 'bg-slate-100 text-slate-400'
               }`}
             >
-              {step === 'password' || step === 'success' ? '✓' : '2'}
+              {step === 'password' || step === 'success' ? <Check className="w-3 h-3 inline shrink-0" /> : '2'}
             </span>
             <span>Verify Code</span>
           </span>
@@ -279,7 +281,7 @@ export function ForgotPasswordModal({
                   : 'bg-slate-100 text-slate-400'
               }`}
             >
-              {step === 'success' ? '✓' : '3'}
+              {step === 'success' ? <Check className="w-3 h-3 inline shrink-0" /> : '3'}
             </span>
             <span>New Password</span>
           </span>

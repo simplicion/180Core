@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
-  Layers,
+Layers,
   Plus,
   Trash2,
   Edit2,
@@ -1077,7 +1077,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                                   {isIncluded ? (
                                     <Check className="w-3 h-3 text-emerald-500 shrink-0" />
                                   ) : (
-                                    <span className="text-zinc-400 text-xs font-bold shrink-0">✕</span>
+                                    <span className="text-zinc-400 text-xs font-bold shrink-0"><X className="w-3.5 h-3.5 inline shrink-0" /></span>
                                   )}
                                   <span className="truncate">{featText}</span>
                                 </li>
@@ -1945,7 +1945,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                                           : (effectiveCanvasIsDark ? 'bg-zinc-800 text-zinc-500' : 'bg-zinc-100 text-zinc-400')
                                       }`}
                                     >
-                                      {isIncluded ? <Check className="w-2 h-2" /> : '✕'}
+                                      {isIncluded ? <Check className="w-2 h-2" /> : <X className="w-3 h-3 inline shrink-0" />}
                                     </div>
                                     <span className="truncate">{featText}</span>
                                   </li>
@@ -2286,7 +2286,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                             }`}
                             title="Toggle Included / Excluded"
                           >
-                            {feat.included ? <Check className="w-2.5 h-2.5" /> : '✕'}
+                            {feat.included ? <Check className="w-2.5 h-2.5" /> : <X className="w-3 h-3 inline shrink-0" />}
                           </button>
                           <span className="truncate">{feat.text}</span>
                         </div>
@@ -2313,7 +2313,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                             onClick={() => handleRemoveFeature(fIdx)}
                             className="p-1 text-zinc-400 hover:text-red-500"
                           >
-                            ✕
+                            <X className="w-3.5 h-3.5 inline shrink-0" />
                           </button>
                         </div>
                       </div>
@@ -2375,7 +2375,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           onClick={() => handleRemoveFeatureKey(key)}
                           className="hover:text-red-400 ml-0.5"
                         >
-                          ✕
+                          <X className="w-3.5 h-3.5 inline shrink-0" />
                         </button>
                       </span>
                     ))
