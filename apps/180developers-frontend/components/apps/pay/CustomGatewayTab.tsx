@@ -270,7 +270,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
   return (
     <div className="space-y-6">
       {/* Overview & Save Bar */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -286,7 +286,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs px-4 py-2 rounded-xl flex items-center gap-2 shadow-lg shadow-purple-600/20"
+            className="bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs px-4 py-2 rounded-none flex items-center gap-2 shadow-none shadow-purple-600/20"
           >
             {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Settings</span>
@@ -317,7 +317,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                   <span className="text-sm font-bold text-zinc-950 dark:text-white">
                     Rail 1: Direct Native UPI (Zero API Keys or Secrets)
                   </span>
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-none ${
                     enableDirectUpi
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                       : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
@@ -333,12 +333,12 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
               <button
                 type="button"
                 onClick={() => setEnableDirectUpi(!enableDirectUpi)}
-                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-none transition-colors focus:outline-none cursor-pointer ${
                   enableDirectUpi ? 'bg-purple-600' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                  className={`inline-block h-4 w-4 transform rounded-none bg-white transition-transform ${
                     enableDirectUpi ? 'translate-x-6' : 'translate-x-1'
                   }`}
                 />
@@ -356,7 +356,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     placeholder="e.g. yourname@okhdfc or business@icici"
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                   <span className="text-[11px] text-zinc-400 mt-1 block">
                     The UPI ID linked to your bank account. Tip: Use a Business/Merchant UPI ID (PhonePe Business, GPay for Business, Paytm for Business) so 1-tap mobile UPI intents are never blocked by NPCI personal-VPA limits.
@@ -372,14 +372,14 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     placeholder="e.g. Acme Studio"
                     value={upiName}
                     onChange={(e) => setUpiName(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                   <span className="text-[11px] text-zinc-400 mt-1 block">
                     The payee name shown to customers inside Google Pay, PhonePe, and Paytm.
                   </span>
                 </div>
 
-                <div className="sm:col-span-2 rounded-xl border border-sky-500/20 bg-sky-500/[0.04] dark:bg-sky-500/[0.06] p-4 space-y-3 mt-1">
+                <div className="sm:col-span-2 rounded-none border border-sky-500/20 bg-sky-500/[0.04] dark:bg-sky-500/[0.06] p-4 space-y-3 mt-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
@@ -402,11 +402,11 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                         setKeySecret('');
                         setHasSecret(false);
                       }}
-                      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-none transition-colors cursor-pointer ${
                         gatewayType === 'PAYTM_BUSINESS' ? 'bg-sky-600' : 'bg-zinc-300 dark:bg-zinc-700'
                       }`}
                     >
-                      <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                      <span className={`inline-block h-3.5 w-3.5 transform rounded-none bg-white transition-transform ${
                         gatewayType === 'PAYTM_BUSINESS' ? 'translate-x-5' : 'translate-x-1'
                       }`} />
                     </button>
@@ -428,7 +428,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                           placeholder="e.g. AbCdEf12345678901234"
                           value={keyId}
                           onChange={(e) => setKeyId(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                         />
                       </div>
                       <div>
@@ -441,7 +441,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                           placeholder={hasSecret ? '••••••••••••••••' : '16-character merchant key'}
                           value={keySecret}
                           onChange={(e) => setKeySecret(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                         />
                       </div>
                       <div className="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -452,7 +452,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                           type="button"
                           onClick={handleVerifyCredentials}
                           disabled={verifying}
-                          className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 shrink-0"
+                          className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-xs px-3 py-1.5 rounded-none flex items-center gap-1.5 shrink-0"
                         >
                           {verifying ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />}
                           <span>Test connection</span>
@@ -463,7 +463,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                 </div>
 
                 {bankListener && (
-                  <div className="sm:col-span-2 rounded-xl border border-primary-border bg-primary-subtle0/[0.04] dark:bg-primary-subtle0/[0.06] p-4 space-y-3 mt-1">
+                  <div className="sm:col-span-2 rounded-none border border-primary-border bg-primary-subtle0/[0.04] dark:bg-primary-subtle0/[0.06] p-4 space-y-3 mt-1">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <BellRing className="w-4 h-4 text-primary dark:text-primary" />
@@ -471,7 +471,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                           Zero-Typing Bank Alert Auto-Verification (Method A &amp; Method B)
                         </span>
                       </div>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-subtle text-primary dark:text-primary border border-primary-border">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-none bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                         Instant 2s Match
                       </span>
                     </div>
@@ -479,7 +479,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                       Connect your Bank Email Alert forwarder (Gmail/Outlook) or Android Notification Listener (MacroDroid/Tasker) to this endpoint. Incoming bank credit alerts automatically match and verify customer payments in real time without manual UTR entry.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
-                      <div className="p-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 space-y-1">
+                      <div className="p-2.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 space-y-1">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">
                           Bank Listener Webhook URL
                         </span>
@@ -496,7 +496,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                           </button>
                         </div>
                       </div>
-                      <div className="p-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 space-y-1">
+                      <div className="p-2.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 space-y-1">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">
                           Listener Secret Header (x-180-bank-secret)
                         </span>
@@ -537,7 +537,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                   <span className="text-sm font-bold text-zinc-950 dark:text-white">
                     Rail 2: 180 Pay Gateway (Cards, Netbanking & Aggregator)
                   </span>
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-none ${
                     enablePlatformGateway
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                       : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
@@ -553,12 +553,12 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
               <button
                 type="button"
                 onClick={() => setEnablePlatformGateway(!enablePlatformGateway)}
-                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-none transition-colors focus:outline-none cursor-pointer ${
                   enablePlatformGateway ? 'bg-purple-600' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                  className={`inline-block h-4 w-4 transform rounded-none bg-white transition-transform ${
                     enablePlatformGateway ? 'translate-x-6' : 'translate-x-1'
                   }`}
                 />
@@ -575,7 +575,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                   {/* Managed Processing */}
                   <div
                     onClick={() => { if (gatewayType !== 'PAYTM_BUSINESS') setGatewayType('NONE'); }}
-                    className={`rounded-xl p-3.5 border cursor-pointer transition-all ${
+                    className={`rounded-none p-3.5 border cursor-pointer transition-all ${
                       gatewayType === 'NONE' || gatewayType === 'PAYTM_BUSINESS'
                         ? 'border-purple-600 bg-purple-500/10 ring-1 ring-purple-600'
                         : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 bg-white dark:bg-zinc-900'
@@ -599,7 +599,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                       setKeySecret('');
                       setHasSecret(false);
                     }}
-                    className={`rounded-xl p-3.5 border cursor-pointer transition-all ${
+                    className={`rounded-none p-3.5 border cursor-pointer transition-all ${
                       gatewayType === 'RAZORPAY'
                         ? 'border-purple-600 bg-purple-500/10 ring-1 ring-purple-600'
                         : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 bg-white dark:bg-zinc-900'
@@ -623,7 +623,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                       setKeySecret('');
                       setHasSecret(false);
                     }}
-                    className={`rounded-xl p-3.5 border cursor-pointer transition-all ${
+                    className={`rounded-none p-3.5 border cursor-pointer transition-all ${
                       gatewayType === 'STRIPE'
                         ? 'border-purple-600 bg-purple-500/10 ring-1 ring-purple-600'
                         : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 bg-white dark:bg-zinc-900'
@@ -659,7 +659,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                 type="button"
                 onClick={handleVerifyCredentials}
                 disabled={verifying}
-                className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5"
+                className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-xs px-3 py-1.5 rounded-none flex items-center gap-1.5"
               >
                 {verifying ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />}
                 <span>Verify Credentials</span>
@@ -676,7 +676,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                   placeholder={gatewayType === 'RAZORPAY' ? 'rzp_live_xxxxxxxxxxxxxx' : 'pk_live_xxxxxxxxxxxxxx'}
                   value={keyId}
                   onChange={(e) => setKeyId(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                 />
               </div>
 
@@ -691,7 +691,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     placeholder={hasSecret ? '••••••••••••••••••••••••' : 'Enter secret key'}
                     value={keySecret}
                     onChange={(e) => setKeySecret(e.target.value)}
-                    className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full pl-3.5 pr-10 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                   <button
                     type="button"
@@ -713,7 +713,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                 placeholder="whsec_xxxxxxxxxxxxxxxxxxxxxx"
                 value={webhookSecret}
                 onChange={(e) => setWebhookSecret(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
               />
             </div>
           </div>
@@ -727,7 +727,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
               <span>Custom Checkout Subdomain (KYC Domain Whitelisting)</span>
             </h3>
             <span
-              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-none ${
                 payDomain
                   ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                   : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
@@ -753,13 +753,13 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                   placeholder="e.g. pay.mysaasbrand.com"
                   value={payDomain}
                   onChange={(e) => setPayDomain(e.target.value)}
-                  className="flex-1 px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="flex-1 px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                 />
                 <Button
                   type="button"
                   onClick={handleVerifyDomain}
                   disabled={verifyingDomain || !payDomain}
-                  className="bg-primary hover:bg-primary-subtle0 text-white text-xs px-3.5 py-2 rounded-xl font-medium flex items-center gap-1.5 shadow-sm"
+                  className="bg-primary hover:bg-primary-subtle0 text-white text-xs px-3.5 py-2 rounded-none font-medium flex items-center gap-1.5 shadow-none"
                 >
                   {verifyingDomain ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
                   <span>Verify DNS</span>
@@ -768,14 +768,14 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
             </div>
 
             {/* DNS Instructions Card */}
-            <div className="rounded-xl border border-primary-border bg-primary-subtle0/5 p-4 space-y-3 text-xs">
+            <div className="rounded-none border border-primary-border bg-primary-subtle0/5 p-4 space-y-3 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-primary flex items-center gap-1.5">
                   <HelpCircle className="w-3.5 h-3.5" />
                   Required DNS Record (Cloudflare / Namecheap / GoDaddy)
                 </span>
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-none flex items-center gap-1 ${
                     domainStatus === 'ACTIVE'
                       ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                       : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
@@ -786,7 +786,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-black/40 font-mono text-[11px] text-zinc-200 border border-white/5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2.5 rounded-none bg-black/40 font-mono text-[11px] text-zinc-200 border border-white/5">
                 <div>Type: <span className="text-purple-400">CNAME</span></div>
                 <div>Host: <span className="text-purple-400">{payDomain ? payDomain.split('.')[0] : 'pay'}</span></div>
                 <div>Target: <span className="text-emerald-400">cname.180core.cloud</span></div>

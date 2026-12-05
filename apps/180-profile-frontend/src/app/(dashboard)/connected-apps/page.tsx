@@ -204,7 +204,7 @@ export default function ConnectedAppsPage() {
         </div>
         <h1 className="text-xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 sm:gap-3">
           <span>Connected Applications</span>
-          <span className="px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+          <span className="px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 rounded-none">
             {apps.length} Active
           </span>
         </h1>
@@ -223,11 +223,11 @@ export default function ConnectedAppsPage() {
               return (
                 <div
                   key={app.id}
-                  className="p-3.5 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5"
+                  className="p-3.5 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-none hover:border-slate-300 hover:shadow-none transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5"
                 >
                   <div className="flex items-start gap-3 sm:gap-4 min-w-0">
                     {/* App Logo */}
-                    <div className="w-10 h-10 sm:w-13 sm:h-13 rounded-xl sm:rounded-none bg-slate-50 border border-slate-200/80 p-1.5 sm:p-2.5 flex items-center justify-center shrink-0 shadow-2xs group">
+                    <div className="w-10 h-10 sm:w-13 sm:h-13 rounded-none sm:rounded-none bg-slate-50 border border-slate-200/80 p-1.5 sm:p-2.5 flex items-center justify-center shrink-0 shadow-none group">
                       <img
                         src={appLogo}
                         alt={displayName}
@@ -241,7 +241,7 @@ export default function ConnectedAppsPage() {
                     <div className="space-y-1 sm:space-y-1.5 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h2 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">{displayName}</h2>
-                        <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                        <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 rounded-none text-[10px] sm:text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           <span>Active Session</span>
                         </span>
@@ -261,7 +261,7 @@ export default function ConnectedAppsPage() {
                         {app.scopes?.map((scope) => (
                           <span
                             key={scope}
-                            className="px-1.5 sm:px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-[9px] sm:text-[10px] text-slate-600 font-medium tracking-tight"
+                            className="px-1.5 sm:px-2 py-0.5 rounded-none bg-slate-50 border border-slate-200 text-[9px] sm:text-[10px] text-slate-600 font-medium tracking-tight"
                           >
                             {SCOPE_LABELS[scope] || scope}
                           </span>
@@ -274,7 +274,7 @@ export default function ConnectedAppsPage() {
                   <Button
                     variant="outline"
                     onClick={() => setRevokingApp(app)}
-                    className="w-full sm:w-auto min-h-[34px] sm:min-h-[40px] px-3.5 sm:px-4 rounded-xl border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                    className="w-full sm:w-auto min-h-[34px] sm:min-h-[40px] px-3.5 sm:px-4 rounded-none border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Revoke Access</span>

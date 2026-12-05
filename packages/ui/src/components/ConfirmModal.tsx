@@ -102,7 +102,7 @@ export function ConfirmModal({
                 {/* Header/Icon */}
                 <div className="p-6 text-center">
                     <div className={clsx(
-                        "w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 border",
+                        "w-12 h-12 rounded-none flex items-center justify-center mx-auto mb-4 border",
                         currentVariant.bg,
                         currentVariant.border,
                         "dark:bg-opacity-20"
@@ -120,7 +120,7 @@ export function ConfirmModal({
                             value={promptValue}
                             onChange={(e) => setPromptValue(e.target.value)}
                             placeholder={placeholder}
-                            className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all shadow-sm"
+                            className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-none px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all shadow-none"
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter' && !loading) onConfirm(promptValue);
                                 if (e.key === 'Escape' && handleClose) handleClose();
@@ -135,7 +135,7 @@ export function ConfirmModal({
                         <button
                             onClick={handleClose}
                             disabled={loading}
-                            className="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-gray-700 dark:text-zinc-300 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-zinc-700 transition-colors disabled:opacity-50 min-h-[44px] cursor-pointer"
+                            className="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-none border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-gray-700 dark:text-zinc-300 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-zinc-700 transition-colors disabled:opacity-50 min-h-[44px] cursor-pointer"
                         >
                             {cancelText}
                         </button>
@@ -148,7 +148,7 @@ export function ConfirmModal({
                                     onClick={action.onClick}
                                     disabled={loading}
                                     className={clsx(
-                                        "w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-semibold transition-all focus:ring-2 focus:ring-offset-2 disabled:opacity-50 flex items-center justify-center gap-2 min-h-[44px] cursor-pointer",
+                                        "w-full sm:w-auto px-4 py-2.5 rounded-none text-sm font-semibold transition-all focus:ring-2 focus:ring-offset-2 disabled:opacity-50 flex items-center justify-center gap-2 min-h-[44px] cursor-pointer",
                                         action.className || currentVariant.btn
                                     )}
                                 >
@@ -162,7 +162,7 @@ export function ConfirmModal({
                             onClick={() => onConfirm(type === 'prompt' ? promptValue : undefined)}
                             disabled={loading}
                             className={clsx(
-                                "w-full sm:w-auto px-4 py-2.5 rounded-xl text-white text-sm font-semibold transition-all focus:ring-2 focus:ring-offset-2 disabled:opacity-50 flex items-center justify-center gap-2 min-h-[44px] cursor-pointer",
+                                "w-full sm:w-auto px-4 py-2.5 rounded-none text-white text-sm font-semibold transition-all focus:ring-2 focus:ring-offset-2 disabled:opacity-50 flex items-center justify-center gap-2 min-h-[44px] cursor-pointer",
                                 type !== 'alert' ? "flex-1" : "min-w-[120px]",
                                 currentVariant.btn
                             )}

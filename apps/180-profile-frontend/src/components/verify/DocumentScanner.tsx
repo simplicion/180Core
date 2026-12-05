@@ -338,7 +338,7 @@ export default function DocumentScanner({ docLabel, requireFace, onCapture, onCa
               <div
                 aria-hidden
                 className={cx(
-                  'absolute rounded-xl border-2 transition-colors duration-200',
+                  'absolute rounded-none border-2 transition-colors duration-200',
                   ready ? 'border-emerald-400' : 'border-white/70',
                 )}
                 style={{
@@ -349,7 +349,7 @@ export default function DocumentScanner({ docLabel, requireFace, onCapture, onCa
                   boxShadow: '0 0 0 9999px rgba(9,9,11,0.55)',
                 }}
               >
-                <div className="absolute left-2 bottom-2 w-[28%] h-[58%] rounded-md border border-dashed border-white/30" />
+                <div className="absolute left-2 bottom-2 w-[28%] h-[58%] rounded-none border border-dashed border-white/30" />
               </div>
             )}
 
@@ -379,7 +379,7 @@ export default function DocumentScanner({ docLabel, requireFace, onCapture, onCa
                   aria-live="polite"
                   role="status"
                   className={cx(
-                    'px-3 py-1.5 rounded-lg text-[11px] font-semibold backdrop-blur-md border',
+                    'px-3 py-1.5 rounded-none text-[11px] font-semibold backdrop-blur-md border',
                     ready ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/30' : 'bg-black/70 text-zinc-100 border-white/10',
                   )}
                 >

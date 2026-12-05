@@ -82,7 +82,7 @@ export function PayBottomNav() {
               <button
                 type="button"
                 onClick={() => setShowMoreMenu(false)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="p-1.5 rounded-none text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -97,9 +97,9 @@ export function PayBottomNav() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setShowMoreMenu(false)}
-                    className={`flex items-center justify-between p-3 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-between p-3 rounded-none border text-xs font-semibold transition-all ${
                       isActive
-                        ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border-transparent shadow-xs'
+                        ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border-transparent shadow-none'
                         : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
@@ -108,7 +108,7 @@ export function PayBottomNav() {
                       <span className="truncate">{item.label}</span>
                     </div>
                     {item.badge && (
-                      <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${
+                      <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-none shrink-0 ${
                         isActive
                           ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
                           : 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
@@ -127,7 +127,7 @@ export function PayBottomNav() {
       {/* Main Bottom Nav Bar */}
       <nav
         aria-label="180 Pay Mobile Navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#101012]/95 backdrop-blur-xl border-t border-zinc-200 dark:border-white/10 shadow-lg px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#101012]/95 backdrop-blur-xl border-t border-zinc-200 dark:border-white/10 shadow-none px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       >
         <div className="grid grid-cols-5 items-center justify-around max-w-md mx-auto">
           {mainItems.map((item) => {
@@ -169,14 +169,14 @@ export function PayBottomNav() {
                     }
                   }
                 }}
-                className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[48px] rounded-xl transition-all duration-200 cursor-pointer ${
+                className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[48px] rounded-none transition-all duration-200 cursor-pointer ${
                   isActive
                     ? 'text-zinc-950 dark:text-white font-bold'
                     : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 font-medium'
                 }`}
               >
                 {isActive && (
-                  <div className="absolute top-0 w-8 h-1 rounded-full bg-zinc-900 dark:bg-white shadow-xs animate-in fade-in zoom-in-75 duration-200" />
+                  <div className="absolute top-0 w-8 h-1 rounded-none bg-zinc-900 dark:bg-white shadow-none animate-in fade-in zoom-in-75 duration-200" />
                 )}
                 <Icon className="w-4 h-4 mb-1" />
                 <span className="text-[10px] tracking-tight">{item.label}</span>
@@ -188,14 +188,14 @@ export function PayBottomNav() {
           <button
             type="button"
             onClick={() => setShowMoreMenu(!showMoreMenu)}
-            className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[48px] rounded-xl transition-all duration-200 cursor-pointer ${
+            className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[48px] rounded-none transition-all duration-200 cursor-pointer ${
               isMoreActive || showMoreMenu
                 ? 'text-zinc-950 dark:text-white font-bold'
                 : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 font-medium'
             }`}
           >
             {isMoreActive && (
-              <div className="absolute top-0 w-8 h-1 rounded-full bg-zinc-900 dark:bg-white shadow-xs" />
+              <div className="absolute top-0 w-8 h-1 rounded-none bg-zinc-900 dark:bg-white shadow-none" />
             )}
             <MoreHorizontal className="w-4 h-4 mb-1" />
             <span className="text-[10px] tracking-tight">More</span>

@@ -148,7 +148,7 @@ export default function AppsFleetPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Global App Fleet & Policy Center
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-subtle text-primary border border-primary-border font-mono">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-primary-subtle text-primary border border-primary-border font-mono">
               {totalApps} Applications
             </span>
           </h1>
@@ -166,14 +166,14 @@ export default function AppsFleetPage() {
               placeholder="Search app, client ID, owner..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
+              className="pl-9 pr-4 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+            className="px-3 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
           >
             <option value="ALL">All Status</option>
             <option value="ACTIVE">Active Only</option>
@@ -182,7 +182,7 @@ export default function AppsFleetPage() {
 
           <button
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-2"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -192,10 +192,10 @@ export default function AppsFleetPage() {
 
       {/* 4-Card Real Metric Summary Ribbon */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Total App Fleet</span>
-            <div className="p-2 rounded-xl bg-primary-subtle text-primary">
+            <div className="p-2 rounded-none bg-primary-subtle text-primary">
               <Layers className="h-4 w-4" />
             </div>
           </div>
@@ -207,10 +207,10 @@ export default function AppsFleetPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Operational Status</span>
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
+            <div className="p-2 rounded-none bg-emerald-500/10 text-emerald-500">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
@@ -225,10 +225,10 @@ export default function AppsFleetPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">180 Pay Enabled</span>
-            <div className="p-2 rounded-xl bg-primary-subtle text-primary">
+            <div className="p-2 rounded-none bg-primary-subtle text-primary">
               <CreditCard className="h-4 w-4" />
             </div>
           </div>
@@ -243,10 +243,10 @@ export default function AppsFleetPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Fleet GMV Collected</span>
-            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
+            <div className="p-2 rounded-none bg-amber-500/10 text-amber-500">
               <DollarSign className="h-4 w-4" />
             </div>
           </div>
@@ -280,9 +280,9 @@ export default function AppsFleetPage() {
           <button
             key={chip.id}
             onClick={() => setQuickFilter(chip.id as any)}
-            className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
+            className={`px-3 py-1 rounded-none text-xs font-semibold transition-all ${
               quickFilter === chip.id
-                ? 'bg-primary text-white shadow-sm shadow-sm'
+                ? 'bg-primary text-white shadow-none shadow-none'
                 : 'bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-white/5'
             }`}
           >
@@ -313,7 +313,7 @@ export default function AppsFleetPage() {
                 {/* Header: Icon, Name, Status Badge */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-none bg-gradient-to-tr bg-primary-subtle0 bg-primary flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
+                    <div className="h-10 w-10 rounded-none bg-gradient-to-tr bg-primary-subtle0 bg-primary flex items-center justify-center text-white font-black text-sm shadow-none shrink-0">
                       {app.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
@@ -327,7 +327,7 @@ export default function AppsFleetPage() {
                   </div>
 
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                    className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold ${
                       app.isActive !== false
                         ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                         : 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
@@ -339,7 +339,7 @@ export default function AppsFleetPage() {
 
                 {/* App Credentials & Metadata */}
                 <div className="mt-5 space-y-2">
-                  <div className="p-3 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-1">
+                  <div className="p-3 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-100 dark:border-white/5 space-y-1">
                     <div className="text-[10px] uppercase font-semibold text-zinc-400 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <Key className="h-3 w-3" />
@@ -378,10 +378,10 @@ export default function AppsFleetPage() {
                 <button
                   disabled={updatingId === app.id}
                   onClick={() => handleToggleStatus(app)}
-                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                  className={`flex-1 py-2 px-3 rounded-none text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
                     app.isActive !== false
                       ? 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/20'
-                      : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm'
+                      : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-none'
                   }`}
                 >
                   {updatingId === app.id ? (
@@ -410,7 +410,7 @@ export default function AppsFleetPage() {
           <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
+                <div className="h-9 w-9 rounded-none bg-primary-subtle text-primary flex items-center justify-center font-bold">
                   <Key className="h-4 w-4" />
                 </div>
                 <div>
@@ -428,11 +428,11 @@ export default function AppsFleetPage() {
                 <div className="p-3.5 rounded-none bg-amber-500/10 border border-amber-500/20 text-xs text-amber-500">
                   Save this secret immediately. It cannot be shown again.
                 </div>
-                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 flex items-center justify-between gap-2 font-mono text-xs select-all text-zinc-900 dark:text-white">
+                <div className="p-3 rounded-none bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 flex items-center justify-between gap-2 font-mono text-xs select-all text-zinc-900 dark:text-white">
                   <span className="truncate">{generatedSecret}</span>
                   <button
                     onClick={() => copyToClipboard(generatedSecret)}
-                    className="p-1.5 rounded-lg bg-primary text-white shrink-0"
+                    className="p-1.5 rounded-none bg-primary text-white shrink-0"
                   >
                     {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
@@ -445,7 +445,7 @@ export default function AppsFleetPage() {
             <div className="pt-3 border-t border-zinc-100 dark:border-white/10 flex justify-end">
               <button
                 onClick={() => setSecretModalApp(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Done
               </button>
@@ -497,7 +497,7 @@ export default function AppsFleetPage() {
             <div className="pt-4 border-t border-zinc-100 dark:border-white/10 flex justify-end">
               <button
                 onClick={() => setGatewayDrawerApp(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-300"
               >
                 Close
               </button>

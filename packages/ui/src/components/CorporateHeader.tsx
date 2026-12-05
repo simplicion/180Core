@@ -65,7 +65,7 @@ export function CorporateHeader({
                 <a
                   key={item.label}
                   href={item.href}
-                  className="px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md"
+                  className="px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-none"
                 >
                   {item.label}
                 </a>
@@ -83,7 +83,7 @@ export function CorporateHeader({
                 <button
                   type="button"
                   onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-none cursor-pointer"
                 >
                   <span>{item.label}</span>
                   <ChevronDown
@@ -96,13 +96,13 @@ export function CorporateHeader({
 
                 {isOpen && item.children && (
                   <div className="absolute left-0 top-full pt-2 w-64 z-50">
-                    <div className="rounded-xl border border-border bg-surface p-2 shadow-lg">
+                    <div className="rounded-none border border-border bg-surface p-2 shadow-none">
                       {item.children.map((child) => (
                         <a
                           key={child.label}
                           href={child.href}
                           onClick={() => setOpenDropdown(null)}
-                          className="block rounded-lg px-3 py-2.5 hover:bg-surface-muted transition-colors"
+                          className="block rounded-none px-3 py-2.5 hover:bg-surface-muted transition-colors"
                         >
                           <div className="text-sm font-medium text-foreground">
                             {child.label}
@@ -163,7 +163,7 @@ export function CorporateHeader({
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-surface text-foreground"
+          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-none border border-border bg-surface text-foreground"
           aria-label="Toggle navigation menu"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

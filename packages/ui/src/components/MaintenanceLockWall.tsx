@@ -159,7 +159,7 @@ export function MaintenanceLockWall({
           <button
             type="button"
             onClick={handleClose}
-            className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            className="absolute top-4 right-4 w-8 h-8 rounded-none flex items-center justify-center text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
@@ -168,17 +168,17 @@ export function MaintenanceLockWall({
 
         {/* Brand Icon & Glowing Maintenance Lock */}
         <div className="relative">
-          <div className="w-16 h-16 rounded-none bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shadow-lg shadow-amber-500/10">
+          <div className="w-16 h-16 rounded-none bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shadow-none shadow-amber-500/10">
             <Lock className="w-8 h-8 text-amber-500 animate-pulse" />
           </div>
           <span className="absolute -bottom-1 -right-1 flex h-4 w-4">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-4 w-4 bg-amber-500 border-2 border-white dark:border-[#101012]" />
+            <span className="relative inline-flex rounded-none h-4 w-4 bg-amber-500 border-2 border-white dark:border-[#101012]" />
           </span>
         </div>
 
         {/* Status Pill Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold font-mono tracking-wider uppercase bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/80 shadow-2xs">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-[11px] font-bold font-mono tracking-wider uppercase bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/80 shadow-none">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
           <span>Maintenance Lock Active</span>
         </div>
@@ -236,8 +236,8 @@ export function MaintenanceLockWall({
     >
       {/* Background Decorative Mesh & Glow */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent rounded-full blur-3xl opacity-70" />
-        <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-t bg-primary-subtle bg-primary-subtle0/5 to-transparent rounded-full blur-3xl opacity-50" />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent rounded-none blur-3xl opacity-70" />
+        <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-t bg-primary-subtle bg-primary-subtle0/5 to-transparent rounded-none blur-3xl opacity-50" />
       </div>
 
       <div className="relative z-10 max-w-xl w-full p-6 sm:p-10 rounded-none sm:rounded-[32px] border border-zinc-200/80 dark:border-white/10 bg-white/90 dark:bg-[#101012]/90 backdrop-blur-xl shadow-none text-center space-y-6">
@@ -253,13 +253,13 @@ export function MaintenanceLockWall({
           </div>
           <span className="absolute -bottom-1 -right-1 flex h-5 w-5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-5 w-5 bg-amber-500 border-2 border-white dark:border-[#101012]" />
+            <span className="relative inline-flex rounded-none h-5 w-5 bg-amber-500 border-2 border-white dark:border-[#101012]" />
           </span>
         </div>
 
         {/* Eyebrow & Status Pill */}
         <div className="flex flex-col items-center gap-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold font-mono tracking-wider uppercase bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-none text-xs font-bold font-mono tracking-wider uppercase bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 shadow-none">
             <span className="w-2 h-2 rounded-full bg-amber-500" />
             <span>Platform Maintenance Lock Active</span>
           </div>
@@ -307,7 +307,7 @@ export function MaintenanceLockWall({
             type="button"
             onClick={handleRetry}
             disabled={isRetrying}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-none bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-none bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-bold text-xs shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
           >
             <RefreshCw className={`w-4 h-4 ${isRetrying ? 'animate-spin' : ''}`} />
             <span>{isRetrying ? 'Checking System...' : 'Check System Status'}</span>

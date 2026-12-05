@@ -208,14 +208,14 @@ export function BillingView() {
             variant="outline"
             onClick={fetchBillingData}
             disabled={loading}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold gap-1.5 min-h-[40px]"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold gap-1.5 min-h-[40px]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
           </Button>
           <Link
             href="/dashboard"
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
             Back to Dashboard
           </Link>
@@ -224,13 +224,13 @@ export function BillingView() {
 
       {/* 2. Current Subscription & Usage Card */}
       {billingStatus && (
-        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-xs">
+        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-none">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
                 <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">Current Plan</span>
                 <span
-                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider font-mono ${
+                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-none uppercase tracking-wider font-mono ${
                     billingStatus.planTier === 'PRO'
                       ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
                       : billingStatus.planTier === 'STARTER'
@@ -241,12 +241,12 @@ export function BillingView() {
                   {billingStatus.planName}
                 </span>
                 {billingStatus.status === 'ACTIVE' && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
                     Active
                   </span>
                 )}
                 {isLimitReached && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold border border-amber-500/20">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold border border-amber-500/20">
                     Limit Reached
                   </span>
                 )}
@@ -281,9 +281,9 @@ export function BillingView() {
               </span>
             </div>
 
-            <div className="w-full h-3 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden p-0.5 border border-zinc-200/60 dark:border-white/5">
+            <div className="w-full h-3 bg-zinc-100 dark:bg-zinc-800 rounded-none overflow-hidden p-0.5 border border-zinc-200/60 dark:border-white/5">
               <div
-                className={`h-full rounded-full transition-all duration-500 ${
+                className={`h-full rounded-none transition-all duration-500 ${
                   isLimitReached
                     ? 'bg-amber-500'
                     : usagePercentage > 60
@@ -318,7 +318,7 @@ export function BillingView() {
         <div
           className={`rounded-none border p-6 sm:p-7 flex flex-col justify-between space-y-6 interactive-lift ${
             billingStatus?.planTier === 'FREE' || billingStatus?.planTier === 'TRIAL' || !billingStatus?.planTier
-              ? 'border-zinc-400 dark:border-white/20 bg-zinc-50/50 dark:bg-[#121214] shadow-xs'
+              ? 'border-zinc-400 dark:border-white/20 bg-zinc-50/50 dark:bg-[#121214] shadow-none'
               : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012]'
           }`}
         >
@@ -326,7 +326,7 @@ export function BillingView() {
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold">Free Plan</span>
               {(billingStatus?.planTier === 'FREE' || billingStatus?.planTier === 'TRIAL' || !billingStatus?.subscriptionId) && (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold">
                   Current
                 </span>
               )}
@@ -363,7 +363,7 @@ export function BillingView() {
           </div>
 
           <div className="pt-4">
-            <div className="w-full py-2.5 rounded-xl text-xs font-semibold text-center border border-zinc-200 dark:border-zinc-800 text-zinc-500">
+            <div className="w-full py-2.5 rounded-none text-xs font-semibold text-center border border-zinc-200 dark:border-zinc-800 text-zinc-500">
               {billingStatus?.planTier === 'FREE' || billingStatus?.planTier === 'TRIAL' || !billingStatus?.subscriptionId ? 'Current Tier (1 Project)' : 'Included Tier'}
             </div>
           </div>
@@ -373,7 +373,7 @@ export function BillingView() {
         <div
           className={`rounded-none border p-6 sm:p-7 flex flex-col justify-between space-y-6 relative interactive-lift ${
             billingStatus?.planTier === 'STARTER'
-              ? 'border-primary-border dark:border-primary-border bg-primary-subtle0/5 dark:bg-primary-subtle ring-2 ring-primary shadow-md'
+              ? 'border-primary-border dark:border-primary-border bg-primary-subtle0/5 dark:bg-primary-subtle ring-2 ring-primary shadow-none'
               : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] hover:border-zinc-300 dark:hover:border-white/20 transition-all'
           }`}
         >
@@ -383,7 +383,7 @@ export function BillingView() {
                 Most Popular
               </span>
               {billingStatus?.planTier === 'STARTER' && (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary-subtle0 text-white font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-primary-subtle0 text-white font-bold">
                   Active
                 </span>
               )}
@@ -421,7 +421,7 @@ export function BillingView() {
 
           <div className="pt-4">
             {billingStatus?.planTier === 'STARTER' ? (
-              <div className="w-full py-2.5 rounded-xl text-xs font-bold text-center bg-primary text-white flex items-center justify-center gap-1.5">
+              <div className="w-full py-2.5 rounded-none text-xs font-bold text-center bg-primary text-white flex items-center justify-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Active Subscription</span>
               </div>
@@ -429,7 +429,7 @@ export function BillingView() {
               <Button
                 onClick={() => handleSubscribeWith180Pay('STARTER')}
                 disabled={subscribingTier !== null || isOpeningPay}
-                className="w-full py-2.5 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-2.5 rounded-none text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-2 shadow-none"
               >
                 <Wallet className="w-4 h-4" />
                 <span>{subscribingTier === 'STARTER' ? 'Opening 180 Pay...' : 'Upgrade to Starter ($2/mo)'}</span>
@@ -442,7 +442,7 @@ export function BillingView() {
         <div
           className={`rounded-none border p-6 sm:p-7 flex flex-col justify-between space-y-6 interactive-lift ${
             billingStatus?.planTier === 'PRO'
-              ? 'border-purple-500 dark:border-purple-500 bg-purple-500/5 dark:bg-purple-500/10 ring-2 ring-purple-500 shadow-md'
+              ? 'border-purple-500 dark:border-purple-500 bg-purple-500/5 dark:bg-purple-500/10 ring-2 ring-purple-500 shadow-none'
               : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] hover:border-zinc-300 dark:hover:border-white/20 transition-all'
           }`}
         >
@@ -452,7 +452,7 @@ export function BillingView() {
                 Scale
               </span>
               {billingStatus?.planTier === 'PRO' && (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500 text-white font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-purple-500 text-white font-bold">
                   Active
                 </span>
               )}
@@ -490,7 +490,7 @@ export function BillingView() {
 
           <div className="pt-4">
             {billingStatus?.planTier === 'PRO' ? (
-              <div className="w-full py-2.5 rounded-xl text-xs font-bold text-center bg-purple-600 text-white flex items-center justify-center gap-1.5">
+              <div className="w-full py-2.5 rounded-none text-xs font-bold text-center bg-purple-600 text-white flex items-center justify-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Active Subscription</span>
               </div>
@@ -498,7 +498,7 @@ export function BillingView() {
               <Button
                 onClick={() => handleSubscribeWith180Pay('PRO')}
                 disabled={subscribingTier !== null || isOpeningPay}
-                className="w-full py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-2.5 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white cursor-pointer flex items-center justify-center gap-2 shadow-none"
               >
                 <Wallet className="w-4 h-4" />
                 <span>{subscribingTier === 'PRO' ? 'Opening 180 Pay...' : 'Upgrade to Pro ($5/mo)'}</span>
@@ -509,7 +509,7 @@ export function BillingView() {
       </div>
 
       {/* 4. Project Capacity Estimator */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-xs">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 sm:p-8 space-y-6 shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -522,7 +522,7 @@ export function BillingView() {
           </div>
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-zinc-900 dark:text-white">
             <span className="text-zinc-400">Target:</span>
-            <span className="px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
+            <span className="px-2.5 py-1 rounded-none bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
               {calcProjects} {calcProjects === 1 ? 'Project' : 'Projects'}
             </span>
           </div>
@@ -541,7 +541,7 @@ export function BillingView() {
             max="15"
             value={calcProjects}
             onChange={(e) => setCalcProjects(Number(e.target.value))}
-            className="w-full accent-primary cursor-pointer h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none"
+            className="w-full accent-primary cursor-pointer h-2 bg-zinc-200 dark:bg-zinc-800 rounded-none appearance-none"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -599,7 +599,7 @@ export function BillingView() {
                   <Button
                     onClick={() => handleSubscribeWith180Pay('STARTER')}
                     disabled={subscribingTier !== null || isOpeningPay || billingStatus?.planTier === 'STARTER'}
-                    className="w-full py-1.5 rounded-lg text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-1.5 rounded-none text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <Wallet className="w-3.5 h-3.5" />
                     <span>
@@ -614,7 +614,7 @@ export function BillingView() {
                   <Button
                     onClick={() => handleSubscribeWith180Pay('PRO')}
                     disabled={subscribingTier !== null || isOpeningPay || billingStatus?.planTier === 'PRO'}
-                    className="w-full py-1.5 rounded-lg text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-1.5 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <Wallet className="w-3.5 h-3.5" />
                     <span>
@@ -628,7 +628,7 @@ export function BillingView() {
                 ) : (
                   <Button
                     onClick={handleOpenContactForm}
-                    className="w-full py-1.5 rounded-lg text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white cursor-pointer"
+                    className="w-full py-1.5 rounded-none text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white cursor-pointer"
                   >
                     Contact Enterprise
                   </Button>
@@ -642,7 +642,7 @@ export function BillingView() {
       {/* 5. Custom Volume & Enterprise Contact Banner */}
       <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-gradient-to-r from-purple-500/10 bg-primary-subtle bg-primary-subtle p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold font-mono">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold font-mono">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Enterprise Scale</span>
           </div>
@@ -656,7 +656,7 @@ export function BillingView() {
 
         <Button
           onClick={handleOpenContactForm}
-          className="rounded-xl px-5 py-2.5 text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 shrink-0 cursor-pointer flex items-center gap-2 shadow-sm"
+          className="rounded-none px-5 py-2.5 text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 shrink-0 cursor-pointer flex items-center gap-2 shadow-none"
         >
           <span>Contact Us</span>
           <ExternalLink className="w-3.5 h-3.5" />

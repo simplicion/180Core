@@ -31,7 +31,7 @@ export function FeatureLock({
     const displayDescription = description || defaultDescription;
 
     return (
-        <div className={`relative rounded-[20px] overflow-hidden border border-slate-200/60 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-sm ${className}`}>
+        <div className={`relative rounded-[20px] overflow-hidden border border-slate-200/60 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-none ${className}`}>
             {/* Background Content (either children or abstract blur shapes) */}
             <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
                 {children ? (
@@ -41,10 +41,10 @@ export function FeatureLock({
                 ) : (
                     <div className="w-full h-full opacity-60">
                         {/* Abstract dashboard-like skeleton blocks for a blurred effect */}
-                        <div className="absolute top-6 left-6 w-32 h-6 bg-slate-200 dark:bg-zinc-800 rounded-md filter blur-md"></div>
-                        <div className="absolute top-16 left-6 right-6 h-32 bg-slate-100 dark:bg-zinc-900 rounded-xl filter blur-xl"></div>
-                        <div className="absolute top-56 left-6 w-1/2 h-24 bg-slate-50 dark:bg-zinc-900/60 rounded-xl filter blur-lg"></div>
-                        <div className="absolute top-56 right-6 w-1/3 h-24 bg-slate-50 dark:bg-zinc-900/60 rounded-xl filter blur-lg"></div>
+                        <div className="absolute top-6 left-6 w-32 h-6 bg-slate-200 dark:bg-zinc-800 rounded-none filter blur-md"></div>
+                        <div className="absolute top-16 left-6 right-6 h-32 bg-slate-100 dark:bg-zinc-900 rounded-none filter blur-xl"></div>
+                        <div className="absolute top-56 left-6 w-1/2 h-24 bg-slate-50 dark:bg-zinc-900/60 rounded-none filter blur-lg"></div>
+                        <div className="absolute top-56 right-6 w-1/3 h-24 bg-slate-50 dark:bg-zinc-900/60 rounded-none filter blur-lg"></div>
                     </div>
                 )}
             </div>
@@ -54,7 +54,7 @@ export function FeatureLock({
             
             {/* Lock Content */}
             <div className="relative z-20 flex flex-col items-center justify-center h-full min-h-[300px] p-8 text-center space-y-4">
-                <div className="w-16 h-16 bg-white/80 dark:bg-zinc-900/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm border border-slate-200/50 dark:border-zinc-800">
+                <div className="w-16 h-16 bg-white/80 dark:bg-zinc-900/90 backdrop-blur-md rounded-none flex items-center justify-center shadow-none border border-slate-200/50 dark:border-zinc-800">
                     <Lock className="w-8 h-8 text-slate-500 dark:text-zinc-400" />
                 </div>
                 <div>
@@ -65,7 +65,7 @@ export function FeatureLock({
                     {actionHref && actionText && (
                         <div className="mt-6">
                             <Link href={actionHref}>
-                                <Button variant="default" className="bg-primary hover:bg-primary text-white rounded-full px-6 shadow-sm shadow-indigo-200 dark:shadow-none transition-all hover:scale-105">
+                                <Button variant="default" className="bg-primary hover:bg-primary text-white rounded-none px-6 shadow-none shadow-indigo-200 dark:shadow-none transition-all hover:scale-105">
                                     {actionText}
                                 </Button>
                             </Link>

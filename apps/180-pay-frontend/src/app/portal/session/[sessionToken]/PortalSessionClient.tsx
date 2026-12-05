@@ -239,7 +239,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
             {data?.returnUrl ? (
               <a
                 href={data.returnUrl}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-semibold text-white transition-all shadow-lg shadow-indigo-600/20"
+                className="inline-flex items-center gap-2 rounded-none bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-semibold text-white transition-all shadow-none shadow-indigo-600/20"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Return to {data.merchant.name}
@@ -247,7 +247,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
             ) : (
               <a
                 href="https://180core.cloud"
-                className="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 px-5 py-2.5 text-xs font-semibold text-white transition-all"
+                className="inline-flex items-center gap-2 rounded-none bg-zinc-800 hover:bg-zinc-700 px-5 py-2.5 text-xs font-semibold text-white transition-all"
               >
                 Back to 180 Core
               </a>
@@ -268,10 +268,10 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
               <img
                 src={data.merchant.logoUrl}
                 alt={data.merchant.name}
-                className="h-8 w-8 rounded-lg object-contain bg-white/5 p-1 border border-zinc-800"
+                className="h-8 w-8 rounded-none object-contain bg-white/5 p-1 border border-zinc-800"
               />
             ) : (
-              <div className="h-8 w-8 rounded-lg bg-indigo-600/20 text-indigo-400 font-bold flex items-center justify-center text-sm border border-indigo-500/30">
+              <div className="h-8 w-8 rounded-none bg-indigo-600/20 text-indigo-400 font-bold flex items-center justify-center text-sm border border-indigo-500/30">
                 {data.merchant.name.charAt(0).toUpperCase()}
               </div>
             )}
@@ -283,7 +283,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
 
           <div className="flex items-center gap-3">
             {timeLeft && (
-              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-400">
+              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-none bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-400">
                 <Clock className="h-3 w-3 text-indigo-400" />
                 <span>Session: {timeLeft}</span>
               </div>
@@ -292,7 +292,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
             {data.returnUrl && (
               <a
                 href={data.returnUrl}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 hover:border-zinc-700 bg-zinc-900 text-xs font-medium text-zinc-300 hover:text-white transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-zinc-800 hover:border-zinc-700 bg-zinc-900 text-xs font-medium text-zinc-300 hover:text-white transition-all"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Return to</span> {data.merchant.name}
@@ -311,7 +311,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
               <span className="text-[11px] uppercase tracking-wider font-semibold text-zinc-400">Signed In As</span>
               <div className="text-lg font-bold text-white flex items-center gap-2">
                 <span>{data.customer.email}</span>
-                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 border border-emerald-500/20">
+                <span className="rounded-none bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 border border-emerald-500/20">
                   Verified Customer
                 </span>
               </div>
@@ -322,7 +322,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
 
             <div className="border-t sm:border-t-0 sm:border-l border-zinc-800 pt-4 sm:pt-0 sm:pl-6">
               {linked ? (
-                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-xl">
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-none">
                   <CheckCircle2 className="h-4 w-4" />
                   Linked to 180 Profile Wallet
                 </div>
@@ -362,7 +362,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
                 return (
                   <div
                     key={sub.id}
-                    className="rounded-none border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-xl flex flex-col justify-between space-y-4 hover:border-zinc-700 transition-all shadow-md"
+                    className="rounded-none border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-xl flex flex-col justify-between space-y-4 hover:border-zinc-700 transition-all shadow-none"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
@@ -377,12 +377,12 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
                         </div>
 
                         {isActive ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-400 border border-emerald-500/20">
+                          <span className="inline-flex items-center gap-1 rounded-none bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-400 border border-emerald-500/20">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                             Active
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-400 border border-zinc-700">
+                          <span className="inline-flex items-center gap-1 rounded-none bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-400 border border-zinc-700">
                             {sub.status}
                           </span>
                         )}
@@ -470,7 +470,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
                           ${inv.amount.toFixed(2)} {inv.currency}
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400">
+                          <span className="inline-flex items-center gap-1 rounded-none bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400">
                             <CheckCircle2 className="h-3 w-3" />
                             {inv.status}
                           </span>
@@ -525,7 +525,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
                 <select
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
-                  className="w-full px-3 py-2 bg-zinc-950 border border-zinc-800 rounded-lg text-sm text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-zinc-950 border border-zinc-800 rounded-none text-sm text-white focus:outline-none focus:border-indigo-500"
                 >
                   <option value="No longer needed">No longer needed</option>
                   <option value="Too expensive">Too expensive / Found cheaper alternative</option>
@@ -535,7 +535,7 @@ export function PortalSessionClient({ sessionToken: initialSessionToken }: Porta
                 </select>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-2">
+              <div className="p-3.5 rounded-none border border-zinc-800 bg-zinc-950/60 space-y-2">
                 <label className="flex items-start gap-2.5 text-xs text-zinc-300 cursor-pointer">
                   <input
                     type="checkbox"

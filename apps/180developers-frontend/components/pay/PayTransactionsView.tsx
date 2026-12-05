@@ -107,35 +107,35 @@ export function PayTransactionsView() {
       case 'CAPTURED':
       case 'SUCCESS':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
             <CheckCircle2 className="w-3 h-3" />
             <span>CAPTURED</span>
           </span>
         );
       case 'GATEWAY_DROPPED':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
             <AlertTriangle className="w-3 h-3" />
             <span>GATEWAY DROPPED</span>
           </span>
         );
       case 'INTENT_ONLY':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[10px] font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
             <Compass className="w-3 h-3" />
             <span>INTENT TO PAY</span>
           </span>
         );
       case 'FAILED':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
             <AlertCircle className="w-3 h-3" />
             <span>DECLINED</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
             <span>{statusLabel || status}</span>
           </span>
         );
@@ -179,7 +179,7 @@ export function PayTransactionsView() {
               <button
                 type="button"
                 onClick={() => setSelectedTx(null)}
-                className="p-2 rounded-xl text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="p-2 rounded-none text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -285,25 +285,25 @@ export function PayTransactionsView() {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
                   <span className="text-[10px] text-zinc-400 block">Original Price</span>
                   <span className="font-bold text-zinc-900 dark:text-white font-mono">
                     {formatAmount(selectedTx.originalAmount || selectedTx.amount || 0, selectedTx.currency || 'USD')}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
                   <span className="text-[10px] text-zinc-400 block">Discount Applied</span>
                   <span className="font-bold text-zinc-900 dark:text-white font-mono">
                     {selectedTx.discountAmount ? `-${formatAmount(selectedTx.discountAmount, selectedTx.currency || 'USD')}` : formatAmount(0, selectedTx.currency || 'USD')}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
                   <span className="text-[10px] text-zinc-400 block">Payment Method</span>
                   <span className="font-bold text-zinc-900 dark:text-white truncate block">
                     {selectedTx.method || '180 Wallet'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
                   <span className="text-[10px] text-zinc-400 block">Settlement Cycle</span>
                   <span className="font-bold text-zinc-900 dark:text-white truncate block">
                     {selectedTx.status === 'CAPTURED' ? 'T+1 Clearing' : 'Zero Required'}
@@ -322,7 +322,7 @@ export function PayTransactionsView() {
               <div className="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-zinc-200 dark:before:bg-zinc-800">
                 {/* Step 1: 180 Pay Drawer Opened */}
                 <div className="relative text-xs">
-                  <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">
+                  <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-none bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">
                     <Check className="w-3.5 h-3.5 inline shrink-0" />
                   </div>
                   <div>
@@ -348,7 +348,7 @@ export function PayTransactionsView() {
                   return (
                     <div className="relative text-xs">
                       <div
-                        className={`absolute -left-6 top-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                        className={`absolute -left-6 top-0.5 w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold ${
                           hasGateway
                             ? 'bg-purple-600 text-white'
                             : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400'
@@ -389,7 +389,7 @@ export function PayTransactionsView() {
                     return (
                       <>
                         <div
-                          className={`absolute -left-6 top-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                          className={`absolute -left-6 top-0.5 w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold ${
                             isCaptured
                               ? 'bg-emerald-500 text-white'
                               : isGatewayDropped
@@ -442,7 +442,7 @@ export function PayTransactionsView() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 {/* Location */}
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <MapPin className="w-3 h-3 text-purple-500" />
                     <span>Customer Location</span>
@@ -453,7 +453,7 @@ export function PayTransactionsView() {
                 </div>
 
                 {/* IP Address */}
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                       <Globe className="w-3 h-3 text-purple-500" />
@@ -473,7 +473,7 @@ export function PayTransactionsView() {
                 </div>
 
                 {/* Language / Dialog Locale */}
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <Languages className="w-3 h-3 text-purple-500" />
                     <span>Language &amp; Dialog Locale</span>
@@ -484,7 +484,7 @@ export function PayTransactionsView() {
                 </div>
 
                 {/* Device & Browser */}
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <Laptop className="w-3 h-3 text-purple-500" />
                     <span>Platform &amp; Browser</span>
@@ -495,7 +495,7 @@ export function PayTransactionsView() {
                 </div>
 
                 {/* Customer Contact */}
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1 sm:col-span-2">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1 sm:col-span-2">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <User className="w-3 h-3 text-purple-500" />
                     <span>Customer Profile &amp; Contact</span>
@@ -519,7 +519,7 @@ export function PayTransactionsView() {
                 onClick={() => {
                   copyToClipboard(JSON.stringify(selectedTx, null, 2), 'receipt_json');
                 }}
-                className="w-full sm:w-auto px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="w-full sm:w-auto px-4 py-2 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
                 {copiedKey === 'receipt_json' ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedKey === 'receipt_json' ? 'Receipt Copied' : 'Copy JSON Audit'}</span>
@@ -528,7 +528,7 @@ export function PayTransactionsView() {
               <button
                 type="button"
                 onClick={() => setSelectedTx(null)}
-                className="w-full sm:w-auto px-6 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-bold text-xs cursor-pointer hover:opacity-90 transition-opacity"
+                className="w-full sm:w-auto px-6 py-2 rounded-none bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-bold text-xs cursor-pointer hover:opacity-90 transition-opacity"
               >
                 Done
               </button>
@@ -538,7 +538,7 @@ export function PayTransactionsView() {
       )}
 
       {/* 2. Main Ledger Card */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -554,7 +554,7 @@ export function PayTransactionsView() {
             type="button"
             onClick={() => fetchPaymentAnalytics(true)}
             disabled={loadingAnalytics}
-            className="p-2 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer self-start sm:self-auto"
+            className="p-2 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer self-start sm:self-auto"
             title="Refresh transactions"
           >
             <RotateCw className={`w-3.5 h-3.5 ${loadingAnalytics ? 'animate-spin' : ''}`} />
@@ -573,11 +573,11 @@ export function PayTransactionsView() {
                 setTxSearchQuery(e.target.value);
                 setDisplayedCount(15);
               }}
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500 transition-colors"
+              className="w-full pl-9 pr-4 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500 transition-colors"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs self-start sm:self-auto">
             {(
               [
                 { id: 'ALL', label: 'ALL' },
@@ -594,9 +594,9 @@ export function PayTransactionsView() {
                   setTxStatusFilter(st.id);
                   setDisplayedCount(15);
                 }}
-                className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1 rounded-none font-bold transition-all cursor-pointer whitespace-nowrap ${
                   txStatusFilter === st.id
-                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs'
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-none'
                     : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
@@ -678,7 +678,7 @@ export function PayTransactionsView() {
                           <button
                             type="button"
                             onClick={() => setSelectedTx(tx)}
-                            className="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-sans font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="px-2.5 py-1 rounded-none bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-sans font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             title="View complete customer journey & receipt"
                           >
                             <Eye className="w-3.5 h-3.5" />

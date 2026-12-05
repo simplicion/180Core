@@ -81,8 +81,8 @@ export function AppShellLayout({
           />
           <main className="w-full flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
             <div className="animate-pulse space-y-6">
-              <div className="h-8 bg-zinc-200 dark:bg-zinc-800 rounded-xl w-48" />
-              <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-lg w-72" />
+              <div className="h-8 bg-zinc-200 dark:bg-zinc-800 rounded-none w-48" />
+              <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-none w-72" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
                 <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-none" />
                 <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-none" />
@@ -111,7 +111,7 @@ export function AppShellLayout({
           <div className="flex items-center justify-center gap-3 pt-2">
             <Link
               href="/dashboard"
-              className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold shadow-xs transition-all inline-flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 rounded-none bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold shadow-none transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Dashboard</span>
@@ -119,7 +119,7 @@ export function AppShellLayout({
             <button
               type="button"
               onClick={() => refreshProject()}
-              className="px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-all cursor-pointer"
             >
               Retry
             </button>
@@ -172,7 +172,7 @@ export function AppShellLayout({
                 </h1>
                 {badge && (
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${getBadgeClasses(
+                    className={`px-2.5 py-0.5 rounded-none text-[10px] font-semibold border ${getBadgeClasses(
                       badgeColor
                     )}`}
                   >

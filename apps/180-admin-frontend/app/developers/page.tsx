@@ -262,7 +262,7 @@ export default function DevelopersDirectoryPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Developer Directory & Profiles
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-subtle text-primary border border-primary-border font-mono">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-primary-subtle text-primary border border-primary-border font-mono">
               {totalDevs} Registered
             </span>
           </h1>
@@ -280,14 +280,14 @@ export default function DevelopersDirectoryPage() {
               placeholder="Search name, email, phone, ID..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
+              className="pl-9 pr-4 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+            className="px-3 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
           >
             <option value="ALL">All Status</option>
             <option value="ACTIVE">Active</option>
@@ -296,7 +296,7 @@ export default function DevelopersDirectoryPage() {
 
           <button
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-2"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -306,10 +306,10 @@ export default function DevelopersDirectoryPage() {
 
       {/* 4-Card Real Metric Summary Ribbon */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Total Registered</span>
-            <div className="p-2 rounded-xl bg-primary-subtle text-primary">
+            <div className="p-2 rounded-none bg-primary-subtle text-primary">
               <Users className="h-4 w-4" />
             </div>
           </div>
@@ -321,10 +321,10 @@ export default function DevelopersDirectoryPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">KYC Verification</span>
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
+            <div className="p-2 rounded-none bg-emerald-500/10 text-emerald-500">
               <ShieldCheck className="h-4 w-4" />
             </div>
           </div>
@@ -339,10 +339,10 @@ export default function DevelopersDirectoryPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Fleet Applications</span>
-            <div className="p-2 rounded-xl bg-primary-subtle text-primary">
+            <div className="p-2 rounded-none bg-primary-subtle text-primary">
               <Layers className="h-4 w-4" />
             </div>
           </div>
@@ -357,10 +357,10 @@ export default function DevelopersDirectoryPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none relative overflow-hidden group">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span className="font-medium">Volume (GMV) Collected</span>
-            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
+            <div className="p-2 rounded-none bg-amber-500/10 text-amber-500">
               <DollarSign className="h-4 w-4" />
             </div>
           </div>
@@ -401,9 +401,9 @@ export default function DevelopersDirectoryPage() {
           <button
             key={chip.id}
             onClick={() => setQuickFilter(chip.id as any)}
-            className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
+            className={`px-3 py-1 rounded-none text-xs font-semibold transition-all ${
               quickFilter === chip.id
-                ? 'bg-primary text-white shadow-sm shadow-sm'
+                ? 'bg-primary text-white shadow-none shadow-none'
                 : 'bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-white/5'
             }`}
           >
@@ -417,7 +417,7 @@ export default function DevelopersDirectoryPage() {
         <div className="p-4.5 rounded-none bg-amber-500/10 dark:bg-amber-500/[0.08] border border-amber-500/30 text-amber-900 dark:text-amber-200 shadow-none shadow-amber-500/5 backdrop-blur-sm animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <div className="h-9 w-9 rounded-none bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
                 <div className="h-4 w-4 border-2 border-amber-600 dark:border-amber-400 border-t-transparent rounded-full animate-spin" />
               </div>
               <div>
@@ -425,7 +425,7 @@ export default function DevelopersDirectoryPage() {
                   <span className="font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-amber-400">
                     Background Deletion Queue Running
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/30">
+                  <span className="px-2 py-0.5 rounded-none text-[10px] font-mono font-bold bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/30">
                     {bgDeletingUsers.length} Active
                   </span>
                 </div>
@@ -439,7 +439,7 @@ export default function DevelopersDirectoryPage() {
               </div>
             </div>
             <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-              <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20 flex items-center gap-1.5">
+              <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-none border border-amber-500/20 flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping" />
                 Processing smoothly in background
               </span>
@@ -449,7 +449,7 @@ export default function DevelopersDirectoryPage() {
       )}
 
       {/* Main Developers Table */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-xs text-zinc-500">Loading developer registry...</div>
         ) : filteredDevelopers.length === 0 && bgDeletingUsers.length === 0 ? (
@@ -478,13 +478,13 @@ export default function DevelopersDirectoryPage() {
                   >
                     <td className="py-3.5 px-6">
                       <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-xl bg-amber-500/20 text-amber-600 flex items-center justify-center shrink-0">
+                        <div className="h-9 w-9 rounded-none bg-amber-500/20 text-amber-600 flex items-center justify-center shrink-0">
                           <div className="h-4 w-4 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
                         </div>
                         <div>
                           <div className="font-semibold text-zinc-900 dark:text-white flex items-center gap-2">
                             <span>{user.name}</span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 animate-pulse">
+                            <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 animate-pulse">
                               DELETING USER
                             </span>
                           </div>
@@ -499,7 +499,7 @@ export default function DevelopersDirectoryPage() {
                       </div>
                     </td>
                     <td className="py-3.5 px-6 text-right">
-                      <span className="text-[10px] uppercase font-mono font-bold px-2 py-1 rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300">
+                      <span className="text-[10px] uppercase font-mono font-bold px-2 py-1 rounded-none bg-amber-500/20 text-amber-700 dark:text-amber-300">
                         Running in Background
                       </span>
                     </td>
@@ -513,7 +513,7 @@ export default function DevelopersDirectoryPage() {
                   >
                     <td className="py-3.5 px-6">
                       <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-xl bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-xs shadow-sm shrink-0">
+                        <div className="h-9 w-9 rounded-none bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-xs shadow-none shrink-0">
                           {dev.name ? dev.name.slice(0, 2).toUpperCase() : 'DV'}
                         </div>
                         <div>
@@ -529,7 +529,7 @@ export default function DevelopersDirectoryPage() {
                       <button
                         disabled={actionLoadingId === dev.id}
                         onClick={(e) => handleToggleVerify(dev, e)}
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors flex items-center gap-1.5 ${
+                        className={`px-2.5 py-1 rounded-none text-[10px] font-bold border transition-colors flex items-center gap-1.5 ${
                           dev.isVerified
                             ? 'bg-primary-subtle text-primary border-primary-border hover:bg-rose-500/10 hover:text-rose-500 hover:border-rose-500/20'
                             : 'bg-zinc-100 dark:bg-white/5 text-zinc-500 border-zinc-200 dark:border-white/10 hover:bg-primary-subtle hover:text-primary hover:border-primary-border'
@@ -540,7 +540,7 @@ export default function DevelopersDirectoryPage() {
                       </button>
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 font-mono text-[11px] font-semibold flex items-center gap-1.5 w-fit">
+                      <span className="px-2.5 py-1 rounded-none bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 font-mono text-[11px] font-semibold flex items-center gap-1.5 w-fit">
                         <Layers className="h-3 w-3 text-zinc-400" />
                         {dev.appCount || dev._count?.apps || dev.apps?.length || 0} Apps
                       </span>
@@ -555,7 +555,7 @@ export default function DevelopersDirectoryPage() {
                       <button
                         disabled={actionLoadingId === dev.id}
                         onClick={(e) => handleToggleWalletLock(dev, e)}
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors ${
+                        className={`px-2.5 py-0.5 rounded-none text-[10px] font-semibold flex items-center gap-1 transition-colors ${
                           dev.isWalletLocked
                             ? 'bg-rose-500/10 text-rose-500 border border-rose-500/20 hover:bg-emerald-500/10 hover:text-emerald-500'
                             : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-rose-500/10 hover:text-rose-500'
@@ -572,7 +572,7 @@ export default function DevelopersDirectoryPage() {
                             e.stopPropagation();
                             router.push(`/developers/${dev.id}`);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary-subtle text-primary dark:text-primary hover:bg-primary-subtle transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold bg-primary-subtle text-primary dark:text-primary hover:bg-primary-subtle transition-colors"
                           title="View Profile & Projects"
                         >
                           <span>Profile & Projects</span>
@@ -581,7 +581,7 @@ export default function DevelopersDirectoryPage() {
                         <button
                           disabled={actionLoadingId === dev.id || isDeleting}
                           onClick={(e) => openDeleteModal(dev, e)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 border border-rose-500/20 transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-none text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 border border-rose-500/20 transition-colors"
                           title="Delete Account (Suspicious Activity)"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -605,7 +605,7 @@ export default function DevelopersDirectoryPage() {
               {/* Header */}
               <div className="flex items-center justify-between pb-6 border-b border-zinc-100 dark:border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="h-11 w-11 rounded-none bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-sm shadow-md">
+                  <div className="h-11 w-11 rounded-none bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-bold text-sm shadow-none">
                     {selectedDeveloper.name ? selectedDeveloper.name.slice(0, 2).toUpperCase() : 'DV'}
                   </div>
                   <div>
@@ -618,7 +618,7 @@ export default function DevelopersDirectoryPage() {
                 </div>
                 <button
                   onClick={() => setSelectedDeveloper(null)}
-                  className="p-2 rounded-xl text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors"
+                  className="p-2 rounded-none text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -652,7 +652,7 @@ export default function DevelopersDirectoryPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => handleToggleVerify(selectedDeveloper)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-none text-xs font-semibold border flex items-center gap-1.5 ${
                       selectedDeveloper.isVerified
                         ? 'bg-primary-subtle text-primary border-primary-border'
                         : 'bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10'
@@ -664,7 +664,7 @@ export default function DevelopersDirectoryPage() {
 
                   <button
                     onClick={() => handleToggleWalletLock(selectedDeveloper)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-none text-xs font-semibold border flex items-center gap-1.5 ${
                       selectedDeveloper.isWalletLocked
                         ? 'bg-rose-500/10 text-rose-500 border-rose-500/20'
                         : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
@@ -676,7 +676,7 @@ export default function DevelopersDirectoryPage() {
 
                   <button
                     onClick={() => router.push(`/developers/${selectedDeveloper.id}`)}
-                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white flex items-center gap-1.5 transition-colors shadow-sm"
+                    className="px-3 py-1.5 rounded-none text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white flex items-center gap-1.5 transition-colors shadow-none"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Open Full Details Page</span>
@@ -686,7 +686,7 @@ export default function DevelopersDirectoryPage() {
                     href="http://localhost:3008/dashboard"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10 flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-1.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10 flex items-center gap-1.5 transition-colors"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Inspect Workspace</span>
@@ -694,7 +694,7 @@ export default function DevelopersDirectoryPage() {
 
                   <button
                     onClick={() => openDeleteModal(selectedDeveloper)}
-                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-1.5 rounded-none text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center gap-1.5 transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Permanently Delete Account</span>
@@ -716,14 +716,14 @@ export default function DevelopersDirectoryPage() {
                     {selectedDeveloper.apps?.map((app: any) => (
                       <div
                         key={app.id}
-                        className="p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 flex items-center justify-between text-xs"
+                        className="p-3.5 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 flex items-center justify-between text-xs"
                       >
                         <div>
                           <div className="font-semibold text-zinc-900 dark:text-white">{app.name}</div>
                           <div className="font-mono text-[10px] text-zinc-500">{app.clientId || app.id}</div>
                         </div>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                          className={`px-2 py-0.5 rounded-none text-[10px] font-semibold ${
                             app.isActive !== false
                               ? 'bg-emerald-500/10 text-emerald-500'
                               : 'bg-rose-500/10 text-rose-500'
@@ -742,7 +742,7 @@ export default function DevelopersDirectoryPage() {
             <div className="pt-6 border-t border-zinc-100 dark:border-white/10 flex items-center justify-end">
               <button
                 onClick={() => setSelectedDeveloper(null)}
-                className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 transition-colors"
+                className="px-5 py-2.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 transition-colors"
               >
                 Close Drawer
               </button>
@@ -772,7 +772,7 @@ export default function DevelopersDirectoryPage() {
               <button
                 disabled={isDeleting}
                 onClick={() => setDeveloperToDelete(null)}
-                className="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+                className="p-1.5 rounded-none text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -820,7 +820,7 @@ export default function DevelopersDirectoryPage() {
                 value={deleteReason}
                 onChange={(e) => setDeleteReason(e.target.value)}
                 placeholder="Specify details about the detected suspicious activity..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/30"
+                className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/30"
               />
             </div>
 
@@ -828,14 +828,14 @@ export default function DevelopersDirectoryPage() {
               <button
                 type="button"
                 onClick={() => setDeveloperToDelete(null)}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-none text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/20 flex items-center gap-2 transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-none text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-none shadow-rose-600/20 flex items-center gap-2 transition-all cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
                 <span>Delete Account (Queue in Background)</span>

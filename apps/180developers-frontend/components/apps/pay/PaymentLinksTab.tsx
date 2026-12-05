@@ -176,7 +176,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-sm dark:shadow-none">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-none dark:shadow-none">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center shrink-0">
             <LinkIcon className="w-5 h-5" />
@@ -195,7 +195,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
             variant="outline"
             size="sm"
             onClick={fetchLinks}
-            className="rounded-xl border-zinc-200 dark:border-white/10"
+            className="rounded-none border-zinc-200 dark:border-white/10"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </Button>
@@ -207,7 +207,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
               setDrawerInitialTab('LINK');
               setShowDrawer(true);
             }}
-            className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg shadow-sm cursor-pointer"
+            className="rounded-none bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs flex items-center gap-1.5 shadow-none shadow-none cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Create Payment Link</span>
@@ -251,7 +251,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
             return (
               <div
                 key={link.id}
-                className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 space-y-4 hover:border-zinc-300 dark:hover:border-white/20 transition-colors shadow-sm"
+                className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 space-y-4 hover:border-zinc-300 dark:hover:border-white/20 transition-colors shadow-none"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div
@@ -269,7 +269,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
                   </div>
                   <div className="text-right shrink-0">
                     {Number(link.amount) === 0 || link.metadata?.allowCustomAmount ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary border border-primary-border dark:border-primary-border text-xs font-bold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary border border-primary-border dark:border-primary-border text-xs font-bold">
                         <Sparkles className="w-3 h-3" />
                         Flexible Amount
                       </span>
@@ -286,7 +286,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
                 )}
 
                 {/* Link Telemetry: Payments Collected & 3s+ Qualified Views */}
-                <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-white/5 text-xs">
+                <div className="grid grid-cols-3 gap-2 p-3 rounded-none bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-white/5 text-xs">
                   <div className="flex flex-col">
                     <span className="text-[10px] font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
                       Collected
@@ -321,7 +321,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
                 </div>
 
                 {link.metadata?.multiPricing?.enabled && (
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-subtle/70 dark:bg-primary-subtle border border-primary-border dark:border-primary-border text-[11px] text-primary dark:text-primary font-medium">
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-primary-subtle/70 dark:bg-primary-subtle border border-primary-border dark:border-primary-border text-[11px] text-primary dark:text-primary font-medium">
                     <Globe className="w-3.5 h-3.5 text-primary shrink-0" />
                     <span>
                       {link.metadata.multiPricing.rules?.length || 0} Regional Override{link.metadata.multiPricing.rules?.length === 1 ? '' : 's'} Active ({link.metadata.multiPricing.mode})
@@ -338,12 +338,12 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
 
                 <div className="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-white/5 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-none">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                       <span>{link.purchasesCount} Accepted</span>
                     </span>
                     {isSoldOut && (
-                      <span className="px-2 py-0.5 rounded-full bg-red-500/10 text-red-500 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-none bg-red-500/10 text-red-500 text-[10px] font-bold">
                         SOLD OUT
                       </span>
                     )}
@@ -358,7 +358,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
                         setDrawerInitialTab('QR');
                         setShowDrawer(true);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-primary-subtle hover:bg-primary-subtle text-primary dark:text-primary text-xs font-bold transition-all cursor-pointer border border-primary-border"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-none bg-primary-subtle hover:bg-primary-subtle text-primary dark:text-primary text-xs font-bold transition-all cursor-pointer border border-primary-border"
                       title="Get & download QR code for this link"
                     >
                       <QrCode className="w-3.5 h-3.5" />
@@ -368,7 +368,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
                     <button
                       type="button"
                       onClick={() => handleOpenMultiPricingForExistingLink(link)}
-                      className="p-2 rounded-xl text-zinc-500 hover:text-primary dark:hover:text-primary hover:bg-primary-subtle dark:hover:bg-primary-subtle transition-colors cursor-pointer"
+                      className="p-2 rounded-none text-zinc-500 hover:text-primary dark:hover:text-primary hover:bg-primary-subtle dark:hover:bg-primary-subtle transition-colors cursor-pointer"
                       title="Configure Regional Multi-Pricing"
                     >
                       <Globe className="w-4 h-4" />
@@ -376,7 +376,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
                     <button
                       type="button"
                       onClick={() => copyLinkUrl(link.slug)}
-                      className="p-2 rounded-xl text-zinc-500 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
+                      className="p-2 rounded-none text-zinc-500 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
                       title="Copy Public Link"
                     >
                       {copiedSlug === link.slug ? (
@@ -389,7 +389,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
                       href={`${publicBase}/link/${link.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-xl text-zinc-500 hover:text-primary hover:bg-primary-subtle transition-colors cursor-pointer"
+                      className="p-2 rounded-none text-zinc-500 hover:text-primary hover:bg-primary-subtle transition-colors cursor-pointer"
                       title="Open Checkout Preview"
                     >
                       <ExternalLink className="w-4 h-4" />
@@ -397,7 +397,7 @@ export function PaymentLinksTab({ appId }: PaymentLinksTabProps) {
                     <button
                       type="button"
                       onClick={() => handleDeleteLink(link.id, link.slug)}
-                      className="p-2 rounded-xl text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                      className="p-2 rounded-none text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                       title="Delete Link"
                     >
                       <Trash2 className="w-4 h-4" />

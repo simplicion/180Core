@@ -215,14 +215,14 @@ export function AppLogoUploader({
 
       {/* State 1: Active Logo - Sleek horizontal bar (No redundant dropzone) */}
       {hasLogo ? (
-        <div className="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 shadow-xs">
+        <div className="flex items-center justify-between p-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 shadow-none">
           <div className="flex items-center gap-2.5 min-w-0">
             {/* Compact 40x40 Thumbnail Preview */}
-            <div className="relative w-10 h-10 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 overflow-hidden flex items-center justify-center p-1 shrink-0 shadow-2xs">
+            <div className="relative w-10 h-10 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 overflow-hidden flex items-center justify-center p-1 shrink-0 shadow-none">
               <img
                 src={logoUrl.trim()}
                 alt="App logo preview"
-                className="w-full h-full object-contain rounded-md"
+                className="w-full h-full object-contain rounded-none"
                 onError={(e) => {
                   (e.currentTarget as HTMLElement).style.display = 'none';
                 }}
@@ -233,16 +233,16 @@ export function AppLogoUploader({
               <div className="flex items-center gap-1.5">
                 <span className="text-xs font-semibold text-zinc-900 dark:text-white">Logo Active</span>
                 {isR2Hosted(logoUrl) ? (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-none text-[9px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                     <Sparkles className="w-2.5 h-2.5" />
                     180 CDN
                   </span>
                 ) : logoUrl.startsWith('data:') ? (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-primary-subtle text-primary dark:text-primary border border-primary-border">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-none text-[9px] font-medium bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                     Uploaded
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-none text-[9px] font-medium bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
                     URL
                   </span>
                 )}
@@ -258,7 +258,7 @@ export function AppLogoUploader({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
-              className="px-2.5 py-1 text-xs font-medium rounded-lg text-zinc-700 dark:text-zinc-200 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors flex items-center gap-1"
+              className="px-2.5 py-1 text-xs font-medium rounded-none text-zinc-700 dark:text-zinc-200 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors flex items-center gap-1"
             >
               <UploadCloud className="w-3 h-3 text-primary" />
               <span>Replace</span>
@@ -268,7 +268,7 @@ export function AppLogoUploader({
                 href={logoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors"
+                className="p-1 rounded-none text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors"
                 title="Open logo in new tab"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export function AppLogoUploader({
             <button
               type="button"
               onClick={() => onChange('')}
-              className="p-1 rounded-lg text-zinc-400 hover:text-rose-500 transition-colors"
+              className="p-1 rounded-none text-zinc-400 hover:text-rose-500 transition-colors"
               title="Remove logo"
             >
               <X className="w-3.5 h-3.5" />
@@ -293,7 +293,7 @@ export function AppLogoUploader({
           onClick={() => {
             if (!isUploading) fileInputRef.current?.click();
           }}
-          className={`group cursor-pointer border border-dashed rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 transition-all ${
+          className={`group cursor-pointer border border-dashed rounded-none px-3.5 py-2.5 flex items-center justify-between gap-3 transition-all ${
             isDragOver
               ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-2 ring-primary'
               : 'border-zinc-200 dark:border-white/15 bg-zinc-50/50 dark:bg-zinc-900/40 hover:border-primary-border hover:bg-primary-subtle/10'
@@ -307,7 +307,7 @@ export function AppLogoUploader({
           ) : (
             <>
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-primary-subtle text-primary dark:text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-8 h-8 rounded-none bg-primary-subtle text-primary dark:text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   <UploadCloud className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -320,7 +320,7 @@ export function AppLogoUploader({
                   <p className="text-[10px] text-zinc-400">PNG, JPG, SVG, WebP up to 5MB (1:1 ratio)</p>
                 </div>
               </div>
-              <span className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 shrink-0 group-hover:border-primary-border transition-colors">
+              <span className="px-2.5 py-1 text-xs font-medium rounded-none bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 shrink-0 group-hover:border-primary-border transition-colors">
                 Browse
               </span>
             </>
@@ -336,7 +336,7 @@ export function AppLogoUploader({
               placeholder="https://example.com/logo.png"
               value={logoUrl}
               onChange={(e) => onChange(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-primary-border transition-colors"
+              className="w-full pl-9 pr-3 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-primary-border transition-colors"
             />
           </div>
           <button

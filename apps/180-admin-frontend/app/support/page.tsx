@@ -150,7 +150,7 @@ export default function SupportDeskPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Universal Support Desk & Bug Tracker
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-subtle text-primary border border-primary-border">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-primary-subtle text-primary border border-primary-border">
               {openCount} Open Issues
             </span>
           </h1>
@@ -168,14 +168,14 @@ export default function SupportDeskPage() {
               placeholder="Search title, desc, user..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-52"
+              className="pl-9 pr-4 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-52"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+            className="px-3 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
           >
             <option value="ALL">All Statuses</option>
             <option value="OPEN">Open Only</option>
@@ -187,7 +187,7 @@ export default function SupportDeskPage() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+            className="px-3 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
           >
             <option value="ALL">All Categories</option>
             <option value="BUG_REPORT">Bug Reports</option>
@@ -200,7 +200,7 @@ export default function SupportDeskPage() {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+            className="px-3 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
           >
             <option value="ALL">All Priorities</option>
             <option value="LOW">Low</option>
@@ -211,7 +211,7 @@ export default function SupportDeskPage() {
 
           <button
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -221,53 +221,53 @@ export default function SupportDeskPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Open Tickets</div>
             <div className="text-2xl font-black font-mono text-primary mt-1">{openCount}</div>
             <div className="text-[11px] text-zinc-500">Awaiting triage</div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center">
+          <div className="h-10 w-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center">
             <LifeBuoy className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Under Investigation</div>
             <div className="text-2xl font-black font-mono text-amber-500 mt-1">{investigatingCount}</div>
             <div className="text-[11px] text-zinc-500">Assigned to engineers</div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+          <div className="h-10 w-10 rounded-none bg-amber-500/10 text-amber-500 flex items-center justify-center">
             <Clock className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Resolved Cases</div>
             <div className="text-2xl font-black font-mono text-emerald-500 mt-1">{resolvedCount}</div>
             <div className="text-[11px] text-zinc-500">Clean solutions deployed</div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+          <div className="h-10 w-10 rounded-none bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
             <CheckCircle2 className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Urgent & High Priority</div>
             <div className="text-2xl font-black font-mono text-rose-500 mt-1">{urgentCount}</div>
             <div className="text-[11px] text-zinc-500">Critical escalation tickets</div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+          <div className="h-10 w-10 rounded-none bg-rose-500/10 text-rose-500 flex items-center justify-center">
             <AlertTriangle className="h-5 w-5" />
           </div>
         </div>
       </div>
 
       {/* Main Tickets List */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-xs text-zinc-500">Loading support desk tickets...</div>
         ) : filteredTickets.length === 0 ? (
@@ -335,7 +335,7 @@ export default function SupportDeskPage() {
                       </td>
                       <td className="py-3.5 px-4 font-sans">
                         {t.attachments && t.attachments.length > 0 ? (
-                          <span className="px-2 py-0.5 rounded-full bg-primary-subtle text-primary border border-primary-border text-[10px] font-bold flex items-center gap-1 w-fit">
+                          <span className="px-2 py-0.5 rounded-none bg-primary-subtle text-primary border border-primary-border text-[10px] font-bold flex items-center gap-1 w-fit">
                             <ImageIcon className="h-3 w-3" />
                             {t.attachments.length} Image{t.attachments.length > 1 ? 's' : ''}
                           </span>
@@ -345,7 +345,7 @@ export default function SupportDeskPage() {
                       </td>
                       <td className="py-3.5 px-4 font-sans">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                             isUrgent
                               ? 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
                               : 'bg-zinc-100 dark:bg-white/10 text-zinc-500'
@@ -356,7 +356,7 @@ export default function SupportDeskPage() {
                       </td>
                       <td className="py-3.5 px-4 font-sans">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold ${
                             isResolved
                               ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                               : isInvestigating
@@ -375,7 +375,7 @@ export default function SupportDeskPage() {
                             setUpdateStatus(t.status === 'OPEN' ? 'RESOLVED' : t.status);
                             setAdminNotes(t.adminNotes || '');
                           }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-sm transition-colors"
+                          className="px-3 py-1.5 rounded-none text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-none transition-colors"
                         >
                           Inspect
                         </button>
@@ -397,13 +397,13 @@ export default function SupportDeskPage() {
               {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
+                  <div className="h-10 w-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center font-bold">
                     <Headphones className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                       Ticket #{selectedTicket.ticketNumber || selectedTicket.id.slice(0, 8)}
-                      <span className="text-[11px] font-normal px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/10 text-zinc-500">
+                      <span className="text-[11px] font-normal px-2 py-0.5 rounded-none bg-zinc-100 dark:bg-white/10 text-zinc-500">
                         {selectedTicket.category || 'BUG_REPORT'}
                       </span>
                     </h3>
@@ -473,7 +473,7 @@ export default function SupportDeskPage() {
                       <Terminal className="h-3 w-3" />
                       Client Console Logs Captured:
                     </span>
-                    <div className="font-mono text-[10px] p-2 rounded-xl bg-black/40 text-rose-300 max-h-24 overflow-y-auto">
+                    <div className="font-mono text-[10px] p-2 rounded-none bg-black/40 text-rose-300 max-h-24 overflow-y-auto">
                       {JSON.stringify(selectedTicket.consoleLogs, null, 2)}
                     </div>
                   </div>
@@ -503,7 +503,7 @@ export default function SupportDeskPage() {
                       <div
                         key={idx}
                         onClick={() => setPreviewImage(img)}
-                        className="relative rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10 group cursor-pointer aspect-video bg-zinc-900"
+                        className="relative rounded-none overflow-hidden border border-zinc-200 dark:border-white/10 group cursor-pointer aspect-video bg-zinc-900"
                       >
                         <img src={img} alt={`Screenshot ${idx + 1}`} className="w-full h-full object-cover" />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs font-bold transition-opacity">
@@ -536,7 +536,7 @@ export default function SupportDeskPage() {
                     <select
                       value={updateStatus}
                       onChange={(e) => setUpdateStatus(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+                      className="w-full px-3 py-2 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
                     >
                       <option value="OPEN">Open</option>
                       <option value="INVESTIGATING">Investigating</option>
@@ -553,7 +553,7 @@ export default function SupportDeskPage() {
                       placeholder="e.g. Fixed telemetry reporting in backend v1.0.4. Developer verified."
                       value={adminNotes}
                       onChange={(e) => setAdminNotes(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                      className="w-full px-3 py-2 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
                 </div>
@@ -564,14 +564,14 @@ export default function SupportDeskPage() {
             <div className="pt-6 border-t border-zinc-100 dark:border-white/10 flex items-center justify-end gap-3">
               <button
                 onClick={() => setSelectedTicket(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Close
               </button>
               <button
                 disabled={submitting}
                 onClick={handleUpdateTicket}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-none shadow-none transition-all"
               >
                 {submitting ? 'Saving...' : 'Update & Save Resolution'}
               </button>
@@ -589,7 +589,7 @@ export default function SupportDeskPage() {
           <img
             src={previewImage}
             alt="Fullscreen Attachment"
-            className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-none"
+            className="max-w-full max-h-[90vh] object-contain rounded-none shadow-none"
           />
         </div>
       )}

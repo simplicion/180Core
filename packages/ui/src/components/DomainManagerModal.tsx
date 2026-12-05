@@ -358,14 +358,14 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
         {/* Header */}
         <div className="p-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary flex items-center justify-center">
+            <div className="w-8 h-8 rounded-none bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary flex items-center justify-center">
               <Globe className="w-4 h-4" />
             </div>
             <div>
               <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 Domain Settings
                 {activeDomainData?.status === 'ACTIVE' && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-none">
                     <CheckCircle2 className="w-3 h-3" /> Active
                   </span>
                 )}
@@ -375,7 +375,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
           </div>
           <button 
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-white rounded-lg transition-colors"
+            className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-white rounded-none transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -384,14 +384,14 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
         {/* Content Body */}
         <div className="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
           {errorMessage && (
-            <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 flex items-start gap-2">
+            <div className="p-3 rounded-none bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="text-[11px] leading-relaxed">{errorMessage}</div>
             </div>
           )}
 
           {successMessage && (
-            <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 flex items-start gap-2">
+            <div className="p-3 rounded-none bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="text-[11px] leading-relaxed font-medium">{successMessage}</div>
             </div>
@@ -400,13 +400,13 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
           {!activeDomainData ? (
             <div className="space-y-4">
               {/* Option Selector Toggle */}
-              <div className="grid grid-cols-2 gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl">
+              <div className="grid grid-cols-2 gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-none">
                 <button
                   type="button"
                   onClick={() => { setDomainMode('subdomain'); setErrorMessage(null); }}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                  className={`py-2 px-3 rounded-none text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                     domainMode === 'subdomain'
-                      ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-xs'
+                      ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-none'
                       : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                   }`}
                 >
@@ -417,9 +417,9 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
                 <button
                   type="button"
                   onClick={() => { setDomainMode('custom_domain'); setErrorMessage(null); }}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                  className={`py-2 px-3 rounded-none text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                     domainMode === 'custom_domain'
-                      ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-xs'
+                      ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-none'
                       : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                   }`}
                 >
@@ -443,7 +443,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
+                    <div className="flex items-center rounded-none border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
                       <input
                         type="text"
                         value={subdomainSlug}
@@ -477,7 +477,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
                   <button
                     type="submit"
                     disabled={loading || checkingAvailability || !availabilityResult?.available}
-                    className="w-full py-2.5 px-4 bg-primary hover:bg-primary disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                    className="w-full py-2.5 px-4 bg-primary hover:bg-primary disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-none transition-all flex items-center justify-center gap-1.5 shadow-none"
                   >
                     {loading ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <Zap className="w-3.5 h-3.5" />}
                     {checkingAvailability 
@@ -501,14 +501,14 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
                       value={customDomainInput}
                       onChange={(e) => setCustomDomainInput(e.target.value)}
                       placeholder="go.yourbrand.com or yourbrand.com"
-                      className="w-full px-3 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
+                      className="w-full px-3 py-2.5 rounded-none border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading || !cleanCustomInput}
-                    className="w-full py-2.5 px-4 bg-primary hover:bg-primary disabled:opacity-50 text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 px-4 bg-primary hover:bg-primary disabled:opacity-50 text-white font-semibold rounded-none transition-all flex items-center justify-center gap-1.5"
                   >
                     {loading ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <Globe className="w-3.5 h-3.5" />}
                     Add Domain & Get DNS Records
@@ -520,7 +520,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
             /* Connected Domain View */
             <div className="space-y-4">
               {/* Domain Header Card */}
-              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+              <div className="p-3.5 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Connected Host</span>
                   <div className="text-sm font-bold text-zinc-900 dark:text-white font-mono">
@@ -533,7 +533,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
                     <button
                       onClick={handleVerifyDns}
                       disabled={verifying}
-                      className="px-2.5 py-1.5 bg-primary hover:bg-primary text-white text-[11px] font-semibold rounded-lg transition-all flex items-center gap-1"
+                      className="px-2.5 py-1.5 bg-primary hover:bg-primary text-white text-[11px] font-semibold rounded-none transition-all flex items-center gap-1"
                     >
                       <RefreshCw className={`w-3 h-3 ${verifying ? 'animate-spin' : ''}`} />
                       {verifying ? 'Checking...' : 'Verify DNS'}
@@ -542,7 +542,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
                   <button
                     onClick={handleDisconnect}
                     disabled={loading}
-                    className="p-1.5 text-zinc-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
+                    className="p-1.5 text-zinc-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-none transition-colors"
                     title="Disconnect"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -551,7 +551,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
               </div>
 
               {/* Status Banner */}
-              <div className={`p-3 rounded-lg border flex items-center gap-2 ${
+              <div className={`p-3 rounded-none border flex items-center gap-2 ${
                 activeDomainData.status === 'ACTIVE'
                   ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-300'
                   : 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/50 text-amber-800 dark:text-amber-300'
@@ -575,7 +575,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
                     Required DNS Configuration
                   </span>
 
-                  <div className="border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden">
+                  <div className="border border-zinc-200 dark:border-zinc-800 rounded-none overflow-hidden">
                     <table className="w-full text-left text-[11px] border-collapse">
                       <thead>
                         <tr className="bg-zinc-100 dark:bg-zinc-900/80 text-zinc-600 dark:text-zinc-400 font-semibold">
@@ -621,7 +621,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
         <div className="p-3 border-t border-zinc-100 dark:border-zinc-800 flex justify-end bg-zinc-50/50 dark:bg-zinc-900/30">
           <button
             onClick={onClose}
-            className="px-3.5 py-1.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-semibold text-xs rounded-lg hover:opacity-90 transition-opacity"
+            className="px-3.5 py-1.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-semibold text-xs rounded-none hover:opacity-90 transition-opacity"
           >
             Done
           </button>

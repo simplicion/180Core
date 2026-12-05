@@ -70,7 +70,7 @@ export function IdentitySecurityView() {
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         {/* Header with Title and Save Action */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
@@ -86,7 +86,7 @@ export function IdentitySecurityView() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 font-bold text-xs shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-all active:scale-95 shrink-0"
+            className="px-5 py-2.5 rounded-none bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 font-bold text-xs shadow-none flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-all active:scale-95 shrink-0"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Security Rules</span>
@@ -102,7 +102,7 @@ export function IdentitySecurityView() {
                 Authentication Providers & Login Methods
               </h3>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-primary-subtle text-primary dark:text-primary font-semibold border border-primary-border">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-primary-subtle text-primary dark:text-primary font-semibold border border-primary-border">
               Sovereign Auth Modes
             </span>
           </div>
@@ -114,7 +114,7 @@ export function IdentitySecurityView() {
             {/* 1. Email Authentication (Always Active) */}
             <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-none bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -122,7 +122,7 @@ export function IdentitySecurityView() {
                     <span className="text-xs font-bold text-zinc-950 dark:text-white truncate">
                       Email Authentication
                     </span>
-                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
                       Always Active
                     </span>
                   </div>
@@ -134,8 +134,8 @@ export function IdentitySecurityView() {
 
               {/* Locked Active Toggle */}
               <div className="shrink-0" title="Email authentication is mandatory and cannot be disabled">
-                <div className="relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent bg-primary opacity-60 cursor-not-allowed">
-                  <span className="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0" />
+                <div className="relative inline-flex h-6 w-11 shrink-0 rounded-none border-2 border-transparent bg-primary opacity-60 cursor-not-allowed">
+                  <span className="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow ring-0" />
                 </div>
               </div>
             </div>
@@ -143,7 +143,7 @@ export function IdentitySecurityView() {
             {/* 2. Google Authentication (Configurable) */}
             <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-10 h-10 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shrink-0 shadow-none">
                   <svg className="w-5 h-5" viewBox="0 0 24 24">
                     <path
                       fill="#4285F4"
@@ -169,7 +169,7 @@ export function IdentitySecurityView() {
                       Google Authentication
                     </span>
                     <span
-                      className={`text-[9px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+                      className={`text-[9px] font-bold px-2 py-0.5 rounded-none border shrink-0 ${
                         enableGoogleAuth
                           ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                           : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 border-zinc-300 dark:border-zinc-700'
@@ -190,13 +190,13 @@ export function IdentitySecurityView() {
                 role="switch"
                 aria-checked={enableGoogleAuth}
                 onClick={() => setEnableGoogleAuth(!enableGoogleAuth)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
                   enableGoogleAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
                 title={enableGoogleAuth ? 'Disable Google Sign-In' : 'Enable Google Sign-In'}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow ring-0 transition duration-200 ease-in-out ${
                     enableGoogleAuth ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -206,7 +206,7 @@ export function IdentitySecurityView() {
             {/* 3. LinkedIn Authentication (Configurable) */}
             <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#0A66C2]/10 border border-[#0A66C2]/20 flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-10 h-10 rounded-none bg-[#0A66C2]/10 border border-[#0A66C2]/20 flex items-center justify-center shrink-0 shadow-none">
                   <svg className="w-5 h-5 text-[#0A66C2] fill-current" viewBox="0 0 24 24">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.77v8.37H6.46v-8.37M7.85 6.27a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z" />
                   </svg>
@@ -217,7 +217,7 @@ export function IdentitySecurityView() {
                       LinkedIn Authentication
                     </span>
                     <span
-                      className={`text-[9px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+                      className={`text-[9px] font-bold px-2 py-0.5 rounded-none border shrink-0 ${
                         enableLinkedInAuth
                           ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                           : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 border-zinc-300 dark:border-zinc-700'
@@ -238,13 +238,13 @@ export function IdentitySecurityView() {
                 role="switch"
                 aria-checked={enableLinkedInAuth}
                 onClick={() => setEnableLinkedInAuth(!enableLinkedInAuth)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
                   enableLinkedInAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
                 title={enableLinkedInAuth ? 'Disable LinkedIn Sign-In' : 'Enable LinkedIn Sign-In'}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow ring-0 transition duration-200 ease-in-out ${
                     enableLinkedInAuth ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -254,7 +254,7 @@ export function IdentitySecurityView() {
             {/* 4. GitHub Authentication (Configurable) */}
             <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-4 transition-all">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-white/10 border border-zinc-700 dark:border-white/20 flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-10 h-10 rounded-none bg-zinc-900 dark:bg-white/10 border border-zinc-700 dark:border-white/20 flex items-center justify-center shrink-0 shadow-none">
                   <svg className="w-5 h-5 text-white fill-current" viewBox="0 0 24 24">
                     <path
                       fillRule="evenodd"
@@ -269,7 +269,7 @@ export function IdentitySecurityView() {
                       GitHub Authentication
                     </span>
                     <span
-                      className={`text-[9px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+                      className={`text-[9px] font-bold px-2 py-0.5 rounded-none border shrink-0 ${
                         enableGitHubAuth
                           ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                           : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 border-zinc-300 dark:border-zinc-700'
@@ -290,13 +290,13 @@ export function IdentitySecurityView() {
                 role="switch"
                 aria-checked={enableGitHubAuth}
                 onClick={() => setEnableGitHubAuth(!enableGitHubAuth)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
                   enableGitHubAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
                 title={enableGitHubAuth ? 'Disable GitHub Sign-In' : 'Enable GitHub Sign-In'}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow ring-0 transition duration-200 ease-in-out ${
                     enableGitHubAuth ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -306,7 +306,7 @@ export function IdentitySecurityView() {
             {/* 3. WhatsApp OTP Authentication (Coming Soon) */}
             <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between gap-4 opacity-75">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-none bg-emerald-500/15 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <MessageSquare className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -314,7 +314,7 @@ export function IdentitySecurityView() {
                     <span className="text-xs font-bold text-zinc-950 dark:text-white truncate">
                       WhatsApp OTP
                     </span>
-                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
+                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-none bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
                       Coming Soon
                     </span>
                   </div>
@@ -326,8 +326,8 @@ export function IdentitySecurityView() {
 
               {/* Disabled Coming Soon Toggle */}
               <div className="shrink-0" title="WhatsApp OTP is under active integration">
-                <div className="relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent bg-zinc-200 dark:bg-zinc-800 opacity-60 cursor-not-allowed">
-                  <span className="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white/70 shadow ring-0" />
+                <div className="relative inline-flex h-6 w-11 shrink-0 rounded-none border-2 border-transparent bg-zinc-200 dark:bg-zinc-800 opacity-60 cursor-not-allowed">
+                  <span className="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white/70 shadow ring-0" />
                 </div>
               </div>
             </div>
@@ -335,7 +335,7 @@ export function IdentitySecurityView() {
             {/* 4. SMS OTP Authentication (Coming Soon) */}
             <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between gap-4 opacity-75">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-none bg-purple-500/15 border border-purple-500/25 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
                   <Smartphone className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -343,7 +343,7 @@ export function IdentitySecurityView() {
                     <span className="text-xs font-bold text-zinc-950 dark:text-white truncate">
                       SMS OTP
                     </span>
-                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
+                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-none bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
                       Coming Soon
                     </span>
                   </div>
@@ -355,8 +355,8 @@ export function IdentitySecurityView() {
 
               {/* Disabled Coming Soon Toggle */}
               <div className="shrink-0" title="SMS OTP is under active integration">
-                <div className="relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent bg-zinc-200 dark:bg-zinc-800 opacity-60 cursor-not-allowed">
-                  <span className="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white/70 shadow ring-0" />
+                <div className="relative inline-flex h-6 w-11 shrink-0 rounded-none border-2 border-transparent bg-zinc-200 dark:bg-zinc-800 opacity-60 cursor-not-allowed">
+                  <span className="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white/70 shadow ring-0" />
                 </div>
               </div>
             </div>
@@ -378,7 +378,7 @@ export function IdentitySecurityView() {
               <select
                 value={accessTokenTtl}
                 onChange={(e) => setAccessTokenTtl(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-900 dark:focus:border-white font-mono cursor-pointer"
+                className="w-full px-3 py-2 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-900 dark:focus:border-white font-mono cursor-pointer"
               >
                 <option value={300}>5 Minutes (Strict Security)</option>
                 <option value={900}>15 Minutes (OAuth 2.0 Standard)</option>
@@ -394,7 +394,7 @@ export function IdentitySecurityView() {
               <select
                 value={refreshTokenDays}
                 onChange={(e) => setRefreshTokenDays(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-900 dark:focus:border-white font-mono cursor-pointer"
+                className="w-full px-3 py-2 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-zinc-900 dark:focus:border-white font-mono cursor-pointer"
               >
                 <option value={1}>1 Day</option>
                 <option value={7}>7 Days (Standard)</option>

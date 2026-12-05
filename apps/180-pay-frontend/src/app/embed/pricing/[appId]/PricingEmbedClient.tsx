@@ -259,7 +259,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
     }`}>
       {/* Header */}
       <div className="max-w-4xl mx-auto text-center space-y-3 mb-8">
-        <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
+        <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-semibold ${
           isDark
             ? 'bg-white/5 border border-white/10 text-zinc-300'
             : 'bg-zinc-100 border border-zinc-200 text-zinc-700'
@@ -296,13 +296,13 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
             <button
               type="button"
               onClick={() => setSelectedInterval(selectedInterval === 'MONTHLY' ? 'YEARLY' : 'MONTHLY')}
-              className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
+              className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
               style={{
                 backgroundColor: selectedInterval === 'YEARLY' ? accentColor : (isDark ? '#27272a' : '#e4e4e7'),
               }}
             >
               <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow ring-0 transition duration-200 ease-in-out ${
                   selectedInterval === 'YEARLY' ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
@@ -320,7 +320,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
               >
                 Annual billing
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
+              <span className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
                 Save {yearlyDiscount}%
               </span>
             </div>
@@ -398,13 +398,13 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
                       : 'border-2 bg-gradient-to-b from-indigo-50/50 via-white to-white shadow-none'
                     : isDark
                     ? 'border border-white/10 bg-zinc-900/70 hover:border-white/20'
-                    : 'border border-zinc-200 bg-white hover:border-zinc-300 shadow-sm hover:shadow-md'
+                    : 'border border-zinc-200 bg-white hover:border-zinc-300 shadow-none hover:shadow-none'
                 }`}
                 style={plan.isPopular ? { borderColor: `${accentColor}${isDark ? '90' : 'dd'}` } : {}}
               >
                 {badgeText && (
                   <div
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-lg"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-none text-white text-[10px] font-bold uppercase tracking-wider shadow-none"
                     style={{ backgroundColor: accentColor }}
                   >
                     {badgeText}
@@ -420,7 +420,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
                       )}
                     </div>
                     {plan.trialDays && plan.trialDays > 0 ? (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-bold shrink-0">
+                      <span className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-bold shrink-0">
                         {plan.trialDays}d Trial
                       </span>
                     ) : null}
@@ -451,7 +451,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
                                   : plan.originalAmount}
                               </span>
                               {plan.regionalPricing.discountPercentage ? (
-                                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
+                                <span className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
                                   {plan.regionalPricing.discountPercentage}% Off
                                 </span>
                               ) : null}
@@ -500,7 +500,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
                           }`}
                         >
                           <div
-                            className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                            className={`w-4 h-4 rounded-none flex items-center justify-center shrink-0 mt-0.5 ${
                               isIncluded
                                 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                                 : (isDark ? 'bg-zinc-800 text-zinc-500' : 'bg-zinc-100 text-zinc-400')
@@ -527,7 +527,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
                 <div className="pt-6 mt-auto">
                   <Button
                     onClick={() => handleSelectPlan(plan)}
-                    className="w-full py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md text-white"
+                    className="w-full py-2.5 rounded-none font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-none text-white"
                     style={{
                       backgroundColor: plan.isPopular
                         ? accentColor

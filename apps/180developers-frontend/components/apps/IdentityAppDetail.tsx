@@ -76,7 +76,7 @@ export function IdentityAppDetail({
   return (
     <div className="space-y-6">
       {/* 180 Identity Service Status & Enable Toggle Card */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3">
             <div
@@ -90,7 +90,7 @@ export function IdentityAppDetail({
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-zinc-950 dark:text-white">180 Identity Service</h2>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                  className={`px-2.5 py-0.5 rounded-none text-[10px] font-semibold ${
                     enableAuth
                       ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
                       : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
@@ -114,12 +114,12 @@ export function IdentityAppDetail({
               role="switch"
               aria-checked={enableAuth}
               onClick={() => setEnableAuth(!enableAuth)}
-              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
                 enableAuth ? 'bg-primary' : 'bg-zinc-200 dark:bg-zinc-700'
               }`}
             >
               <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow ring-0 transition duration-200 ease-in-out ${
                   enableAuth ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
@@ -129,7 +129,7 @@ export function IdentityAppDetail({
       </div>
 
       {/* Connected Users & Universal Identities Console */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -142,7 +142,7 @@ export function IdentityAppDetail({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>{authLogs?.activeSessionsCount ?? 0} Active Sessions</span>
             </span>
@@ -150,7 +150,7 @@ export function IdentityAppDetail({
               type="button"
               onClick={fetchAuthLogs}
               disabled={loadingAuthLogs}
-              className="p-2 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
+              className="p-2 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
               title="Refresh users and session telemetry"
             >
               <RotateCw className={`w-3.5 h-3.5 ${loadingAuthLogs ? 'animate-spin' : ''}`} />
@@ -188,7 +188,7 @@ export function IdentityAppDetail({
                       <tr key={log.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30 transition-colors">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center font-bold text-purple-600 text-xs overflow-hidden shrink-0">
+                            <div className="w-8 h-8 rounded-none bg-purple-500/10 border border-purple-500/20 flex items-center justify-center font-bold text-purple-600 text-xs overflow-hidden shrink-0">
                               {log.user?.avatar ? (
                                 <img src={log.user.avatar} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -209,7 +209,7 @@ export function IdentityAppDetail({
 
                         <td className="px-4 py-3">
                           {appUsername ? (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-semibold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-none text-xs font-mono font-semibold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                               @{appUsername}
                             </span>
                           ) : (
@@ -278,7 +278,7 @@ export function IdentityAppDetail({
                               type="button"
                               onClick={() => handleRevokeUserSession(log.userId, log.user?.name || 'User')}
                               disabled={isRevokingThis}
-                              className="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                              className="px-2.5 py-1 rounded-none bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
                               title="Revoke active user session"
                             >
                               {isRevokingThis ? (
@@ -310,7 +310,7 @@ export function IdentityAppDetail({
       </div>
 
       {/* 180 Identity UX Display Modes, Device Defaults & Token Lifecycle */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -321,7 +321,7 @@ export function IdentityAppDetail({
               180 Identity uses an adaptive in-DOM presentation model that is fully responsive across mobile and desktop.
             </p>
           </div>
-          <span className="self-start sm:self-auto text-[10px] font-mono px-2 py-0.5 rounded-md bg-primary-subtle text-primary dark:text-primary border border-primary-border font-semibold">
+          <span className="self-start sm:self-auto text-[10px] font-mono px-2 py-0.5 rounded-none bg-primary-subtle text-primary dark:text-primary border border-primary-border font-semibold">
             Zero-Config UX
           </span>
         </div>
@@ -333,7 +333,7 @@ export function IdentityAppDetail({
               <Shield className="w-3.5 h-3.5 text-primary" />
               <span className="text-xs font-bold text-zinc-900 dark:text-white">Adaptive Display Model</span>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
               Active Standard
             </span>
           </div>
@@ -364,7 +364,7 @@ export function IdentityAppDetail({
             <button
               type="button"
               onClick={onTestBottomSheet || onTestPopup}
-              className="px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-subtle0 text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-none bg-primary hover:bg-primary-subtle0 text-white text-xs font-semibold shadow-none transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>Launch Sovereign Auth Sheet</span>
@@ -388,7 +388,7 @@ export function IdentityAppDetail({
               <select
                 value={accessTokenTtl}
                 onChange={(e) => setAccessTokenTtl(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border"
+                className="w-full px-3 py-2 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border"
               >
                 <option value={300}>5 minutes (300s) — High Security</option>
                 <option value={900}>15 minutes (900s) — Standard (Recommended)</option>
@@ -407,7 +407,7 @@ export function IdentityAppDetail({
               <select
                 value={refreshTokenDays}
                 onChange={(e) => setRefreshTokenDays(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
               >
                 <option value={1}>1 Day (24 hours)</option>
                 <option value={3}>3 Days</option>
@@ -425,7 +425,7 @@ export function IdentityAppDetail({
             type="button"
             onClick={onSave}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md flex items-center gap-1.5 cursor-pointer"
+            className="px-5 py-2.5 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-none flex items-center gap-1.5 cursor-pointer"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Identity Settings</span>

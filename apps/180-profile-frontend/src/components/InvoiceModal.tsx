@@ -43,7 +43,7 @@ export function InvoiceModal({
         {/* Invoice Header Badge */}
         <div className="p-4 rounded-none bg-slate-50 border border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-none bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center font-bold">
               <Receipt className="w-5 h-5" />
             </div>
             <div>
@@ -54,14 +54,14 @@ export function InvoiceModal({
             </div>
           </div>
 
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-none text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Paid / Settled
           </span>
         </div>
 
         {/* Billed From & Billed To Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
+          <div className="p-4 rounded-none border border-slate-200 bg-white space-y-1.5">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Billed By</span>
             <div className="font-bold text-slate-900 text-xs">180 Core Platform Inc.</div>
             <div className="text-[11px] text-slate-500 leading-relaxed">
@@ -71,7 +71,7 @@ export function InvoiceModal({
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
+          <div className="p-4 rounded-none border border-slate-200 bg-white space-y-1.5">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Billed To (Universal ID)</span>
             <div className="font-bold text-slate-900 text-xs">{userName}</div>
             <div className="text-[11px] text-slate-500 leading-relaxed">
@@ -83,7 +83,7 @@ export function InvoiceModal({
         </div>
 
         {/* Itemized Table */}
-        <div className="border border-slate-200 rounded-xl overflow-hidden">
+        <div className="border border-slate-200 rounded-none overflow-hidden">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-[11px] uppercase font-semibold">
               <tr>
@@ -108,7 +108,7 @@ export function InvoiceModal({
         </div>
 
         {/* Tax Summary Breakdown */}
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+        <div className="p-4 rounded-none bg-slate-50 border border-slate-200 space-y-2 text-xs">
           <div className="flex items-center justify-between text-slate-600">
             <span>Taxable Amount (Subtotal):</span>
             <span className="font-medium text-slate-900">₹{subtotal.toFixed(2)}</span>

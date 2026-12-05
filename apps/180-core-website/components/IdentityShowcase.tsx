@@ -257,30 +257,30 @@ export function IdentityShowcase() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleLaunchAuth}
                 disabled={isOpeningIdentity}
-                className="h-11 px-4 border border-primary bg-primary hover:bg-primary/90 text-white font-mono font-bold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+                className="h-11 px-3 sm:px-4 border border-primary bg-primary hover:bg-primary/90 text-white font-mono font-bold text-[11px] sm:text-xs inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer disabled:opacity-60"
               >
-                <Key className="h-4 w-4" />
-                <span>{isOpeningIdentity ? 'CONNECTING...' : 'TEST 180 IDENTITY'}</span>
-                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                <Key className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                <span className="truncate">{isOpeningIdentity ? 'CONNECTING...' : 'TEST 180 IDENTITY'}</span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-80 shrink-0 hidden sm:inline" />
               </button>
               <button
                 type="button"
                 onClick={handleLaunchVerify}
-                className="h-11 px-4 border border-emerald-600 bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="h-11 px-3 sm:px-4 border border-emerald-600 bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-[11px] sm:text-xs inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer"
               >
-                <ScanLine className="h-4 w-4" />
-                <span>TEST 180 VERIFY</span>
+                <ScanLine className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                <span className="truncate">TEST 180 VERIFY</span>
               </button>
               <a
                 href={docsLink('identity-verify')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-11 px-4 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-primary text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-100 inline-flex items-center gap-2 transition-colors"
+                className="col-span-2 sm:col-span-1 h-11 px-4 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-primary text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-100 inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <Code2 className="h-4 w-4 text-primary" />
                 <span>DOCS</span>

@@ -10,9 +10,9 @@ export function cx(...parts: Array<string | false | null | undefined>) {
 type ButtonVariant = 'primary' | 'secondary' | 'success' | 'ghost';
 
 const BTN: Record<ButtonVariant, string> = {
-  primary: 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25',
+  primary: 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-none shadow-indigo-600/25',
   secondary: 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800',
-  success: 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25',
+  success: 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-none shadow-emerald-600/25',
   ghost: 'bg-transparent hover:bg-zinc-900 text-zinc-300',
 };
 
@@ -31,7 +31,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cx(
-        'min-h-[44px] px-4 py-2.5 rounded-xl font-bold text-xs tracking-wide flex items-center justify-center gap-2',
+        'min-h-[44px] px-4 py-2.5 rounded-none font-bold text-xs tracking-wide flex items-center justify-center gap-2',
         'transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950',
         'disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer',
         BTN[variant],
@@ -78,7 +78,7 @@ export function Field({
 
 export const inputClass = (invalid?: boolean) =>
   cx(
-    'w-full px-3 py-2 rounded-xl bg-zinc-950 border text-sm text-white placeholder:text-zinc-600',
+    'w-full px-3 py-2 rounded-none bg-zinc-950 border text-sm text-white placeholder:text-zinc-600',
     'focus:outline-none focus:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-500',
     invalid ? 'border-red-500/70' : 'border-zinc-800',
   );
@@ -94,7 +94,7 @@ export function StatusChip({ tone, children }: { tone: ChipTone; children: React
   };
   const Icon = tone === 'ok' ? CheckCircle2 : tone === 'bad' ? XCircle : tone === 'wait' ? Clock : null;
   return (
-    <span className={cx('inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border whitespace-nowrap', map[tone])}>
+    <span className={cx('inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-none border whitespace-nowrap', map[tone])}>
       {Icon && <Icon className="w-3 h-3" aria-hidden />}
       {children}
     </span>
@@ -120,7 +120,7 @@ export function Notice({
   } as const;
   const Icon = tone === 'ok' ? CheckCircle2 : tone === 'info' ? Clock : AlertTriangle;
   return (
-    <div className={cx('p-3 rounded-xl border text-xs flex gap-2', map[tone])} role={tone === 'error' ? 'alert' : 'status'}>
+    <div className={cx('p-3 rounded-none border text-xs flex gap-2', map[tone])} role={tone === 'error' ? 'alert' : 'status'}>
       <Icon className="w-4 h-4 shrink-0 mt-0.5" aria-hidden />
       <div className="min-w-0 flex-1 space-y-1">
         {title && <p className="font-semibold">{title}</p>}

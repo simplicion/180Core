@@ -58,7 +58,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             180 Pay uses an adaptive in-DOM presentation model across mobile and desktop.
           </p>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-semibold shrink-0">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-semibold shrink-0">
             Zero-Config UX
           </span>
         </div>
@@ -68,7 +68,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md shadow-purple-600/20 cursor-pointer transition-all active:scale-95 min-h-[40px]"
+            className="px-5 py-2.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-none shadow-purple-600/20 cursor-pointer transition-all active:scale-95 min-h-[40px]"
           >
             Close
           </button>
@@ -85,7 +85,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
                 Adaptive Display Model
               </span>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
               Active Standard
             </span>
           </div>
@@ -114,7 +114,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
             <button
               type="button"
               onClick={onTestCheckout}
-              className="w-full px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs shadow-md shadow-purple-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-95"
+              className="w-full px-4 py-2.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs shadow-none shadow-purple-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-95"
             >
               <Smartphone className="w-3.5 h-3.5 text-white" />
               <span>Launch Sovereign Checkout Sheet</span>

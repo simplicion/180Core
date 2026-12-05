@@ -747,7 +747,7 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
   if (!app) {
     return (
       <div className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 flex items-center justify-center p-4">
-        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-12 text-center space-y-4 max-w-lg mx-auto shadow-sm dark:shadow-none">
+        <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-12 text-center space-y-4 max-w-lg mx-auto shadow-none dark:shadow-none">
           <p className="text-sm text-zinc-600 dark:text-zinc-300">Project not found</p>
           <Link href="/dashboard" className="text-xs text-zinc-900 dark:text-white font-bold hover:underline">
             Return to Projects List
@@ -825,17 +825,17 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
                   </h1>
                   {activeView === 'overview' && app.isVerified && <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />}
                   {activeView === 'identity' && (
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${enableAuth ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
+                    <span className={`px-2.5 py-0.5 rounded-none text-[10px] font-semibold ${enableAuth ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
                       {enableAuth ? 'Active' : 'Disabled'}
                     </span>
                   )}
                   {activeView === 'pay' && (
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${enablePay ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
+                    <span className={`px-2.5 py-0.5 rounded-none text-[10px] font-semibold ${enablePay ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
                       {enablePay ? 'Active' : 'Disabled'}
                     </span>
                   )}
                   {activeView === 'overview' && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="px-2.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                       Active
                     </span>
                   )}
@@ -876,7 +876,7 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 min-h-[44px] flex items-center gap-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-sm transition-all cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] flex items-center gap-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-none transition-all cursor-pointer"
                 >
                   <span>
                     {activeView === 'pay'
@@ -891,7 +891,7 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
                   <button
                     type="button"
                     onClick={() => setIsSettingsDrawerOpen(true)}
-                    className="px-3.5 py-2 min-h-[44px] flex items-center gap-2 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-sm transition-all cursor-pointer group"
+                    className="px-3.5 py-2 min-h-[44px] flex items-center gap-2 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-none transition-all cursor-pointer group"
                     title="Project Settings"
                     aria-label="Open Project Settings"
                   >

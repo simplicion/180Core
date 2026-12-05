@@ -308,7 +308,7 @@ export function GoogleSSOButton({
       type="button"
       onClick={handleButtonClick}
       disabled={googleLoading}
-      className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200 shadow-xs flex items-center justify-center gap-3 transition-all hover:border-slate-300 cursor-pointer disabled:opacity-50"
+      className="w-full py-2.5 px-4 min-h-[44px] rounded-none bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200 shadow-none flex items-center justify-center gap-3 transition-all hover:border-slate-300 cursor-pointer disabled:opacity-50"
     >
       {googleLoading ? (
         <LogoLoader size={16} className="w-4 h-4 text-blue-600" />

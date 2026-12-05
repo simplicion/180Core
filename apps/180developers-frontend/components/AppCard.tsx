@@ -90,9 +90,9 @@ export function AppCard({
 
   const cardContent = (
     <div
-      className={`group relative p-6 rounded-none border transition-all duration-300 flex flex-col justify-between space-y-5 hover:shadow-lg hover:scale-[1.01] ${
+      className={`group relative p-6 rounded-none border transition-all duration-300 flex flex-col justify-between space-y-5 hover:shadow-none hover:scale-[1.01] ${
         isEnabled
-          ? `${scheme.activeBg} ${scheme.activeBorder} shadow-sm`
+          ? `${scheme.activeBg} ${scheme.activeBorder} shadow-none`
           : 'bg-zinc-50/70 dark:bg-zinc-900/40 border-zinc-200 dark:border-white/10 opacity-75 hover:opacity-100'
       } ${className}`}
     >
@@ -122,7 +122,7 @@ export function AppCard({
           </div>
 
           <span
-            className={`px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide border uppercase ${
+            className={`px-3 py-1 rounded-none text-[10px] font-semibold tracking-wide border uppercase ${
               isEnabled
                 ? scheme.badgeActive
                 : 'bg-zinc-200/80 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-300 dark:border-white/5'
@@ -143,7 +143,7 @@ export function AppCard({
             {stats.map((stat, i) => (
               <div
                 key={i}
-                className="p-2 rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-white/5 text-[11px]"
+                className="p-2 rounded-none bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-white/5 text-[11px]"
               >
                 <div className="text-zinc-500 text-[10px] font-medium">{stat.label}</div>
                 <div className="font-bold text-zinc-900 dark:text-white mt-0.5">{stat.value}</div>

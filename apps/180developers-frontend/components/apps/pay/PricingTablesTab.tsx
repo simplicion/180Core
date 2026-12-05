@@ -635,7 +635,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
   if (loading) {
     return (
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-8 shadow-sm">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-8 shadow-none">
         <UniversalSkeleton type="form" />
       </div>
     );
@@ -646,10 +646,10 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
   return (
     <div className="space-y-6">
       {/* Sleek Top Studio Toolbar */}
-      <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-3 sm:px-4 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-3 sm:px-4 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
               <Layers className="w-4 h-4" />
             </span>
             <div>
@@ -657,7 +657,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                 <h2 className="text-sm font-bold tracking-tight text-zinc-950 dark:text-white">
                   Embeddable Pricing Table Studio
                 </h2>
-                <span className="px-2 py-0.2 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 text-[10px] font-bold border border-purple-500/20">
+                <span className="px-2 py-0.2 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 text-[10px] font-bold border border-purple-500/20">
                   Pro Builder
                 </span>
               </div>
@@ -670,13 +670,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
           {/* Action Toolbar */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             {/* View Mode Toggle */}
-            <div className="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-xs">
+            <div className="inline-flex p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-xs">
               <button
                 type="button"
                 onClick={() => setViewMode('editor')}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-semibold transition-all cursor-pointer ${
                   viewMode === 'editor'
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
@@ -685,9 +685,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               <button
                 type="button"
                 onClick={() => setViewMode('split')}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-semibold transition-all cursor-pointer ${
                   viewMode === 'split'
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
@@ -696,9 +696,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               <button
                 type="button"
                 onClick={() => setViewMode('preview')}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-semibold transition-all cursor-pointer ${
                   viewMode === 'preview'
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
@@ -711,7 +711,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               href={`${getPublicBase()}/embed/pricing/${appId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="text-xs font-semibold px-3 py-1.5 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <span>Live Embed</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -722,7 +722,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               type="button"
               onClick={handleSaveConfig}
               disabled={saving}
-              className="bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs px-4 py-1.5 rounded-xl flex items-center gap-2 shadow-lg shadow-purple-600/20 cursor-pointer"
+              className="bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs px-4 py-1.5 rounded-none flex items-center gap-2 shadow-none shadow-purple-600/20 cursor-pointer"
             >
               {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
               <span>Save &amp; Sync</span>
@@ -737,13 +737,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
         {(viewMode === 'editor' || viewMode === 'split') && (
           <div className={`${viewMode === 'split' ? 'lg:col-span-6 2xl:col-span-6' : 'w-full'} space-y-4`}>
             {/* Studio Sub-Navigation Tabs right on the Editor */}
-            <div className="flex items-center gap-1.5 p-1.5 rounded-none bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 shadow-xs overflow-x-auto text-xs">
+            <div className="flex items-center gap-1.5 p-1.5 rounded-none bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 shadow-none overflow-x-auto text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('tiers')}
-                className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'tiers'
-                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-xs'
+                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                 }`}
               >
@@ -754,9 +754,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab('styling')}
-                className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'styling'
-                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-xs'
+                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                 }`}
               >
@@ -767,9 +767,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab('snippets')}
-                className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'snippets'
-                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-xs'
+                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                 }`}
               >
@@ -780,9 +780,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab('custom_css')}
-                className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'custom_css'
-                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-xs'
+                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                 }`}
               >
@@ -793,15 +793,15 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab('api')}
-                className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'api'
-                    ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shadow-xs'
+                    ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                 }`}
               >
                 <Zap className="w-3.5 h-3.5 text-amber-500" />
                 <span>Headless API</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold">New</span>
+                <span className="px-1.5 py-0.5 rounded-none bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold">New</span>
               </button>
             </div>
 
@@ -809,7 +809,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
             {activeTab === 'tiers' && (
               <>
                 {/* Global Configuration Bar inside Tiers Tab */}
-                <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-5 space-y-4 shadow-sm">
+                <div className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-5 space-y-4 shadow-none">
                   <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-white/5">
                     <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-purple-500" />
@@ -830,7 +830,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         placeholder="e.g. Choose the plan tailored for your scale"
                         value={config.headline}
                         onChange={(e) => setConfig({ ...config, headline: e.target.value })}
-                        className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
 
@@ -843,7 +843,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         placeholder="e.g. Upgrade or cancel anytime. All plans include 180 Pay protection."
                         value={config.subheadline}
                         onChange={(e) => setConfig({ ...config, subheadline: e.target.value })}
-                        className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
                   </div>
@@ -860,7 +860,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           max={90}
                           value={config.yearlyDiscountPct}
                           onChange={(e) => setConfig({ ...config, yearlyDiscountPct: Number(e.target.value) })}
-                          className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 pr-16"
+                          className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 pr-16"
                         />
                         <span className="absolute right-3 top-2 text-[11px] font-bold text-emerald-500">
                           Save {config.yearlyDiscountPct}%
@@ -883,7 +883,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                 </div>
 
                 {/* Plan Tiers List / Builder Card */}
-                <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4 shadow-sm">
+                <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4 shadow-none">
                   <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
                     <div>
                       <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
@@ -896,7 +896,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     <Button
                       type="button"
                       onClick={openCreateCardModal}
-                      className="bg-purple-600 hover:bg-purple-500 text-white text-xs px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 font-bold shadow-md shadow-purple-600/20 cursor-pointer"
+                      className="bg-purple-600 hover:bg-purple-500 text-white text-xs px-3.5 py-1.5 rounded-none flex items-center gap-1.5 font-bold shadow-none shadow-purple-600/20 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Plan Tier</span>
@@ -922,7 +922,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         <Button
                           type="button"
                           onClick={openCreateCardModal}
-                          className="bg-purple-600 hover:bg-purple-500 text-white text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 font-bold cursor-pointer"
+                          className="bg-purple-600 hover:bg-purple-500 text-white text-xs px-4 py-2 rounded-none flex items-center gap-1.5 font-bold cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add First Tier</span>
@@ -932,7 +932,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           type="button"
                           variant="outline"
                           onClick={handleApplySaaSStarterTemplate}
-                          className="border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 font-semibold cursor-pointer"
+                          className="border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 text-xs px-3.5 py-2 rounded-none flex items-center gap-1.5 font-semibold cursor-pointer"
                         >
                           <Sparkles className="w-3.5 h-3.5" />
                           <span>Apply SaaS 3-Tier Template</span>
@@ -943,7 +943,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                             type="button"
                             variant="outline"
                             onClick={handleImportAvailablePlans}
-                            className="border-zinc-200 dark:border-white/10 text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 font-semibold cursor-pointer"
+                            className="border-zinc-200 dark:border-white/10 text-xs px-3.5 py-2 rounded-none flex items-center gap-1.5 font-semibold cursor-pointer"
                           >
                             <RefreshCw className="w-3.5 h-3.5" />
                             <span>Import {availablePlans.length} Plans</span>
@@ -963,7 +963,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           key={card.planCode || idx}
                           className={`rounded-none border p-4 space-y-3 relative group transition-all ${
                             card.isPopular
-                              ? 'border-purple-500/40 bg-purple-500/[0.03] dark:bg-purple-950/20 shadow-md'
+                              ? 'border-purple-500/40 bg-purple-500/[0.03] dark:bg-purple-950/20 shadow-none'
                               : 'border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/50'
                           }`}
                         >
@@ -975,12 +975,12 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                                   {card.name}
                                 </h4>
                                 {card.isPopular && (
-                                  <span className="px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 text-[10px] font-bold border border-purple-500/20">
+                                  <span className="px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 text-[10px] font-bold border border-purple-500/20">
                                     {card.badgeText || 'Popular'}
                                   </span>
                                 )}
                                 {card.trialDays && card.trialDays > 0 ? (
-                                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold border border-emerald-500/20">
+                                  <span className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-500 text-[10px] font-bold border border-emerald-500/20">
                                     {card.trialDays}d Trial
                                   </span>
                                 ) : null}
@@ -994,7 +994,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                                 type="button"
                                 disabled={idx === 0}
                                 onClick={() => handleMoveCard(idx, 'left')}
-                                className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-white disabled:opacity-30"
+                                className="p-1 rounded-none text-zinc-400 hover:text-zinc-600 dark:hover:text-white disabled:opacity-30"
                                 title="Move Left"
                               >
                                 <ChevronLeft className="w-3.5 h-3.5" />
@@ -1003,7 +1003,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                                 type="button"
                                 disabled={idx === config.planCards.length - 1}
                                 onClick={() => handleMoveCard(idx, 'right')}
-                                className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-white disabled:opacity-30"
+                                className="p-1 rounded-none text-zinc-400 hover:text-zinc-600 dark:hover:text-white disabled:opacity-30"
                                 title="Move Right"
                               >
                                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1011,7 +1011,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                               <button
                                 type="button"
                                 onClick={() => handleDuplicateCard(idx)}
-                                className="p-1 rounded-lg text-zinc-400 hover:text-purple-600 hover:bg-zinc-200 dark:hover:bg-zinc-800"
+                                className="p-1 rounded-none text-zinc-400 hover:text-purple-600 hover:bg-zinc-200 dark:hover:bg-zinc-800"
                                 title="Duplicate"
                               >
                                 <Copy className="w-3.5 h-3.5" />
@@ -1019,7 +1019,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                               <button
                                 type="button"
                                 onClick={() => openEditCardModal(idx)}
-                                className="p-1 rounded-lg text-zinc-400 hover:text-purple-600 hover:bg-zinc-200 dark:hover:bg-zinc-800"
+                                className="p-1 rounded-none text-zinc-400 hover:text-purple-600 hover:bg-zinc-200 dark:hover:bg-zinc-800"
                                 title="Edit"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -1027,7 +1027,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteCard(idx)}
-                                className="p-1 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-red-500/10"
+                                className="p-1 rounded-none text-zinc-400 hover:text-red-500 hover:bg-red-500/10"
                                 title="Delete"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1052,7 +1052,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
                           {/* Regional Multi-Pricing Indicator */}
                           {card.multiPricing?.enabled && (
-                            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-[11px] text-purple-600 dark:text-purple-400 font-semibold w-fit">
+                            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-purple-500/10 border border-purple-500/20 text-[11px] text-purple-600 dark:text-purple-400 font-semibold w-fit">
                               <Globe className="w-3 h-3 text-purple-500 shrink-0" />
                               <span>
                                 {card.multiPricing.rules?.length || 0} Regional Override{(card.multiPricing.rules?.length || 0) === 1 ? '' : 's'} Active
@@ -1129,7 +1129,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
             {/* Tab 2: Branding & Appearance */}
             {activeTab === 'styling' && (
-              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
+              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-none">
                 <div>
                   <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                     Theme & Color Palette
@@ -1155,7 +1155,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           onClick={() => setConfig({ ...config, theme: t.id })}
                           className={`p-3 rounded-none border cursor-pointer transition-all ${
                             config.theme === t.id
-                              ? 'border-purple-500 bg-purple-500/10 shadow-sm'
+                              ? 'border-purple-500 bg-purple-500/10 shadow-none'
                               : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/20'
                           }`}
                         >
@@ -1176,14 +1176,14 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           key={color.hex}
                           type="button"
                           onClick={() => setConfig({ ...config, accentColor: color.hex })}
-                          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${
+                          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-none border text-xs font-medium transition-all ${
                             config.accentColor.toLowerCase() === color.hex.toLowerCase()
                               ? 'border-zinc-950 dark:border-white ring-2 ring-purple-500/40'
                               : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300'
                           }`}
                         >
                           <span
-                            className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10"
+                            className="w-3.5 h-3.5 rounded-none shrink-0 border border-black/10"
                             style={{ backgroundColor: color.hex }}
                           />
                           <span className="text-zinc-900 dark:text-white">{color.name}</span>
@@ -1196,13 +1196,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           type="color"
                           value={config.accentColor}
                           onChange={(e) => setConfig({ ...config, accentColor: e.target.value })}
-                          className="w-8 h-8 rounded-lg cursor-pointer border border-zinc-200 dark:border-white/10 p-0.5"
+                          className="w-8 h-8 rounded-none cursor-pointer border border-zinc-200 dark:border-white/10 p-0.5"
                         />
                         <input
                           type="text"
                           value={config.accentColor}
                           onChange={(e) => setConfig({ ...config, accentColor: e.target.value })}
-                          className="w-20 px-2 py-1 text-xs font-mono uppercase rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white"
+                          className="w-20 px-2 py-1 text-xs font-mono uppercase rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white"
                         />
                       </div>
                     </div>
@@ -1256,7 +1256,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
             {/* Tab 3: Embed Snippets */}
             {activeTab === 'snippets' && (
-              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
+              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-none">
                 <div>
                   <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                     Embed Snippets & Code Integration
@@ -1284,13 +1284,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                       <Button
                         type="button"
                         onClick={() => copySnippet('wc')}
-                        className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-zinc-900 dark:text-white"
+                        className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 text-xs px-3 py-1.5 rounded-none flex items-center gap-1.5 text-zinc-900 dark:text-white"
                       >
                         {copiedSnippet === 'wc' ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedSnippet === 'wc' ? 'Copied' : 'Copy Snippet'}</span>
                       </Button>
                     </div>
-                    <pre className="p-3 rounded-xl bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto">
+                    <pre className="p-3 rounded-none bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto">
                       {`<script src="${getPublicBase()}/sdk/v1/180-core-sdk.js" async></script>\n<one-eighty-pricing-table app-id="${appId}" theme="${config.theme}" accent-color="${config.accentColor}"></one-eighty-pricing-table>`}
                     </pre>
                   </div>
@@ -1312,13 +1312,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                       <Button
                         type="button"
                         onClick={() => copySnippet('iframe')}
-                        className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-zinc-900 dark:text-white"
+                        className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 text-xs px-3 py-1.5 rounded-none flex items-center gap-1.5 text-zinc-900 dark:text-white"
                       >
                         {copiedSnippet === 'iframe' ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedSnippet === 'iframe' ? 'Copied' : 'Copy IFrame'}</span>
                       </Button>
                     </div>
-                    <pre className="p-3 rounded-xl bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto">
+                    <pre className="p-3 rounded-none bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto">
                       {`<iframe src="${getPublicBase()}/embed/pricing/${appId}" width="100%" height="700" frameborder="0" scrolling="no" style="border:none;border-radius:24px;"></iframe>`}
                     </pre>
                   </div>
@@ -1340,13 +1340,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                       <Button
                         type="button"
                         onClick={() => copySnippet('react')}
-                        className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-zinc-900 dark:text-white"
+                        className="bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 text-xs px-3 py-1.5 rounded-none flex items-center gap-1.5 text-zinc-900 dark:text-white"
                       >
                         {copiedSnippet === 'react' ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedSnippet === 'react' ? 'Copied' : 'Copy Code'}</span>
                       </Button>
                     </div>
-                    <pre className="p-3 rounded-xl bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto">
+                    <pre className="p-3 rounded-none bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto">
                       {`<script src="${getPublicBase()}/sdk/v1/180-core-sdk.min.js" async></script>\n\n<one-eighty-pricing-table app-id="${appId}" theme="${config.theme}" accent-color="${config.accentColor}"></one-eighty-pricing-table>`}
                     </pre>
                   </div>
@@ -1356,7 +1356,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
 
             {/* Tab 4: Custom CSS */}
             {activeTab === 'custom_css' && (
-              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4 shadow-sm">
+              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-4 shadow-none">
                 <div>
                   <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                     Custom CSS Overrides
@@ -1371,19 +1371,19 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   placeholder={`/* Example custom CSS overrides */\n.one-eighty-pricing-card {\n  backdrop-filter: blur(12px);\n}`}
                   value={config.customCss || ''}
                   onChange={(e) => setConfig({ ...config, customCss: e.target.value })}
-                  className="w-full p-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-950 font-mono text-xs text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full p-3 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-950 font-mono text-xs text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
                 />
               </div>
             )}
 
             {/* Tab 5: Headless API & Entitlements Engine */}
             {activeTab === 'api' && (
-              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-sm">
+              <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] p-6 space-y-6 shadow-none">
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-white/10">
                   <div>
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                      <div className="p-1.5 rounded-none bg-amber-500/10 text-amber-500 border border-amber-500/20">
                         <Zap className="w-4 h-4" />
                       </div>
                       <h3 className="text-base font-bold text-zinc-950 dark:text-white">
@@ -1399,7 +1399,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     type="button"
                     onClick={testHeadlessEndpoint}
                     disabled={testingHeadless}
-                    className="bg-amber-600 hover:bg-amber-500 text-white text-xs px-3.5 py-2 rounded-xl flex items-center gap-2 font-bold shrink-0 shadow-md shadow-amber-600/20"
+                    className="bg-amber-600 hover:bg-amber-500 text-white text-xs px-3.5 py-2 rounded-none flex items-center gap-2 font-bold shrink-0 shadow-none shadow-amber-600/20"
                   >
                     {testingHeadless ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -1453,8 +1453,8 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                       <span>{copiedSnippet === 'headless' ? 'Copied' : 'Copy URL'}</span>
                     </button>
                   </div>
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 font-mono text-xs text-zinc-800 dark:text-zinc-200 overflow-x-auto">
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 font-bold text-[10px]">
+                  <div className="flex items-center gap-2 p-2.5 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 font-mono text-xs text-zinc-800 dark:text-zinc-200 overflow-x-auto">
+                    <span className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-500 font-bold text-[10px]">
                       GET
                     </span>
                     <span className="truncate">{`${getApiBase()}/api/v1/pricing-tables/${config.clientId || appId}/headless`}</span>
@@ -1490,7 +1490,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                 {/* The 3 Pillars of Gold Standard Entitlements Architecture */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
                   <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
-                    <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-none bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold text-xs">
                       1
                     </div>
                     <h4 className="text-xs font-bold text-zinc-900 dark:text-white">Feature Bundles</h4>
@@ -1500,7 +1500,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   </div>
 
                   <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
-                    <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-none bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-xs">
                       2
                     </div>
                     <h4 className="text-xs font-bold text-zinc-900 dark:text-white">0ms Local Verification</h4>
@@ -1510,7 +1510,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   </div>
 
                   <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/5 space-y-1.5">
-                    <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-none bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-xs">
                       3
                     </div>
                     <h4 className="text-xs font-bold text-zinc-900 dark:text-white">Automated Invalidation</h4>
@@ -1530,7 +1530,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   </div>
 
                   {/* Code Tabs */}
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-xs overflow-x-auto">
+                  <div className="flex items-center gap-1 p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-xs overflow-x-auto">
                     {[
                       { id: 'fetch', label: '1. Frontend Fetch' },
                       { id: 'node_verify', label: '2. Node.js (0ms Verify)' },
@@ -1542,9 +1542,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         key={tab.id}
                         type="button"
                         onClick={() => setHeadlessCodeTab(tab.id as any)}
-                        className={`px-3 py-1.5 rounded-lg font-semibold transition-all shrink-0 ${
+                        className={`px-3 py-1.5 rounded-none font-semibold transition-all shrink-0 ${
                           headlessCodeTab === tab.id
-                            ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                            ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-none'
                             : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                         }`}
                       >
@@ -1590,7 +1590,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         navigator.clipboard.writeText(codeToCopy);
                         toast.success('Code copied to clipboard');
                       }}
-                      className="absolute top-3 right-3 p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white border border-white/10 text-xs flex items-center gap-1"
+                      className="absolute top-3 right-3 p-1.5 rounded-none bg-zinc-800 text-zinc-400 hover:text-white border border-white/10 text-xs flex items-center gap-1"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>Copy</span>
@@ -1616,7 +1616,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                 <span className={`text-xs font-bold uppercase tracking-wider ${effectiveCanvasIsDark ? 'text-white' : 'text-zinc-900'}`}>
                   Live Canvas Preview
                 </span>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                <span className={`text-[10px] px-2 py-0.5 rounded-none font-semibold ${
                   effectiveCanvasIsDark ? 'bg-zinc-800 text-zinc-300 border border-white/10' : 'bg-zinc-100 text-zinc-700 border border-zinc-200'
                 }`}>
                   {effectiveCanvasIsDark ? 'Dark Mode' : 'White (Default)'}
@@ -1626,15 +1626,15 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               {/* Viewport switch & Theme mode toggle */}
               <div className="flex items-center gap-2">
                 {/* Theme mode preview toggle */}
-                <div className={`inline-flex p-1 rounded-xl border text-xs ${
+                <div className={`inline-flex p-1 rounded-none border text-xs ${
                   effectiveCanvasIsDark ? 'bg-zinc-900 border-white/10' : 'bg-zinc-100 border-zinc-200'
                 }`}>
                   <button
                     type="button"
                     onClick={() => setPreviewThemeOverride('auto')}
-                    className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                    className={`px-2 py-1 rounded-none text-[11px] font-semibold transition-all ${
                       previewThemeOverride === 'auto'
-                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-white shadow-xs' : 'bg-white text-zinc-950 shadow-xs')
+                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-white shadow-none' : 'bg-white text-zinc-950 shadow-none')
                         : (effectiveCanvasIsDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-950')
                     }`}
                     title="Auto-detect and sync with platform theme"
@@ -1644,9 +1644,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   <button
                     type="button"
                     onClick={() => setPreviewThemeOverride('light')}
-                    className={`p-1.5 rounded-lg transition-all ${
+                    className={`p-1.5 rounded-none transition-all ${
                       previewThemeOverride === 'light'
-                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-amber-400 shadow-xs' : 'bg-white text-amber-500 shadow-xs')
+                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-amber-400 shadow-none' : 'bg-white text-amber-500 shadow-none')
                         : (effectiveCanvasIsDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-950')
                     }`}
                     title="Force Clean Light (White) Mode"
@@ -1656,9 +1656,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   <button
                     type="button"
                     onClick={() => setPreviewThemeOverride('dark')}
-                    className={`p-1.5 rounded-lg transition-all ${
+                    className={`p-1.5 rounded-none transition-all ${
                       previewThemeOverride === 'dark'
-                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-primary shadow-xs' : 'bg-white text-primary shadow-xs')
+                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-primary shadow-none' : 'bg-white text-primary shadow-none')
                         : (effectiveCanvasIsDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-950')
                     }`}
                     title="Force Obsidian Dark Mode"
@@ -1668,15 +1668,15 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                 </div>
 
                 {/* Viewport switch: Desktop / Mobile */}
-                <div className={`inline-flex p-1 rounded-xl border text-xs ${
+                <div className={`inline-flex p-1 rounded-none border text-xs ${
                   effectiveCanvasIsDark ? 'bg-zinc-900 border-white/10' : 'bg-zinc-100 border-zinc-200'
                 }`}>
                   <button
                     type="button"
                     onClick={() => setPreviewDevice('desktop')}
-                    className={`p-1.5 rounded-lg ${
+                    className={`p-1.5 rounded-none ${
                       previewDevice === 'desktop'
-                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-white' : 'bg-white text-zinc-950 shadow-xs')
+                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-white' : 'bg-white text-zinc-950 shadow-none')
                         : (effectiveCanvasIsDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-950')
                     }`}
                     title="Desktop View"
@@ -1686,9 +1686,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   <button
                     type="button"
                     onClick={() => setPreviewDevice('mobile')}
-                    className={`p-1.5 rounded-lg ${
+                    className={`p-1.5 rounded-none ${
                       previewDevice === 'mobile'
-                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-white' : 'bg-white text-zinc-950 shadow-xs')
+                        ? (effectiveCanvasIsDark ? 'bg-zinc-800 text-white' : 'bg-white text-zinc-950 shadow-none')
                         : (effectiveCanvasIsDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-950')
                     }`}
                     title="Mobile View"
@@ -1701,7 +1701,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   href={`${getPublicBase()}/embed/pricing/${appId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-2 rounded-xl border text-xs flex items-center gap-1.5 ${
+                  className={`p-2 rounded-none border text-xs flex items-center gap-1.5 ${
                     effectiveCanvasIsDark
                       ? 'bg-zinc-900 border-white/10 text-zinc-300 hover:text-white'
                       : 'bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-950'
@@ -1727,7 +1727,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               <div className={`py-6 px-2 space-y-6 font-sans ${effectiveCanvasIsDark ? 'text-white' : 'text-zinc-950'}`}>
                 {/* Header */}
                 <div className="text-center space-y-2">
-                  <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold ${
+                  <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-none border text-[11px] font-semibold ${
                     effectiveCanvasIsDark ? 'bg-white/5 border-white/10 text-zinc-300' : 'bg-zinc-100 border-zinc-200 text-zinc-700'
                   }`}>
                     <Sparkles className="w-3 h-3" style={{ color: config.accentColor }} />
@@ -1764,13 +1764,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         onClick={() =>
                           setPreviewInterval(previewInterval === 'MONTHLY' ? 'YEARLY' : 'MONTHLY')
                         }
-                        className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
+                        className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
                         style={{
                           backgroundColor: previewInterval === 'YEARLY' ? config.accentColor : (effectiveCanvasIsDark ? '#27272a' : '#e4e4e7'),
                         }}
                       >
                         <span
-                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow ring-0 transition duration-200 ease-in-out ${
                             previewInterval === 'YEARLY' ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
@@ -1788,7 +1788,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         >
                           Annual
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
+                        <span className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
                           Save {yearlyDiscount}%
                         </span>
                       </div>
@@ -1806,26 +1806,26 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     </p>
                     {/* Visual 3-tier placeholder wireframe */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 opacity-50">
-                      <div className={`h-32 rounded-xl border border-dashed p-3.5 flex flex-col justify-between text-left ${effectiveCanvasIsDark ? 'border-white/20' : 'border-zinc-300'}`}>
+                      <div className={`h-32 rounded-none border border-dashed p-3.5 flex flex-col justify-between text-left ${effectiveCanvasIsDark ? 'border-white/20' : 'border-zinc-300'}`}>
                         <div className="space-y-1.5">
                           <div className={`w-14 h-2.5 rounded ${effectiveCanvasIsDark ? 'bg-white/20' : 'bg-zinc-200'}`} />
                           <div className={`w-20 h-4 rounded ${effectiveCanvasIsDark ? 'bg-white/30' : 'bg-zinc-300'}`} />
                         </div>
-                        <div className={`w-full h-7 rounded-lg ${effectiveCanvasIsDark ? 'bg-white/10' : 'bg-zinc-100'}`} />
+                        <div className={`w-full h-7 rounded-none ${effectiveCanvasIsDark ? 'bg-white/10' : 'bg-zinc-100'}`} />
                       </div>
-                      <div className="h-32 rounded-xl border border-dashed border-purple-500/40 p-3.5 flex flex-col justify-between text-left bg-purple-500/5">
+                      <div className="h-32 rounded-none border border-dashed border-purple-500/40 p-3.5 flex flex-col justify-between text-left bg-purple-500/5">
                         <div className="space-y-1.5">
                           <div className="w-14 h-2.5 rounded bg-purple-400/40" />
                           <div className={`w-20 h-4 rounded ${effectiveCanvasIsDark ? 'bg-white/40' : 'bg-zinc-400'}`} />
                         </div>
-                        <div className="w-full h-7 rounded-lg bg-purple-500/30" />
+                        <div className="w-full h-7 rounded-none bg-purple-500/30" />
                       </div>
-                      <div className={`h-32 rounded-xl border border-dashed p-3.5 flex flex-col justify-between text-left ${effectiveCanvasIsDark ? 'border-white/20' : 'border-zinc-300'}`}>
+                      <div className={`h-32 rounded-none border border-dashed p-3.5 flex flex-col justify-between text-left ${effectiveCanvasIsDark ? 'border-white/20' : 'border-zinc-300'}`}>
                         <div className="space-y-1.5">
                           <div className={`w-14 h-2.5 rounded ${effectiveCanvasIsDark ? 'bg-white/20' : 'bg-zinc-200'}`} />
                           <div className={`w-20 h-4 rounded ${effectiveCanvasIsDark ? 'bg-white/30' : 'bg-zinc-300'}`} />
                         </div>
-                        <div className={`w-full h-7 rounded-lg ${effectiveCanvasIsDark ? 'bg-white/10' : 'bg-zinc-100'}`} />
+                        <div className={`w-full h-7 rounded-none ${effectiveCanvasIsDark ? 'bg-white/10' : 'bg-zinc-100'}`} />
                       </div>
                     </div>
                   </div>
@@ -1863,13 +1863,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                                 : 'border-2 bg-gradient-to-b bg-primary-subtle/50 via-white to-white shadow-none'
                               : effectiveCanvasIsDark
                               ? 'border border-white/10 bg-zinc-900/70 hover:border-white/20'
-                              : 'border border-zinc-200 bg-white hover:border-zinc-300 shadow-xs hover:shadow-md'
+                              : 'border border-zinc-200 bg-white hover:border-zinc-300 shadow-none hover:shadow-none'
                           }`}
                           style={plan.isPopular ? { borderColor: `${config.accentColor}${effectiveCanvasIsDark ? '90' : 'dd'}` } : {}}
                         >
                           {badgeText && (
                             <div
-                              className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-white text-[9px] font-bold uppercase tracking-wider shadow-lg"
+                              className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-none text-white text-[9px] font-bold uppercase tracking-wider shadow-none"
                               style={{ backgroundColor: config.accentColor }}
                             >
                               {badgeText}
@@ -1889,7 +1889,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                                 )}
                               </div>
                               {plan.trialDays && plan.trialDays > 0 ? (
-                                <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[9px] font-bold shrink-0">
+                                <span className="px-1.5 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[9px] font-bold shrink-0">
                                   {plan.trialDays}d trial
                                 </span>
                               ) : null}
@@ -1939,7 +1939,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                                     }`}
                                   >
                                     <div
-                                      className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                                      className={`w-3.5 h-3.5 rounded-none flex items-center justify-center shrink-0 mt-0.5 ${
                                         isIncluded
                                           ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                                           : (effectiveCanvasIsDark ? 'bg-zinc-800 text-zinc-500' : 'bg-zinc-100 text-zinc-400')
@@ -1957,7 +1957,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           <div className="pt-4 mt-auto">
                             <button
                               type="button"
-                              className="w-full py-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 text-white transition-all shadow-md"
+                              className="w-full py-2 rounded-none font-bold text-xs flex items-center justify-center gap-1.5 text-white transition-all shadow-none"
                               style={{
                                 backgroundColor: plan.isPopular
                                   ? config.accentColor
@@ -2005,7 +2005,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
               <button
                 type="button"
                 onClick={() => setShowCardModal(false)}
-                className="text-zinc-400 hover:text-zinc-600 dark:hover:text-white p-1 rounded-lg"
+                className="text-zinc-400 hover:text-zinc-600 dark:hover:text-white p-1 rounded-none"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2029,7 +2029,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         setCardCode(e.target.value.toLowerCase().trim().replace(/[^a-z0-9_-]/g, '_'));
                       }
                     }}
-                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
@@ -2043,7 +2043,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     placeholder="e.g. pro_growth"
                     value={cardCode}
                     onChange={(e) => setCardCode(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
               </div>
@@ -2058,7 +2058,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   placeholder="e.g. For fast-growing teams needing dedicated pipelines"
                   value={cardDescription}
                   onChange={(e) => setCardDescription(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                 />
               </div>
 
@@ -2090,7 +2090,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     placeholder="e.g. 29"
                     value={cardIsFree ? '0' : cardAmount}
                     onChange={(e) => setCardAmount(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                   />
                 </div>
 
@@ -2101,7 +2101,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   <select
                     value={cardCurrency}
                     onChange={(e) => setCardCurrency(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   >
                     {CURRENCY_OPTIONS.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -2122,23 +2122,23 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     placeholder="0"
                     value={cardTrialDays}
                     onChange={(e) => setCardTrialDays(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
               </div>
 
               {/* Regional Multi-Pricing Configuration Box for Subscription Tier */}
               {!cardIsFree && (
-                <div className="p-3.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/40 flex items-center justify-between gap-3">
+                <div className="p-3.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/40 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-none bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
                       <Globe className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5 flex-wrap">
                         <span>Multi-Currency & Regional Rules</span>
                         {cardMultiPricing.enabled && cardMultiPricing.rules.length > 0 && (
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">
                             {cardMultiPricing.rules.length} Active ({cardMultiPricing.mode})
                           </span>
                         )}
@@ -2155,7 +2155,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     variant="outline"
                     size="sm"
                     onClick={() => setShowMultiPricingDrawer(true)}
-                    className="rounded-xl text-xs font-semibold shrink-0 cursor-pointer border-purple-200 dark:border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40"
+                    className="rounded-none text-xs font-semibold shrink-0 cursor-pointer border-purple-200 dark:border-purple-500/30 text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40"
                   >
                     {cardMultiPricing.enabled ? 'Edit Rules' : 'Add Multi-Pricing'}
                   </Button>
@@ -2173,7 +2173,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     placeholder="e.g. Most Popular, Best Value, Early Bird"
                     value={cardBadgeText}
                     onChange={(e) => setCardBadgeText(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
@@ -2203,7 +2203,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     placeholder="Get Started / Start Free Trial"
                     value={cardButtonText}
                     onChange={(e) => setCardButtonText(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
 
@@ -2216,7 +2216,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     placeholder="https://... (Leave blank for 180 Pay Checkout)"
                     value={cardButtonUrl}
                     onChange={(e) => setCardButtonUrl(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
               </div>
@@ -2239,9 +2239,9 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                         handleAddFeature();
                       }
                     }}
-                    className="flex-1 px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="flex-1 px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
-                  <label className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
+                  <label className="flex items-center gap-1.5 px-3 py-2 rounded-none bg-zinc-100 dark:bg-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={newFeatureIncluded}
@@ -2253,7 +2253,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                   <Button
                     type="button"
                     onClick={handleAddFeature}
-                    className="bg-purple-600 hover:bg-purple-500 text-white text-xs px-3.5 py-2 rounded-xl font-bold"
+                    className="bg-purple-600 hover:bg-purple-500 text-white text-xs px-3.5 py-2 rounded-none font-bold"
                   >
                     Add
                   </Button>
@@ -2269,7 +2269,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     cardFeatures.map((feat, fIdx) => (
                       <div
                         key={fIdx}
-                        className={`flex items-center justify-between p-2 rounded-xl border text-xs ${
+                        className={`flex items-center justify-between p-2 rounded-none border text-xs ${
                           feat.included
                             ? 'bg-zinc-50 dark:bg-zinc-900/80 border-zinc-200 dark:border-white/5 text-zinc-800 dark:text-zinc-200'
                             : 'bg-zinc-100/50 dark:bg-zinc-900/40 border-dashed border-zinc-300 dark:border-white/10 text-zinc-400 line-through'
@@ -2279,7 +2279,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           <button
                             type="button"
                             onClick={() => handleToggleFeatureIncluded(fIdx)}
-                            className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${
+                            className={`w-4 h-4 rounded-none flex items-center justify-center shrink-0 ${
                               feat.included
                                 ? 'bg-emerald-500/10 text-emerald-500'
                                 : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400'
@@ -2344,13 +2344,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                           handleAddFeatureKey();
                         }
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                     />
                   </div>
                   <Button
                     type="button"
                     onClick={handleAddFeatureKey}
-                    className="bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs px-3.5 py-2 rounded-xl font-bold border border-zinc-200 dark:border-white/10"
+                    className="bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs px-3.5 py-2 rounded-none font-bold border border-zinc-200 dark:border-white/10"
                   >
                     Add Key
                   </Button>
@@ -2366,7 +2366,7 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                     cardFeatureKeys.map((key) => (
                       <span
                         key={key}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 font-mono text-[11px]"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 font-mono text-[11px]"
                       >
                         <Key className="w-2.5 h-2.5" />
                         <span>{key}</span>
@@ -2388,13 +2388,13 @@ export function PricingTablesTab({ appId }: PricingTablesTabProps) {
                 <Button
                   type="button"
                   onClick={() => setShowCardModal(false)}
-                  className="bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs px-4 py-2 rounded-xl"
+                  className="bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs px-4 py-2 rounded-none"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-lg shadow-purple-600/20"
+                  className="bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-4 py-2 rounded-none shadow-none shadow-purple-600/20"
                 >
                   Save Tier
                 </Button>

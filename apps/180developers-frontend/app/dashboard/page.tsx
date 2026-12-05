@@ -1547,7 +1547,7 @@ function DeveloperDashboardContent() {
               placeholder="e.g. Acme Mobile App or SaaS Dashboard"
               value={appName}
               onChange={(e) => setAppName(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border transition-colors"
+              className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border transition-colors"
             />
           </div>
 
@@ -1558,7 +1558,7 @@ function DeveloperDashboardContent() {
               placeholder="Short summary of what this project does"
               value={appDescription}
               onChange={(e) => setAppDescription(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border transition-colors"
+              className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border transition-colors"
             />
           </div>
 
@@ -1576,7 +1576,7 @@ function DeveloperDashboardContent() {
               rows={3}
               value={redirectUrisInput}
               onChange={(e) => setRedirectUrisInput(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-primary-border transition-colors"
+              className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-primary-border transition-colors"
               placeholder="https://myapp.com/callback&#10;http://localhost:3000/callback"
             />
           </div>
@@ -1590,7 +1590,7 @@ function DeveloperDashboardContent() {
               rows={2}
               value={allowedOriginsInput}
               onChange={(e) => setAllowedOriginsInput(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-primary-border transition-colors"
+              className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-primary-border transition-colors"
               placeholder="https://myapp.com&#10;http://localhost:3000"
             />
           </div>
@@ -1609,7 +1609,7 @@ function DeveloperDashboardContent() {
             <Button
               type="submit"
               disabled={isCreating}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-none flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
             >
               {isCreating ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <Plus className="w-4 h-4" />}
               <span>Register Project</span>
@@ -1642,7 +1642,7 @@ function DeveloperDashboardContent() {
           </div>
 
           {/* Unified Credentials Box - All in one single field */}
-          <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden shadow-xs">
+          <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden shadow-none">
             {/* Header bar with single copy icon */}
             <div className="px-3.5 py-2.5 bg-zinc-900/80 border-b border-white/5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
@@ -1654,7 +1654,7 @@ function DeveloperDashboardContent() {
               <button
                 type="button"
                 onClick={handleCopyAllCredentials}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-700 border border-white/10 transition-all cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-xs font-semibold text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-700 border border-white/10 transition-all cursor-pointer shrink-0"
                 title="Copy all credentials at once"
               >
                 {copiedAll ? (
@@ -1706,7 +1706,7 @@ function DeveloperDashboardContent() {
               <Button
                 type="button"
                 onClick={handleDownloadCredentials}
-                className="w-full py-3 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md shadow-sm cursor-pointer min-h-[44px] flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-none shadow-none cursor-pointer min-h-[44px] flex items-center justify-center gap-2 transition-all"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Credentials (.env)</span>
@@ -1720,7 +1720,7 @@ function DeveloperDashboardContent() {
               <Button
                 type="button"
                 onClick={handleCloseCredentialsModal}
-                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-500/20 cursor-pointer min-h-[44px] flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3 rounded-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-none shadow-emerald-500/20 cursor-pointer min-h-[44px] flex items-center justify-center gap-2 transition-all"
               >
                 <Check className="w-4 h-4" />
                 <span>Close</span>
@@ -1757,7 +1757,7 @@ function DeveloperDashboardContent() {
             Are you sure you want to rotate the client secret for{' '}
             <strong className="text-zinc-900 dark:text-white">{rotatingApp?.name}</strong>?
           </p>
-          <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300">
+          <div className="p-3.5 rounded-none bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300">
             Warning: Existing backend integrations utilizing the old client secret will immediately fail until updated.
           </div>
           <div className="pt-2 flex items-center justify-end gap-3">
@@ -1773,7 +1773,7 @@ function DeveloperDashboardContent() {
               type="button"
               onClick={handleRotateSecret}
               disabled={isRotating}
-              className="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-md flex items-center gap-2 cursor-pointer min-h-[40px]"
+              className="px-5 py-2 rounded-none bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-none flex items-center gap-2 cursor-pointer min-h-[40px]"
             >
               {isRotating ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <RotateCw className="w-4 h-4" />}
               <span>Confirm Rotation</span>
@@ -1797,7 +1797,7 @@ function DeveloperDashboardContent() {
         <div className="space-y-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-none font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/20">
                 {billingStatus?.planName || 'Free Tier'}
               </span>
               <span className="text-xs font-mono text-zinc-500">
@@ -1818,7 +1818,7 @@ function DeveloperDashboardContent() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">Starter Plan</span>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-primary-subtle text-primary dark:text-primary">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-none bg-primary-subtle text-primary dark:text-primary">
                     5 Projects
                   </span>
                 </div>
@@ -1845,7 +1845,7 @@ function DeveloperDashboardContent() {
               <Button
                 onClick={() => handleSubscribeWith180Pay('STARTER')}
                 disabled={subscribingTier !== null || isOpeningPay}
-                className="w-full py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm min-h-[38px]"
+                className="w-full py-2 rounded-none text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 cursor-pointer flex items-center justify-center gap-1.5 shadow-none min-h-[38px]"
               >
                 <Wallet className="w-3.5 h-3.5" />
                 <span>{subscribingTier === 'STARTER' ? 'Opening 180 Pay...' : 'Upgrade to Starter ($2)'}</span>
@@ -1857,7 +1857,7 @@ function DeveloperDashboardContent() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-zinc-900 dark:text-white">Pro Plan</span>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-primary text-white">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-none bg-primary text-white">
                     10 Projects
                   </span>
                 </div>
@@ -1884,7 +1884,7 @@ function DeveloperDashboardContent() {
               <Button
                 onClick={() => handleSubscribeWith180Pay('PRO')}
                 disabled={subscribingTier !== null || isOpeningPay}
-                className="w-full py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white cursor-pointer flex items-center justify-center gap-1.5 shadow-md shadow-sm min-h-[38px]"
+                className="w-full py-2 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white cursor-pointer flex items-center justify-center gap-1.5 shadow-none shadow-none min-h-[38px]"
               >
                 <Wallet className="w-3.5 h-3.5" />
                 <span>{subscribingTier === 'PRO' ? 'Opening 180 Pay...' : 'Upgrade to Pro ($5)'}</span>

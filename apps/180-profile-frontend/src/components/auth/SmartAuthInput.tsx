@@ -230,13 +230,13 @@ export const SmartAuthInput: React.FC<SmartAuthInputProps> = ({
           {showBadge && (
             <div className="flex items-center gap-1.5">
               {isPhoneMode ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 animate-in fade-in duration-200">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 animate-in fade-in duration-200">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   <MessageSquare className="w-3 h-3 text-emerald-600" />
                   <span>WhatsApp OTP</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/80">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/80">
                   <Mail className="w-3 h-3 text-blue-600" />
                   <span>Email / Phone</span>
                 </span>
@@ -279,7 +279,7 @@ export const SmartAuthInput: React.FC<SmartAuthInputProps> = ({
                     placeholder="Search country or code (e.g. Afghanistan, +93)..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-none pl-8 pr-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   />
                 </div>
 
@@ -291,7 +291,7 @@ export const SmartAuthInput: React.FC<SmartAuthInputProps> = ({
                       const matched = locationService.getCountryByCode(detectedInfo.countryCode);
                       if (matched) handleSelectCountry(matched);
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-xl bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/80 flex items-center justify-between text-[11px] text-blue-700 font-medium transition-colors cursor-pointer text-left"
+                    className="w-full px-2.5 py-1.5 rounded-none bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/80 flex items-center justify-between text-[11px] text-blue-700 font-medium transition-colors cursor-pointer text-left"
                   >
                     <span className="flex items-center gap-1.5 truncate">
                       <Globe className="w-3.5 h-3.5 text-blue-600 shrink-0" />
@@ -315,7 +315,7 @@ export const SmartAuthInput: React.FC<SmartAuthInputProps> = ({
                           key={`${c.code}-${c.dialCode}`}
                           type="button"
                           onClick={() => handleSelectCountry(c)}
-                          className={`w-full px-2 py-1.5 rounded-xl flex items-center justify-between text-xs text-left cursor-pointer transition-colors ${
+                          className={`w-full px-2 py-1.5 rounded-none flex items-center justify-between text-xs text-left cursor-pointer transition-colors ${
                             isSelected
                               ? 'bg-blue-50 text-blue-900 font-bold'
                               : 'hover:bg-slate-50 text-slate-700'
@@ -358,7 +358,7 @@ export const SmartAuthInput: React.FC<SmartAuthInputProps> = ({
             className={`w-full bg-slate-50/80 border border-slate-200 px-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all ${
               isPhoneMode
                 ? 'rounded-r-xl border-emerald-300 font-mono'
-                : 'rounded-xl'
+                : 'rounded-none'
             }`}
           />
 

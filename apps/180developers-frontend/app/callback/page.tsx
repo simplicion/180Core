@@ -118,14 +118,14 @@ export default function CallbackPage() {
 
         {error ? (
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-red-500/10 text-red-500 border border-red-500/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-none text-xs font-medium bg-red-500/10 text-red-500 border border-red-500/20">
               <AlertCircle className="w-4 h-4" />
               <span>Authentication Error</span>
             </div>
             <p className="text-sm text-[var(--muted-foreground)]">{error}</p>
             <button
               onClick={() => router.replace('/')}
-              className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-primary hover:bg-primary-subtle0 text-white transition-colors"
+              className="w-full py-2.5 px-4 rounded-none text-sm font-semibold bg-primary hover:bg-primary-subtle0 text-white transition-colors"
             >
               Return to Developer Portal
             </button>

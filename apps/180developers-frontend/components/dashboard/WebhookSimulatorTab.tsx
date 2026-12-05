@@ -64,7 +64,7 @@ export default function WebhookSimulatorTab({
                 const a = apps.find((app) => app.id === e.target.value);
                 if (a?.webhookUrl) setSimWebhookUrl(a.webhookUrl);
               }}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-medium"
+              className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-medium"
             >
               {apps.map((app) => (
                 <option key={app.id} value={app.id}>
@@ -79,7 +79,7 @@ export default function WebhookSimulatorTab({
             <select
               value={simEventType}
               onChange={(e: any) => setSimEventType(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-medium"
+              className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-medium"
             >
               <option value="payment.captured">payment.captured (180 Pay)</option>
               <option value="payment.failed">payment.failed (180 Pay)</option>
@@ -95,14 +95,14 @@ export default function WebhookSimulatorTab({
             value={simWebhookUrl}
             onChange={(e) => setSimWebhookUrl(e.target.value)}
             placeholder="https://api.yourdomain.com/webhooks/180"
-            className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+            className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
           />
         </div>
 
         <Button
           onClick={handleSimulateWebhook}
           disabled={simIsSending}
-          className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full sm:w-auto px-6 py-2.5 rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-none shadow-purple-500/20 flex items-center justify-center gap-2 cursor-pointer"
         >
           {simIsSending ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <Send className="w-4 h-4" />}
           <span>Dispatch Simulated Webhook</span>
@@ -121,7 +121,7 @@ export default function WebhookSimulatorTab({
               <div>Header: <span className="text-zinc-200 select-all">{simResult.signatureHeader}</span></div>
             </div>
 
-            <pre className="p-3 bg-black/70 rounded-xl text-zinc-300 overflow-x-auto border border-white/5 select-all">
+            <pre className="p-3 bg-black/70 rounded-none text-zinc-300 overflow-x-auto border border-white/5 select-all">
               {simResult.responseBody}
             </pre>
           </div>

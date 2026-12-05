@@ -37,7 +37,7 @@ export function WordPressIntegrationDrawer({
         {/* Header */}
         <div className="p-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-none bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary flex items-center justify-center border border-primary-border shadow-sm">
+            <div className="w-10 h-10 rounded-none bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary flex items-center justify-center border border-primary-border shadow-none">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
               </svg>
@@ -47,7 +47,7 @@ export function WordPressIntegrationDrawer({
                 <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
                   180 Core WordPress & WooCommerce Plugin
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   Official v1.0.0
                 </span>
               </div>
@@ -58,7 +58,7 @@ export function WordPressIntegrationDrawer({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-white rounded-full hover:bg-zinc-200/50 dark:hover:bg-white/5 transition-colors"
+            className="p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-white rounded-none hover:bg-zinc-200/50 dark:hover:bg-white/5 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -67,12 +67,12 @@ export function WordPressIntegrationDrawer({
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-6">
           {/* Official Flagship Plugin Download Banner */}
-          <div className="p-4 rounded-none bg-gradient-to-r bg-primary-subtle via-purple-500/10 to-emerald-500/10 dark:bg-primary-subtle dark:via-purple-950/30 dark:to-emerald-950/30 border border-primary-border dark:border-primary-border shadow-sm space-y-3">
+          <div className="p-4 rounded-none bg-gradient-to-r bg-primary-subtle via-purple-500/10 to-emerald-500/10 dark:bg-primary-subtle dark:via-purple-950/30 dark:to-emerald-950/30 border border-primary-border dark:border-primary-border shadow-none space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-zinc-900 dark:text-white">180 Core Official WordPress Plugin</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary-subtle0 text-white">v1.0.0 Unified</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-none bg-primary-subtle0 text-white">v1.0.0 Unified</span>
                 </div>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400">
                   Single plugin for WordPress & WooCommerce. Install once, enter your project credentials, and toggle 180 Identity or 180 Pay on/off.
@@ -82,7 +82,7 @@ export function WordPressIntegrationDrawer({
               <a
                 href="/downloads/180-core.zip"
                 download="180-core.zip"
-                className="shrink-0 inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs transition-all shadow-md hover:shadow-sm active:scale-[0.98]"
+                className="shrink-0 inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs transition-all shadow-none hover:shadow-none active:scale-[0.98]"
               >
                 <Download className="w-4 h-4" />
                 <span>Download 180-core.zip</span>
@@ -106,7 +106,7 @@ export function WordPressIntegrationDrawer({
                 <button
                   key={s.step}
                   onClick={() => setActiveStep(s.step)}
-                  className={`p-3 rounded-xl border text-left transition-all ${
+                  className={`p-3 rounded-none border text-left transition-all ${
                     activeStep === s.step
                       ? 'border-primary-border bg-primary-subtle text-primary dark:text-primary'
                       : 'border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/50 text-zinc-600 dark:text-zinc-400'

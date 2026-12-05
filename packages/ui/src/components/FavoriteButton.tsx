@@ -85,9 +85,9 @@ const FavoriteButton: React.FC<FavoriteButtonProps> = ({ recordId, type, label, 
             onClick={toggleFavorite}
             disabled={isToggling}
             className={clsx(
-                "p-2 rounded-xl transition-all border min-h-[44px] min-w-[44px] flex items-center justify-center",
+                "p-2 rounded-none transition-all border min-h-[44px] min-w-[44px] flex items-center justify-center",
                 isFavorite
-                    ? "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20 text-amber-500 shadow-sm"
+                    ? "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20 text-amber-500 shadow-none"
                     : "bg-white dark:bg-zinc-900 border-gray-100 dark:border-white/10 text-gray-400 dark:text-zinc-400 hover:text-amber-500 hover:border-amber-100 dark:hover:border-amber-500/20 hover:bg-amber-50/30 dark:hover:bg-amber-500/5",
                 className
             )}

@@ -245,7 +245,7 @@ export function ForgotPasswordModal({
         <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 border-b border-slate-100 dark:border-white/5 pb-2.5">
           <span className="flex items-center gap-1.5">
             <span
-              className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+              className={`w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold ${
                 step === 'request'
                   ? 'bg-blue-600 text-white'
                   : 'bg-emerald-100 text-emerald-700'
@@ -258,7 +258,7 @@ export function ForgotPasswordModal({
           <span className="text-slate-300 dark:text-zinc-700">→</span>
           <span className="flex items-center gap-1.5">
             <span
-              className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+              className={`w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold ${
                 step === 'otp'
                   ? 'bg-blue-600 text-white'
                   : step === 'password' || step === 'success'
@@ -273,7 +273,7 @@ export function ForgotPasswordModal({
           <span className="text-slate-300 dark:text-zinc-700">→</span>
           <span className="flex items-center gap-1.5">
             <span
-              className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+              className={`w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold ${
                 step === 'password'
                   ? 'bg-blue-600 text-white'
                   : step === 'success'
@@ -309,7 +309,7 @@ export function ForgotPasswordModal({
                   placeholder="name@company.com or username"
                   value={emailOrPhone}
                   onChange={(e) => setEmailOrPhone(e.target.value)}
-                  className="w-full bg-slate-50/80 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-none pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   required
                   autoFocus
                 />
@@ -323,14 +323,14 @@ export function ForgotPasswordModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-800 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] cursor-pointer"
+                className="px-4 py-2.5 rounded-none text-xs font-semibold text-slate-600 hover:text-slate-800 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading || !emailOrPhone.trim()}
-                className="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50 min-h-[44px]"
+                className="flex-1 py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50 min-h-[44px]"
               >
                 {loading ? (
                   <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -371,7 +371,7 @@ export function ForgotPasswordModal({
                 placeholder="••••••"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                className="w-full bg-slate-50/80 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 min-h-[48px] text-center tracking-[0.4em] text-xl font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                className="w-full bg-slate-50/80 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-none px-4 py-3 min-h-[48px] text-center tracking-[0.4em] text-xl font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
                 required
                 autoFocus
               />
@@ -401,14 +401,14 @@ export function ForgotPasswordModal({
               <button
                 type="button"
                 onClick={() => setStep('request')}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-800 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] cursor-pointer"
+                className="px-4 py-2.5 rounded-none text-xs font-semibold text-slate-600 hover:text-slate-800 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] cursor-pointer"
               >
                 Back
               </button>
               <button
                 type="submit"
                 disabled={loading || otp.trim().length < 4}
-                className="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50 min-h-[44px]"
+                className="flex-1 py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50 min-h-[44px]"
               >
                 {loading ? (
                   <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -440,7 +440,7 @@ export function ForgotPasswordModal({
                   placeholder="At least 6 characters"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full bg-slate-50/80 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 pr-10 min-h-[42px] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-none px-3.5 py-2.5 pr-10 min-h-[42px] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   required
                   minLength={6}
                   autoFocus
@@ -465,7 +465,7 @@ export function ForgotPasswordModal({
                   placeholder="Re-enter your new password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full bg-slate-50/80 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 pr-10 min-h-[42px] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-none px-3.5 py-2.5 pr-10 min-h-[42px] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   required
                   minLength={6}
                 />
@@ -495,14 +495,14 @@ export function ForgotPasswordModal({
               <button
                 type="button"
                 onClick={() => setStep('otp')}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-800 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] cursor-pointer"
+                className="px-4 py-2.5 rounded-none text-xs font-semibold text-slate-600 hover:text-slate-800 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] cursor-pointer"
               >
                 Back
               </button>
               <button
                 type="submit"
                 disabled={loading || newPassword.length < 6 || newPassword !== confirmPassword}
-                className="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50 min-h-[44px]"
+                className="flex-1 py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50 min-h-[44px]"
               >
                 {loading ? (
                   <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -520,7 +520,7 @@ export function ForgotPasswordModal({
         {/* STEP 4: SUCCESS CONFIRMATION */}
         {step === 'success' && (
           <div className="text-center py-6 space-y-4 animate-in fade-in duration-300">
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+            <div className="w-14 h-14 rounded-none bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-none">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div className="space-y-1">

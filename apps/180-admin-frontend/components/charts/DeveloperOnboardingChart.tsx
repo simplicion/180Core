@@ -149,18 +149,18 @@ export function DeveloperOnboardingChart({
   const hoveredCoord = hoveredIndex !== null ? coords[hoveredIndex] : null;
 
   return (
-    <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-5">
+    <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-5">
       {/* Chart Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+            <div className="h-8 w-8 rounded-none bg-primary-subtle text-primary flex items-center justify-center shrink-0">
               <UserPlus className="h-4 w-4" />
             </div>
             <div>
               <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 Developer & User Onboarding Velocity
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-subtle text-primary border border-primary-border">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-none bg-primary-subtle text-primary border border-primary-border">
                   Live Registrations
                 </span>
               </h3>
@@ -174,12 +174,12 @@ export function DeveloperOnboardingChart({
         {/* Filters & Toggles */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Metric Selector */}
-          <div className="flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs">
+          <div className="flex items-center p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs">
             <button
               onClick={() => setMetricMode('developers')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 metricMode === 'developers'
-                  ? 'bg-primary text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -187,9 +187,9 @@ export function DeveloperOnboardingChart({
             </button>
             <button
               onClick={() => setMetricMode('users')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 metricMode === 'users'
-                  ? 'bg-primary text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -197,9 +197,9 @@ export function DeveloperOnboardingChart({
             </button>
             <button
               onClick={() => setMetricMode('apps')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 metricMode === 'apps'
-                  ? 'bg-primary text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -208,12 +208,12 @@ export function DeveloperOnboardingChart({
           </div>
 
           {/* Granularity Selector */}
-          <div className="flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs">
+          <div className="flex items-center p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs">
             <button
               onClick={() => setGranularity('daily')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 granularity === 'daily'
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
@@ -221,9 +221,9 @@ export function DeveloperOnboardingChart({
             </button>
             <button
               onClick={() => setGranularity('weekly')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 granularity === 'weekly'
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
@@ -231,9 +231,9 @@ export function DeveloperOnboardingChart({
             </button>
             <button
               onClick={() => setGranularity('monthly')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 granularity === 'monthly'
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
@@ -244,7 +244,7 @@ export function DeveloperOnboardingChart({
           {/* Cumulative toggle */}
           <button
             onClick={() => setIsCumulative(!isCumulative)}
-            className={`px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all flex items-center gap-1.5 ${
+            className={`px-2.5 py-1.5 rounded-none text-[11px] font-semibold border transition-all flex items-center gap-1.5 ${
               isCumulative
                 ? 'bg-primary-subtle text-primary border-primary-border font-bold'
                 : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-white/10'

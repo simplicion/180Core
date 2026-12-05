@@ -51,10 +51,10 @@ export default function CheckoutStandaloneLayout({
   return (
     <div className="min-h-screen bg-slate-50/60 dark:bg-black flex flex-col justify-between text-slate-900 dark:text-zinc-100 font-sans relative antialiased selection:bg-blue-600 selection:text-white">
       {/* Top Header */}
-      <header className="w-full border-b border-slate-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md sticky top-0 z-20 px-4 sm:px-6 py-3 shadow-2xs">
+      <header className="w-full border-b border-slate-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md sticky top-0 z-20 px-4 sm:px-6 py-3 shadow-none">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-center shadow-2xs shrink-0 overflow-hidden">
+            <div className="w-7 h-7 rounded-none bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-center shadow-none shrink-0 overflow-hidden">
               <OneEightyCoreIcon size={18} className="shrink-0" />
             </div>
             <div className="flex flex-col">

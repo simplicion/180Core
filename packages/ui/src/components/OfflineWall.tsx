@@ -127,10 +127,10 @@ export function OfflineWall({
         <div className="relative z-20 flex flex-col items-center justify-center max-w-xl mx-auto p-6 md:p-10 text-center">
             {/* Pulsing Offline Indicator Badge */}
             <div className="relative mb-6">
-                <div className="w-20 h-20 rounded-none bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shadow-lg shadow-amber-500/10 backdrop-blur-md">
+                <div className="w-20 h-20 rounded-none bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shadow-none shadow-amber-500/10 backdrop-blur-md">
                     <WifiOff className="w-10 h-10 text-amber-600 dark:text-amber-400 animate-pulse" />
                 </div>
-                <div className="absolute -bottom-1 -right-1 px-2 py-0.5 rounded-full bg-amber-600 text-[10px] font-bold tracking-wider uppercase text-white shadow-sm flex items-center gap-1">
+                <div className="absolute -bottom-1 -right-1 px-2 py-0.5 rounded-none bg-amber-600 text-[10px] font-bold tracking-wider uppercase text-white shadow-none flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
                     Offline
                 </div>
@@ -150,7 +150,7 @@ export function OfflineWall({
                     onClick={handleManualRetry}
                     disabled={isChecking}
                     variant="default"
-                    className="bg-primary hover:bg-primary text-white rounded-xl px-5 py-2.5 font-medium shadow-md shadow-sm transition-all flex items-center gap-2 text-sm"
+                    className="bg-primary hover:bg-primary text-white rounded-none px-5 py-2.5 font-medium shadow-none shadow-none transition-all flex items-center gap-2 text-sm"
                 >
                     <RefreshCw className={`w-4 h-4 ${isChecking ? 'animate-spin' : ''}`} />
                     {isChecking ? 'Checking Connection...' : 'Check Connection'}
@@ -175,10 +175,10 @@ export function OfflineWall({
                             <a
                                 key={idx}
                                 href={act.href}
-                                className="group p-3 rounded-xl bg-zinc-50 hover:bg-white dark:bg-zinc-900/60 dark:hover:bg-zinc-800/80 border border-zinc-200/70 hover:border-primary-border dark:border-zinc-800 dark:hover:border-primary-border transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
+                                className="group p-3 rounded-none bg-zinc-50 hover:bg-white dark:bg-zinc-900/60 dark:hover:bg-zinc-800/80 border border-zinc-200/70 hover:border-primary-border dark:border-zinc-800 dark:hover:border-primary-border transition-all shadow-none hover:shadow-none flex flex-col justify-between"
                             >
                                 <div>
-                                    <div className="w-8 h-8 rounded-lg bg-primary-subtle dark:bg-indigo-950/60 text-primary dark:text-primary flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                                    <div className="w-8 h-8 rounded-none bg-primary-subtle dark:bg-indigo-950/60 text-primary dark:text-primary flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                                         <Icon className="w-4 h-4" />
                                     </div>
                                     <h4 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-primary dark:group-hover:text-primary transition-colors">
@@ -213,7 +213,7 @@ export function OfflineWall({
     }
 
     return (
-        <div className={`relative rounded-none overflow-hidden border border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 shadow-sm min-h-[420px] flex items-center justify-center ${className}`}>
+        <div className={`relative rounded-none overflow-hidden border border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 shadow-none min-h-[420px] flex items-center justify-center ${className}`}>
             {/* Background Content Blurred Layer */}
             {children && (
                 <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden opacity-40 filter blur-[4px] grayscale-[30%]">

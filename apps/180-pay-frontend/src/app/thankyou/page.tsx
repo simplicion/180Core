@@ -99,13 +99,13 @@ function ThankYouContent() {
         ) : (
           <div className="rounded-none border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-none shadow-slate-200/40 dark:shadow-none p-6 sm:p-8 space-y-6 animate-in zoom-in-95">
             {/* Success Icon */}
-            <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-sm">
+            <div className="w-16 h-16 rounded-none bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-none">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
             {/* Title & Amount */}
             <div className="text-center space-y-1.5">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
                 Payment Authorized & Completed
               </span>
               <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white pt-1">
@@ -178,7 +178,7 @@ function ThankYouContent() {
                     <span>Copy</span>
                   </button>
                 </div>
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 font-mono text-xs text-slate-800 dark:text-zinc-200 select-all break-all border border-slate-200 dark:border-zinc-800">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-900 font-mono text-xs text-slate-800 dark:text-zinc-200 select-all break-all border border-slate-200 dark:border-zinc-800">
                   {fulfillment.fulfillmentMessage}
                 </div>
               </div>
@@ -191,7 +191,7 @@ function ThankYouContent() {
                   href={fulfillment.fulfillmentFileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-md shadow-indigo-600/20"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-none shadow-indigo-600/20"
                 >
                   <Download className="w-4 h-4" />
                   Download Purchased Asset
@@ -204,7 +204,7 @@ function ThankYouContent() {
               {returnUrl ? (
                 <a
                   href={returnUrl}
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-100 font-semibold text-xs transition-all shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-100 font-semibold text-xs transition-all shadow-none"
                 >
                   <span>Return to {appName}</span>
                   <ExternalLink className="w-3.5 h-3.5" />

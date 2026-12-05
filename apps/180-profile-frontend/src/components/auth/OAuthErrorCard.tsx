@@ -206,7 +206,7 @@ export function OAuthErrorCard({
       <div className="w-full space-y-6 animate-in fade-in zoom-in-95 duration-200 text-center font-sans">
         {/* Safe Brand Icon & Header */}
         <div className="flex flex-col items-center justify-center space-y-3 pt-2">
-          <div className="w-14 h-14 rounded-none bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-600 shadow-sm">
+          <div className="w-14 h-14 rounded-none bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-600 shadow-none">
             <Lock className="w-7 h-7" />
           </div>
           <div className="space-y-1">
@@ -225,7 +225,7 @@ export function OAuthErrorCard({
             <button
               type="button"
               onClick={onRetry}
-              className="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-sm min-h-[42px]"
+              className="w-full py-2.5 px-4 rounded-none bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[42px]"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Try Again</span>
@@ -237,7 +237,7 @@ export function OAuthErrorCard({
               href={isProduction ? 'https://developer.180core.cloud' : 'http://localhost:3008'}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-sm min-h-[42px]"
+              className="w-full py-2.5 px-4 rounded-none bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[42px]"
             >
               <span>Developer Console</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -246,7 +246,7 @@ export function OAuthErrorCard({
             <button
               type="button"
               onClick={handleClose}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-[0.99] font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer min-h-[42px]"
+              className="w-full py-2.5 px-4 rounded-none bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-[0.99] font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer min-h-[42px]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to Application</span>
@@ -256,7 +256,7 @@ export function OAuthErrorCard({
 
         {/* Reference Code Telemetry Box */}
         <div className="pt-2 border-t border-slate-100">
-          <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between gap-3 text-left">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-none p-3 flex items-center justify-between gap-3 text-left">
             <div className="min-w-0">
               <span className="text-[10px] uppercase font-bold tracking-wider text-slate-600 block">
                 Reference Code
@@ -268,7 +268,7 @@ export function OAuthErrorCard({
             <button
               type="button"
               onClick={handleCopyReferenceCode}
-              className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg shadow-2xs transition-colors shrink-0 cursor-pointer"
+              className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-white border border-slate-200 px-2.5 py-1.5 rounded-none shadow-none transition-colors shrink-0 cursor-pointer"
             >
               {copiedCode ? (
                 <>
@@ -304,14 +304,14 @@ export function OAuthErrorCard({
   return (
     <div className="w-full space-y-4 animate-in fade-in zoom-in-95 duration-200 text-left font-sans">
       {/* ─── Header Alert Badge ─── */}
-      <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/20 text-slate-900 shadow-sm relative overflow-hidden">
+      <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/20 text-slate-900 shadow-none relative overflow-hidden">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
+          <div className="w-10 h-10 rounded-none bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-0.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-none bg-amber-500/20 text-amber-700">
                 180 Identity Dev Diagnostic
               </span>
               <span className="text-[10px] font-mono text-slate-600">
@@ -329,7 +329,7 @@ export function OAuthErrorCard({
       </div>
 
       {/* ─── Detailed Technical Diagnostics ─── */}
-      <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5 text-xs">
+      <div className="rounded-none bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5 text-xs">
         <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/60">
           <span className="font-bold text-slate-700 flex items-center gap-1.5">
             <Terminal className="w-3.5 h-3.5 text-slate-500" />
@@ -398,7 +398,7 @@ export function OAuthErrorCard({
       </div>
 
       {/* ─── Resolution Guide Callout ─── */}
-      <div className="p-3 rounded-xl bg-blue-50/80 border border-blue-100 flex items-start gap-2.5 text-xs text-blue-900">
+      <div className="p-3 rounded-none bg-blue-50/80 border border-blue-100 flex items-start gap-2.5 text-xs text-blue-900">
         <HelpCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="font-bold text-blue-950">How to Fix This</p>
@@ -426,7 +426,7 @@ export function OAuthErrorCard({
           <button
             type="button"
             onClick={onRetry}
-            className="flex-1 py-2 px-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-800 active:scale-[0.99] transition-all cursor-pointer shadow-xs min-h-[38px]"
+            className="flex-1 py-2 px-3 rounded-none bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-800 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[38px]"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Re-verify</span>
@@ -437,7 +437,7 @@ export function OAuthErrorCard({
           href="http://localhost:3008"
           target="_blank"
           rel="noreferrer"
-          className="flex-1 py-2 px-3 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-xs min-h-[38px]"
+          className="flex-1 py-2 px-3 rounded-none bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[38px]"
         >
           <span>Developer Console</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -447,7 +447,7 @@ export function OAuthErrorCard({
           <button
             type="button"
             onClick={handleClose}
-            className="py-2 px-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-[0.99] font-bold text-xs transition-all cursor-pointer min-h-[38px]"
+            className="py-2 px-3 rounded-none bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-[0.99] font-bold text-xs transition-all cursor-pointer min-h-[38px]"
           >
             Close
           </button>

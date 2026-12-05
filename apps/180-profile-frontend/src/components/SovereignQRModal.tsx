@@ -35,8 +35,8 @@ export function UniversalQRModal({ isOpen, onClose, userId, userName }: Universa
         </p>
 
         {/* QR Code Container */}
-        <div className="p-6 bg-slate-50 rounded-none border border-slate-200 inline-block shadow-xs">
-          <div className="w-48 h-48 bg-white p-3 rounded-xl border border-slate-200 mx-auto flex items-center justify-center relative shadow-xs">
+        <div className="p-6 bg-slate-50 rounded-none border border-slate-200 inline-block shadow-none">
+          <div className="w-48 h-48 bg-white p-3 rounded-none border border-slate-200 mx-auto flex items-center justify-center relative shadow-none">
             {/* SVG Stylized QR Representation */}
             <svg viewBox="0 0 100 100" className="w-full h-full text-slate-900 fill-current">
               <rect x="0" y="0" width="30" height="30" rx="4" />
@@ -65,14 +65,14 @@ export function UniversalQRModal({ isOpen, onClose, userId, userName }: Universa
         </div>
 
         {/* User identifier box */}
-        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs max-w-sm mx-auto">
+        <div className="p-3 rounded-none bg-slate-50 border border-slate-200 flex items-center justify-between text-xs max-w-sm mx-auto">
           <div className="text-left font-mono truncate text-[11px] text-slate-700">
             {userId}
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer shrink-0 ml-2"
+            className="p-1.5 rounded-none hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer shrink-0 ml-2"
             title="Copy ID"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}

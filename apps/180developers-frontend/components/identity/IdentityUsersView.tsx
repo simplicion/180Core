@@ -221,14 +221,14 @@ export function IdentityUsersView() {
   return (
     <div className="space-y-6">
       {/* ─── 0. 180 IDENTITY ENGINE STATUS & PREVIEW CARD ─────────────────────── */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-5 sm:p-6 shadow-sm dark:shadow-none transition-all duration-200">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-5 sm:p-6 shadow-none dark:shadow-none transition-all duration-200">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Service Information */}
           <div className="flex items-start sm:items-center gap-3.5">
             <div
               className={`w-11 h-11 rounded-none flex items-center justify-center shrink-0 transition-colors duration-200 ${
                 enableAuth
-                  ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border shadow-xs'
+                  ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border shadow-none'
                   : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border border-zinc-200 dark:border-zinc-700'
               }`}
             >
@@ -240,7 +240,7 @@ export function IdentityUsersView() {
                   180 Identity Engine
                 </h2>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider ${
                     enableAuth
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                       : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
@@ -260,7 +260,7 @@ export function IdentityUsersView() {
             <button
               type="button"
               onClick={onPreviewBottomSheet}
-              className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary active:scale-95 text-xs font-semibold text-white shadow-xs flex items-center gap-2 cursor-pointer transition-all duration-150"
+              className="px-4 py-2.5 rounded-none bg-primary hover:bg-primary active:scale-95 text-xs font-semibold text-white shadow-none flex items-center gap-2 cursor-pointer transition-all duration-150"
               title="Preview Sovereign Auth Bottom Sheet"
             >
               <Smartphone className="w-4 h-4" />
@@ -277,13 +277,13 @@ export function IdentityUsersView() {
                 aria-checked={enableAuth}
                 disabled={saving}
                 onClick={handleToggleAuth}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-60 ${
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-60 ${
                   enableAuth ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
                 title={enableAuth ? 'Disable 180 Identity' : 'Enable 180 Identity'}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow-none ring-0 transition duration-200 ease-in-out ${
                     enableAuth ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
@@ -296,12 +296,12 @@ export function IdentityUsersView() {
       {/* ─── 1. TOP METRICS DASHBOARD ────────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Users */}
-        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Total Authenticated Users
             </span>
-            <div className="w-8 h-8 rounded-xl bg-primary-subtle text-primary dark:text-primary flex items-center justify-center">
+            <div className="w-8 h-8 rounded-none bg-primary-subtle text-primary dark:text-primary flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
@@ -320,12 +320,12 @@ export function IdentityUsersView() {
         </div>
 
         {/* Active Sessions */}
-        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Active Sessions
             </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Key className="w-4 h-4" />
             </div>
           </div>
@@ -333,7 +333,7 @@ export function IdentityUsersView() {
             <span className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
               {activeCount.toLocaleString()}
             </span>
-            <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <span className="flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Live Tokens</span>
             </span>
@@ -344,12 +344,12 @@ export function IdentityUsersView() {
         </div>
 
         {/* Primary Auth Breakdown */}
-        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Identity Providers
             </span>
-            <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
               <Fingerprint className="w-4 h-4" />
             </div>
           </div>
@@ -372,12 +372,12 @@ export function IdentityUsersView() {
         </div>
 
         {/* Security & Verification Health */}
-        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-xs">
+        <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Security & Verification
             </span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-none bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
@@ -400,7 +400,7 @@ export function IdentityUsersView() {
       </div>
 
       {/* ─── 2. USER GROWTH ANALYTICS GRAPH ──────────────────────────────────── */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-7 shadow-xs space-y-4">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-7 shadow-none space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -441,7 +441,7 @@ export function IdentityUsersView() {
                   return (
                     <div key={idx} className="flex-1 flex flex-col items-center h-full justify-end group relative">
                       {/* Tooltip */}
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-12 z-20 pointer-events-none bg-zinc-900 dark:bg-zinc-800 text-white text-[11px] font-mono px-2.5 py-1.5 rounded-lg shadow-none whitespace-nowrap border border-white/10">
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-12 z-20 pointer-events-none bg-zinc-900 dark:bg-zinc-800 text-white text-[11px] font-mono px-2.5 py-1.5 rounded-none shadow-none whitespace-nowrap border border-white/10">
                         <div>{item.month}</div>
                         <div className="text-primary font-bold">{item.totalCumulative} total users</div>
                         <div className="text-primary">{item.newUsers} new registrations</div>
@@ -451,7 +451,7 @@ export function IdentityUsersView() {
                       <div className="w-full max-w-[48px] flex items-end justify-center gap-1 h-full">
                         <div
                           style={{ height: `${barHeightPct}%` }}
-                          className="w-1/2 rounded-t-lg bg-gradient-to-t bg-primary to-primary dark:bg-primary dark:bg-primary-subtle0 transition-all duration-500 shadow-xs"
+                          className="w-1/2 rounded-t-lg bg-gradient-to-t bg-primary to-primary dark:bg-primary dark:bg-primary-subtle0 transition-all duration-500 shadow-none"
                         />
                         <div
                           style={{ height: `${newHeightPct}%` }}
@@ -481,7 +481,7 @@ export function IdentityUsersView() {
       </div>
 
       {/* ─── 3. USER DIRECTORY & MANAGEMENT ──────────────────────────────────── */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-5 shadow-xs">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-5 shadow-none">
         {/* Header & Refresh */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
@@ -499,7 +499,7 @@ export function IdentityUsersView() {
               type="button"
               onClick={() => fetchAuthLogs(true)}
               disabled={loadingAuthLogs}
-              className="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Refresh directory"
             >
               <RotateCw className={`w-3.5 h-3.5 ${loadingAuthLogs ? 'animate-spin' : ''}`} />
@@ -520,12 +520,12 @@ export function IdentityUsersView() {
                 setDisplayedCount(20);
               }}
               placeholder="Search by name, email, @username, user ID, or location..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors"
+              className="w-full pl-9 pr-4 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors"
             />
           </div>
 
           {/* Status Filter */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs shrink-0 self-start md:self-auto overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs shrink-0 self-start md:self-auto overflow-x-auto max-w-full">
             {(['ALL', 'ACTIVE', 'OFFLINE', 'SUSPENDED'] as const).map((filter) => (
               <button
                 key={filter}
@@ -534,9 +534,9 @@ export function IdentityUsersView() {
                   setStatusFilter(filter);
                   setDisplayedCount(20);
                 }}
-                className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 py-1 rounded-none font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   statusFilter === filter
-                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs'
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-none'
                     : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
@@ -552,7 +552,7 @@ export function IdentityUsersView() {
           </div>
 
           {/* Provider Filter */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs shrink-0 self-start md:self-auto">
+          <div className="flex items-center gap-1 p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs shrink-0 self-start md:self-auto">
             {(['ALL', 'GOOGLE', 'EMAIL', 'OTP'] as const).map((m) => (
               <button
                 key={m}
@@ -561,9 +561,9 @@ export function IdentityUsersView() {
                   setMethodFilter(m);
                   setDisplayedCount(20);
                 }}
-                className={`px-2 py-1 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-2 py-1 rounded-none font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   methodFilter === m
-                    ? 'bg-primary text-white shadow-xs'
+                    ? 'bg-primary text-white shadow-none'
                     : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
@@ -611,7 +611,7 @@ export function IdentityUsersView() {
                         {/* User & Identity */}
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-full bg-primary-subtle border border-primary-border flex items-center justify-center font-bold text-primary dark:text-primary text-xs overflow-hidden shrink-0">
+                            <div className="w-8 h-8 rounded-none bg-primary-subtle border border-primary-border flex items-center justify-center font-bold text-primary dark:text-primary text-xs overflow-hidden shrink-0">
                               {log.user?.avatar ? (
                                 <img src={log.user.avatar} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -634,7 +634,7 @@ export function IdentityUsersView() {
 
                         {/* Auth Provider */}
                         <td className="px-4 py-3">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-800 dark:text-zinc-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-800 dark:text-zinc-200">
                             {log.authMethod === 'Google SSO' ? (
                               <span className="w-2 h-2 rounded-full bg-red-500" />
                             ) : log.authMethod === 'Email & Password' ? (
@@ -649,7 +649,7 @@ export function IdentityUsersView() {
                         {/* App Username */}
                         <td className="px-4 py-3">
                           {appUsername ? (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-semibold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-none text-xs font-mono font-semibold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                               @{appUsername}
                             </span>
                           ) : (
@@ -734,7 +734,7 @@ export function IdentityUsersView() {
                             <button
                               type="button"
                               onClick={() => setSelectedUser(log)}
-                              className="p-1.5 rounded-lg border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 transition-colors"
+                              className="p-1.5 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 transition-colors"
                               title="View Full Profile Drawer"
                             >
                               <ChevronRight className="w-3.5 h-3.5" />
@@ -746,7 +746,7 @@ export function IdentityUsersView() {
                                 type="button"
                                 onClick={() => handleRevokeUserSession(log.userId, log.user?.name || 'User')}
                                 disabled={isRevokingThis}
-                                className="px-2 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold inline-flex items-center gap-1 transition-colors disabled:opacity-50"
+                                className="px-2 py-1 rounded-none bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold inline-flex items-center gap-1 transition-colors disabled:opacity-50"
                                 title="Revoke active token"
                               >
                                 {isRevokingThis ? (
@@ -764,7 +764,7 @@ export function IdentityUsersView() {
                                 type="button"
                                 onClick={() => handleUnsuspendUser(log.userId)}
                                 disabled={isSuspendingThis}
-                                className="px-2 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold inline-flex items-center gap-1 transition-colors disabled:opacity-50"
+                                className="px-2 py-1 rounded-none bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold inline-flex items-center gap-1 transition-colors disabled:opacity-50"
                                 title="Unsuspend user access"
                               >
                                 {isSuspendingThis ? (
@@ -778,7 +778,7 @@ export function IdentityUsersView() {
                               <button
                                 type="button"
                                 onClick={() => setSuspendingTarget(log)}
-                                className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition-colors"
+                                className="p-1.5 rounded-none bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition-colors"
                                 title="Suspend user from app"
                               >
                                 <ShieldAlert className="w-3.5 h-3.5" />
@@ -790,7 +790,7 @@ export function IdentityUsersView() {
                               type="button"
                               onClick={() => setDeletingTarget(log)}
                               disabled={isDeletingThis}
-                              className="p-1.5 rounded-lg hover:bg-rose-500/10 text-zinc-400 hover:text-rose-500 transition-colors"
+                              className="p-1.5 rounded-none hover:bg-rose-500/10 text-zinc-400 hover:text-rose-500 transition-colors"
                               title="Delete from this application"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -839,7 +839,7 @@ export function IdentityUsersView() {
             {/* Drawer Header */}
             <div className="p-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-primary-subtle border border-primary-border flex items-center justify-center font-bold text-primary dark:text-primary text-lg overflow-hidden shrink-0">
+                <div className="w-12 h-12 rounded-none bg-primary-subtle border border-primary-border flex items-center justify-center font-bold text-primary dark:text-primary text-lg overflow-hidden shrink-0">
                   {selectedUser.user?.avatar ? (
                     <img src={selectedUser.user.avatar} alt="" className="w-full h-full object-cover" />
                   ) : (
@@ -861,23 +861,23 @@ export function IdentityUsersView() {
 
               <div className="flex items-center gap-2">
                 {selectedUser.isSuspended ? (
-                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                  <span className="px-2.5 py-1 rounded-none text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                     Suspended
                   </span>
                 ) : selectedUser.status === 'ACTIVE_SESSION' ? (
-                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded-none text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span>Active Session</span>
                   </span>
                 ) : (
-                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-400">
+                  <span className="px-2.5 py-1 rounded-none text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-400">
                     Offline
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => setSelectedUser(null)}
-                  className="p-2 rounded-xl text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+                  className="p-2 rounded-none text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1021,7 +1021,7 @@ export function IdentityUsersView() {
                     {selectedUser.scopes?.map((scope: string) => (
                       <span
                         key={scope}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-primary-subtle text-primary dark:text-primary border border-primary-border"
+                        className="px-2 py-0.5 rounded-none text-[11px] font-mono bg-primary-subtle text-primary dark:text-primary border border-primary-border"
                       >
                         {scope}
                       </span>
@@ -1049,7 +1049,7 @@ export function IdentityUsersView() {
                       type="button"
                       onClick={() => handleRevokeUserSession(selectedUser.userId, selectedUser.user?.name || 'User')}
                       disabled={revokingUserId === selectedUser.userId}
-                      className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold transition-colors disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-none bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold transition-colors disabled:opacity-50"
                     >
                       {revokingUserId === selectedUser.userId ? 'Revoking...' : 'Revoke Tokens'}
                     </button>
@@ -1076,7 +1076,7 @@ export function IdentityUsersView() {
                           }
                         }}
                         disabled={suspendingUserId === selectedUser.userId}
-                        className="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold transition-colors"
+                        className="px-3 py-1.5 rounded-none bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold transition-colors"
                       >
                         Unsuspend
                       </button>
@@ -1084,7 +1084,7 @@ export function IdentityUsersView() {
                       <button
                         type="button"
                         onClick={() => setSuspendingTarget(selectedUser)}
-                        className="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-semibold transition-colors"
+                        className="px-3 py-1.5 rounded-none bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-semibold transition-colors"
                       >
                         Suspend User
                       </button>
@@ -1101,7 +1101,7 @@ export function IdentityUsersView() {
                     <button
                       type="button"
                       onClick={() => setDeletingTarget(selectedUser)}
-                      className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold transition-colors"
+                      className="px-3 py-1.5 rounded-none bg-rose-600 hover:bg-rose-700 text-white font-semibold transition-colors"
                     >
                       Delete Access
                     </button>
@@ -1118,7 +1118,7 @@ export function IdentityUsersView() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
           <div className="w-full max-w-md rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 p-6 space-y-4 shadow-none">
             <div className="flex items-center gap-3 text-rose-500">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-none bg-rose-500/10 flex items-center justify-center">
                 <ShieldAlert className="w-5 h-5" />
               </div>
               <div>
@@ -1142,7 +1142,7 @@ export function IdentityUsersView() {
                 value={suspensionReason}
                 onChange={(e) => setSuspensionReason(e.target.value)}
                 placeholder="e.g., Violation of application terms of service"
-                className="w-full p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-rose-500"
+                className="w-full p-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-rose-500"
                 rows={2}
               />
             </div>
@@ -1154,7 +1154,7 @@ export function IdentityUsersView() {
                   setSuspendingTarget(null);
                   setSuspensionReason('');
                 }}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+                className="px-4 py-2 rounded-none text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
               >
                 Cancel
               </button>
@@ -1162,7 +1162,7 @@ export function IdentityUsersView() {
                 type="button"
                 onClick={executeSuspend}
                 disabled={suspendingUserId === suspendingTarget.userId}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors flex items-center gap-1.5"
               >
                 {suspendingUserId === suspendingTarget.userId && <Loader2 className="w-3 h-3 animate-spin" />}
                 <span>Confirm Suspension</span>
@@ -1177,7 +1177,7 @@ export function IdentityUsersView() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
           <div className="w-full max-w-md rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 p-6 space-y-4 shadow-none">
             <div className="flex items-center gap-3 text-rose-500">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-none bg-rose-500/10 flex items-center justify-center">
                 <Trash2 className="w-5 h-5" />
               </div>
               <div>
@@ -1188,7 +1188,7 @@ export function IdentityUsersView() {
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs flex items-start gap-2">
+            <div className="p-3 rounded-none bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs flex items-start gap-2">
               <Info className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
                 <strong>App-Scoped Deletion:</strong> This action permanently disconnects this user from your application, removes their OAuth consent, and revokes all tokens. Their global 180 Profile and data in other applications remain 100% safe.
@@ -1199,7 +1199,7 @@ export function IdentityUsersView() {
               <button
                 type="button"
                 onClick={() => setDeletingTarget(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+                className="px-4 py-2 rounded-none text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
               >
                 Cancel
               </button>
@@ -1207,7 +1207,7 @@ export function IdentityUsersView() {
                 type="button"
                 onClick={executeDelete}
                 disabled={deletingUserId === deletingTarget.userId}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors flex items-center gap-1.5"
               >
                 {deletingUserId === deletingTarget.userId && <Loader2 className="w-3 h-3 animate-spin" />}
                 <span>Delete from App</span>

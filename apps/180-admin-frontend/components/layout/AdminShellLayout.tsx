@@ -130,7 +130,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
         {/* Brand Header */}
         <div className="h-16 px-6 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr bg-primary bg-primary-subtle0 flex items-center justify-center text-white font-black text-sm shadow-lg shadow-sm group-hover:scale-105 transition-transform">
+            <div className="h-9 w-9 rounded-none bg-gradient-to-tr bg-primary bg-primary-subtle0 flex items-center justify-center text-white font-black text-sm shadow-none shadow-none group-hover:scale-105 transition-transform">
               180
             </div>
             <div>
@@ -147,7 +147,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
           {/* Close button for mobile */}
           <button
             onClick={() => setIsMobileMenuOpen(false)}
-            className="lg:hidden p-2 rounded-xl text-zinc-500 hover:text-white"
+            className="lg:hidden p-2 rounded-none text-zinc-500 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -176,9 +176,9 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all group min-h-[44px] ${
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-none text-xs font-medium transition-all group min-h-[44px] ${
                   isActive
-                    ? 'bg-primary text-white shadow-md shadow-sm font-semibold'
+                    ? 'bg-primary text-white shadow-none shadow-none font-semibold'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900/60'
                 }`}
               >
@@ -194,7 +194,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
                 </div>
                 {item.badge && (
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                    className={`text-[10px] px-2 py-0.5 rounded-none font-semibold ${
                       isActive
                         ? 'bg-white/20 text-white'
                         : item.badgeColor || 'bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
@@ -222,7 +222,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
               href="http://localhost:3008"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors min-h-[40px]"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-none text-[11px] font-medium bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors min-h-[40px]"
             >
               <span>Dev Portal</span>
               <ExternalLink className="h-3 w-3" />
@@ -231,7 +231,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
               href="http://localhost:3009"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors min-h-[40px]"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-none text-[11px] font-medium bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors min-h-[40px]"
             >
               <span>180 Identity</span>
               <ExternalLink className="h-3 w-3" />
@@ -248,7 +248,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
           <div className="flex items-center gap-3 text-xs">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="lg:hidden p-2 rounded-none text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
@@ -300,7 +300,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
             <button
               onClick={fetchPulse}
               title="Refresh Live Telemetry"
-              className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-2 rounded-none text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
             >
               <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin text-primary' : ''}`} />
             </button>
@@ -308,7 +308,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
             <button
               onClick={toggleTheme}
               title="Toggle Dark / Light Theme"
-              className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-2 rounded-none text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -316,7 +316,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
             <div className="h-4 w-px bg-zinc-200 dark:border-white/10" />
 
             <div className="flex items-center gap-2.5 pl-1">
-              <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white text-xs font-bold shadow-md">
+              <div className="h-8 w-8 rounded-none bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white text-xs font-bold shadow-none">
                 SA
               </div>
               <div className="hidden sm:block text-left">

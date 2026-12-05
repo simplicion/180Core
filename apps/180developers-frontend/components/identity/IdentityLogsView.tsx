@@ -67,7 +67,7 @@ export function IdentityLogsView() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-5 shadow-xs">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-5 shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <div className="flex items-center gap-2">
@@ -75,7 +75,7 @@ export function IdentityLogsView() {
                 <Activity className="w-4 h-4 text-emerald-500" />
                 <span>Real-Time Authentication Telemetry</span>
               </h2>
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>LIVE STREAM</span>
               </span>
@@ -90,7 +90,7 @@ export function IdentityLogsView() {
               type="button"
               onClick={() => fetchAuthLogs(true)}
               disabled={loadingAuthLogs}
-              className="p-2 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
+              className="p-2 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
               title="Refresh logs"
             >
               <RotateCw className={`w-3.5 h-3.5 ${loadingAuthLogs ? 'animate-spin' : ''}`} />
@@ -108,9 +108,9 @@ export function IdentityLogsView() {
                 setLogFilter(filter);
                 setDisplayedLogsCount(20);
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-none text-xs font-semibold transition-all cursor-pointer ${
                 logFilter === filter
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-none'
                   : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >

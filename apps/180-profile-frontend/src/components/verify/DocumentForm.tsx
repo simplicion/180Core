@@ -291,9 +291,9 @@ export default function DocumentForm({ doc, draft, onChange, result, submitting,
           {scanning ? (
             <DocumentScanner docLabel={cfg.label} requireFace={cfg.photoId} onCapture={onScan} onCancel={() => setScanning(false)} />
           ) : draft.image ? (
-            <div className="flex items-center gap-3 p-2 rounded-xl bg-zinc-950/60 border border-zinc-800">
+            <div className="flex items-center gap-3 p-2 rounded-none bg-zinc-950/60 border border-zinc-800">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={draft.image} alt={`${cfg.label} photo`} className="w-20 h-auto rounded-md border border-zinc-800" />
+              <img src={draft.image} alt={`${cfg.label} photo`} className="w-20 h-auto rounded-none border border-zinc-800" />
               <div className="flex-1 min-w-0">
                 <p className="text-[11px] text-zinc-300 flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" aria-hidden /> Card photo ready

@@ -154,7 +154,7 @@ export default function BankStep({ sessionId, token, result, onResult, onFatal, 
         </div>
       ) : (
         <>
-          <div className="flex gap-1.5 p-1 bg-zinc-900 rounded-xl border border-zinc-800" role="tablist" aria-label="Bank verification method">
+          <div className="flex gap-1.5 p-1 bg-zinc-900 rounded-none border border-zinc-800" role="tablist" aria-label="Bank verification method">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -167,7 +167,7 @@ export default function BankStep({ sessionId, token, result, onResult, onFatal, 
                   setTouched(false);
                 }}
                 className={cx(
-                  'flex-1 min-h-[40px] py-1.5 text-xs font-semibold rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400',
+                  'flex-1 min-h-[40px] py-1.5 text-xs font-semibold rounded-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400',
                   mode === t.id ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-zinc-200',
                 )}
               >

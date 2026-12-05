@@ -73,7 +73,7 @@ function ForgotPasswordContent() {
     <div className="w-full space-y-5 text-slate-900 relative">
       <div className="space-y-5">
         <div className="text-center space-y-1">
-          <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
+          <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-none">
             <KeyRound className="w-5 h-5" />
           </div>
           <h2 className="text-lg font-bold text-slate-900 tracking-tight">Forgot Password</h2>
@@ -94,7 +94,7 @@ function ForgotPasswordContent() {
                 placeholder="name@company.com or username"
                 value={emailOrPhone}
                 onChange={(e) => setEmailOrPhone(e.target.value)}
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                className="w-full bg-slate-50/80 border border-slate-200 rounded-none pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 required
                 autoFocus
               />
@@ -107,7 +107,7 @@ function ForgotPasswordContent() {
           <button
             type="submit"
             disabled={loading || !emailOrPhone.trim()}
-            className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
           >
             {loading ? (
               <LogoLoader size={16} className="w-4 h-4 text-white" />

@@ -31,7 +31,7 @@ export function MetricCard({
   return (
     <div
       className={cn(
-        'rounded-xl border border-border bg-surface p-5 flex flex-col justify-between gap-3 transition-colors',
+        'rounded-none border border-border bg-surface p-5 flex flex-col justify-between gap-3 transition-colors',
         className
       )}
     >

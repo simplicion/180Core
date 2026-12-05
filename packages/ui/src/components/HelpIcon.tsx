@@ -22,7 +22,7 @@ export default function HelpIcon({ slug = 'general', className, helpText, text }
                 onMouseEnter={() => setShowTooltip(true)}
                 onMouseLeave={() => setShowTooltip(false)}
                 className={clsx(
-                    "group w-6 h-6 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors",
+                    "group w-6 h-6 flex items-center justify-center rounded-none hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors",
                     className
                 )}
             >
@@ -31,7 +31,7 @@ export default function HelpIcon({ slug = 'general', className, helpText, text }
 
             {showTooltip && (
                 <div
-                    className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1.5 bg-gray-900 dark:bg-zinc-800 text-white text-[11px] font-medium rounded-lg shadow-none whitespace-nowrap z-50 pointer-events-none animate-in fade-in slide-in-from-bottom-1 duration-150"
+                    className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1.5 bg-gray-900 dark:bg-zinc-800 text-white text-[11px] font-medium rounded-none shadow-none whitespace-nowrap z-50 pointer-events-none animate-in fade-in slide-in-from-bottom-1 duration-150"
                 >
                     {displayHelp}
                     <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-gray-900 dark:border-t-zinc-800" />

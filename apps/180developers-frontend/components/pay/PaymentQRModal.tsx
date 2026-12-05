@@ -423,7 +423,7 @@ export function PaymentQRModal({
             <div>
               <h2 className="text-lg font-bold text-zinc-950 dark:text-white flex items-center gap-2">
                 <span>Instant Payment QR Code</span>
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                   Live Scannable
                 </span>
               </h2>
@@ -436,7 +436,7 @@ export function PaymentQRModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 rounded-none text-zinc-400 hover:text-zinc-700 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -447,9 +447,9 @@ export function PaymentQRModal({
           <button
             type="button"
             onClick={() => setActiveTab('GATEWAY_UPI')}
-            className={`flex-1 py-2 px-3 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-2 px-3 rounded-none transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'GATEWAY_UPI'
-                ? 'bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 shadow-xs font-bold'
+                ? 'bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 shadow-none font-bold'
                 : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300'
             }`}
           >
@@ -461,9 +461,9 @@ export function PaymentQRModal({
             <button
               type="button"
               onClick={() => setActiveTab('LINK')}
-              className={`flex-1 py-2 px-3 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`flex-1 py-2 px-3 rounded-none transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeTab === 'LINK'
-                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-white shadow-xs font-bold'
+                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-white shadow-none font-bold'
                   : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300'
               }`}
             >
@@ -475,9 +475,9 @@ export function PaymentQRModal({
           <button
             type="button"
             onClick={() => setActiveTab('CUSTOM')}
-            className={`flex-1 py-2 px-3 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-2 px-3 rounded-none transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'CUSTOM'
-                ? 'bg-white dark:bg-zinc-800 text-primary dark:text-white shadow-xs font-bold'
+                ? 'bg-white dark:bg-zinc-800 text-primary dark:text-white shadow-none font-bold'
                 : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300'
             }`}
           >
@@ -490,17 +490,17 @@ export function PaymentQRModal({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           {/* Left Column: QR Code Display Card */}
           <div className="flex flex-col items-center justify-center p-6 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/40 text-center space-y-4">
-            <div className="p-4 bg-white rounded-none shadow-md border border-zinc-200 inline-block relative group">
+            <div className="p-4 bg-white rounded-none shadow-none border border-zinc-200 inline-block relative group">
               {qrDataUrl ? (
                 <div className="relative">
                   <img
                     src={qrDataUrl}
                     alt="Payment QR Code"
-                    className="w-56 h-56 sm:w-60 sm:h-60 rounded-lg object-contain mx-auto"
+                    className="w-56 h-56 sm:w-60 sm:h-60 rounded-none object-contain mx-auto"
                   />
                   {includeLogo && (
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <div className="w-11 h-11 rounded-xl bg-white p-1.5 shadow-md border border-zinc-200 flex items-center justify-center">
+                      <div className="w-11 h-11 rounded-none bg-white p-1.5 shadow-none border border-zinc-200 flex items-center justify-center">
                         <img
                           src="/180-core-infinity-icon.svg"
                           alt="180"
@@ -543,11 +543,11 @@ export function PaymentQRModal({
 
             {/* Compatible Apps Pill Bar */}
             <div className="flex flex-wrap items-center justify-center gap-1.5 text-[10px] text-zinc-500 dark:text-zinc-400 pt-1">
-              <span className="px-2 py-0.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800 font-semibold">GPay</span>
-              <span className="px-2 py-0.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800 font-semibold">PhonePe</span>
-              <span className="px-2 py-0.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800 font-semibold">Paytm</span>
-              <span className="px-2 py-0.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800 font-semibold">BHIM</span>
-              <span className="px-2 py-0.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800 font-semibold">Camera</span>
+              <span className="px-2 py-0.5 rounded-none bg-zinc-200/60 dark:bg-zinc-800 font-semibold">GPay</span>
+              <span className="px-2 py-0.5 rounded-none bg-zinc-200/60 dark:bg-zinc-800 font-semibold">PhonePe</span>
+              <span className="px-2 py-0.5 rounded-none bg-zinc-200/60 dark:bg-zinc-800 font-semibold">Paytm</span>
+              <span className="px-2 py-0.5 rounded-none bg-zinc-200/60 dark:bg-zinc-800 font-semibold">BHIM</span>
+              <span className="px-2 py-0.5 rounded-none bg-zinc-200/60 dark:bg-zinc-800 font-semibold">Camera</span>
             </div>
           </div>
 
@@ -556,7 +556,7 @@ export function PaymentQRModal({
             {/* Gateway UPI Options */}
             {activeTab === 'GATEWAY_UPI' && (
               <div className="space-y-3.5 p-4 rounded-none bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-white/10">
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-2.5">
+                <div className="p-3 rounded-none bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
                     <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
@@ -580,7 +580,7 @@ export function PaymentQRModal({
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}
                       placeholder="500"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono font-bold"
+                      className="w-full px-3 py-2 text-xs rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono font-bold"
                     />
                   </div>
                   <div>
@@ -592,7 +592,7 @@ export function PaymentQRModal({
                       value={payeeName}
                       onChange={(e) => setPayeeName(e.target.value)}
                       placeholder="Business Name"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 text-xs rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
                 </div>
@@ -606,7 +606,7 @@ export function PaymentQRModal({
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="e.g. Invoice #1024 or Store Order"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 text-xs rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -621,7 +621,7 @@ export function PaymentQRModal({
                       value={vpa}
                       onChange={(e) => handleVpaChange(e.target.value)}
                       placeholder="Optional fallback VPA (e.g. merchant@okhdfcbank)"
-                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white font-mono"
+                      className="w-full px-3 py-1.5 text-xs rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white font-mono"
                     />
                     <p className="text-[10px] text-zinc-400">
                       Leave blank to use live connected Razorpay gateway.
@@ -634,7 +634,7 @@ export function PaymentQRModal({
             {/* Link Mode Info */}
             {activeTab === 'LINK' && (
               <div className="p-4 rounded-none bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-white/10 space-y-3 text-xs">
-                <div className="p-3 rounded-xl bg-primary-subtle border border-primary-border flex items-start gap-2.5">
+                <div className="p-3 rounded-none bg-primary-subtle border border-primary-border flex items-start gap-2.5">
                   <CreditCard className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
                     <div className="text-xs font-bold text-primary dark:text-primary">
@@ -680,7 +680,7 @@ export function PaymentQRModal({
                   value={customUrl}
                   onChange={(e) => setCustomUrl(e.target.value)}
                   placeholder="https://... or payment intent"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary font-mono"
+                  className="w-full px-3 py-2 text-xs rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary font-mono"
                 />
               </div>
             )}
@@ -694,7 +694,7 @@ export function PaymentQRModal({
                 <button
                   type="button"
                   onClick={() => setQrTheme('clean')}
-                  className={`p-2 rounded-xl border text-center text-xs font-medium cursor-pointer transition-colors ${
+                  className={`p-2 rounded-none border text-center text-xs font-medium cursor-pointer transition-colors ${
                     qrTheme === 'clean'
                       ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-primary dark:text-primary font-bold'
                       : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
@@ -705,7 +705,7 @@ export function PaymentQRModal({
                 <button
                   type="button"
                   onClick={() => setQrTheme('brand')}
-                  className={`p-2 rounded-xl border text-center text-xs font-medium cursor-pointer transition-colors ${
+                  className={`p-2 rounded-none border text-center text-xs font-medium cursor-pointer transition-colors ${
                     qrTheme === 'brand'
                       ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-primary dark:text-primary font-bold'
                       : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
@@ -716,7 +716,7 @@ export function PaymentQRModal({
                 <button
                   type="button"
                   onClick={() => setQrTheme('dark')}
-                  className={`p-2 rounded-xl border text-center text-xs font-medium cursor-pointer transition-colors ${
+                  className={`p-2 rounded-none border text-center text-xs font-medium cursor-pointer transition-colors ${
                     qrTheme === 'dark'
                       ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-primary dark:text-primary font-bold'
                       : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
@@ -733,7 +733,7 @@ export function PaymentQRModal({
                 <Button
                   type="button"
                   onClick={handleDownloadPNG}
-                  className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs flex items-center justify-center gap-1.5 py-2.5 shadow-md shadow-sm"
+                  className="rounded-none bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs flex items-center justify-center gap-1.5 py-2.5 shadow-none shadow-none"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Standee</span>
@@ -743,7 +743,7 @@ export function PaymentQRModal({
                   type="button"
                   variant="outline"
                   onClick={handlePrint}
-                  className="rounded-xl border-zinc-200 dark:border-white/10 text-xs font-semibold flex items-center justify-center gap-1.5 py-2.5"
+                  className="rounded-none border-zinc-200 dark:border-white/10 text-xs font-semibold flex items-center justify-center gap-1.5 py-2.5"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Print Standee</span>
@@ -755,7 +755,7 @@ export function PaymentQRModal({
                   type="button"
                   variant="outline"
                   onClick={handleCopyPayload}
-                  className="rounded-xl border-zinc-200 dark:border-white/10 text-xs font-semibold flex items-center justify-center gap-1.5 py-2"
+                  className="rounded-none border-zinc-200 dark:border-white/10 text-xs font-semibold flex items-center justify-center gap-1.5 py-2"
                 >
                   {copiedPayload ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
                   <span>Copy URI</span>
@@ -765,7 +765,7 @@ export function PaymentQRModal({
                   type="button"
                   variant="outline"
                   onClick={handleDownloadSVG}
-                  className="rounded-xl border-zinc-200 dark:border-white/10 text-xs font-semibold flex items-center justify-center gap-1.5 py-2"
+                  className="rounded-none border-zinc-200 dark:border-white/10 text-xs font-semibold flex items-center justify-center gap-1.5 py-2"
                 >
                   <Download className="w-4 h-4" />
                   <span>Vector SVG</span>

@@ -348,7 +348,7 @@ export default function LivenessCamera({ challenge, onFinished, onAbort }: Props
               role="status"
               aria-live="assertive"
               className={cx(
-                'px-3 py-2 rounded-xl text-xs font-semibold backdrop-blur-md border flex items-center gap-2 text-center',
+                'px-3 py-2 rounded-none text-xs font-semibold backdrop-blur-md border flex items-center gap-2 text-center',
                 ui.phase === 'STEPS' && ui.guidance === 'DO_STEP'
                   ? 'bg-indigo-950/80 text-indigo-100 border-indigo-400/30'
                   : 'bg-black/75 text-zinc-100 border-white/10',

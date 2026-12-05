@@ -296,7 +296,7 @@ export function PayShowcase() {
               </div>
 
               <div className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   <div className="space-y-1.5">
                     <label htmlFor="pay-currency" className="text-[11px] font-mono font-semibold text-zinc-600 dark:text-zinc-400">
                       CURRENCY (ISO)
@@ -371,31 +371,31 @@ export function PayShowcase() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+              <div className="flex flex-row gap-2 sm:gap-2.5 pt-2">
                 <button
                   type="button"
                   onClick={handleLaunchCheckout}
                   disabled={isOpeningPay}
-                  className="flex-1 h-11 px-4 border border-primary bg-primary hover:bg-primary/90 text-white font-mono font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+                  className="flex-1 h-11 px-3 sm:px-4 border border-primary bg-primary hover:bg-primary/90 text-white font-mono font-bold text-[11px] sm:text-xs inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  <Wallet className="h-4 w-4" />
-                  <span>
+                  <Wallet className="h-4 w-4 shrink-0" />
+                  <span className="truncate">
                     {isOpeningPay
-                      ? 'OPENING GATEWAY...'
+                      ? 'OPENING...'
                       : `TEST CHECKOUT (${currency} ${amount || '0.00'})`}
                   </span>
-                  <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                  <ExternalLink className="h-3.5 w-3.5 opacity-80 shrink-0 hidden sm:inline" />
                 </button>
 
                 <a
                   href={docsLink('pay-checkout')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-11 px-4 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:border-primary text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-100 inline-flex items-center justify-center gap-2 transition-colors"
+                  className="h-11 px-3 sm:px-4 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:border-primary text-[11px] sm:text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-100 inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors shrink-0"
                 >
-                  <Code2 className="h-4 w-4 text-primary" />
+                  <Code2 className="h-4 w-4 text-primary shrink-0" />
                   <span>DOCS</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-zinc-400" />
+                  <ArrowRight className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
                 </a>
               </div>
             </div>

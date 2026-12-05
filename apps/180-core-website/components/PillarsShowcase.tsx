@@ -76,9 +76,9 @@ export function PillarsShowcase() {
             variant="ghost"
             size="sm"
             onClick={() => setFocus('IDENTITY')}
-            className={`h-11 rounded-xl px-4 text-xs font-bold ${
+            className={`h-11 rounded-none px-4 text-xs font-bold ${
               focus === 'IDENTITY'
-                ? 'bg-primary text-white hover:bg-primary hover:text-white shadow-md'
+                ? 'bg-primary text-white hover:bg-primary hover:text-white shadow-none'
                 : 'text-zinc-600 dark:text-zinc-400'
             }`}
           >
@@ -90,9 +90,9 @@ export function PillarsShowcase() {
             variant="ghost"
             size="sm"
             onClick={() => setFocus('VERIFY')}
-            className={`h-11 rounded-xl px-4 text-xs font-bold ${
+            className={`h-11 rounded-none px-4 text-xs font-bold ${
               focus === 'VERIFY'
-                ? 'bg-emerald-600 text-white hover:bg-emerald-500 hover:text-white shadow-md'
+                ? 'bg-emerald-600 text-white hover:bg-emerald-500 hover:text-white shadow-none'
                 : 'text-zinc-600 dark:text-zinc-400'
             }`}
           >
@@ -116,7 +116,7 @@ export function PillarsShowcase() {
               <div className="h-12 w-12 rounded-2xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <Shield className="h-6 w-6" />
               </div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary-subtle text-primary dark:text-primary border border-primary-border">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-none bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                 Pillar 01
               </span>
             </div>
@@ -144,7 +144,7 @@ export function PillarsShowcase() {
           <CardFooter>
             <Button
               asChild
-              className="w-full h-12 rounded-2xl bg-primary hover:bg-primary text-white text-xs font-bold shadow-md shadow-sm"
+              className="w-full h-12 rounded-2xl bg-primary hover:bg-primary text-white text-xs font-bold shadow-none shadow-none"
             >
               <Link href="/identity">
                 <span>Explore 180 Identity</span>
@@ -167,7 +167,7 @@ export function PillarsShowcase() {
               <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <FileCheck className="h-6 w-6" />
               </div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 Pillar 02
               </span>
             </div>
@@ -195,7 +195,7 @@ export function PillarsShowcase() {
           <CardFooter>
             <Button
               asChild
-              className="w-full h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/20"
+              className="w-full h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-none shadow-emerald-600/20"
             >
               <Link href="/identity#verify">
                 <span>Explore 180 Verify</span>

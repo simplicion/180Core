@@ -71,19 +71,19 @@ export function MobileBottomNav({ user, balance }: MobileBottomNavProps) {
             <Link
               key={item.href}
               href={item.href}
-              className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[50px] rounded-xl transition-all duration-200 active:scale-92 cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[50px] rounded-none transition-all duration-200 active:scale-92 cursor-pointer ${
                 isActive ? 'text-zinc-950 dark:text-white font-bold' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 font-medium'
               }`}
             >
               {/* Active Indicator Bar / Pill on top */}
               {isActive && (
-                <div className="absolute top-0 w-8 h-1 rounded-full bg-zinc-950 dark:bg-white shadow-xs animate-in fade-in zoom-in-75 duration-200" />
+                <div className="absolute top-0 w-8 h-1 rounded-none bg-zinc-950 dark:bg-white shadow-none animate-in fade-in zoom-in-75 duration-200" />
               )}
 
               {/* Icon Container with Badge */}
               <div className="relative">
                 <div
-                  className={`w-9 h-7 rounded-lg flex items-center justify-center transition-all ${
+                  className={`w-9 h-7 rounded-none flex items-center justify-center transition-all ${
                     isActive ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-950 dark:text-white' : 'text-slate-500 dark:text-zinc-400'
                   }`}
                 >
@@ -91,7 +91,7 @@ export function MobileBottomNav({ user, balance }: MobileBottomNavProps) {
                 </div>
 
                 {item.badge && !isActive && (
-                  <span className="absolute -top-1 -right-2 px-1 py-0.2 rounded-full text-[9px] font-mono font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/10 shadow-2xs">
+                  <span className="absolute -top-1 -right-2 px-1 py-0.2 rounded-none text-[9px] font-mono font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-white/10 shadow-none">
                     {item.badge}
                   </span>
                 )}

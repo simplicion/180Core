@@ -314,7 +314,7 @@ export function MultiPricingDrawer({
           </div>
           <div className="flex items-center gap-2">
             <span
-              className={`text-[10px] font-mono px-2.5 py-1 rounded-full font-bold border ${
+              className={`text-[10px] font-mono px-2.5 py-1 rounded-none font-bold border ${
                 enabled
                   ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                   : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 border-zinc-200 dark:border-white/10'
@@ -349,7 +349,7 @@ export function MultiPricingDrawer({
             <Button
               type="button"
               onClick={handleSaveDrawer}
-              className="bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-sm cursor-pointer"
+              className="bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs px-5 py-2.5 rounded-none shadow-none shadow-none cursor-pointer"
             >
               Save Configuration
             </Button>
@@ -374,12 +374,12 @@ export function MultiPricingDrawer({
             role="switch"
             aria-checked={enabled}
             onClick={() => setEnabled(!enabled)}
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
               enabled ? 'bg-primary' : 'bg-zinc-300 dark:bg-zinc-700'
             }`}
           >
             <span
-              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow-none ring-0 transition duration-200 ease-in-out ${
                 enabled ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
@@ -402,9 +402,9 @@ export function MultiPricingDrawer({
                 <button
                   type="button"
                   onClick={() => setMode('HYBRID')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                     mode === 'HYBRID'
-                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-xs'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-none'
                       : 'border-zinc-200 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10'
                   }`}
                 >
@@ -420,9 +420,9 @@ export function MultiPricingDrawer({
                 <button
                   type="button"
                   onClick={() => setMode('CUSTOM_ONLY')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                     mode === 'CUSTOM_ONLY'
-                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-xs'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-none'
                       : 'border-zinc-200 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10'
                   }`}
                 >
@@ -438,9 +438,9 @@ export function MultiPricingDrawer({
                 <button
                   type="button"
                   onClick={() => setMode('PPP_FALLBACK')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                     mode === 'PPP_FALLBACK'
-                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-xs'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-none'
                       : 'border-zinc-200 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10'
                   }`}
                 >
@@ -456,10 +456,10 @@ export function MultiPricingDrawer({
             </div>
 
             {/* 3. Add / Edit Country Override Box */}
-            <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 space-y-4 shadow-xs">
+            <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 space-y-4 shadow-none">
               <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
                 <div className="flex items-center gap-2">
-                  <span className="p-1.5 rounded-lg bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary">
+                  <span className="p-1.5 rounded-none bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary">
                     <Plus className="w-4 h-4" />
                   </span>
                   <div>
@@ -491,7 +491,7 @@ export function MultiPricingDrawer({
                   <select
                     value={selectedCountryCode}
                     onChange={(e) => setSelectedCountryCode(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     {filteredCountries.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -510,7 +510,7 @@ export function MultiPricingDrawer({
                     <button
                       type="button"
                       onClick={() => setRuleType('FIXED_PRICE')}
-                      className={`px-3 py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
+                      className={`px-3 py-2 rounded-none text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
                         ruleType === 'FIXED_PRICE'
                           ? 'border-primary-border bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary'
                           : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
@@ -522,7 +522,7 @@ export function MultiPricingDrawer({
                     <button
                       type="button"
                       onClick={() => setRuleType('PERCENTAGE_DISCOUNT')}
-                      className={`px-3 py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
+                      className={`px-3 py-2 rounded-none text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
                         ruleType === 'PERCENTAGE_DISCOUNT'
                           ? 'border-primary-border bg-primary-subtle dark:bg-primary-subtle text-primary dark:text-primary'
                           : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
@@ -553,7 +553,7 @@ export function MultiPricingDrawer({
                           value={customAmount}
                           onChange={(e) => setCustomAmount(e.target.value)}
                           placeholder="e.g. 1499"
-                          className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono font-bold text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                          className="w-full pl-9 pr-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono font-bold text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                         />
                       </div>
                     </div>
@@ -565,7 +565,7 @@ export function MultiPricingDrawer({
                         type="text"
                         value={selectedCurrency}
                         onChange={(e) => setSelectedCurrency(e.target.value.toUpperCase())}
-                        className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900 text-xs font-mono font-bold text-zinc-950 dark:text-white focus:outline-none"
+                        className="w-full px-3 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900 text-xs font-mono font-bold text-zinc-950 dark:text-white focus:outline-none"
                       />
                     </div>
                   </>
@@ -583,7 +583,7 @@ export function MultiPricingDrawer({
                           value={discountPercent}
                           onChange={(e) => setDiscountPercent(e.target.value)}
                           placeholder="e.g. 50"
-                          className="w-full pr-8 pl-4 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono font-bold text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                          className="w-full pr-8 pl-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono font-bold text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                         />
                         <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-zinc-400">
                           %
@@ -591,7 +591,7 @@ export function MultiPricingDrawer({
                       </div>
                     </div>
                     <div className="flex items-end">
-                      <div className="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-[11px] text-zinc-500 w-full flex items-center gap-2">
+                      <div className="p-2.5 rounded-none bg-zinc-100 dark:bg-zinc-900 text-[11px] text-zinc-500 w-full flex items-center gap-2">
                         <Info className="w-3.5 h-3.5 text-primary shrink-0" />
                         <span>
                           Customer will get {discountPercent}% off converted price in {currentCountry.currency}.
@@ -617,7 +617,7 @@ export function MultiPricingDrawer({
                   type="button"
                   size="sm"
                   onClick={handleSaveCountryRule}
-                  className="bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs rounded-xl cursor-pointer"
+                  className="bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs rounded-none cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 mr-1" />
                   {editingRuleIndex !== null ? 'Update Override' : 'Save Country Override'}
@@ -667,7 +667,7 @@ export function MultiPricingDrawer({
                         <div>
                           <div className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
                             {rule.countryName}
-                            <span className="px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-[10px] font-mono text-zinc-600 dark:text-zinc-400 font-bold border border-zinc-200 dark:border-white/5">
+                            <span className="px-1.5 py-0.5 rounded-none bg-zinc-100 dark:bg-zinc-800 text-[10px] font-mono text-zinc-600 dark:text-zinc-400 font-bold border border-zinc-200 dark:border-white/5">
                               {rule.countryCode}
                             </span>
                           </div>
@@ -697,7 +697,7 @@ export function MultiPricingDrawer({
                           <button
                             type="button"
                             onClick={() => handleEditRule(rule, idx)}
-                            className="p-1.5 rounded-lg text-zinc-400 hover:text-primary hover:bg-primary-subtle dark:hover:bg-primary-subtle transition-colors"
+                            className="p-1.5 rounded-none text-zinc-400 hover:text-primary hover:bg-primary-subtle dark:hover:bg-primary-subtle transition-colors"
                             title="Edit Rule"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -705,7 +705,7 @@ export function MultiPricingDrawer({
                           <button
                             type="button"
                             onClick={() => handleDeleteRule(rule.countryCode)}
-                            className="p-1.5 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                            className="p-1.5 rounded-none text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
                             title="Remove Rule"
                           >
                             <Trash2 className="w-3.5 h-3.5" />

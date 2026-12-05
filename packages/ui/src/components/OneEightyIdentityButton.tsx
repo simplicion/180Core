@@ -273,12 +273,12 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
     <>
       {/* ── 1. Black Capricorn Brand Mark Badge ────────────────── */}
       <div
-        className={`relative shrink-0 w-8 h-8 rounded-xl border transition-all duration-200 flex items-center justify-center ${
+        className={`relative shrink-0 w-8 h-8 rounded-none border transition-all duration-200 flex items-center justify-center ${
           isBusy
-            ? 'bg-primary-subtle/80 border-primary-border shadow-sm shadow-sm'
+            ? 'bg-primary-subtle/80 border-primary-border shadow-none shadow-none'
             : isDark
               ? 'bg-zinc-900 border-white/10 group-hover:scale-105'
-              : 'bg-slate-50 border-slate-200/80 group-hover:scale-105 shadow-xs'
+              : 'bg-slate-50 border-slate-200/80 group-hover:scale-105 shadow-none'
         }`}
       >
         {!imgError ? (
@@ -346,7 +346,7 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
 
       {/* ── 3. Interactive Chevron Arrow / Spinner ────────────── */}
       <div
-        className={`shrink-0 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200 ${
+        className={`shrink-0 w-5 h-5 rounded-none flex items-center justify-center transition-all duration-200 ${
           isBusy
             ? isGradient
               ? 'text-white'

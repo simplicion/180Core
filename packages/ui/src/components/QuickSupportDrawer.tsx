@@ -332,7 +332,7 @@ export function QuickSupportDrawer({
                 {/* Header */}
                 <div className="p-4 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 flex items-center justify-between">
                     <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br bg-primary to-rose-600 text-white flex items-center justify-center shadow-md shadow-sm border border-white/20 shrink-0">
+                        <div className="w-8 h-8 rounded-none bg-gradient-to-br bg-primary to-rose-600 text-white flex items-center justify-center shadow-none shadow-none border border-white/20 shrink-0">
                             <LifeBuoy className="w-4 h-4 text-white" />
                         </div>
                         <div className="flex items-center gap-2 flex-wrap">
@@ -343,7 +343,7 @@ export function QuickSupportDrawer({
                                 href="https://chat.whatsapp.com/JJT1HNa7XXAAXLQBH1B6Hd?s=sh&p=a&mlu=4&ilr=4"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm group"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none text-[11px] font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-none group"
                                 title="Follow this link to join 180 core WhatsApp group"
                             >
                                 <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-500 fill-current shrink-0" />
@@ -356,7 +356,7 @@ export function QuickSupportDrawer({
                     <button
                         onClick={handleClose}
                         disabled={submitting}
-                        className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
+                        className="p-1.5 rounded-none text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
                         aria-label="Close"
                     >
                         <X className="w-4 h-4" />
@@ -368,7 +368,7 @@ export function QuickSupportDrawer({
                     {submittedTicket ? (
                         /* Compact Success Confirmation */
                         <div className="py-8 flex flex-col items-center text-center space-y-3 animate-in zoom-in-95 duration-200">
-                            <div className="w-12 h-12 rounded-none bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm">
+                            <div className="w-12 h-12 rounded-none bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-none">
                                 <CheckCircle2 className="w-6 h-6" />
                             </div>
                             <div className="space-y-1">
@@ -377,19 +377,19 @@ export function QuickSupportDrawer({
                                     Transmitted directly to platform engineering with telemetry.
                                 </p>
                             </div>
-                            <div className="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 font-mono text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                            <div className="px-3 py-1.5 rounded-none bg-zinc-100 dark:bg-zinc-800 font-mono text-xs font-bold text-zinc-700 dark:text-zinc-300">
                                 Ref: #{submittedTicket.id}
                             </div>
                             <div className="pt-2 flex items-center gap-2">
                                 <button
                                     onClick={resetForm}
-                                    className="px-3.5 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold shadow-xs hover:bg-zinc-800 transition-all"
+                                    className="px-3.5 py-2 rounded-none bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold shadow-none hover:bg-zinc-800 transition-all"
                                 >
                                     New Report
                                 </button>
                                 <button
                                     onClick={handleClose}
-                                    className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-bold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
+                                    className="px-3.5 py-2 rounded-none border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-bold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
                                 >
                                     Close
                                 </button>
@@ -411,9 +411,9 @@ export function QuickSupportDrawer({
                                                 setPriority(cat.priority);
                                             }}
                                             className={clsx(
-                                                'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all border shrink-0',
+                                                'px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all border shrink-0',
                                                 isSelected
-                                                    ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-white shadow-xs'
+                                                    ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-white shadow-none'
                                                     : 'bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700 hover:border-zinc-400'
                                             )}
                                         >
@@ -430,7 +430,7 @@ export function QuickSupportDrawer({
                                     onChange={(e) => setDescription(e.target.value.slice(0, 5000))}
                                     placeholder="Describe what happened in detail... (Tip: paste screenshot directly anywhere with Ctrl+V or Cmd+V)"
                                     rows={5}
-                                    className="w-full text-xs min-h-[140px] bg-zinc-50/70 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3.5 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition-all resize-y leading-relaxed font-sans"
+                                    className="w-full text-xs min-h-[140px] bg-zinc-50/70 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-none p-3.5 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition-all resize-y leading-relaxed font-sans"
                                     required
                                 />
                                 <div className="text-[10px] font-mono font-medium text-zinc-400 text-right mt-1">
@@ -449,7 +449,7 @@ export function QuickSupportDrawer({
                                         {attachments.map((file) => (
                                             <div
                                                 key={file.id}
-                                                className="relative group rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 w-14 h-14 shrink-0 shadow-xs"
+                                                className="relative group rounded-none overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 w-14 h-14 shrink-0 shadow-none"
                                             >
                                                 <img 
                                                     src={file.dataUrl} 
@@ -463,7 +463,7 @@ export function QuickSupportDrawer({
                                                         e.stopPropagation();
                                                         removeAttachment(file.id);
                                                     }}
-                                                    className="absolute top-1 right-1 p-0.5 rounded-full bg-zinc-900/90 text-white hover:bg-rose-600 transition-colors shadow-xs"
+                                                    className="absolute top-1 right-1 p-0.5 rounded-none bg-zinc-900/90 text-white hover:bg-rose-600 transition-colors shadow-none"
                                                     title="Remove"
                                                 >
                                                     <X className="w-2.5 h-2.5" />
@@ -491,7 +491,7 @@ export function QuickSupportDrawer({
                                 <button
                                     type="button"
                                     onClick={() => fileInputRef.current?.click()}
-                                    className="px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 text-[11px] font-semibold flex items-center gap-1.5 transition-all"
+                                    className="px-2.5 py-1.5 rounded-none border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 text-[11px] font-semibold flex items-center gap-1.5 transition-all"
                                     title="Attach screenshot or paste directly (Ctrl+V)"
                                 >
                                     <Paperclip className="w-3.5 h-3.5" />
@@ -501,7 +501,7 @@ export function QuickSupportDrawer({
                                 <button
                                     type="submit"
                                     disabled={submitting || !description.trim()}
-                                    className="px-4 py-1.5 rounded-lg bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-bold text-xs shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 active:scale-95"
+                                    className="px-4 py-1.5 rounded-none bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-bold text-xs shadow-none disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 active:scale-95"
                                 >
                                     {submitting ? (
                                         <>
@@ -527,15 +527,15 @@ export function QuickSupportDrawer({
                     className="fixed inset-0 z-60 bg-black/95 backdrop-blur-xs flex items-center justify-center p-4"
                     onClick={() => setLightboxImage(null)}
                 >
-                    <div className="relative max-w-4xl max-h-[90vh] overflow-hidden rounded-xl shadow-none">
+                    <div className="relative max-w-4xl max-h-[90vh] overflow-hidden rounded-none shadow-none">
                         <img 
                             src={lightboxImage} 
                             alt="Screenshot preview" 
-                            className="max-w-full max-h-[85vh] object-contain rounded-lg"
+                            className="max-w-full max-h-[85vh] object-contain rounded-none"
                         />
                         <button
                             onClick={() => setLightboxImage(null)}
-                            className="absolute top-3 right-3 p-2 rounded-full bg-slate-900/80 text-white hover:bg-slate-900 transition-colors shadow-lg"
+                            className="absolute top-3 right-3 p-2 rounded-none bg-slate-900/80 text-white hover:bg-slate-900 transition-colors shadow-none"
                         >
                             <X className="w-4 h-4" />
                         </button>

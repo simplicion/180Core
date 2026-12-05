@@ -76,8 +76,8 @@ export function AILogo({
         <div
             className={clsx(
                 "relative flex items-center justify-center shrink-0 select-none",
-                isRound ? "rounded-full" : "rounded-xl",
-                "bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 shadow-xs",
+                isRound ? "rounded-none" : "rounded-none",
+                "bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 shadow-none",
                 className
             )}
             style={{ width: size, height: size }}

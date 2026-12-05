@@ -82,7 +82,7 @@ export function FloatingSupportWidget() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Open Sovereign Telemetry Support Desk"
           title="Open Sovereign Telemetry Support Desk"
-          className="group relative flex items-center justify-center h-14 w-14 rounded-none bg-gradient-to-tr bg-primary via-indigo-600 to-purple-600 hover:bg-primary-subtle0 hover:to-purple-500 text-white shadow-none shadow-sm border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 min-h-[44px] min-w-[44px]"
+          className="group relative flex items-center justify-center h-14 w-14 rounded-none bg-gradient-to-tr bg-primary via-indigo-600 to-purple-600 hover:bg-primary-subtle0 hover:to-purple-500 text-white shadow-none shadow-none border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 min-h-[44px] min-w-[44px]"
         >
           {isOpen ? (
             <X className="h-6 w-6 transition-transform duration-200 group-hover:rotate-90" />
@@ -91,7 +91,7 @@ export function FloatingSupportWidget() {
               <Headphones className="h-6 w-6 transition-transform duration-200 group-hover:scale-110" />
               <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-black" />
+                <span className="relative inline-flex rounded-none h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-black" />
               </span>
             </>
           )}
@@ -104,13 +104,13 @@ export function FloatingSupportWidget() {
           {/* Header */}
           <div className="p-4 bg-zinc-50 dark:bg-zinc-900/60 border-b border-zinc-100 dark:border-white/5 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
+              <div className="h-8 w-8 rounded-none bg-primary-subtle text-primary flex items-center justify-center font-bold">
                 <Headphones className="h-4 w-4" />
               </div>
               <div>
                 <h3 className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                   Telemetry Support Desk
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-bold border border-emerald-500/20">
+                  <span className="text-[9px] px-1.5 py-0.5 rounded-none bg-emerald-500/10 text-emerald-500 font-bold border border-emerald-500/20">
                     Live
                   </span>
                 </h3>
@@ -120,7 +120,7 @@ export function FloatingSupportWidget() {
 
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              className="p-1.5 rounded-none text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -143,14 +143,14 @@ export function FloatingSupportWidget() {
                 <div className="flex items-center justify-center gap-3 pt-2">
                   <button
                     onClick={handleReset}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/10"
+                    className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/10"
                   >
                     Submit Another
                   </button>
                   <Link
                     href="/support"
                     onClick={() => setIsOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white flex items-center gap-1.5 shadow-md shadow-sm"
+                    className="px-4 py-2 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white flex items-center gap-1.5 shadow-none shadow-none"
                   >
                     <span>View Support Desk</span>
                     <ExternalLink className="h-3 w-3" />
@@ -169,7 +169,7 @@ export function FloatingSupportWidget() {
                     placeholder="e.g. Settlement latency or Checkout API 500"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3 py-2 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -181,7 +181,7 @@ export function FloatingSupportWidget() {
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+                      className="w-full px-2.5 py-2 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
                     >
                       <option value="BUG_REPORT">Bug Report</option>
                       <option value="PAYMENT_ISSUE">Payment Issue</option>
@@ -198,7 +198,7 @@ export function FloatingSupportWidget() {
                     <select
                       value={priority}
                       onChange={(e) => setPriority(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+                      className="w-full px-2.5 py-2 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
                     >
                       <option value="LOW">Low</option>
                       <option value="MEDIUM">Medium</option>
@@ -217,7 +217,7 @@ export function FloatingSupportWidget() {
                     placeholder="operator@180core.cloud"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3 py-2 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -231,11 +231,11 @@ export function FloatingSupportWidget() {
                     placeholder="Describe the anomaly, error code, or telemetry logs..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                    className="w-full px-3 py-2 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                   />
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-primary-subtle0/5 border border-primary-border text-[10px] text-zinc-500 flex items-center justify-between">
+                <div className="p-2.5 rounded-none bg-primary-subtle0/5 border border-primary-border text-[10px] text-zinc-500 flex items-center justify-between">
                   <span>Captures active route & client headers</span>
                   <span className="font-mono text-primary font-bold">Auto-Attached</span>
                 </div>
@@ -243,7 +243,7 @@ export function FloatingSupportWidget() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-2.5 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 disabled:opacity-50 text-white shadow-md shadow-sm transition-all flex items-center justify-center gap-2 min-h-[44px]"
+                  className="w-full py-2.5 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 disabled:opacity-50 text-white shadow-none shadow-none transition-all flex items-center justify-center gap-2 min-h-[44px]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>{submitting ? 'Dispatching Telemetry...' : 'Submit Support Ticket'}</span>

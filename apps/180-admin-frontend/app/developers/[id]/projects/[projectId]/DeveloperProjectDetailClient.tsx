@@ -350,7 +350,7 @@ export default function DeveloperProjectDetailClient({
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto space-y-6">
-        <div className="h-6 w-36 bg-zinc-200 dark:bg-white/10 rounded-lg animate-pulse" />
+        <div className="h-6 w-36 bg-zinc-200 dark:bg-white/10 rounded-none animate-pulse" />
         <div className="h-32 bg-zinc-100 dark:bg-white/5 rounded-none animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {[...Array(5)].map((_, i) => (
@@ -372,7 +372,7 @@ export default function DeveloperProjectDetailClient({
         </p>
         <Link
           href={`/developers/${developerId}`}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-white hover:bg-primary-subtle0 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-none text-xs font-semibold bg-primary text-white hover:bg-primary-subtle0 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Return to Developer Profile
@@ -425,7 +425,7 @@ export default function DeveloperProjectDetailClient({
         <div className="flex items-center gap-3">
           <Link
             href={`/developers/${developerId}`}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors p-2 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors p-2 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Developer Profile</span>
@@ -435,7 +435,7 @@ export default function DeveloperProjectDetailClient({
           <div className="relative">
             <button
               onClick={() => setIsSwitcherOpen(!isSwitcherOpen)}
-              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 hover:border-primary-border text-zinc-900 dark:text-white shadow-sm transition-all"
+              className="flex items-center gap-2.5 px-3.5 py-2 rounded-none text-xs font-semibold bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 hover:border-primary-border text-zinc-900 dark:text-white shadow-none transition-all"
             >
               <div className="h-2 w-2 rounded-full bg-emerald-500" />
               <span>Switch Project:</span>
@@ -457,7 +457,7 @@ export default function DeveloperProjectDetailClient({
                         setIsSwitcherOpen(false);
                         router.push(`/developers/${developerId}/projects/${p.id}`);
                       }}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors ${
+                      className={`w-full text-left px-3 py-2 rounded-none text-xs flex items-center justify-between transition-colors ${
                         isCurrent
                           ? 'bg-primary-subtle text-primary dark:text-primary font-bold'
                           : 'hover:bg-zinc-100 dark:hover:bg-white/5 text-zinc-800 dark:text-zinc-200'
@@ -468,7 +468,7 @@ export default function DeveloperProjectDetailClient({
                         <div className="text-[10px] font-mono text-zinc-400 truncate">{p.clientId}</div>
                       </div>
                       <span
-                        className={`text-[9px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+                        className={`text-[9px] px-2 py-0.5 rounded-none font-bold shrink-0 ${
                           p.isActive !== false
                             ? 'bg-emerald-500/10 text-emerald-500'
                             : 'bg-rose-500/10 text-rose-500'
@@ -487,7 +487,7 @@ export default function DeveloperProjectDetailClient({
         {/* Action buttons */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Live Auto-Sync Control */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-xs">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-xs">
             <span className="text-zinc-400 font-medium">Auto-Sync:</span>
             <select
               value={autoRefreshInterval}
@@ -508,7 +508,7 @@ export default function DeveloperProjectDetailClient({
 
           <button
             onClick={handleRefresh}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-white/5 text-zinc-800 dark:text-zinc-200 transition-colors flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-white/5 text-zinc-800 dark:text-zinc-200 transition-colors flex items-center gap-2"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-primary' : ''}`} />
             <span>Live Sync</span>
@@ -516,7 +516,7 @@ export default function DeveloperProjectDetailClient({
 
           <button
             onClick={handleExportSessionsCsv}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export Logs</span>
@@ -526,7 +526,7 @@ export default function DeveloperProjectDetailClient({
             href={`http://localhost:3008/dashboard/apps/${project.id}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary-subtle dark:bg-primary-subtle hover:bg-primary-subtle dark:hover:bg-primary-subtle text-primary dark:text-primary border border-primary-border dark:border-primary-border transition-colors flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-primary-subtle dark:bg-primary-subtle hover:bg-primary-subtle dark:hover:bg-primary-subtle text-primary dark:text-primary border border-primary-border dark:border-primary-border transition-colors flex items-center gap-2"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Open in Dev Console</span>
@@ -535,10 +535,10 @@ export default function DeveloperProjectDetailClient({
       </div>
 
       {/* Project Hero Identity Card */}
-      <div className="p-6 sm:p-8 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+      <div className="p-6 sm:p-8 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4 sm:gap-6">
-            <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-none bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-black text-xl sm:text-2xl shadow-lg shadow-sm shrink-0">
+            <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-none bg-gradient-to-tr bg-primary bg-primary flex items-center justify-center text-white font-black text-xl sm:text-2xl shadow-none shadow-none shrink-0">
               {project.name?.slice(0, 2).toUpperCase() || 'PR'}
             </div>
 
@@ -548,7 +548,7 @@ export default function DeveloperProjectDetailClient({
                   {project.name}
                 </h1>
                 <span
-                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[11px] font-bold ${
                     project.isActive !== false
                       ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                       : 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
@@ -558,7 +558,7 @@ export default function DeveloperProjectDetailClient({
                   {project.isActive !== false ? 'PROJECT ACTIVE' : 'PROJECT SUSPENDED'}
                 </span>
                 {project.customGatewayType && project.customGatewayType !== 'NONE' && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                  <span className="px-2.5 py-0.5 rounded-none text-[10px] font-semibold bg-amber-500/10 text-amber-500 border border-amber-500/20">
                     BYOG: {project.customGatewayType}
                   </span>
                 )}
@@ -579,7 +579,7 @@ export default function DeveloperProjectDetailClient({
 
               {/* Client ID & Credentials hint */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200/60 dark:border-white/5 font-mono text-[11px] text-zinc-600 dark:text-zinc-300">
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-zinc-100 dark:bg-white/5 border border-zinc-200/60 dark:border-white/5 font-mono text-[11px] text-zinc-600 dark:text-zinc-300">
                   <span className="text-zinc-400">Client ID:</span>
                   <span>{project.clientId}</span>
                   <button
@@ -591,7 +591,7 @@ export default function DeveloperProjectDetailClient({
                 </div>
 
                 {project.clientSecretHint && (
-                  <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200/60 dark:border-white/5 font-mono text-[11px] text-zinc-500">
+                  <div className="flex items-center gap-1 px-2.5 py-1 rounded-none bg-zinc-100 dark:bg-white/5 border border-zinc-200/60 dark:border-white/5 font-mono text-[11px] text-zinc-500">
                     <span>Secret: {project.clientSecretHint}</span>
                   </div>
                 )}
@@ -603,7 +603,7 @@ export default function DeveloperProjectDetailClient({
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={handleToggleProjectStatus}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold border transition-colors flex items-center gap-2 ${
+              className={`px-4 py-2.5 rounded-none text-xs font-bold border transition-colors flex items-center gap-2 ${
                 project.isActive !== false
                   ? 'bg-rose-500/10 text-rose-500 border-rose-500/20 hover:bg-rose-500/20'
                   : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500/20'
@@ -616,7 +616,7 @@ export default function DeveloperProjectDetailClient({
             <button
               disabled={isRotatingSecret}
               onClick={handleRotateSecret}
-              className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-2"
+              className="px-4 py-2.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-2"
             >
               <RotateCw className={`h-3.5 w-3.5 ${isRotatingSecret ? 'animate-spin' : ''}`} />
               <span>Rotate Secret</span>
@@ -628,7 +628,7 @@ export default function DeveloperProjectDetailClient({
       {/* 5 Project KPI Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Metric 1: Total Incoming GMV */}
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Total Incoming Payments</span>
             <DollarSign className="h-4 w-4 text-emerald-500" />
@@ -642,7 +642,7 @@ export default function DeveloperProjectDetailClient({
         </div>
 
         {/* Metric 2: Active Services & Components */}
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Active Services</span>
             <Layers className="h-4 w-4 text-primary" />
@@ -659,7 +659,7 @@ export default function DeveloperProjectDetailClient({
         </div>
 
         {/* Metric 3: Project Sovereign Wallet Balance */}
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Project Wallet Balance</span>
             <Wallet className="h-4 w-4 text-emerald-500" />
@@ -690,7 +690,7 @@ export default function DeveloperProjectDetailClient({
         </div>
 
         {/* Metric 4: Payouts Requested from this Project */}
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Requested Payouts</span>
             <ArrowDownToLine className="h-4 w-4 text-primary" />
@@ -704,7 +704,7 @@ export default function DeveloperProjectDetailClient({
         </div>
 
         {/* Metric 5: Success & Conversion Rate */}
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-2">
           <div className="flex items-center justify-between text-zinc-500 text-xs">
             <span className="font-medium">Checkout Success Rate</span>
             <TrendingUp className="h-4 w-4 text-primary" />
@@ -732,14 +732,14 @@ export default function DeveloperProjectDetailClient({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {/* Service 1: 180 Pay Gateway */}
-          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <CreditCard className="h-4 w-4 text-emerald-500" />
                 <h4 className="font-bold text-xs text-zinc-900 dark:text-white">180 Pay Gateway</h4>
               </div>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                   services.payGateway.isEnabled
                     ? 'bg-emerald-500/10 text-emerald-500'
                     : 'bg-zinc-100 dark:bg-white/5 text-zinc-400'
@@ -768,14 +768,14 @@ export default function DeveloperProjectDetailClient({
           </div>
 
           {/* Service 2: 180 Universal Identity */}
-          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Key className="h-4 w-4 text-primary" />
                 <h4 className="font-bold text-xs text-zinc-900 dark:text-white">180 Identity (OAuth 2.0)</h4>
               </div>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                   services.identityAuth.isEnabled
                     ? 'bg-primary-subtle text-primary'
                     : 'bg-zinc-100 dark:bg-white/5 text-zinc-400'
@@ -804,14 +804,14 @@ export default function DeveloperProjectDetailClient({
           </div>
 
           {/* Service 3: Sovereign Wallet & Settlement */}
-          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Wallet className="h-4 w-4 text-emerald-500" />
                 <h4 className="font-bold text-xs text-zinc-900 dark:text-white">Sovereign Wallet</h4>
               </div>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                   services.sovereignWallet.status === 'ACTIVE'
                     ? 'bg-emerald-500/10 text-emerald-500'
                     : 'bg-rose-500/10 text-rose-500'
@@ -840,14 +840,14 @@ export default function DeveloperProjectDetailClient({
           </div>
 
           {/* Service 4: Webhooks & Event Streaming */}
-          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Webhook className="h-4 w-4 text-purple-500" />
                 <h4 className="font-bold text-xs text-zinc-900 dark:text-white">Webhooks & Events</h4>
               </div>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                   services.webhooks.isEnabled
                     ? 'bg-purple-500/10 text-purple-500'
                     : 'bg-zinc-100 dark:bg-white/5 text-zinc-400'
@@ -870,14 +870,14 @@ export default function DeveloperProjectDetailClient({
           </div>
 
           {/* Service 5: Custom Pay Domain */}
-          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Globe className="h-4 w-4 text-primary" />
                 <h4 className="font-bold text-xs text-zinc-900 dark:text-white">Custom Pay Domain</h4>
               </div>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                   services.customDomain.isEnabled
                     ? 'bg-primary-subtle text-primary'
                     : 'bg-zinc-100 dark:bg-white/5 text-zinc-400'
@@ -900,14 +900,14 @@ export default function DeveloperProjectDetailClient({
           </div>
 
           {/* Service 6: Subscriptions Engine */}
-          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Receipt className="h-4 w-4 text-cyan-500" />
                 <h4 className="font-bold text-xs text-zinc-900 dark:text-white">Subscriptions Engine</h4>
               </div>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                   services.subscriptions.isEnabled
                     ? 'bg-cyan-500/10 text-cyan-500'
                     : 'bg-zinc-100 dark:bg-white/5 text-zinc-400'
@@ -932,7 +932,7 @@ export default function DeveloperProjectDetailClient({
       </div>
 
       {/* Payment Graph & Revenue Analytics Section */}
-      <div className="p-6 sm:p-8 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-6">
+      <div className="p-6 sm:p-8 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-3">
@@ -941,14 +941,14 @@ export default function DeveloperProjectDetailClient({
                 Payment Graph & Revenue Trajectory ({timeRangeFilter === '7D' ? 'Last 7 Days' : timeRangeFilter === '14D' ? 'Last 14 Days' : 'Last 30 Days'})
               </h3>
               {/* Range tabs */}
-              <div className="flex items-center p-0.5 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-[11px] font-semibold">
+              <div className="flex items-center p-0.5 rounded-none bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-[11px] font-semibold">
                 {(['7D', '14D', '30D'] as const).map((r) => (
                   <button
                     key={r}
                     onClick={() => setTimeRangeFilter(r)}
-                    className={`px-2.5 py-1 rounded-lg transition-colors ${
+                    className={`px-2.5 py-1 rounded-none transition-colors ${
                       timeRangeFilter === r
-                        ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs font-bold'
+                        ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-none font-bold'
                         : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                     }`}
                   >
@@ -968,11 +968,11 @@ export default function DeveloperProjectDetailClient({
 
           <div className="flex items-center gap-4 text-xs">
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-md bg-emerald-500 inline-block" />
+              <span className="h-3 w-3 rounded-none bg-emerald-500 inline-block" />
               <span className="text-zinc-500">Captured Volume</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-md bg-amber-500 inline-block" />
+              <span className="h-3 w-3 rounded-none bg-amber-500 inline-block" />
               <span className="text-zinc-500">Pending / In-Flight</span>
             </div>
           </div>
@@ -995,7 +995,7 @@ export default function DeveloperProjectDetailClient({
                 >
                   {/* Tooltip on hover */}
                   {isHovered && (
-                    <div className="absolute bottom-full mb-2 z-30 px-3 py-2 rounded-xl bg-zinc-900 text-white text-[10px] shadow-none whitespace-nowrap pointer-events-none">
+                    <div className="absolute bottom-full mb-2 z-30 px-3 py-2 rounded-none bg-zinc-900 text-white text-[10px] shadow-none whitespace-nowrap pointer-events-none">
                       <div className="font-bold">{point.label}</div>
                       <div className="text-emerald-400 font-mono font-semibold">
                         Captured: ${point.successfulVolume.toFixed(2)}
@@ -1021,7 +1021,7 @@ export default function DeveloperProjectDetailClient({
                       style={{ height: `${successHeight}%` }}
                       className={`w-full rounded-t-sm transition-all ${
                         point.successfulVolume > 0
-                          ? 'bg-emerald-500 group-hover:bg-emerald-400 shadow-sm'
+                          ? 'bg-emerald-500 group-hover:bg-emerald-400 shadow-none'
                           : 'bg-zinc-200 dark:bg-white/10'
                       }`}
                     />
@@ -1047,13 +1047,13 @@ export default function DeveloperProjectDetailClient({
       </div>
 
       {/* Live Payment Logs Section */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden p-6 sm:p-8 space-y-4">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden p-6 sm:p-8 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-white/10">
           <div>
             <h3 className="text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
               <Receipt className="h-5 w-5 text-primary" />
               Live Payment Logs & Stream
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-subtle text-primary border border-primary-border">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-none bg-primary-subtle text-primary border border-primary-border">
                 {filteredSessions.length} / {livePaymentLogs?.length || 0} Sessions
               </span>
             </h3>
@@ -1070,14 +1070,14 @@ export default function DeveloperProjectDetailClient({
                 placeholder="Search session ID, customer..."
                 value={sessionSearch}
                 onChange={(e) => setSessionSearch(e.target.value)}
-                className="pl-9 pr-4 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none w-52"
+                className="pl-9 pr-4 py-2 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none w-52"
               />
             </div>
 
             <select
               value={sessionStatusFilter}
               onChange={(e: any) => setSessionStatusFilter(e.target.value)}
-              className="px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+              className="px-3 py-2 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
             >
               <option value="ALL">All Status</option>
               <option value="CAPTURED">Captured / Paid</option>
@@ -1088,7 +1088,7 @@ export default function DeveloperProjectDetailClient({
             <select
               value={sessionModeFilter}
               onChange={(e: any) => setSessionModeFilter(e.target.value)}
-              className="px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+              className="px-3 py-2 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
             >
               <option value="ALL">All Modes</option>
               <option value="payment">One-Time Payment</option>
@@ -1097,7 +1097,7 @@ export default function DeveloperProjectDetailClient({
 
             <button
               onClick={handleExportSessionsCsv}
-              className="px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
+              className="px-3 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Export</span>
@@ -1164,7 +1164,7 @@ export default function DeveloperProjectDetailClient({
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold ${
                             isSuccess
                               ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                               : session.status === 'PENDING'
@@ -1181,7 +1181,7 @@ export default function DeveloperProjectDetailClient({
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => setSelectedSession(session)}
-                          className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 transition-colors inline-flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-none text-[10px] font-bold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 transition-colors inline-flex items-center gap-1"
                         >
                           <Eye className="h-3 w-3" />
                           <span>View</span>
@@ -1197,13 +1197,13 @@ export default function DeveloperProjectDetailClient({
       </div>
 
       {/* Project Payout Requests & Settlement Section */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden p-6 sm:p-8 space-y-4">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden p-6 sm:p-8 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-white/10">
           <div>
             <h3 className="text-lg font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
               <ArrowDownToLine className="h-5 w-5 text-primary" />
               Project Settlement & Payout Requests
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-subtle text-primary border border-primary-border">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-none bg-primary-subtle text-primary border border-primary-border">
                 {filteredPayouts.length} / {payoutRequests?.length || 0} Requests
               </span>
             </h3>
@@ -1216,7 +1216,7 @@ export default function DeveloperProjectDetailClient({
             <select
               value={payoutStatusFilter}
               onChange={(e: any) => setPayoutStatusFilter(e.target.value)}
-              className="px-3 py-1.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+              className="px-3 py-1.5 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
             >
               <option value="ALL">All Payout Status</option>
               <option value="PENDING">Pending Review</option>
@@ -1227,7 +1227,7 @@ export default function DeveloperProjectDetailClient({
 
             <button
               onClick={handleExportPayoutsCsv}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-colors flex items-center gap-1.5"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Export Payouts</span>
@@ -1287,7 +1287,7 @@ export default function DeveloperProjectDetailClient({
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold ${
                             payout.status === 'PAID' || payout.status === 'SETTLED'
                               ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                               : payout.status === 'APPROVED'
@@ -1314,7 +1314,7 @@ export default function DeveloperProjectDetailClient({
                             <>
                               <button
                                 onClick={() => handleApprovePayout(payout.id)}
-                                className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-primary-subtle hover:bg-primary-subtle text-primary dark:text-primary transition-colors"
+                                className="px-2.5 py-1 rounded-none text-[10px] font-bold bg-primary-subtle hover:bg-primary-subtle text-primary dark:text-primary transition-colors"
                               >
                                 Approve
                               </button>
@@ -1323,7 +1323,7 @@ export default function DeveloperProjectDetailClient({
                                   setSelectedPayout(payout);
                                   setPayoutModalType('SETTLE');
                                 }}
-                                className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 transition-colors"
+                                className="px-2.5 py-1 rounded-none text-[10px] font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 transition-colors"
                               >
                                 Settle (UTR)
                               </button>
@@ -1332,7 +1332,7 @@ export default function DeveloperProjectDetailClient({
                                   setSelectedPayout(payout);
                                   setPayoutModalType('REJECT');
                                 }}
-                                className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition-colors"
+                                className="px-2.5 py-1 rounded-none text-[10px] font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition-colors"
                               >
                                 Reject
                               </button>
@@ -1344,7 +1344,7 @@ export default function DeveloperProjectDetailClient({
                                 setSelectedPayout(payout);
                                 setPayoutModalType('SETTLE');
                               }}
-                              className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 transition-colors"
+                              className="px-2.5 py-1 rounded-none text-[10px] font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 transition-colors"
                             >
                               Settle (UTR)
                             </button>
@@ -1406,7 +1406,7 @@ export default function DeveloperProjectDetailClient({
 
               <div>
                 <span className="text-zinc-400 font-semibold">Metadata & Gateway Payload:</span>
-                <pre className="mt-1 p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-[11px] font-mono text-zinc-800 dark:text-zinc-200 overflow-x-auto max-h-48">
+                <pre className="mt-1 p-3 rounded-none bg-zinc-100 dark:bg-zinc-900 text-[11px] font-mono text-zinc-800 dark:text-zinc-200 overflow-x-auto max-h-48">
                   {JSON.stringify(selectedSession.metadata || {}, null, 2)}
                 </pre>
               </div>
@@ -1415,7 +1415,7 @@ export default function DeveloperProjectDetailClient({
             <div className="pt-2 flex justify-end">
               <button
                 onClick={() => setSelectedSession(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300"
               >
                 Close
               </button>
@@ -1464,7 +1464,7 @@ export default function DeveloperProjectDetailClient({
                   placeholder="e.g. UTR123498765432 or IMPS839210"
                   value={utrReference}
                   onChange={(e) => setUtrReference(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3.5 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 
@@ -1477,7 +1477,7 @@ export default function DeveloperProjectDetailClient({
                   placeholder="e.g. Transferred via HDFC Corporate Banking"
                   value={payoutAdminNote}
                   onChange={(e) => setPayoutAdminNote(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3.5 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
             </div>
@@ -1485,14 +1485,14 @@ export default function DeveloperProjectDetailClient({
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 onClick={() => setPayoutModalType(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 transition-colors"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 transition-colors"
               >
                 Cancel
               </button>
               <button
                 disabled={submittingPayout || !utrReference.trim()}
                 onClick={handleSettlePayoutSubmit}
-                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors disabled:opacity-50"
+                className="px-5 py-2.5 rounded-none text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors disabled:opacity-50"
               >
                 {submittingPayout ? 'Settling...' : 'Confirm Bank Settlement'}
               </button>
@@ -1528,7 +1528,7 @@ export default function DeveloperProjectDetailClient({
                   placeholder="e.g. Invalid bank account IFSC code. Please update your settlement settings."
                   value={payoutAdminNote}
                   onChange={(e) => setPayoutAdminNote(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  className="w-full px-3.5 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500"
                 />
               </div>
             </div>
@@ -1536,14 +1536,14 @@ export default function DeveloperProjectDetailClient({
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 onClick={() => setPayoutModalType(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 transition-colors"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 transition-colors"
               >
                 Cancel
               </button>
               <button
                 disabled={submittingPayout || !payoutAdminNote.trim()}
                 onClick={handleRejectPayoutSubmit}
-                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition-colors disabled:opacity-50"
+                className="px-5 py-2.5 rounded-none text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition-colors disabled:opacity-50"
               >
                 {submittingPayout ? 'Rejecting...' : 'Reject Request'}
               </button>

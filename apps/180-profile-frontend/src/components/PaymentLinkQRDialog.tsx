@@ -72,15 +72,15 @@ export function PaymentLinkQRDialog({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600 transition-colors cursor-pointer"
+            className="p-1 rounded-none text-zinc-400 hover:text-zinc-600 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-3 bg-white rounded-none border border-zinc-200 inline-block shadow-sm">
+        <div className="p-3 bg-white rounded-none border border-zinc-200 inline-block shadow-none">
           {qrDataUrl ? (
-            <img src={qrDataUrl} alt="Scan to pay" className="w-52 h-52 rounded-lg object-contain mx-auto" />
+            <img src={qrDataUrl} alt="Scan to pay" className="w-52 h-52 rounded-none object-contain mx-auto" />
           ) : (
             <div className="w-52 h-52 flex items-center justify-center text-zinc-400 text-xs">
               Generating QR...
@@ -102,7 +102,7 @@ export function PaymentLinkQRDialog({
           <button
             type="button"
             onClick={handleCopy}
-            className="py-2 px-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-xs font-semibold text-zinc-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="py-2 px-3 rounded-none border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-xs font-semibold text-zinc-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>Copy Link</span>
@@ -110,7 +110,7 @@ export function PaymentLinkQRDialog({
           <button
             type="button"
             onClick={handleDownload}
-            className="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-md shadow-indigo-500/20"
+            className="py-2 px-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-none shadow-indigo-500/20"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Save QR</span>

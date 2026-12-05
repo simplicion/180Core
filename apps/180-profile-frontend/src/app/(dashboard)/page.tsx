@@ -131,11 +131,11 @@ export default function HomePage() {
       {/* 2. Overview Main Blocks: Both cards side-by-side in a single row on mobile and desktop */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-6">
         {/* Block 1: Total Wallet Balance Block */}
-        <div className="p-3 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+        <div className="p-3 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-none hover:shadow-none transition-all flex flex-col justify-between group">
           <div>
             <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl sm:rounded-none bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-none sm:rounded-none bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0 shadow-none">
                   <Wallet className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
@@ -147,12 +147,12 @@ export default function HomePage() {
               </div>
 
               <div className="shrink-0">
-                <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 items-center gap-1.5">
+                <span className="hidden sm:inline-flex px-2.5 py-1 rounded-none text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   1-Click Ready
                 </span>
-                <span className="sm:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="sm:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded-none text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="w-1 h-1 rounded-none bg-emerald-500 animate-pulse" />
                   Ready
                 </span>
               </div>
@@ -199,7 +199,7 @@ export default function HomePage() {
                   },
                 });
               }}
-              className="w-full px-3 sm:px-5 py-2 sm:py-2.5 min-h-[36px] sm:min-h-[42px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-xs active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+              className="w-full px-3 sm:px-5 py-2 sm:py-2.5 min-h-[36px] sm:min-h-[42px] rounded-none bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-none active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
             >
               <CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>{isOpeningPay ? 'Opening 180 Pay...' : 'Top-Up'}</span>
@@ -210,12 +210,12 @@ export default function HomePage() {
         {/* Block 2: Connected Apps Block */}
         <Link
           href="/connected-apps"
-          className="p-3 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer block"
+          className="p-3 sm:p-6 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-none hover:shadow-none transition-all flex flex-col justify-between group cursor-pointer block"
         >
           <div>
             <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl sm:rounded-none bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-none sm:rounded-none bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0 shadow-none">
                   <AppWindow className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
@@ -227,7 +227,7 @@ export default function HomePage() {
               </div>
 
               <div className="shrink-0">
-                <span className="text-[10px] sm:text-[11px] font-bold text-blue-700 bg-blue-50 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-blue-200">
+                <span className="text-[10px] sm:text-[11px] font-bold text-blue-700 bg-blue-50 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none border border-blue-200">
                   {connectedApps.length} <span className="hidden sm:inline">{connectedApps.length === 1 ? 'App' : 'Apps'}</span>
                 </span>
               </div>
@@ -246,20 +246,20 @@ export default function HomePage() {
                     return (
                       <div
                         key={app.id || idx}
-                        className="relative w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl p-[1.5px] bg-gradient-to-tr from-slate-200 to-slate-300 ring-2 sm:ring-4 ring-white shadow-xs shrink-0 group-hover:scale-105 transition-transform"
+                        className="relative w-7 h-7 sm:w-10 sm:h-10 rounded-none sm:rounded-none p-[1.5px] bg-gradient-to-tr from-slate-200 to-slate-300 ring-2 sm:ring-4 ring-white shadow-none shrink-0 group-hover:scale-105 transition-transform"
                         title={app.name}
                       >
                         {app.logo ? (
                           <img
                             src={app.logo}
                             alt={app.name}
-                            className="w-full h-full rounded-[6px] sm:rounded-xl object-cover bg-white"
+                            className="w-full h-full rounded-[6px] sm:rounded-none object-cover bg-white"
                           />
                         ) : (
                           <div
                             className={`w-full h-full bg-gradient-to-tr ${
                               bgGradients[idx % bgGradients.length]
-                            } text-white rounded-[6px] sm:rounded-xl flex items-center justify-center font-bold text-[9px] sm:text-xs tracking-wider`}
+                            } text-white rounded-[6px] sm:rounded-none flex items-center justify-center font-bold text-[9px] sm:text-xs tracking-wider`}
                           >
                             {app.name.slice(0, 2).toUpperCase()}
                           </div>
@@ -271,7 +271,7 @@ export default function HomePage() {
                   {/* +N bubble if more than 3 connected apps */}
                   {extraAppsCount > 0 && (
                     <div
-                      className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-900 text-white font-extrabold text-[9px] sm:text-xs flex items-center justify-center ring-2 sm:ring-4 ring-white shadow-xs shrink-0"
+                      className="w-7 h-7 sm:w-10 sm:h-10 rounded-none sm:rounded-none bg-slate-900 text-white font-extrabold text-[9px] sm:text-xs flex items-center justify-center ring-2 sm:ring-4 ring-white shadow-none shrink-0"
                       title={`${extraAppsCount} more connected platforms`}
                     >
                       +{extraAppsCount}
@@ -302,7 +302,7 @@ export default function HomePage() {
       </div>
 
       {/* 3. Recent Activity Snippet */}
-      <section className="p-4 sm:p-8 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-xs space-y-3 sm:space-y-4">
+      <section className="p-4 sm:p-8 rounded-none sm:rounded-none bg-white border border-slate-200 shadow-none space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100">
           <div>
             <h2 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">Recent Activity</h2>
@@ -326,7 +326,7 @@ export default function HomePage() {
               return (
                 <div
                   key={tx.id}
-                  className="p-3 rounded-xl bg-slate-50/70 border border-slate-200/80 flex items-center justify-between gap-2"
+                  className="p-3 rounded-none bg-slate-50/70 border border-slate-200/80 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <p className="text-xs font-bold text-slate-900 truncate">
@@ -347,7 +347,7 @@ export default function HomePage() {
                       variant="ghost"
                       size="sm"
                       onClick={() => setSelectedInvoice(tx)}
-                      className="h-7 w-7 p-0 rounded-lg hover:bg-slate-200 text-slate-500"
+                      className="h-7 w-7 p-0 rounded-none hover:bg-slate-200 text-slate-500"
                       title="Invoice"
                     >
                       <Receipt className="w-3.5 h-3.5" />
@@ -389,7 +389,7 @@ export default function HomePage() {
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
+                          className={`px-2 py-0.5 rounded-none text-[10px] font-bold uppercase ${
                             isCredit
                               ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                               : 'bg-slate-100 text-slate-700 border border-slate-200'
@@ -413,7 +413,7 @@ export default function HomePage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => setSelectedInvoice(tx)}
-                          className="h-8 w-8 p-0 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-blue-600 cursor-pointer"
+                          className="h-8 w-8 p-0 rounded-none hover:bg-slate-100 text-slate-500 hover:text-blue-600 cursor-pointer"
                           title="View Invoice"
                         >
                           <Receipt className="w-3.5 h-3.5" />

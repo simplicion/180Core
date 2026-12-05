@@ -356,12 +356,12 @@ export function FloatingSupportWidget({
         <button
           onClick={() => setIsOpen(true)}
           className={clsx(
-            'group fixed z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white shadow-none hover:shadow-none hover:scale-105 active:scale-95 transition-all text-xs font-semibold cursor-pointer select-none',
+            'group fixed z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white shadow-none hover:shadow-none hover:scale-105 active:scale-95 transition-all text-xs font-semibold cursor-pointer select-none',
             className || (defaultPosition === 'bottom-right' ? 'bottom-5 right-5' : 'bottom-5 left-5')
           )}
           title="Open Quick Support"
         >
-          <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-purple-600 via-fuchsia-600 bg-primary-subtle0 flex items-center justify-center text-white shrink-0 shadow-sm">
+          <div className="w-5 h-5 rounded-none bg-gradient-to-tr from-purple-600 via-fuchsia-600 bg-primary-subtle0 flex items-center justify-center text-white shrink-0 shadow-none">
             <LifeBuoy className="w-3 h-3 text-white" />
           </div>
           <span>Quick Support</span>
@@ -380,7 +380,7 @@ export function FloatingSupportWidget({
           {/* Header */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 via-fuchsia-600 bg-primary-subtle0 flex items-center justify-center text-white shadow-md shadow-purple-500/25 shrink-0">
+              <div className="w-9 h-9 rounded-none bg-gradient-to-tr from-purple-600 via-fuchsia-600 bg-primary-subtle0 flex items-center justify-center text-white shadow-none shadow-purple-500/25 shrink-0">
                 <LifeBuoy className="w-4 h-4 text-white" />
               </div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -391,7 +391,7 @@ export function FloatingSupportWidget({
                   href="https://chat.whatsapp.com/JJT1HNa7XXAAXLQBH1B6Hd?s=sh&p=a&mlu=4&ilr=4"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm group"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-[11px] font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-none group"
                   title="Follow this link to join 180 core WhatsApp group"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-500 fill-current shrink-0" />
@@ -404,7 +404,7 @@ export function FloatingSupportWidget({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+              className="p-1.5 rounded-none text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
@@ -414,7 +414,7 @@ export function FloatingSupportWidget({
           {submittedTicket ? (
             /* Success State */
             <div className="py-6 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-none bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div className="space-y-1">
@@ -429,7 +429,7 @@ export function FloatingSupportWidget({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-bold text-xs shadow-md transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-none bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-bold text-xs shadow-none transition-all cursor-pointer"
                 >
                   Done
                 </button>
@@ -451,9 +451,9 @@ export function FloatingSupportWidget({
                         setPriority(c.priority);
                       }}
                       className={clsx(
-                        'px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer',
+                        'px-4 py-2 rounded-none text-xs font-semibold whitespace-nowrap transition-all cursor-pointer',
                         isSelected
-                          ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-sm'
+                          ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-none'
                           : 'bg-transparent text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/15 hover:border-zinc-300 dark:hover:border-white/30 hover:bg-zinc-50 dark:hover:bg-zinc-800/40'
                       )}
                     >
@@ -497,7 +497,7 @@ export function FloatingSupportWidget({
                     {attachments.map((att) => (
                       <div
                         key={att.id}
-                        className="relative group w-14 h-14 rounded-xl border border-zinc-200 dark:border-white/10 overflow-hidden shrink-0 bg-zinc-100 dark:bg-zinc-800"
+                        className="relative group w-14 h-14 rounded-none border border-zinc-200 dark:border-white/10 overflow-hidden shrink-0 bg-zinc-100 dark:bg-zinc-800"
                       >
                         <img
                           src={att.dataUrl}
@@ -508,7 +508,7 @@ export function FloatingSupportWidget({
                         <button
                           type="button"
                           onClick={() => removeAttachment(att.id)}
-                          className="absolute top-1 right-1 p-0.5 rounded-full bg-black/70 text-white hover:bg-rose-600 transition-colors cursor-pointer"
+                          className="absolute top-1 right-1 p-0.5 rounded-none bg-black/70 text-white hover:bg-rose-600 transition-colors cursor-pointer"
                           title="Remove screenshot"
                         >
                           <X className="w-2.5 h-2.5" />
@@ -524,7 +524,7 @@ export function FloatingSupportWidget({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer shadow-none"
                 >
                   <Paperclip className="w-3.5 h-3.5 text-zinc-500" />
                   <span>Attach Image</span>
@@ -543,7 +543,7 @@ export function FloatingSupportWidget({
                 <button
                   type="submit"
                   disabled={submitting || !description.trim()}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-zinc-600 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white text-xs font-bold transition-all shadow-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-none bg-zinc-600 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white text-xs font-bold transition-all shadow-none disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {submitting ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />

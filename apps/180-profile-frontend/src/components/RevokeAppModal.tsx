@@ -42,7 +42,7 @@ export function RevokeAppModal({ app, onClose, onConfirm, loading = false }: Rev
       <div className="space-y-4 text-xs text-slate-600 pt-1">
         {/* App Info Card */}
         <div className="flex items-center gap-3.5 p-3 rounded-none bg-slate-50 border border-slate-200">
-          <div className="w-12 h-12 rounded-xl bg-white border border-slate-200/80 p-2 flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-12 h-12 rounded-none bg-white border border-slate-200/80 p-2 flex items-center justify-center shrink-0 shadow-none">
             <img
               src={getAppLogo(app)}
               alt={displayName}
@@ -60,7 +60,7 @@ export function RevokeAppModal({ app, onClose, onConfirm, loading = false }: Rev
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-2.5">
+        <div className="p-3.5 rounded-none bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-2.5">
           <AlertTriangle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
           <p className="leading-relaxed">
             Revoking access will immediately <strong className="text-rose-950 font-semibold">log you out of {displayName}</strong> across all active devices and terminate all current tokens.
@@ -68,7 +68,7 @@ export function RevokeAppModal({ app, onClose, onConfirm, loading = false }: Rev
         </div>
 
         {app.scopes && app.scopes.length > 0 && (
-          <div className="space-y-1.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div className="space-y-1.5 bg-slate-50 p-3 rounded-none border border-slate-200">
             <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Revoking Permissions:</div>
             <div className="flex flex-wrap gap-1.5">
               {app.scopes.map((scope) => (

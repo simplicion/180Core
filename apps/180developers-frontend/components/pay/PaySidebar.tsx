@@ -109,7 +109,7 @@ export function PaySidebar({
       <div className="p-3.5 border-b border-zinc-200/80 dark:border-white/10 flex items-center justify-between gap-2 shrink-0 min-h-[64px]">
         {isExpanded ? (
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
               <CreditCard className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -123,7 +123,7 @@ export function PaySidebar({
             </div>
           </div>
         ) : (
-          <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
+          <div className="w-10 h-10 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
             <CreditCard className="w-5 h-5" />
           </div>
         )}
@@ -132,7 +132,7 @@ export function PaySidebar({
           <button
             type="button"
             onClick={toggleCollapse}
-            className="hidden lg:flex p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0 cursor-pointer"
+            className="hidden lg:flex p-1.5 rounded-none text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0 cursor-pointer"
             title={isCollapsed ? 'Pin Sidebar Expanded' : 'Collapse Sidebar'}
             aria-label="Toggle Sidebar Collapse"
           >
@@ -143,7 +143,7 @@ export function PaySidebar({
         <button
           type="button"
           onClick={onMobileClose}
-          className="lg:hidden p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+          className="lg:hidden p-2 rounded-none text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
           title="Close Navigation"
           aria-label="Close Navigation"
         >
@@ -156,7 +156,7 @@ export function PaySidebar({
         <Link
           href="/dashboard"
           onClick={handleBack}
-          className={`flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors ${
+          className={`flex items-center gap-2 p-2 rounded-none text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors ${
             !isExpanded ? 'justify-center' : ''
           }`}
           title="Back to Projects"
@@ -183,16 +183,16 @@ export function PaySidebar({
               key={item.href}
               href={item.href}
               onClick={onMobileClose}
-              className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-all duration-200 font-semibold group cursor-pointer min-h-[42px] ${
+              className={`w-full flex items-center justify-between p-2.5 rounded-none transition-all duration-200 font-semibold group cursor-pointer min-h-[42px] ${
                 isActive
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-none'
                   : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100/80 dark:hover:bg-zinc-900 border border-transparent'
               } ${!isExpanded ? 'justify-center' : ''}`}
               title={!isExpanded ? item.label : undefined}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
-                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                  className={`w-7 h-7 rounded-none flex items-center justify-center shrink-0 transition-colors ${
                     isActive
                       ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
                       : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-800'
@@ -205,7 +205,7 @@ export function PaySidebar({
 
               {isExpanded && item.badge && (
                 <span
-                  className={`text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 ml-1.5 ${
+                  className={`text-[9px] font-bold px-2 py-0.5 rounded-none shrink-0 ml-1.5 ${
                     isActive
                       ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
                       : item.badge === 'Soon'
@@ -227,7 +227,7 @@ export function PaySidebar({
           href={getDocsUrl(DOCS_LINKS.PAY_QUICKSTART)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-zinc-500 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors ${
+          className={`flex items-center gap-2 p-2 rounded-none text-xs font-semibold text-zinc-500 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors ${
             !isExpanded ? 'justify-center' : ''
           }`}
           title="180 Pay Documentation"

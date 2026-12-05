@@ -177,7 +177,7 @@ export default function TransactionsLedgerPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Master Transaction & Sovereign Ledger Explorer
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-subtle text-primary border border-primary-border">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-primary-subtle text-primary border border-primary-border">
               {transactions.length} Records
             </span>
           </h1>
@@ -195,14 +195,14 @@ export default function TransactionsLedgerPage() {
               placeholder="Search session ID, customer, app..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
+              className="pl-9 pr-4 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-60"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+            className="px-3 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
           >
             <option value="ALL">All Statuses</option>
             <option value="PAID">Captured / Paid</option>
@@ -213,7 +213,7 @@ export default function TransactionsLedgerPage() {
 
           <button
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -223,7 +223,7 @@ export default function TransactionsLedgerPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Total Captured Volume</div>
             <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white mt-1">
@@ -236,7 +236,7 @@ export default function TransactionsLedgerPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Checkout Conversion Rate</div>
             <div className="text-2xl font-black font-mono text-primary mt-1">{successRate}%</div>
@@ -247,7 +247,7 @@ export default function TransactionsLedgerPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Refunded Transactions</div>
             <div className="text-2xl font-black font-mono text-rose-500 mt-1">
@@ -264,7 +264,7 @@ export default function TransactionsLedgerPage() {
       </div>
 
       {/* Main Ledger Table */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-xs text-zinc-500">Loading sovereign ledger stream...</div>
         ) : transactions.length === 0 ? (
@@ -330,7 +330,7 @@ export default function TransactionsLedgerPage() {
                       </td>
                       <td className="py-3.5 px-4 font-sans">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold ${
                             isSuccess
                               ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                               : isPending
@@ -349,7 +349,7 @@ export default function TransactionsLedgerPage() {
                             e.stopPropagation();
                             setSelectedTx(tx);
                           }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 transition-colors"
+                          className="px-3 py-1.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 transition-colors"
                         >
                           Inspect
                         </button>
@@ -375,7 +375,7 @@ export default function TransactionsLedgerPage() {
                 </div>
                 <button
                   onClick={() => setSelectedTx(null)}
-                  className="p-2 rounded-xl text-zinc-400 hover:text-white"
+                  className="p-2 rounded-none text-zinc-400 hover:text-white"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -459,7 +459,7 @@ export default function TransactionsLedgerPage() {
                 <button
                   disabled={retriggering}
                   onClick={handleRetriggerWebhook}
-                  className="w-1/2 py-2.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center justify-center gap-2"
+                  className="w-1/2 py-2.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center justify-center gap-2"
                 >
                   <Send className="h-3.5 w-3.5 text-primary" />
                   <span>{retriggering ? 'Dispatching...' : 'Re-trigger Webhook'}</span>
@@ -468,13 +468,13 @@ export default function TransactionsLedgerPage() {
                 {selectedTx.status !== 'REFUNDED' ? (
                   <button
                     onClick={() => setIsRefundModalOpen(true)}
-                    className="w-1/2 py-2.5 rounded-xl text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/20 transition-all flex items-center justify-center gap-2"
+                    className="w-1/2 py-2.5 rounded-none text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/20 transition-all flex items-center justify-center gap-2"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Issue Refund</span>
                   </button>
                 ) : (
-                  <div className="w-1/2 py-2.5 text-center text-xs font-semibold text-purple-500 bg-purple-500/10 rounded-xl border border-purple-500/20">
+                  <div className="w-1/2 py-2.5 text-center text-xs font-semibold text-purple-500 bg-purple-500/10 rounded-none border border-purple-500/20">
                     Already Refunded
                   </div>
                 )}
@@ -482,7 +482,7 @@ export default function TransactionsLedgerPage() {
 
               <button
                 onClick={() => setSelectedTx(null)}
-                className="w-full py-2.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-400 hover:text-white transition-colors"
+                className="w-full py-2.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-400 hover:text-white transition-colors"
               >
                 Close Inspector
               </button>
@@ -497,7 +497,7 @@ export default function TransactionsLedgerPage() {
           <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-none bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
                   <RotateCcw className="h-5 w-5" />
                 </div>
                 <div>
@@ -530,7 +530,7 @@ export default function TransactionsLedgerPage() {
                   placeholder="e.g. Accidental duplicate charge or customer cancellation requested."
                   value={refundReason}
                   onChange={(e) => setRefundReason(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/50"
+                  className="w-full px-4 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/50"
                   required
                 />
               </div>
@@ -539,14 +539,14 @@ export default function TransactionsLedgerPage() {
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100 dark:border-white/10">
               <button
                 onClick={() => setIsRefundModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Cancel
               </button>
               <button
                 disabled={refunding}
                 onClick={handleRefund}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-500/25 transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-none shadow-rose-500/25 transition-all"
               >
                 {refunding ? 'Processing...' : 'Confirm & Issue Refund'}
               </button>

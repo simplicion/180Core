@@ -80,7 +80,7 @@ export default function DocumentStep({ sessionId, token, docs, drafts, results, 
       />
 
       {docs.length > 1 && (
-        <div className="flex gap-1.5 p-1 bg-zinc-900 rounded-xl border border-zinc-800 overflow-x-auto" role="tablist" aria-label="Documents">
+        <div className="flex gap-1.5 p-1 bg-zinc-900 rounded-none border border-zinc-800 overflow-x-auto" role="tablist" aria-label="Documents">
           {docs.map((d) => {
             const st = results[d.raw]?.status;
             const selected = d.raw === activeDoc?.raw;
@@ -92,7 +92,7 @@ export default function DocumentStep({ sessionId, token, docs, drafts, results, 
                 aria-selected={selected}
                 onClick={() => setActive(d.raw)}
                 className={cx(
-                  'flex-1 min-w-[84px] min-h-[40px] px-2 py-1.5 text-xs font-semibold rounded-lg transition-colors flex flex-col items-center gap-0.5',
+                  'flex-1 min-w-[84px] min-h-[40px] px-2 py-1.5 text-xs font-semibold rounded-none transition-colors flex flex-col items-center gap-0.5',
                   'focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400',
                   selected ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-zinc-200',
                 )}

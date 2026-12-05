@@ -172,7 +172,7 @@ export default function Navbar() {
               height={32}
               className="group-hover:scale-105 transition-transform duration-200"
             />
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 rounded-md border border-zinc-200/80 dark:border-white/10 hidden sm:inline-flex items-center">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 rounded-none border border-zinc-200/80 dark:border-white/10 hidden sm:inline-flex items-center">
               Developers
             </span>
           </Link>
@@ -221,11 +221,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-all cursor-pointer min-h-[38px] shadow-2xs"
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-all cursor-pointer min-h-[38px] shadow-none"
                 title="Account Menu & Dashboard"
                 aria-label="User Profile Menu"
               >
-                <div className="w-6 h-6 rounded-lg bg-primary text-white font-bold text-xs flex items-center justify-center shadow-xs">
+                <div className="w-6 h-6 rounded-none bg-primary text-white font-bold text-xs flex items-center justify-center shadow-none">
                   {(userProfile?.name || userProfile?.email || 'D')[0].toUpperCase()}
                 </div>
                 <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform ${userDropdownOpen ? 'rotate-180' : ''}`} />
@@ -252,7 +252,7 @@ export default function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                    className="flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5">
                       <User className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -264,7 +264,7 @@ export default function Navbar() {
                   <Link
                     href="/dashboard"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-none text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
                   >
                     <Terminal className="w-4 h-4 text-primary dark:text-primary" />
                     <span>Applications Dashboard</span>
@@ -275,7 +275,7 @@ export default function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                    className="flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5">
                       <Code2 className="w-4 h-4 text-purple-600 dark:text-purple-400" />
@@ -287,7 +287,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-none text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer text-left"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Sign Out</span>
@@ -300,7 +300,7 @@ export default function Navbar() {
               onClick={() => launch180Identity({ clientId: CORE_CLIENT_ID, onSuccess: () => checkAuth() })}
               disabled={isOpeningIdentity}
               size="sm"
-              className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md shadow-sm active:scale-95 transition-all flex items-center gap-2 cursor-pointer min-h-[38px]"
+              className="px-4 py-2 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-none shadow-none active:scale-95 transition-all flex items-center gap-2 cursor-pointer min-h-[38px]"
             >
               <span>{isOpeningIdentity ? 'Connecting...' : 'Sign In with 180 ID'}</span>
               <ArrowRight className="w-3.5 h-3.5 opacity-80" />
@@ -311,7 +311,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex items-center justify-center w-10 h-10 min-h-[44px] min-w-[44px] rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all duration-200 cursor-pointer shadow-xs"
+            className="md:hidden flex items-center justify-center w-10 h-10 min-h-[44px] min-w-[44px] rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all duration-200 cursor-pointer shadow-none"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -365,8 +365,8 @@ export default function Navbar() {
           <div className="pt-3 border-t border-zinc-200 dark:border-white/10">
             {isAuthenticated ? (
               <div className="space-y-2.5">
-                <div className="flex items-center gap-3 px-3 py-2.5 bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-white/10">
-                  <div className="w-8 h-8 rounded-lg bg-primary text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
+                <div className="flex items-center gap-3 px-3 py-2.5 bg-zinc-50 dark:bg-zinc-900 rounded-none border border-zinc-200 dark:border-white/10">
+                  <div className="w-8 h-8 rounded-none bg-primary text-white font-bold text-xs flex items-center justify-center shadow-none shrink-0">
                     {(userProfile?.name || userProfile?.email || 'D')[0].toUpperCase()}
                   </div>
                   <div className="truncate">
@@ -386,7 +386,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-none cursor-pointer"
                 >
                   <User className="w-4 h-4" />
                   <span>View 180 Profile</span>
@@ -396,7 +396,7 @@ export default function Navbar() {
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-none cursor-pointer"
                 >
                   <Terminal className="w-4 h-4" />
                   <span>Applications Dashboard</span>
@@ -405,7 +405,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/30 cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-none text-xs font-semibold text-rose-600 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/30 cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign Out</span>
@@ -418,7 +418,7 @@ export default function Navbar() {
                   launch180Identity({ clientId: CORE_CLIENT_ID, onSuccess: () => checkAuth() });
                 }}
                 disabled={isOpeningIdentity}
-                className="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-sm shadow-none flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{isOpeningIdentity ? 'Connecting...' : 'Sign In with 180 ID'}</span>
                 <ArrowRight className="w-4 h-4" />

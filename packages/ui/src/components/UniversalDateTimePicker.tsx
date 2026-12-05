@@ -269,7 +269,7 @@ export function UniversalDateTimePicker({
       <div
         onClick={() => !disabled && setIsOpen(!isOpen)}
         className={clsx(
-          "group flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border text-xs font-mono transition-all cursor-pointer select-none",
+          "group flex items-center justify-between gap-2 px-3 py-1.5 rounded-none border text-xs font-mono transition-all cursor-pointer select-none",
           disabled && "opacity-50 cursor-not-allowed pointer-events-none",
           isOpen
             ? "border-purple-500 ring-2 ring-purple-500/20 bg-white dark:bg-zinc-900 text-gray-900 dark:text-white"
@@ -319,7 +319,7 @@ export function UniversalDateTimePicker({
                     key={preset.label}
                     type="button"
                     onClick={() => handleApplyPreset(preset.offsetHours)}
-                    className="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 font-mono text-[10px] font-bold transition"
+                    className="px-2 py-0.5 rounded-none bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 font-mono text-[10px] font-bold transition"
                   >
                     {preset.label}
                   </button>
@@ -330,14 +330,14 @@ export function UniversalDateTimePicker({
 
           {/* Mode Switcher Tabs (for datetime mode) */}
           {mode === 'datetime' && (
-            <div className="grid grid-cols-2 p-0.5 rounded-xl bg-gray-100 dark:bg-zinc-800/80 text-xs font-semibold">
+            <div className="grid grid-cols-2 p-0.5 rounded-none bg-gray-100 dark:bg-zinc-800/80 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setActiveTab('calendar')}
                 className={clsx(
-                  "py-1.5 rounded-lg flex items-center justify-center gap-1.5 transition",
+                  "py-1.5 rounded-none flex items-center justify-center gap-1.5 transition",
                   activeTab === 'calendar'
-                    ? "bg-white dark:bg-zinc-900 text-purple-600 dark:text-purple-400 shadow-xs"
+                    ? "bg-white dark:bg-zinc-900 text-purple-600 dark:text-purple-400 shadow-none"
                     : "text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200"
                 )}
               >
@@ -347,9 +347,9 @@ export function UniversalDateTimePicker({
                 type="button"
                 onClick={() => setActiveTab('time')}
                 className={clsx(
-                  "py-1.5 rounded-lg flex items-center justify-center gap-1.5 transition",
+                  "py-1.5 rounded-none flex items-center justify-center gap-1.5 transition",
                   activeTab === 'time'
-                    ? "bg-white dark:bg-zinc-900 text-purple-600 dark:text-purple-400 shadow-xs"
+                    ? "bg-white dark:bg-zinc-900 text-purple-600 dark:text-purple-400 shadow-none"
                     : "text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200"
                 )}
               >
@@ -370,14 +370,14 @@ export function UniversalDateTimePicker({
                   <button
                     type="button"
                     onClick={handlePrevMonth}
-                    className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-500 hover:text-gray-900 dark:hover:text-white transition"
+                    className="p-1 rounded-none hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-500 hover:text-gray-900 dark:hover:text-white transition"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={handleNextMonth}
-                    className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-500 hover:text-gray-900 dark:hover:text-white transition"
+                    className="p-1 rounded-none hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-500 hover:text-gray-900 dark:hover:text-white transition"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -402,11 +402,11 @@ export function UniversalDateTimePicker({
                     disabled={item.isDisabled}
                     onClick={() => handleSelectDay(item.date)}
                     className={clsx(
-                      "h-7 w-7 mx-auto rounded-lg text-[11px] font-mono flex items-center justify-center transition-all",
+                      "h-7 w-7 mx-auto rounded-none text-[11px] font-mono flex items-center justify-center transition-all",
                       item.isDisabled
                         ? "text-gray-300 dark:text-zinc-600 cursor-not-allowed opacity-40"
                         : item.isSelected
-                        ? "bg-purple-600 text-white font-bold shadow-md shadow-purple-500/20"
+                        ? "bg-purple-600 text-white font-bold shadow-none shadow-purple-500/20"
                         : item.isToday
                         ? "border border-purple-500 text-purple-600 dark:text-purple-400 font-bold hover:bg-purple-50 dark:hover:bg-purple-950/50"
                         : item.isCurrentMonth
@@ -425,7 +425,7 @@ export function UniversalDateTimePicker({
           {(mode === 'time' || (mode === 'datetime' && activeTab === 'time')) && (
             <div className="space-y-3.5 animate-in fade-in duration-150 py-1">
               {/* Digital Time Preview Card */}
-              <div className="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900/40 text-center space-y-1">
+              <div className="p-3 rounded-none bg-purple-50 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900/40 text-center space-y-1">
                 <span className="text-[10px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
                   Target Time
                 </span>
@@ -436,14 +436,14 @@ export function UniversalDateTimePicker({
               </div>
 
               {/* AM / PM Pill Toggle */}
-              <div className="grid grid-cols-2 p-0.5 rounded-lg bg-gray-100 dark:bg-zinc-800 text-xs font-bold font-mono">
+              <div className="grid grid-cols-2 p-0.5 rounded-none bg-gray-100 dark:bg-zinc-800 text-xs font-bold font-mono">
                 <button
                   type="button"
                   onClick={() => handleTimeChange(display12Hour === 12 ? 0 : display12Hour, minutes, false)}
                   className={clsx(
-                    "py-1 rounded-md transition",
+                    "py-1 rounded-none transition",
                     !isPm
-                      ? "bg-white dark:bg-zinc-900 text-purple-600 shadow-xs"
+                      ? "bg-white dark:bg-zinc-900 text-purple-600 shadow-none"
                       : "text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200"
                   )}
                 >
@@ -453,9 +453,9 @@ export function UniversalDateTimePicker({
                   type="button"
                   onClick={() => handleTimeChange((display12Hour % 12) + 12, minutes, true)}
                   className={clsx(
-                    "py-1 rounded-md transition",
+                    "py-1 rounded-none transition",
                     isPm
-                      ? "bg-white dark:bg-zinc-900 text-purple-600 shadow-xs"
+                      ? "bg-white dark:bg-zinc-900 text-purple-600 shadow-none"
                       : "text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200"
                   )}
                 >
@@ -473,9 +473,9 @@ export function UniversalDateTimePicker({
                       type="button"
                       onClick={() => handleTimeChange(isPm ? (h % 12) + 12 : (h % 12), minutes, isPm)}
                       className={clsx(
-                        "h-7 rounded-lg text-xs font-mono font-bold transition",
+                        "h-7 rounded-none text-xs font-mono font-bold transition",
                         display12Hour === h
-                          ? "bg-purple-600 text-white shadow-xs"
+                          ? "bg-purple-600 text-white shadow-none"
                           : "bg-gray-50 dark:bg-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-700 text-gray-700 dark:text-zinc-300"
                       )}
                     >
@@ -495,9 +495,9 @@ export function UniversalDateTimePicker({
                       type="button"
                       onClick={() => handleTimeChange(hours, m, isPm)}
                       className={clsx(
-                        "h-7 rounded-lg text-xs font-mono font-bold transition",
+                        "h-7 rounded-none text-xs font-mono font-bold transition",
                         minutes === m
-                          ? "bg-purple-600 text-white shadow-xs"
+                          ? "bg-purple-600 text-white shadow-none"
                           : "bg-gray-50 dark:bg-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-700 text-gray-700 dark:text-zinc-300"
                       )}
                     >
@@ -521,7 +521,7 @@ export function UniversalDateTimePicker({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-semibold shadow-sm transition"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-semibold shadow-none transition"
             >
               <Check className="w-3.5 h-3.5" /> Done
             </button>

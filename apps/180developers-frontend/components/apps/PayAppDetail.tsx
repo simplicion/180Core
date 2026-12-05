@@ -131,7 +131,7 @@ export function PayAppDetail({
   return (
     <div className="space-y-6">
       {/* 180 Pay Service Status & Enable Toggle Card */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3">
             <div
@@ -145,7 +145,7 @@ export function PayAppDetail({
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-zinc-950 dark:text-white">180 Pay Service</h2>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                  className={`px-2.5 py-0.5 rounded-none text-[10px] font-semibold ${
                     enablePay
                       ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
                       : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
@@ -169,12 +169,12 @@ export function PayAppDetail({
               role="switch"
               aria-checked={enablePay}
               onClick={() => setEnablePay(!enablePay)}
-              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
                 enablePay ? 'bg-purple-600' : 'bg-zinc-200 dark:bg-zinc-700'
               }`}
             >
               <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-none bg-white shadow ring-0 transition duration-200 ease-in-out ${
                   enablePay ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
@@ -188,9 +188,9 @@ export function PayAppDetail({
         <button
           type="button"
           onClick={() => setActiveTab('overview')}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-none text-xs font-semibold transition-all whitespace-nowrap ${
             activeTab === 'overview'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-600/20'
+              ? 'bg-purple-600 text-white shadow-none shadow-purple-600/20'
               : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
           }`}
         >
@@ -200,9 +200,9 @@ export function PayAppDetail({
         <button
           type="button"
           onClick={() => setActiveTab('coupons')}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-none text-xs font-semibold transition-all whitespace-nowrap ${
             activeTab === 'coupons'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-600/20'
+              ? 'bg-purple-600 text-white shadow-none shadow-purple-600/20'
               : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
           }`}
         >
@@ -212,9 +212,9 @@ export function PayAppDetail({
         <button
           type="button"
           onClick={() => setActiveTab('links')}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-none text-xs font-semibold transition-all whitespace-nowrap ${
             activeTab === 'links'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-600/20'
+              ? 'bg-purple-600 text-white shadow-none shadow-purple-600/20'
               : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
           }`}
         >
@@ -226,7 +226,7 @@ export function PayAppDetail({
       {activeTab === 'overview' && (
         <>
           {/* Webhook & 2-Way Payment Verification Engine Card */}
-          <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+          <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
               <div>
                 <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -237,7 +237,7 @@ export function PayAppDetail({
               Real-time payment webhooks with HMAC SHA-256 signatures for 100% tamper-proof order fulfillment.
             </p>
           </div>
-          <span className="self-start sm:self-auto text-[10px] font-mono px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-semibold">
+          <span className="self-start sm:self-auto text-[10px] font-mono px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-semibold">
             HMAC SHA-256
           </span>
         </div>
@@ -264,13 +264,13 @@ export function PayAppDetail({
               placeholder="https://yourdomain.com/api/webhooks/180pay"
               value={webhookUrl}
               onChange={(e) => setWebhookUrl(e.target.value)}
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500 transition-colors"
+              className="flex-1 px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500 transition-colors"
             />
             <button
               type="button"
               onClick={onTestWebhook}
               disabled={isTestingWebhook || !webhookUrl.trim()}
-              className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm shrink-0"
+              className="px-4 py-2.5 rounded-none bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-none shrink-0"
             >
               {isTestingWebhook ? (
                 <>
@@ -292,14 +292,14 @@ export function PayAppDetail({
           <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
             Webhook Signing Secret
           </label>
-          <div className="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center gap-2 p-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-500 dark:text-zinc-400">
             <span className="flex-1">
               {webhookSecret ? `whsec_••••••••••••${webhookSecret.slice(-6)}` : 'Secret configured automatically'}
             </span>
             <button
               type="button"
               onClick={onRotateWebhookSecret}
-              className="px-2.5 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 text-xs font-bold flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-none bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 text-xs font-bold flex items-center gap-1 cursor-pointer"
             >
               <RotateCw className="w-3 h-3" />
               <span>Rotate</span>
@@ -344,7 +344,7 @@ export function PayAppDetail({
               {testResult.response && (
                 <div className="pt-1.5">
                   <span className="text-zinc-500 block mb-1">Server Response:</span>
-                  <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 overflow-x-auto text-[10px] max-h-24 select-all">
+                  <div className="p-2.5 rounded-none bg-zinc-900 border border-zinc-800 text-zinc-300 overflow-x-auto text-[10px] max-h-24 select-all">
                     {testResult.response}
                   </div>
                 </div>
@@ -355,7 +355,7 @@ export function PayAppDetail({
       </div>
 
       {/* 180 Pay Presentation & Checkout UX Modes Card */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -366,7 +366,7 @@ export function PayAppDetail({
               Define the checkout presentation styles supported by your application and customize device defaults for desktop vs mobile.
             </p>
           </div>
-          <span className="self-start sm:self-auto text-[10px] font-mono px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-semibold">
+          <span className="self-start sm:self-auto text-[10px] font-mono px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-semibold">
             Checkout UX
           </span>
         </div>
@@ -399,9 +399,9 @@ export function PayAppDetail({
                         setPayUxModes([...payUxModes, mode.id]);
                       }
                     }}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-none text-xs font-medium border transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
+                        ? 'bg-purple-600 text-white border-purple-600 shadow-none'
                         : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-white/10 hover:border-zinc-300'
                     }`}
                   >
@@ -422,7 +422,7 @@ export function PayAppDetail({
               <select
                 value={payDesktopDefault}
                 onChange={(e) => setPayDesktopDefault(e.target.value)}
-                className="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-2.5 py-1.5 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
               >
                 <option value="bottom_sheet">Bottom Sheet (Recommended)</option>
                 <option value="modal">Centered Modal</option>
@@ -439,7 +439,7 @@ export function PayAppDetail({
               <select
                 value={payMobileDefault}
                 onChange={(e) => setPayMobileDefault(e.target.value)}
-                className="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-2.5 py-1.5 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
               >
                 <option value="bottom_sheet">Bottom Sheet (Recommended)</option>
                 <option value="modal">Centered Modal</option>
@@ -471,7 +471,7 @@ export function PayAppDetail({
             <button
               type="button"
               onClick={onTestPayDrawer}
-              className="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-none bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-none transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <CreditCard className="w-3.5 h-3.5" />
               <span>Test 180 Pay Drawer</span>
@@ -484,7 +484,7 @@ export function PayAppDetail({
             type="button"
             onClick={onSave}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md flex items-center gap-1.5 cursor-pointer"
+            className="px-5 py-2.5 rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-none flex items-center gap-1.5 cursor-pointer"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Pay Settings</span>
@@ -493,7 +493,7 @@ export function PayAppDetail({
       </div>
 
       {/* 180 Pay Revenue & Payment Analytics Card */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -510,7 +510,7 @@ export function PayAppDetail({
               type="button"
               onClick={fetchPaymentAnalytics}
               disabled={loadingAnalytics}
-              className="p-2 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
+              className="p-2 rounded-none border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
               title="Refresh payment analytics"
             >
               <RotateCw className={`w-3.5 h-3.5 ${loadingAnalytics ? 'animate-spin' : ''}`} />
@@ -593,7 +593,7 @@ export function PayAppDetail({
                     See how customers move from opening checkout to paying successfully.
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold font-mono self-start sm:self-auto">
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold font-mono self-start sm:self-auto">
                   <Percent className="w-3 h-3" />
                   <span>{conversionRate}% Success Rate</span>
                 </div>
@@ -601,7 +601,7 @@ export function PayAppDetail({
 
               {/* 4 Funnel Metric Blocks */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <Compass className="w-3 h-3 text-primary" />
                     <span>Checkouts Started</span>
@@ -614,7 +614,7 @@ export function PayAppDetail({
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <AlertTriangle className="w-3 h-3 text-amber-500" />
                     <span>Proceeded to Pay</span>
@@ -627,7 +627,7 @@ export function PayAppDetail({
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <CheckCircle2 className="w-3 h-3 text-emerald-500" />
                     <span>Payments Collected</span>
@@ -640,7 +640,7 @@ export function PayAppDetail({
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <Percent className="w-3 h-3 text-purple-500" />
                     <span>Success Rate</span>
@@ -656,7 +656,7 @@ export function PayAppDetail({
 
               {/* Visual Funnel Bar */}
               <div className="space-y-1.5 pt-1">
-                <div className="h-3 w-full bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden flex">
+                <div className="h-3 w-full bg-zinc-200 dark:bg-zinc-800 rounded-none overflow-hidden flex">
                   {capturedPct > 0 && (
                     <div
                       style={{ width: `${capturedPct}%` }}
@@ -740,7 +740,7 @@ export function PayAppDetail({
                           style={{ height: `${heightPct}%` }}
                           className={`w-full rounded-t-md transition-all ${
                             isCurrent
-                              ? 'bg-gradient-to-t from-purple-600 bg-primary-subtle0 shadow-sm'
+                              ? 'bg-gradient-to-t from-purple-600 bg-primary-subtle0 shadow-none'
                               : 'bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700'
                           }`}
                           title={`${b.month}: ₹${b.val.toLocaleString()}`}
@@ -774,12 +774,12 @@ export function PayAppDetail({
                   placeholder="Search Tx ID, customer, amount..."
                   value={txSearchQuery}
                   onChange={(e) => setTxSearchQuery(e.target.value)}
-                  className="pl-7 pr-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500 w-44 sm:w-56"
+                  className="pl-7 pr-3 py-1.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500 w-44 sm:w-56"
                 />
               </div>
 
               {/* Status Filter */}
-              <div className="flex flex-wrap items-center p-0.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-[10px]">
+              <div className="flex flex-wrap items-center p-0.5 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-[10px]">
                 {(
                   [
                     { id: 'ALL', label: 'ALL' },
@@ -793,9 +793,9 @@ export function PayAppDetail({
                     key={st.id}
                     type="button"
                     onClick={() => setTxStatusFilter(st.id)}
-                    className={`px-2 py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`px-2 py-1 rounded-none font-bold transition-all cursor-pointer whitespace-nowrap ${
                       txStatusFilter === st.id
-                        ? 'bg-white dark:bg-zinc-800 text-purple-600 dark:text-purple-400 shadow-xs'
+                        ? 'bg-white dark:bg-zinc-800 text-purple-600 dark:text-purple-400 shadow-none'
                         : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                     }`}
                   >
@@ -882,28 +882,28 @@ export function PayAppDetail({
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-sans font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                            <span className="px-2 py-0.5 rounded-none text-[10px] font-sans font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
                               {tx.method || tx.paymentMethod || '180 Pay'}
                             </span>
                           </td>
                           <td className="px-4 py-3">
                             {isCaptured ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-sans font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                                 <CheckCircle2 className="w-3 h-3" />
                                 <span>CAPTURED</span>
                               </span>
                             ) : isGatewayDropped ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-sans font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                                 <AlertTriangle className="w-3 h-3" />
                                 <span>GATEWAY DROPPED</span>
                               </span>
                             ) : isIntentOnly ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-sans font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                                 <Compass className="w-3 h-3" />
                                 <span>INTENT TO PAY</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-sans font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-sans font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                                 <AlertCircle className="w-3 h-3" />
                                 <span>DECLINED</span>
                               </span>
@@ -921,7 +921,7 @@ export function PayAppDetail({
                             <button
                               type="button"
                               onClick={() => onSelectTx(tx)}
-                              className="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-sans font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                              className="px-2.5 py-1 rounded-none bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-sans font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
                               title="View printable digital receipt"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -940,7 +940,7 @@ export function PayAppDetail({
       </div>
 
       {/* Earnings & Manual Payouts Card */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -956,7 +956,7 @@ export function PayAppDetail({
             <button
               type="button"
               onClick={onAdminReviewClick}
-              className="px-3 py-1.5 rounded-xl border border-purple-500/30 hover:bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-none border border-purple-500/30 hover:bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <Activity className="w-3.5 h-3.5" />
               <span>Admin Review</span>
@@ -965,7 +965,7 @@ export function PayAppDetail({
               type="button"
               onClick={onRequestPayoutClick}
               disabled={payoutBalance <= 0}
-              className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-none transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Request Payout
             </Button>
@@ -1073,7 +1073,7 @@ export function PayAppDetail({
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-sans font-bold ${
+                          className={`px-2 py-0.5 rounded-none text-[10px] font-sans font-bold ${
                             payout.status === 'COMPLETED'
                               ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                               : payout.status === 'PROCESSING'

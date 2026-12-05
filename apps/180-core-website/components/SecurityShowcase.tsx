@@ -91,23 +91,23 @@ export function SecurityShowcase() {
                 Relying parties never store user passwords, shared JWT secrets, or raw card numbers. Every handshake and ledger entry is cryptographically verifiable.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
               <a
                 href={docsLink('identity-jwks')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-4 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-primary text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-100 inline-flex items-center gap-2 transition-colors"
+                className="h-10 px-3 sm:px-4 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-primary text-[11px] sm:text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-100 inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors"
               >
-                <span>JWKS SPECIFICATION</span>
-                <ArrowRight className="h-3.5 w-3.5 text-primary" />
+                <span className="truncate">JWKS SPECIFICATION</span>
+                <ArrowRight className="h-3.5 w-3.5 text-primary shrink-0" />
               </a>
               <a
                 href={developerLink('/dashboard')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-4 border border-primary bg-primary hover:bg-primary/90 text-xs font-mono font-bold text-white inline-flex items-center gap-2 transition-colors"
+                className="h-10 px-3 sm:px-4 border border-primary bg-primary hover:bg-primary/90 text-[11px] sm:text-xs font-mono font-bold text-white inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors"
               >
-                <span>DEVELOPER CONSOLE</span>
+                <span className="truncate">DEVELOPER CONSOLE</span>
               </a>
             </div>
           </div>

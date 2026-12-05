@@ -75,7 +75,7 @@ export function CurrencySelectorModal({
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-zinc-100 dark:border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5" />
             </div>
             <div>
@@ -90,7 +90,7 @@ export function CurrencySelectorModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-none text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-4 h-4" />
@@ -142,9 +142,9 @@ export function CurrencySelectorModal({
                         onSelect(pop.currency, pop.code);
                         onClose();
                       }}
-                      className={`px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-none text-[11px] font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-xs ring-2 ring-purple-500/20'
+                          ? 'bg-purple-600 text-white border-purple-600 shadow-none ring-2 ring-purple-500/20'
                           : 'bg-white dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:border-purple-400 dark:hover:border-purple-500 hover:bg-zinc-50 dark:hover:bg-zinc-700/60'
                       }`}
                     >
@@ -183,7 +183,7 @@ export function CurrencySelectorModal({
                   }}
                   className={`w-full px-3.5 py-2.5 rounded-none flex items-center justify-between text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-900 dark:text-purple-100 font-bold border border-purple-200/80 dark:border-purple-800/50 shadow-2xs'
+                      ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-900 dark:text-purple-100 font-bold border border-purple-200/80 dark:border-purple-800/50 shadow-none'
                       : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/60 text-zinc-700 dark:text-zinc-300'
                   }`}
                 >
@@ -199,7 +199,7 @@ export function CurrencySelectorModal({
                     </div>
                   </div>
                   <div className="text-right shrink-0 flex items-center gap-2">
-                    <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-lg border ${
+                    <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-none border ${
                       isSelected
                         ? 'bg-purple-600 text-white border-purple-600'
                         : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-white/10'

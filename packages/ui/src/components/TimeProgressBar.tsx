@@ -77,7 +77,7 @@ export default function TimeProgressBar({
             <div className="flex items-center gap-2 w-full">
                 <div className="flex-1 h-1.5 bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden">
                     <div
-                        className={clsx('h-full rounded-full transition-all duration-700', barColor)}
+                        className={clsx('h-full rounded-none transition-all duration-700', barColor)}
                         style={{ width: `${isDone ? 100 : pct}%` }}
                     />
                 </div>
@@ -112,7 +112,7 @@ export default function TimeProgressBar({
             </div>
             <div className="w-full h-2 bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden">
                 <div
-                    className={clsx('h-full rounded-full transition-all duration-700', barColor)}
+                    className={clsx('h-full rounded-none transition-all duration-700', barColor)}
                     style={{ width: `${isDone ? 100 : pct}%` }}
                 />
             </div>

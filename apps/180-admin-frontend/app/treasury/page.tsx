@@ -140,7 +140,7 @@ export default function TreasuryPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             180 Pay Treasury & Revenue Analytics
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
               Sovereign Reserves
             </span>
           </h1>
@@ -153,7 +153,7 @@ export default function TreasuryPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setIsFeeModalOpen(true)}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
           >
             <Percent className="h-3.5 w-3.5 text-primary" />
             <span>Fee Tiers ({feeRate}%)</span>
@@ -161,7 +161,7 @@ export default function TreasuryPage() {
 
           <button
             onClick={handleExportStatements}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -169,7 +169,7 @@ export default function TreasuryPage() {
 
           <Link
             href="/payouts"
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-black shadow-md shadow-amber-500/20 transition-all flex items-center gap-2"
+            className="px-4 py-2 rounded-none text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-black shadow-none shadow-amber-500/20 transition-all flex items-center gap-2"
           >
             <ArrowDownToLine className="h-3.5 w-3.5" />
             <span>Settlement Desk</span>
@@ -180,7 +180,7 @@ export default function TreasuryPage() {
       {/* High-Level Treasury Balances (4 Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Gross Collected */}
-        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Gross Funds Collected (GMV)</span>
             <DollarSign className="h-4 w-4 text-primary" />
@@ -196,7 +196,7 @@ export default function TreasuryPage() {
         </div>
 
         {/* Developer Wallet Liabilities */}
-        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Developer Float (Escrow)</span>
             <Building2 className="h-4 w-4 text-purple-500" />
@@ -208,7 +208,7 @@ export default function TreasuryPage() {
         </div>
 
         {/* Pending Settlements */}
-        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Requested Settlements</span>
             <ArrowDownToLine className="h-4 w-4 text-amber-500" />
@@ -220,7 +220,7 @@ export default function TreasuryPage() {
         </div>
 
         {/* Platform Net Earnings */}
-        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Platform Fee Earnings</span>
             <TrendingUp className="h-4 w-4 text-emerald-500" />
@@ -235,7 +235,7 @@ export default function TreasuryPage() {
       {/* Middle Row: Multi-Currency Breakdown & Gateway Share */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Multi-Currency Volume Distribution */}
-        <div className="lg:col-span-2 p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <div className="lg:col-span-2 p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Coins className="h-4 w-4 text-primary" />
@@ -259,7 +259,7 @@ export default function TreasuryPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-lg">{curr.flag}</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary-subtle text-primary">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-none bg-primary-subtle text-primary">
                       {curr.share}%
                     </span>
                   </div>
@@ -299,7 +299,7 @@ export default function TreasuryPage() {
         </div>
 
         {/* Gateway Share Distribution */}
-        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm flex flex-col justify-between space-y-6">
+        <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none flex flex-col justify-between space-y-6">
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/5">
               <div className="flex items-center gap-2">
@@ -323,7 +323,7 @@ export default function TreasuryPage() {
                     </div>
                     <div className="h-2 rounded-full bg-zinc-100 dark:bg-white/5 overflow-hidden">
                       <div
-                        className={`h-full ${gw.color} rounded-full transition-all duration-500`}
+                        className={`h-full ${gw.color} rounded-none transition-all duration-500`}
                         style={{ width: `${gw.share}%` }}
                       />
                     </div>
@@ -336,21 +336,21 @@ export default function TreasuryPage() {
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-primary-subtle0/5 border border-primary-border text-[11px] text-zinc-500">
+          <div className="p-3 rounded-none bg-primary-subtle0/5 border border-primary-border text-[11px] text-zinc-500">
             Escrow reserve ratio: <span className="font-bold text-primary">100% fully-backed</span> in sovereign settlement accounts.
           </div>
         </div>
       </div>
 
       {/* Main Breakdown: Tabs for By Developer vs By App */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden">
         <div className="p-6 border-b border-zinc-100 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2 p-1 rounded-none bg-zinc-100 dark:bg-white/5 w-fit">
             <button
               onClick={() => setActiveTab('BY_DEVELOPER')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-none text-xs font-bold transition-all flex items-center gap-2 ${
                 activeTab === 'BY_DEVELOPER'
-                  ? 'bg-primary text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
@@ -359,9 +359,9 @@ export default function TreasuryPage() {
             </button>
             <button
               onClick={() => setActiveTab('BY_APP')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-none text-xs font-bold transition-all flex items-center gap-2 ${
                 activeTab === 'BY_APP'
-                  ? 'bg-primary text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
@@ -431,7 +431,7 @@ export default function TreasuryPage() {
                       <td className="py-3.5 px-6 font-sans text-right">
                         <button
                           onClick={() => setDrilldownItem({ type: 'DEVELOPER', ...row })}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 transition-colors"
+                          className="px-3 py-1.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 transition-colors"
                         >
                           Drill-Down
                         </button>
@@ -500,7 +500,7 @@ export default function TreasuryPage() {
                       <td className="py-3.5 px-6 font-sans text-right">
                         <button
                           onClick={() => setDrilldownItem({ type: 'APP', ...row })}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 transition-colors"
+                          className="px-3 py-1.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 transition-colors"
                         >
                           Drill-Down
                         </button>
@@ -520,7 +520,7 @@ export default function TreasuryPage() {
           <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center">
+                <div className="h-10 w-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center">
                   <Percent className="h-5 w-5" />
                 </div>
                 <div>
@@ -546,7 +546,7 @@ export default function TreasuryPage() {
                     max="10"
                     value={feeRate}
                     onChange={(e) => setFeeRate(parseFloat(e.target.value) || 0)}
-                    className="w-full px-4 py-2.5 rounded-xl font-mono text-sm bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-4 py-2.5 rounded-none font-mono text-sm bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   <span className="text-base font-bold text-zinc-500">%</span>
                 </div>
@@ -570,14 +570,14 @@ export default function TreasuryPage() {
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100 dark:border-white/10">
               <button
                 onClick={() => setIsFeeModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Cancel
               </button>
               <button
                 disabled={savingFee}
                 onClick={handleUpdateFeeTier}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-none shadow-none transition-all"
               >
                 {savingFee ? 'Saving...' : 'Apply New Fee Tier'}
               </button>
@@ -600,7 +600,7 @@ export default function TreasuryPage() {
                     {drilldownItem.developerName || drilldownItem.appName}
                   </p>
                 </div>
-                <button onClick={() => setDrilldownItem(null)} className="p-2 rounded-xl text-zinc-400 hover:text-white">
+                <button onClick={() => setDrilldownItem(null)} className="p-2 rounded-none text-zinc-400 hover:text-white">
                   <X className="h-5 w-5" />
                 </button>
               </div>
@@ -649,7 +649,7 @@ export default function TreasuryPage() {
             <div className="pt-6 border-t border-zinc-100 dark:border-white/10 flex justify-end">
               <button
                 onClick={() => setDrilldownItem(null)}
-                className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-300"
+                className="px-5 py-2.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-300"
               >
                 Close Audit Drawer
               </button>

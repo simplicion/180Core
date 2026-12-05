@@ -129,7 +129,7 @@ export const OneEightyPayButton: React.FC<OneEightyPayButtonProps> = ({
       type="button"
       onClick={handleClick}
       disabled={loading}
-      className={`inline-flex items-center gap-3 px-4 py-2.5 rounded-xl font-sans transition-all duration-200 cursor-pointer select-none active:scale-[0.98] outline-none group text-left ${
+      className={`inline-flex items-center gap-3 px-4 py-2.5 rounded-none font-sans transition-all duration-200 cursor-pointer select-none active:scale-[0.98] outline-none group text-left ${
         isEmerald
           ? 'bg-[#09090b] hover:bg-[#121215] text-white border border-emerald-500/40 shadow-[0_4px_16px_rgba(16,185,129,0.15)] hover:border-emerald-500/60'
           : isDark
@@ -140,7 +140,7 @@ export const OneEightyPayButton: React.FC<OneEightyPayButtonProps> = ({
     >
       {/* 180 Pay Currency/Escrow Icon Badge */}
       <div className="relative shrink-0 flex items-center justify-center">
-        <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+        <div className="w-8 h-8 rounded-none bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
           <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
           </svg>

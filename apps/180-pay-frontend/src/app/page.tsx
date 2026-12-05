@@ -4,8 +4,8 @@ import { Lock, ShieldCheck } from 'lucide-react';
 export default function PayGatewayRootPage() {
   return (
     <main className="min-h-screen flex items-center justify-center p-4 bg-slate-50 dark:bg-zinc-950">
-      <div className="max-w-sm w-full rounded-none border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 text-center space-y-3 shadow-sm">
-        <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
+      <div className="max-w-sm w-full rounded-none border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 text-center space-y-3 shadow-none">
+        <div className="w-11 h-11 rounded-none bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
           <Lock className="w-5 h-5" />
         </div>
         <h1 className="text-base font-bold text-slate-900 dark:text-white">

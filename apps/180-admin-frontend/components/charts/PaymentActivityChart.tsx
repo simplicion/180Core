@@ -138,18 +138,18 @@ export function PaymentActivityChart({
   const hoveredCoord = hoveredIndex !== null ? coords[hoveredIndex] : null;
 
   return (
-    <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-5">
+    <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-5">
       {/* Chart Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+            <div className="h-8 w-8 rounded-none bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
               <DollarSign className="h-4 w-4" />
             </div>
             <div>
               <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 180 Pay Payment Activity & Settlement Velocity
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                   Live Gateway
                 </span>
               </h3>
@@ -163,12 +163,12 @@ export function PaymentActivityChart({
         {/* Filters & Toggles */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Metric Selector */}
-          <div className="flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs">
+          <div className="flex items-center p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs">
             <button
               onClick={() => setMetricMode('volume')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 metricMode === 'volume'
-                  ? 'bg-emerald-600 text-white shadow-sm'
+                  ? 'bg-emerald-600 text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -176,9 +176,9 @@ export function PaymentActivityChart({
             </button>
             <button
               onClick={() => setMetricMode('count')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 metricMode === 'count'
-                  ? 'bg-emerald-600 text-white shadow-sm'
+                  ? 'bg-emerald-600 text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -186,9 +186,9 @@ export function PaymentActivityChart({
             </button>
             <button
               onClick={() => setMetricMode('attempts')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 metricMode === 'attempts'
-                  ? 'bg-emerald-600 text-white shadow-sm'
+                  ? 'bg-emerald-600 text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -196,9 +196,9 @@ export function PaymentActivityChart({
             </button>
             <button
               onClick={() => setMetricMode('payouts')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 metricMode === 'payouts'
-                  ? 'bg-emerald-600 text-white shadow-sm'
+                  ? 'bg-emerald-600 text-white shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:white'
               }`}
             >
@@ -207,12 +207,12 @@ export function PaymentActivityChart({
           </div>
 
           {/* Granularity Selector */}
-          <div className="flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs">
+          <div className="flex items-center p-1 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs">
             <button
               onClick={() => setGranularity('daily')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 granularity === 'daily'
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
@@ -220,9 +220,9 @@ export function PaymentActivityChart({
             </button>
             <button
               onClick={() => setGranularity('weekly')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 granularity === 'weekly'
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
@@ -230,9 +230,9 @@ export function PaymentActivityChart({
             </button>
             <button
               onClick={() => setGranularity('monthly')}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-[11px] transition-all ${
+              className={`px-2.5 py-1 rounded-none font-semibold text-[11px] transition-all ${
                 granularity === 'monthly'
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-none'
                   : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >

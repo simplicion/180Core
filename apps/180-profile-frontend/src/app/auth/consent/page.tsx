@@ -264,7 +264,7 @@ function ConsentForm() {
       {/* Logged in User Bar */}
       <div className="p-3.5 rounded-none bg-slate-50/80 border border-slate-200/90 flex items-center justify-between text-xs">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-xs text-white shadow-xs">
+          <div className="w-8 h-8 rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-xs text-white shadow-none">
             {user?.name ? user.name[0].toUpperCase() : 'U'}
           </div>
           <div>
@@ -273,7 +273,7 @@ function ConsentForm() {
           </div>
         </div>
 
-        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span className="px-2.5 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
           Signed In
         </span>
       </div>
@@ -295,9 +295,9 @@ function ConsentForm() {
             return (
               <div
                 key={scope}
-                className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/90 flex items-start gap-3 text-xs"
+                className="p-3 rounded-none bg-slate-50/80 border border-slate-200/90 flex items-start gap-3 text-xs"
               >
-                <div className="p-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 shrink-0 mt-0.5">
+                <div className="p-1.5 rounded-none bg-blue-50 text-blue-700 border border-blue-200 shrink-0 mt-0.5">
                   <Icon className="w-3.5 h-3.5" />
                 </div>
                 <div>
@@ -318,7 +318,7 @@ function ConsentForm() {
           type="button"
           onClick={handleAuthorize}
           disabled={authorizing}
-          className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50 shadow-md shadow-blue-600/20"
+          className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50 shadow-none shadow-blue-600/20"
         >
           {authorizing ? (
             <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -343,7 +343,7 @@ function ConsentForm() {
           type="button"
           onClick={handleDeny}
           disabled={authorizing}
-          className="w-full py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="w-full py-2.5 min-h-[44px] rounded-none bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <span>Cancel & Deny</span>
         </button>

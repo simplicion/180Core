@@ -207,7 +207,7 @@ export function BankDetailsDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer min-h-[40px]"
+            className="px-4 py-2 rounded-none text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer min-h-[40px]"
           >
             Cancel
           </button>
@@ -215,7 +215,7 @@ export function BankDetailsDrawer({
             type="button"
             onClick={handleSubmit}
             disabled={saving}
-            className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors min-h-[40px]"
+            className="px-5 py-2 rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-none flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors min-h-[40px]"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Details</span>
@@ -225,7 +225,7 @@ export function BankDetailsDrawer({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {loadingInitial && (
-          <div className="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-xs text-zinc-500 animate-pulse">
+          <div className="flex items-center gap-2 p-2.5 rounded-none bg-zinc-100 dark:bg-zinc-900 text-xs text-zinc-500 animate-pulse">
             <Loader2 className="w-3.5 h-3.5 animate-spin text-purple-600" />
             <span>Loading settlement details...</span>
           </div>
@@ -240,9 +240,9 @@ export function BankDetailsDrawer({
             <button
               type="button"
               onClick={() => setSettlementMethod('UPI')}
-              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-none text-xs font-bold transition-all cursor-pointer ${
                 settlementMethod === 'UPI'
-                  ? 'bg-white dark:bg-zinc-800 text-purple-600 dark:text-purple-300 shadow-sm border border-purple-500/20'
+                  ? 'bg-white dark:bg-zinc-800 text-purple-600 dark:text-purple-300 shadow-none border border-purple-500/20'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
@@ -253,9 +253,9 @@ export function BankDetailsDrawer({
             <button
               type="button"
               onClick={() => setSettlementMethod('BANK_TRANSFER')}
-              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-none text-xs font-bold transition-all cursor-pointer ${
                 settlementMethod === 'BANK_TRANSFER'
-                  ? 'bg-white dark:bg-zinc-800 text-purple-600 dark:text-purple-300 shadow-sm border border-purple-500/20'
+                  ? 'bg-white dark:bg-zinc-800 text-purple-600 dark:text-purple-300 shadow-none border border-purple-500/20'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
@@ -278,7 +278,7 @@ export function BankDetailsDrawer({
                 value={accountHolderName}
                 onChange={(e) => setAccountHolderName(e.target.value)}
                 placeholder="Name as registered with bank or UPI"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
               />
             </div>
 
@@ -293,7 +293,7 @@ export function BankDetailsDrawer({
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value.toLowerCase().replace(/\s+/g, ''))}
                   placeholder="e.g. name@okhdfcbank"
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full pl-3.5 pr-10 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
                 />
                 <QrCode className="w-4 h-4 text-zinc-400 absolute right-3 top-3 pointer-events-none" />
               </div>
@@ -314,7 +314,7 @@ export function BankDetailsDrawer({
                 value={accountHolderName}
                 onChange={(e) => setAccountHolderName(e.target.value)}
                 placeholder="Name as per bank account"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
               />
             </div>
 
@@ -329,7 +329,7 @@ export function BankDetailsDrawer({
                   value={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value.replace(/\s+/g, ''))}
                   placeholder="Enter account number"
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full pl-3.5 pr-10 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
                 />
                 <CreditCard className="w-4 h-4 text-zinc-400 absolute right-3 top-3 pointer-events-none" />
               </div>
@@ -347,7 +347,7 @@ export function BankDetailsDrawer({
                   maxLength={11}
                   onChange={(e) => setIfscCode(e.target.value.toUpperCase().replace(/\s+/g, ''))}
                   placeholder="e.g. HDFC0001234"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono uppercase text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono uppercase text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
                 />
               </div>
 
@@ -362,7 +362,7 @@ export function BankDetailsDrawer({
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
                     placeholder="e.g. HDFC Bank"
-                    className="w-full pl-3.5 pr-8 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
+                    className="w-full pl-3.5 pr-8 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 transition-colors"
                   />
                   <Building2 className="w-3.5 h-3.5 text-zinc-400 absolute right-2.5 top-3.5 pointer-events-none" />
                   <datalist id="popular-banks-list">

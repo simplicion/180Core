@@ -56,7 +56,7 @@ export default function ApiPlaygroundTab({
             <button
               type="button"
               onClick={() => setPlaygroundSubTab('userinfo')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-none text-xs font-bold transition-colors cursor-pointer ${
                 playgroundSubTab === 'userinfo'
                   ? 'bg-primary text-white'
                   : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
@@ -67,7 +67,7 @@ export default function ApiPlaygroundTab({
             <button
               type="button"
               onClick={() => setPlaygroundSubTab('pkce')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-none text-xs font-bold transition-colors cursor-pointer ${
                 playgroundSubTab === 'pkce'
                   ? 'bg-primary text-white'
                   : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
@@ -78,7 +78,7 @@ export default function ApiPlaygroundTab({
             <button
               type="button"
               onClick={() => setPlaygroundSubTab('token')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-none text-xs font-bold transition-colors cursor-pointer ${
                 playgroundSubTab === 'token'
                   ? 'bg-primary text-white'
                   : 'text-zinc-500 hover:text-zinc-950 dark:hover:text-white'
@@ -93,7 +93,7 @@ export default function ApiPlaygroundTab({
             <select
               value={playgroundSelectedAppId}
               onChange={(e) => setPlaygroundSelectedAppId(e.target.value)}
-              className="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-medium"
+              className="px-3 py-1.5 rounded-none bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-medium"
             >
               {apps.map((app) => (
                 <option key={app.id} value={app.id}>
@@ -114,7 +114,7 @@ export default function ApiPlaygroundTab({
                 onClick={handleRunPlaygroundTest}
                 disabled={playgroundLoading}
                 size="sm"
-                className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs cursor-pointer"
+                className="rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs cursor-pointer"
               >
                 {playgroundLoading ? (
                   <LogoLoader className="w-4 h-4 animate-spin text-white" />
@@ -143,7 +143,7 @@ export default function ApiPlaygroundTab({
               <Button
                 onClick={handleGeneratePkce}
                 size="sm"
-                className="rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer"
+                className="rounded-none bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
                 <span>Generate Keypair</span>
@@ -152,11 +152,11 @@ export default function ApiPlaygroundTab({
 
             {pkceVerifier && (
               <div className="space-y-2 font-mono text-xs">
-                <div className="p-3 rounded-xl bg-zinc-950 text-zinc-200 border border-white/5">
+                <div className="p-3 rounded-none bg-zinc-950 text-zinc-200 border border-white/5">
                   <span className="text-[10px] text-zinc-500 block font-sans">code_verifier (Private)</span>
                   <span className="text-emerald-400 select-all">{pkceVerifier}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-zinc-950 text-zinc-200 border border-white/5">
+                <div className="p-3 rounded-none bg-zinc-950 text-zinc-200 border border-white/5">
                   <span className="text-[10px] text-zinc-500 block font-sans">code_challenge (SHA256 URL-Safe)</span>
                   <span className="text-primary select-all">{pkceChallenge}</span>
                 </div>
@@ -174,7 +174,7 @@ export default function ApiPlaygroundTab({
               <Button
                 onClick={handleRunPlaygroundTest}
                 size="sm"
-                className="rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer"
+                className="rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer"
               >
                 <span>Decode Active Token</span>
               </Button>

@@ -72,9 +72,9 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
 
       {/* 2. User Passport Mini Card */}
       {user && (
-        <div className="p-4 mx-3 mt-3 rounded-none bg-slate-50 dark:bg-zinc-900/60 border border-slate-200/70 dark:border-white/10 shadow-2xs">
+        <div className="p-4 mx-3 mt-3 rounded-none bg-slate-50 dark:bg-zinc-900/60 border border-slate-200/70 dark:border-white/10 shadow-none">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-none bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-white/10 p-0.5 shadow-xs shrink-0 overflow-hidden">
+            <div className="w-10 h-10 rounded-none bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-white/10 p-0.5 shadow-none shrink-0 overflow-hidden">
               <img
                 src={resolveUserAvatar(user)}
                 alt={user.name || 'User'}
@@ -99,7 +99,7 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
             </div>
           </div>
           <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-white/5 flex items-center justify-between text-[10px]">
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+            <span className="px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
               Verified Universal ID
             </span>
             <span className="text-slate-500 dark:text-zinc-400 font-mono text-[10px]">OAuth 2.0</span>
@@ -126,15 +126,15 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 group cursor-pointer ${
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-none text-xs font-semibold transition-all duration-200 group cursor-pointer ${
                 isActive
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-bold shadow-xs'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-bold shadow-none'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-zinc-900'
               }`}
             >
               <div className="flex items-center gap-3">
                 <div
-                  className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
+                  className={`w-7 h-7 rounded-none flex items-center justify-center transition-colors ${
                     isActive
                       ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
                       : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 group-hover:bg-slate-200/80 dark:group-hover:bg-zinc-700 group-hover:text-slate-900 dark:group-hover:text-white'
@@ -149,7 +149,7 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
 
               {item.badge ? (
                 <span
-                  className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+                  className={`px-2 py-0.5 rounded-none text-[10px] font-mono font-bold ${
                     isActive
                       ? 'bg-white/20 text-white dark:bg-black/15 dark:text-zinc-950'
                       : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10'
@@ -170,7 +170,7 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
 
         {/* 4. Quick Balance & Top-Up Card */}
         <div className="pt-4 px-1">
-          <div className="p-3.5 rounded-none bg-zinc-900 dark:bg-zinc-950 text-white border border-zinc-800 dark:border-white/10 shadow-md space-y-3">
+          <div className="p-3.5 rounded-none bg-zinc-900 dark:bg-zinc-950 text-white border border-zinc-800 dark:border-white/10 shadow-none space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
                 <Wallet className="w-3.5 h-3.5 text-zinc-400" />
@@ -188,7 +188,7 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
             </div>
             <Link
               href="/wallet"
-              className="w-full py-2 rounded-xl bg-white text-zinc-950 hover:bg-zinc-100 font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs active:scale-95 cursor-pointer"
+              className="w-full py-2 rounded-none bg-white text-zinc-950 hover:bg-zinc-100 font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-none active:scale-95 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Top Up Balance</span>
@@ -203,7 +203,7 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
           href="https://developer.180core.cloud"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors"
+          className="flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors"
         >
           <div className="flex items-center gap-2">
             <Code2 className="w-4 h-4 text-purple-500" />
@@ -216,7 +216,7 @@ export function DesktopSidebar({ user, balance }: DesktopSidebarProps) {
           <button
             type="button"
             onClick={handleSignOut}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer text-left"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-none text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer text-left"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>

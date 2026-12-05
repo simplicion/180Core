@@ -132,7 +132,7 @@ export default function PayoutsSettlementDeskPage() {
             </div>
           </div>
           <div
-            className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${
+            className={`px-3 py-1 rounded-none text-xs font-bold border flex items-center gap-1.5 ${
               b.isUpi
                 ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20'
                 : 'bg-primary-subtle text-primary dark:text-primary border-primary-border'
@@ -144,7 +144,7 @@ export default function PayoutsSettlementDeskPage() {
         </div>
 
         {/* Detailed Beneficiary Information Box */}
-        <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-white/5 space-y-2 text-xs">
+        <div className="p-3.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-white/5 space-y-2 text-xs">
           <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-white/5">
             <span className="text-[11px] font-semibold text-zinc-500">Receiver / Account Holder:</span>
             <div className="flex items-center gap-1.5">
@@ -525,7 +525,7 @@ export default function PayoutsSettlementDeskPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Settlement & Payouts Command Desk
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-amber-500/10 text-amber-500 border border-amber-500/20">
               {pendingCount} Pending Requests
             </span>
           </h1>
@@ -543,14 +543,14 @@ export default function PayoutsSettlementDeskPage() {
               placeholder="Search developer, UTR, app, UPI..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-64"
+              className="pl-9 pr-4 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-64"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+            className="px-3 py-2 rounded-none text-xs bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
           >
             <option value="ALL">All Statuses</option>
             <option value="PENDING_REVIEW">Pending Review</option>
@@ -561,7 +561,7 @@ export default function PayoutsSettlementDeskPage() {
 
           <button
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -571,7 +571,7 @@ export default function PayoutsSettlementDeskPage() {
 
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
+        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none hover:shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Pending Review Queue</div>
             <div className="text-2xl font-black font-mono text-amber-500 mt-1">
@@ -586,7 +586,7 @@ export default function PayoutsSettlementDeskPage() {
           </div>
         </div>
 
-        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
+        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none hover:shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">In Banking Dispatch (Processing)</div>
             <div className="text-2xl font-black font-mono text-primary mt-1">
@@ -599,7 +599,7 @@ export default function PayoutsSettlementDeskPage() {
           </div>
         </div>
 
-        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm hover:shadow-md flex items-center justify-between">
+        <div className="interactive-lift p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none hover:shadow-none flex items-center justify-between">
           <div>
             <div className="text-xs text-zinc-500">Settled to Bank Accounts</div>
             <div className="text-2xl font-black font-mono text-emerald-500 mt-1">
@@ -614,7 +614,7 @@ export default function PayoutsSettlementDeskPage() {
       </div>
 
       {/* Main Payouts Table */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-xs text-zinc-500">Loading payout records...</div>
         ) : filteredPayouts.length === 0 ? (
@@ -758,7 +758,7 @@ export default function PayoutsSettlementDeskPage() {
                       </td>
                       <td className="py-3.5 px-4 font-sans">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold ${
                             isPaid
                               ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                               : isProcessing
@@ -783,7 +783,7 @@ export default function PayoutsSettlementDeskPage() {
                                   setSelectedPayout(payout);
                                   setActionType('APPROVE');
                                 }}
-                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-sm transition-colors"
+                                className="px-2.5 py-1.5 rounded-none text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-none transition-colors"
                                 title="Compliance Approve"
                               >
                                 Approve
@@ -793,7 +793,7 @@ export default function PayoutsSettlementDeskPage() {
                                   setSelectedPayout(payout);
                                   setActionType('SETTLE');
                                 }}
-                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors"
+                                className="px-2.5 py-1.5 rounded-none text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-none transition-colors"
                                 title="Enter UTR and Settle"
                               >
                                 Settle
@@ -803,7 +803,7 @@ export default function PayoutsSettlementDeskPage() {
                                   setSelectedPayout(payout);
                                   setActionType('REJECT');
                                 }}
-                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition-colors"
+                                className="px-2.5 py-1.5 rounded-none text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition-colors"
                               >
                                 Reject
                               </button>
@@ -815,7 +815,7 @@ export default function PayoutsSettlementDeskPage() {
                                   setSelectedPayout(payout);
                                   setActionType('SETTLE');
                                 }}
-                                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors"
+                                className="px-3 py-1.5 rounded-none text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-none transition-colors"
                               >
                                 Mark Settled (UTR)
                               </button>
@@ -824,7 +824,7 @@ export default function PayoutsSettlementDeskPage() {
                                   setSelectedPayout(payout);
                                   setActionType('REJECT');
                                 }}
-                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition-colors"
+                                className="px-2.5 py-1.5 rounded-none text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition-colors"
                               >
                                 Reject
                               </button>
@@ -863,7 +863,7 @@ export default function PayoutsSettlementDeskPage() {
                           <button
                             type="button"
                             onClick={() => openEditModal(payout)}
-                            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/10 transition-colors inline-flex items-center gap-1.5 shrink-0"
+                            className="px-2.5 py-1.5 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/10 transition-colors inline-flex items-center gap-1.5 shrink-0"
                             title="Edit payout details"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -886,7 +886,7 @@ export default function PayoutsSettlementDeskPage() {
           <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center font-bold">
                   <Check className="h-5 w-5" />
                 </div>
                 <div>
@@ -913,7 +913,7 @@ export default function PayoutsSettlementDeskPage() {
                   placeholder="e.g. Identity and KYC verified. Transferred to treasury bank batch."
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-4 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
             </div>
@@ -921,14 +921,14 @@ export default function PayoutsSettlementDeskPage() {
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100 dark:border-white/10">
               <button
                 onClick={closeModal}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Cancel
               </button>
               <button
                 disabled={submitting}
                 onClick={handleApprove}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-none shadow-none transition-all"
               >
                 {submitting ? 'Approving...' : 'Confirm Approval'}
               </button>
@@ -943,7 +943,7 @@ export default function PayoutsSettlementDeskPage() {
           <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-none bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
                 <div>
@@ -970,7 +970,7 @@ export default function PayoutsSettlementDeskPage() {
                   placeholder="e.g. UTR_HDFC_9921820492 or WIRE_BOFA_991823"
                   value={utrReference}
                   onChange={(e) => setUtrReference(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                  className="w-full px-4 py-2.5 rounded-none font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
                   required
                 />
               </div>
@@ -984,7 +984,7 @@ export default function PayoutsSettlementDeskPage() {
                   placeholder="e.g. https://storage.180core.cloud/receipts/... or REC_99182"
                   value={proofUrl}
                   onChange={(e) => setProofUrl(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                  className="w-full px-4 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
                 />
               </div>
 
@@ -997,7 +997,7 @@ export default function PayoutsSettlementDeskPage() {
                   placeholder="e.g. Wire transfer executed via corporate desk."
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                  className="w-full px-4 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
                 />
               </div>
             </div>
@@ -1005,14 +1005,14 @@ export default function PayoutsSettlementDeskPage() {
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100 dark:border-white/10">
               <button
                 onClick={closeModal}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Cancel
               </button>
               <button
                 disabled={submitting}
                 onClick={handleSettle}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-500/25 transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-none shadow-emerald-500/25 transition-all"
               >
                 {submitting ? 'Settling...' : 'Confirm Settlement & Debit Wallet'}
               </button>
@@ -1027,7 +1027,7 @@ export default function PayoutsSettlementDeskPage() {
           <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-none bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
                   <XCircle className="h-5 w-5" />
                 </div>
                 <div>
@@ -1052,7 +1052,7 @@ export default function PayoutsSettlementDeskPage() {
                   placeholder="e.g. Beneficiary IFSC code mismatch or invalid bank account details provided."
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/50"
+                  className="w-full px-4 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/50"
                   required
                 />
               </div>
@@ -1061,14 +1061,14 @@ export default function PayoutsSettlementDeskPage() {
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100 dark:border-white/10">
               <button
                 onClick={closeModal}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Cancel
               </button>
               <button
                 disabled={submitting}
                 onClick={handleReject}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-500/25 transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-none shadow-rose-500/25 transition-all"
               >
                 {submitting ? 'Rejecting...' : 'Reject Request'}
               </button>
@@ -1083,7 +1083,7 @@ export default function PayoutsSettlementDeskPage() {
           <div className="w-full max-w-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-5 my-8">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center">
+                <div className="h-10 w-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center">
                   <Pencil className="h-5 w-5" />
                 </div>
                 <div>
@@ -1098,7 +1098,7 @@ export default function PayoutsSettlementDeskPage() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors"
+                className="p-1.5 rounded-none text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors"
                 aria-label="Close edit modal"
               >
                 <X className="h-5 w-5" />
@@ -1118,7 +1118,7 @@ export default function PayoutsSettlementDeskPage() {
                     min="0"
                     value={editAmount}
                     onChange={(e) => setEditAmount(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3.5 py-2.5 rounded-none font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
                 <div>
@@ -1128,7 +1128,7 @@ export default function PayoutsSettlementDeskPage() {
                   <select
                     value={editCurrency}
                     onChange={(e) => setEditCurrency(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3.5 py-2.5 rounded-none font-mono text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     <option value="INR">INR (₹)</option>
                     <option value="USD">USD ($)</option>
@@ -1144,7 +1144,7 @@ export default function PayoutsSettlementDeskPage() {
                   <select
                     value={editStatus}
                     onChange={(e) => setEditStatus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3.5 py-2.5 rounded-none text-xs font-semibold bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     <option value="PENDING_REVIEW">PENDING_REVIEW</option>
                     <option value="APPROVED">APPROVED</option>
@@ -1166,7 +1166,7 @@ export default function PayoutsSettlementDeskPage() {
                     placeholder="e.g. 397297240545"
                     value={utrReference}
                     onChange={(e) => setUtrReference(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3.5 py-2.5 rounded-none font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
                 <div>
@@ -1178,7 +1178,7 @@ export default function PayoutsSettlementDeskPage() {
                     placeholder="https://..."
                     value={proofUrl}
                     onChange={(e) => setProofUrl(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3.5 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
               </div>
@@ -1189,11 +1189,11 @@ export default function PayoutsSettlementDeskPage() {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
                     Beneficiary Settlement Details
                   </span>
-                  <div className="inline-flex rounded-xl p-1 bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10">
+                  <div className="inline-flex rounded-none p-1 bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10">
                     <button
                       type="button"
                       onClick={() => setEditMethod('UPI')}
-                      className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                      className={`px-3 py-1 rounded-none text-[11px] font-bold transition-colors ${
                         editMethod === 'UPI'
                           ? 'bg-purple-600 text-white'
                           : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
@@ -1204,7 +1204,7 @@ export default function PayoutsSettlementDeskPage() {
                     <button
                       type="button"
                       onClick={() => setEditMethod('BANK_TRANSFER')}
-                      className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                      className={`px-3 py-1 rounded-none text-[11px] font-bold transition-colors ${
                         editMethod === 'BANK_TRANSFER'
                           ? 'bg-primary text-white'
                           : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
@@ -1224,7 +1224,7 @@ export default function PayoutsSettlementDeskPage() {
                     value={editHolderName}
                     onChange={(e) => setEditHolderName(e.target.value)}
                     placeholder="Legal beneficiary name"
-                    className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3.5 py-2.5 rounded-none text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -1238,7 +1238,7 @@ export default function PayoutsSettlementDeskPage() {
                       value={editUpiId}
                       onChange={(e) => setEditUpiId(e.target.value)}
                       placeholder="name@bank"
-                      className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                      className="w-full px-3.5 py-2.5 rounded-none font-mono text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                     />
                   </div>
                 ) : (
@@ -1252,7 +1252,7 @@ export default function PayoutsSettlementDeskPage() {
                         value={editBankName}
                         onChange={(e) => setEditBankName(e.target.value)}
                         placeholder="e.g. Direct Bank / SBI"
-                        className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="w-full px-3.5 py-2.5 rounded-none text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                     <div>
@@ -1264,7 +1264,7 @@ export default function PayoutsSettlementDeskPage() {
                         value={editAccountNumber}
                         onChange={(e) => setEditAccountNumber(e.target.value)}
                         placeholder="Account number"
-                        className="w-full px-3.5 py-2.5 rounded-xl font-mono text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="w-full px-3.5 py-2.5 rounded-none font-mono text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                     <div>
@@ -1276,7 +1276,7 @@ export default function PayoutsSettlementDeskPage() {
                         value={editIfscCode}
                         onChange={(e) => setEditIfscCode(e.target.value.toUpperCase())}
                         placeholder="e.g. SBIN0000731"
-                        className="w-full px-3.5 py-2.5 rounded-xl font-mono uppercase text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="w-full px-3.5 py-2.5 rounded-none font-mono uppercase text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -1293,7 +1293,7 @@ export default function PayoutsSettlementDeskPage() {
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
                   placeholder="Internal settlement note or developer remark..."
-                  className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3.5 py-2.5 rounded-none text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 
@@ -1315,7 +1315,7 @@ export default function PayoutsSettlementDeskPage() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 transition-colors"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 transition-colors"
               >
                 Cancel
               </button>
@@ -1323,7 +1323,7 @@ export default function PayoutsSettlementDeskPage() {
                 type="button"
                 disabled={submitting}
                 onClick={handleSaveEdit}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 disabled:opacity-50 text-white shadow-md shadow-sm transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 disabled:opacity-50 text-white shadow-none shadow-none transition-all"
               >
                 {submitting ? 'Saving...' : 'Save Changes'}
               </button>

@@ -390,11 +390,11 @@ async def verify_identity_webhook(request: Request):
   return (
     <form onSubmit={handleSave} className="space-y-8">
       {/* 1. Main Configuration Card */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
             <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-none bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0">
                 <Webhook className="w-4 h-4" />
               </span>
               <h2 className="text-base font-bold text-zinc-950 dark:text-white">
@@ -411,7 +411,7 @@ async def verify_identity_webhook(request: Request):
               href={getDocsUrl(DOCS_LINKS.IDENTITY_WEBHOOKS)}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-2 rounded-xl bg-primary-subtle hover:bg-primary-subtle text-primary dark:text-primary text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-none bg-primary-subtle hover:bg-primary-subtle text-primary dark:text-primary text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <FileCode className="w-3.5 h-3.5" />
               <span>Identity Webhook Docs</span>
@@ -421,7 +421,7 @@ async def verify_identity_webhook(request: Request):
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-all"
+              className="px-5 py-2 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-none flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-all"
             >
               {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
               <span>Save Webhook URL</span>
@@ -451,7 +451,7 @@ async def verify_identity_webhook(request: Request):
             placeholder="https://yourdomain.com/api/webhooks/180-identity"
             value={webhookUrl}
             onChange={(e) => setWebhookUrl(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-primary-border transition-colors"
           />
         </div>
 
@@ -461,7 +461,7 @@ async def verify_identity_webhook(request: Request):
             <span>Webhook Signing Secret (HMAC SHA-256)</span>
             <span className="text-[10px] text-zinc-400 font-normal">Shared secret for signature verification</span>
           </label>
-          <div className="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center gap-2 p-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 font-mono text-xs text-zinc-500 dark:text-zinc-400">
             <span className="flex-1 select-all truncate">
               {webhookSecret ? webhookSecret : 'Secret configured automatically on project creation'}
             </span>
@@ -470,7 +470,7 @@ async def verify_identity_webhook(request: Request):
               <button
                 type="button"
                 onClick={() => copyToClipboard(webhookSecret, 'secret')}
-                className="px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-2.5 py-1 rounded-none bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
               >
                 {copiedKey === 'secret' ? <CheckCircle2 className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedKey === 'secret' ? 'Copied' : 'Copy Secret'}</span>
@@ -480,7 +480,7 @@ async def verify_identity_webhook(request: Request):
             <button
               type="button"
               onClick={handleRotateWebhookSecret}
-              className="px-2.5 py-1 rounded-lg bg-primary-subtle hover:bg-primary-subtle text-primary dark:text-primary text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
+              className="px-2.5 py-1 rounded-none bg-primary-subtle hover:bg-primary-subtle text-primary dark:text-primary text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
             >
               <RotateCw className="w-3 h-3" />
               <span>Rotate</span>
@@ -505,7 +505,7 @@ async def verify_identity_webhook(request: Request):
               type="button"
               onClick={onTriggerTest}
               disabled={isTestingWebhook || !webhookUrl.trim()}
-              className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm shrink-0"
+              className="px-4 py-2 rounded-none bg-primary hover:bg-primary-subtle0 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-none shrink-0"
             >
               {isTestingWebhook ? (
                 <>
@@ -536,15 +536,15 @@ async def verify_identity_webhook(request: Request):
                 key={item.id}
                 type="button"
                 onClick={() => setTestEventChoice(item.id as EventTab)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
                   testEventChoice === item.id
-                    ? 'bg-primary text-white font-bold shadow-xs'
+                    ? 'bg-primary text-white font-bold shadow-none'
                     : 'bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10'
                 }`}
               >
                 <span>{item.label}</span>
                 <span
-                  className={`text-[9px] px-1.5 py-0.2 rounded-md font-mono ${
+                  className={`text-[9px] px-1.5 py-0.2 rounded-none font-mono ${
                     testEventChoice === item.id
                       ? 'bg-white/20 text-white'
                       : 'bg-zinc-100 dark:bg-zinc-700 text-zinc-500 dark:text-zinc-400'
@@ -559,7 +559,7 @@ async def verify_identity_webhook(request: Request):
 
         {/* Live Delivery Telemetry & Verification Debugger */}
         {testResult && (
-          <div className="rounded-none bg-zinc-950 border border-zinc-800 overflow-hidden font-mono text-xs shadow-lg space-y-0">
+          <div className="rounded-none bg-zinc-950 border border-zinc-800 overflow-hidden font-mono text-xs shadow-none space-y-0">
             {/* Telemetry Header */}
             <div className="p-4 bg-zinc-900 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -568,7 +568,7 @@ async def verify_identity_webhook(request: Request):
               </div>
               <div className="flex items-center gap-2">
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                  className={`px-2.5 py-0.5 rounded-none text-[10px] font-bold border ${
                     testResult.success
                       ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
                       : 'bg-rose-500/20 text-rose-400 border-rose-500/30'
@@ -576,7 +576,7 @@ async def verify_identity_webhook(request: Request):
                 >
                   HTTP {testResult.statusCode}
                 </span>
-                <span className="text-zinc-400 text-[10px] bg-zinc-800 px-2 py-0.5 rounded-md font-mono">
+                <span className="text-zinc-400 text-[10px] bg-zinc-800 px-2 py-0.5 rounded-none font-mono">
                   {testResult.latencyMs}ms
                 </span>
               </div>
@@ -676,7 +676,7 @@ async def verify_identity_webhook(request: Request):
                     <span>{copiedKey === 'telemetry_payload' ? 'Copied' : 'Copy Payload'}</span>
                   </button>
                 </div>
-                <pre className="p-3 rounded-xl bg-zinc-900 border border-zinc-800/80 overflow-x-auto text-[11px] leading-relaxed text-primary max-h-[260px]">
+                <pre className="p-3 rounded-none bg-zinc-900 border border-zinc-800/80 overflow-x-auto text-[11px] leading-relaxed text-primary max-h-[260px]">
                   <code>
                     {JSON.stringify(
                       testResult.requestPayload || samplePayloads[testEventChoice],
@@ -719,7 +719,7 @@ async def verify_identity_webhook(request: Request):
                   </button>
                 </div>
 
-                <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800/80 space-y-2 text-[11px]">
+                <div className="p-3 rounded-none bg-zinc-900 border border-zinc-800/80 space-y-2 text-[11px]">
                   <div className="flex items-start justify-between gap-4 border-b border-zinc-800/60 pb-1.5">
                     <span className="text-zinc-500 font-bold shrink-0">Content-Type:</span>
                     <span className="text-zinc-200">application/json</span>
@@ -765,7 +765,7 @@ async def verify_identity_webhook(request: Request):
                     HTTP {testResult.statusCode}
                   </span>
                 </div>
-                <pre className="p-3 rounded-xl bg-zinc-900 border border-zinc-800/80 overflow-x-auto text-[11px] leading-relaxed text-zinc-300 max-h-[220px]">
+                <pre className="p-3 rounded-none bg-zinc-900 border border-zinc-800/80 overflow-x-auto text-[11px] leading-relaxed text-zinc-300 max-h-[220px]">
                   <code>
                     {testResult.response ||
                       (testResult.success
@@ -784,7 +784,7 @@ async def verify_identity_webhook(request: Request):
                   <span>How to verify this webhook signature on your backend:</span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-2 text-[11px] font-mono">
+                <div className="p-3 rounded-none bg-zinc-900 border border-zinc-800 space-y-2 text-[11px] font-mono">
                   <div className="text-zinc-400">
                     <span className="text-zinc-500 font-bold">1. Pre-image to Sign:</span>
                     <div className="p-2 mt-1 rounded bg-zinc-950 text-primary truncate">
@@ -832,7 +832,7 @@ async def verify_identity_webhook(request: Request):
       </div>
 
       {/* 2. Ready-to-Copy Verification Middleware Tabs */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -844,13 +844,13 @@ async def verify_identity_webhook(request: Request):
             </p>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-white/10 text-xs">
+          <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-none border border-zinc-200 dark:border-white/10 text-xs">
             <button
               type="button"
               onClick={() => setActiveCodeTab('nextjs')}
-              className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-none font-semibold transition-all cursor-pointer ${
                 activeCodeTab === 'nextjs'
-                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-sm'
+                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-none'
                   : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
@@ -859,9 +859,9 @@ async def verify_identity_webhook(request: Request):
             <button
               type="button"
               onClick={() => setActiveCodeTab('express')}
-              className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-none font-semibold transition-all cursor-pointer ${
                 activeCodeTab === 'express'
-                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-sm'
+                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-none'
                   : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
@@ -870,9 +870,9 @@ async def verify_identity_webhook(request: Request):
             <button
               type="button"
               onClick={() => setActiveCodeTab('python')}
-              className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-none font-semibold transition-all cursor-pointer ${
                 activeCodeTab === 'python'
-                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-sm'
+                  ? 'bg-white dark:bg-zinc-800 text-primary dark:text-primary shadow-none'
                   : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
@@ -887,7 +887,7 @@ async def verify_identity_webhook(request: Request):
             <button
               type="button"
               onClick={() => copyToClipboard(codeSnippets[activeCodeTab].code, `code_${activeCodeTab}`)}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-sans font-semibold text-[11px] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-sans font-semibold text-[11px] transition-colors cursor-pointer"
             >
               {copiedKey === `code_${activeCodeTab}` ? (
                 <>
@@ -910,7 +910,7 @@ async def verify_identity_webhook(request: Request):
       </div>
 
       {/* 3. Authentic Event Payload Schemas */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-sm">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-4 shadow-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h3 className="text-sm font-bold text-zinc-950 dark:text-white flex items-center gap-2">
@@ -922,7 +922,7 @@ async def verify_identity_webhook(request: Request):
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-white/10 text-xs">
+          <div className="flex flex-wrap gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-none border border-zinc-200 dark:border-white/10 text-xs">
             {(
               [
                 'identity.user.signup',
@@ -936,9 +936,9 @@ async def verify_identity_webhook(request: Request):
                 key={evt}
                 type="button"
                 onClick={() => setActiveEventTab(evt)}
-                className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] transition-all cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-none font-mono text-[11px] transition-all cursor-pointer ${
                   activeEventTab === evt
-                    ? 'bg-primary text-white font-bold shadow-sm'
+                    ? 'bg-primary text-white font-bold shadow-none'
                     : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
@@ -961,7 +961,7 @@ async def verify_identity_webhook(request: Request):
                   `payload_${activeEventTab}`
                 )
               }
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-sans font-semibold text-[11px] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-sans font-semibold text-[11px] transition-colors cursor-pointer"
             >
               {copiedKey === `payload_${activeEventTab}` ? (
                 <>

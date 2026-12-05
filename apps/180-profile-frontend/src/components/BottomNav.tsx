@@ -38,16 +38,16 @@ export function BottomNav({ user }: BottomNavProps) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center gap-1 transition-all py-1 rounded-xl select-none ${
+              className={`flex flex-col items-center justify-center gap-1 transition-all py-1 rounded-none select-none ${
                 isActive
                   ? 'text-blue-600 font-bold scale-[1.02]'
                   : 'text-slate-500 hover:text-slate-900 font-medium'
               }`}
             >
               <div
-                className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
+                className={`w-8 h-8 rounded-none flex items-center justify-center transition-all ${
                   isActive
-                    ? 'bg-blue-50 text-blue-600 shadow-2xs'
+                    ? 'bg-blue-50 text-blue-600 shadow-none'
                     : 'text-slate-400'
                 }`}
               >

@@ -41,7 +41,7 @@ export function IdentityBottomNav() {
   return (
     <nav
       aria-label="Identity Mobile Navigation"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#101012]/95 backdrop-blur-xl border-t border-zinc-200 dark:border-white/10 shadow-lg px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#101012]/95 backdrop-blur-xl border-t border-zinc-200 dark:border-white/10 shadow-none px-2 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <div className="grid grid-cols-4 items-center justify-around max-w-md mx-auto">
         {navItems.map((item) => {
@@ -52,14 +52,14 @@ export function IdentityBottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[48px] rounded-xl transition-all duration-200 cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[48px] rounded-none transition-all duration-200 cursor-pointer ${
                 isActive
                   ? 'text-zinc-950 dark:text-white font-bold'
                   : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 font-medium'
               }`}
             >
               {isActive && (
-                <div className="absolute top-0 w-8 h-1 rounded-full bg-zinc-900 dark:bg-white shadow-xs animate-in fade-in zoom-in-75 duration-200" />
+                <div className="absolute top-0 w-8 h-1 rounded-none bg-zinc-900 dark:bg-white shadow-none animate-in fade-in zoom-in-75 duration-200" />
               )}
               <Icon className="w-4 h-4 mb-1" />
               <span className="text-[10px] tracking-tight">{item.label}</span>

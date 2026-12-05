@@ -63,7 +63,7 @@ export default function PayOverviewPage() {
           <button
             type="button"
             onClick={handleTestCheckout}
-            className="px-3.5 py-1.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+            className="px-3.5 py-1.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-none transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
             title="Launch test checkout sheet demo"
           >
             <Smartphone className="w-3.5 h-3.5 text-white" />
@@ -74,7 +74,7 @@ export default function PayOverviewPage() {
           <button
             type="button"
             onClick={openCurrencyModal}
-            className="px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 shadow-2xs transition-all cursor-pointer flex items-center gap-2 group active:scale-95"
+            className="px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 shadow-none transition-all cursor-pointer flex items-center gap-2 group active:scale-95"
             title="Change Display Currency (Auto-detected from your location, defaults to USD)"
           >
             <span className="text-base leading-none">{activeMeta.flag}</span>
@@ -85,7 +85,7 @@ export default function PayOverviewPage() {
           </button>
 
           {/* Enable / Disable 180 Pay Toggle Button */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 shadow-2xs">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 shadow-none">
             <div className="flex items-center gap-1.5">
               <span
                 className={`w-2 h-2 rounded-full transition-colors ${
@@ -102,13 +102,13 @@ export default function PayOverviewPage() {
               aria-checked={enablePay}
               onClick={handleToggleEnablePay}
               disabled={isTogglingPay || saving}
-              className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+              className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
                 enablePay ? 'bg-purple-600' : 'bg-zinc-300 dark:bg-zinc-700'
               } disabled:opacity-50`}
               title={enablePay ? 'Click to disable 180 Pay' : 'Click to enable 180 Pay'}
             >
               <span
-                className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                className={`pointer-events-none inline-block h-4 w-4 transform rounded-none bg-white shadow ring-0 transition duration-200 ease-in-out ${
                   enablePay ? 'translate-x-4' : 'translate-x-0'
                 }`}
               />

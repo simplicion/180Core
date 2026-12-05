@@ -10,8 +10,8 @@ export function FinalCtaSection() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 md:pb-28">
       <div className="relative overflow-hidden rounded-3xl bg-zinc-950 dark:bg-zinc-950 border border-zinc-800 dark:border-white/10 p-8 sm:p-12 md:p-16 text-white shadow-2xl">
-        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary-subtle blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-purple-600/20 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-none bg-primary-subtle blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-none bg-purple-600/20 blur-3xl pointer-events-none" />
 
         <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
@@ -28,16 +28,16 @@ export function FinalCtaSection() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
             <Button
               size="lg"
               asChild
-              className="h-12 rounded-2xl px-6 bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs"
+              className="h-12 rounded-2xl px-3 sm:px-6 bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-[11px] sm:text-xs"
             >
               <a href={developerLink('/dashboard')} target="_blank" rel="noopener noreferrer">
-                <Terminal className="h-4 w-4 mr-2 text-primary" />
-                <span>Open Developer Console</span>
-                <ArrowRight className="h-4 w-4 ml-1.5" />
+                <Terminal className="h-4 w-4 mr-1.5 sm:mr-2 text-primary shrink-0" />
+                <span className="truncate">Developer Console</span>
+                <ArrowRight className="h-4 w-4 ml-1 sm:ml-1.5 shrink-0 hidden sm:inline" />
               </a>
             </Button>
 
@@ -45,10 +45,10 @@ export function FinalCtaSection() {
               variant="outline"
               size="lg"
               asChild
-              className="h-12 rounded-2xl px-6 border-white/15 bg-white/5 hover:bg-white/10 text-white font-semibold text-xs"
+              className="h-12 rounded-2xl px-3 sm:px-6 border-white/15 bg-white/5 hover:bg-white/10 text-white font-semibold text-[11px] sm:text-xs"
             >
               <a href={docsLink()} target="_blank" rel="noopener noreferrer">
-                <BookOpen className="h-4 w-4 mr-2" />
+                <BookOpen className="h-4 w-4 mr-1.5 sm:mr-2 shrink-0" />
                 <span>Explore Docs</span>
               </a>
             </Button>

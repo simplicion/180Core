@@ -89,13 +89,13 @@ export function ExportDropdown({
   };
 
   const sizeClasses = {
-    sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-xl',
-    md: 'px-4 py-2 text-xs font-semibold gap-2 rounded-xl',
+    sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-none',
+    md: 'px-4 py-2 text-xs font-semibold gap-2 rounded-none',
     lg: 'px-5 py-2.5 text-sm font-bold gap-2.5 rounded-none'
   }[size];
 
   const variantClasses = {
-    primary: 'bg-primary hover:bg-primary text-white shadow-sm shadow-sm',
+    primary: 'bg-primary hover:bg-primary text-white shadow-none shadow-none',
     secondary: 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60',
     outline: 'bg-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700',
     ghost: 'bg-transparent hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
@@ -147,9 +147,9 @@ export function ExportDropdown({
                   type="button"
                   onClick={() => handleSelect(fmt)}
                   disabled={exportingFormat !== null}
-                  className="w-full flex items-start gap-2.5 px-3 py-2 text-left rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800/70 transition-colors group cursor-pointer disabled:opacity-50"
+                  className="w-full flex items-start gap-2.5 px-3 py-2 text-left rounded-none hover:bg-zinc-50 dark:hover:bg-zinc-800/70 transition-colors group cursor-pointer disabled:opacity-50"
                 >
-                  <div className={clsx("p-1.5 rounded-lg shrink-0 mt-0.5 transition-transform group-hover:scale-110", cfg.color)}>
+                  <div className={clsx("p-1.5 rounded-none shrink-0 mt-0.5 transition-transform group-hover:scale-110", cfg.color)}>
                     {isCurrentExporting ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (

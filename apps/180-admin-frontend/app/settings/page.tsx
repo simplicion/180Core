@@ -243,7 +243,7 @@ export default function SecurityAuditLogsPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center gap-3">
             Platform Governance & Security Logs
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
               Zero-Trust Architecture
             </span>
           </h1>
@@ -256,7 +256,7 @@ export default function SecurityAuditLogsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setIsInviteModalOpen(true)}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-primary hover:bg-primary-subtle0 text-white shadow-none shadow-none transition-all flex items-center gap-2"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Add Operator</span>
@@ -264,7 +264,7 @@ export default function SecurityAuditLogsPage() {
 
           <button
             onClick={() => setIsConfigModalOpen(true)}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
           >
             <Sliders className="h-3.5 w-3.5" />
             <span>Security Policies</span>
@@ -272,7 +272,7 @@ export default function SecurityAuditLogsPage() {
 
           <button
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
+            className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 transition-all flex items-center gap-2"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -282,8 +282,8 @@ export default function SecurityAuditLogsPage() {
 
       {/* Security Health Status Overview (4 Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
-          <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-none">
+          <div className="h-10 w-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center shrink-0">
             <Key className="h-5 w-5" />
           </div>
           <div>
@@ -292,8 +292,8 @@ export default function SecurityAuditLogsPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
-          <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-none">
+          <div className="h-10 w-10 rounded-none bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
             <Database className="h-5 w-5" />
           </div>
           <div>
@@ -302,8 +302,8 @@ export default function SecurityAuditLogsPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
-          <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-none">
+          <div className="h-10 w-10 rounded-none bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
             <Lock className="h-5 w-5" />
           </div>
           <div>
@@ -314,8 +314,8 @@ export default function SecurityAuditLogsPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-sm">
-          <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+        <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-none">
+          <div className="h-10 w-10 rounded-none bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
             <Radio className="h-5 w-5" />
           </div>
           <div>
@@ -326,7 +326,7 @@ export default function SecurityAuditLogsPage() {
       </div>
 
       {/* Payment Rails & Gateway Infrastructure (Feature Flags) */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-6 p-6">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden space-y-6 p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-100 dark:border-white/5">
           <div className="flex items-center gap-2.5">
             <Radio className="h-4 w-4 text-emerald-500" />
@@ -341,7 +341,7 @@ export default function SecurityAuditLogsPage() {
               value={gatewaySettings.defaultGateway || 'RAZORPAY'}
               onChange={(e) => handleToggleGatewayFlag('defaultGateway', e.target.value)}
               disabled={savingGateways}
-              className="bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-xl px-2.5 py-1 text-xs font-bold text-zinc-800 dark:text-zinc-200 focus:outline-hidden"
+              className="bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-none px-2.5 py-1 text-xs font-bold text-zinc-800 dark:text-zinc-200 focus:outline-hidden"
             >
               <option value="RAZORPAY">Razorpay (Primary Aggregator)</option>
               <option value="PAYU">PayU (India OAuth2)</option>
@@ -358,12 +358,12 @@ export default function SecurityAuditLogsPage() {
               <button
                 type="button"
                 onClick={() => handleToggleGatewayFlag('enableDirectUpi', !gatewaySettings.enableDirectUpi)}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
+                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
                   gatewaySettings.enableDirectUpi ? 'bg-emerald-500' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-none bg-white shadow-none ring-0 transition duration-200 ease-in-out ${
                     gatewaySettings.enableDirectUpi ? 'translate-x-4' : 'translate-x-0'
                   }`}
                 />
@@ -384,12 +384,12 @@ export default function SecurityAuditLogsPage() {
               <button
                 type="button"
                 onClick={() => handleToggleGatewayFlag('enableRazorpay', !gatewaySettings.enableRazorpay)}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
+                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
                   gatewaySettings.enableRazorpay ? 'bg-emerald-500' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-none bg-white shadow-none ring-0 transition duration-200 ease-in-out ${
                     gatewaySettings.enableRazorpay ? 'translate-x-4' : 'translate-x-0'
                   }`}
                 />
@@ -410,12 +410,12 @@ export default function SecurityAuditLogsPage() {
               <button
                 type="button"
                 onClick={() => handleToggleGatewayFlag('enablePayU', !gatewaySettings.enablePayU)}
-                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
+                className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
                   gatewaySettings.enablePayU ? 'bg-emerald-500' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-none bg-white shadow-none ring-0 transition duration-200 ease-in-out ${
                     gatewaySettings.enablePayU ? 'translate-x-4' : 'translate-x-0'
                   }`}
                 />
@@ -446,7 +446,7 @@ export default function SecurityAuditLogsPage() {
               type="button"
               onClick={handleSaveGatewayCredentials}
               disabled={savingGateways}
-              className="px-4 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold text-xs hover:opacity-90 disabled:opacity-50 transition-all cursor-pointer shrink-0"
+              className="px-4 py-2 rounded-none bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold text-xs hover:opacity-90 disabled:opacity-50 transition-all cursor-pointer shrink-0"
             >
               {savingGateways ? 'Saving...' : 'Save Credentials & Domain'}
             </button>
@@ -462,7 +462,7 @@ export default function SecurityAuditLogsPage() {
               placeholder="e.g. pay.180core.cloud or pay.yourdomain.com"
               value={gatewaySettings.paymentDomain || ''}
               onChange={(e) => setGatewaySettings({ ...gatewaySettings, paymentDomain: e.target.value })}
-              className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-primary"
+              className="w-full px-3.5 py-2 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-primary"
             />
             <p className="text-[11px] text-zinc-500">
               Whitelisted automatically for 180 Pay checkout sessions. Switch to a new domain anytime if a gateway flags or blocks the previous domain.
@@ -474,7 +474,7 @@ export default function SecurityAuditLogsPage() {
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white">Razorpay Live Account</span>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-none ${
                   gatewaySettings.hasRazorpaySecret
                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                     : 'bg-zinc-200/60 dark:bg-white/5 text-zinc-500'
@@ -490,7 +490,7 @@ export default function SecurityAuditLogsPage() {
                     placeholder="rzp_live_..."
                     value={gatewaySettings.razorpayKeyId || ''}
                     onChange={(e) => setGatewaySettings({ ...gatewaySettings, razorpayKeyId: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
+                    className="w-full px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -502,7 +502,7 @@ export default function SecurityAuditLogsPage() {
                     placeholder={gatewaySettings.hasRazorpaySecret ? '••••••••••••••••' : 'Enter Razorpay Key Secret'}
                     value={razorpayKeySecretInput}
                     onChange={(e) => setRazorpayKeySecretInput(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
+                    className="w-full px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -514,7 +514,7 @@ export default function SecurityAuditLogsPage() {
                     placeholder={gatewaySettings.hasRazorpayWebhookSecret ? '••••••••••••••••' : 'Optional Razorpay Webhook Secret'}
                     value={razorpayWebhookSecretInput}
                     onChange={(e) => setRazorpayWebhookSecretInput(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
+                    className="w-full px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -524,7 +524,7 @@ export default function SecurityAuditLogsPage() {
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-white/[0.02] border border-zinc-100 dark:border-white/5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white">PayU Live Account</span>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-none ${
                   gatewaySettings.hasPayuSalt
                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                     : 'bg-zinc-200/60 dark:bg-white/5 text-zinc-500'
@@ -540,7 +540,7 @@ export default function SecurityAuditLogsPage() {
                     placeholder="Enter PayU Client ID or Merchant Key"
                     value={gatewaySettings.payuMerchantKey || ''}
                     onChange={(e) => setGatewaySettings({ ...gatewaySettings, payuMerchantKey: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
+                    className="w-full px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -552,7 +552,7 @@ export default function SecurityAuditLogsPage() {
                     placeholder={gatewaySettings.hasPayuSalt ? '••••••••••••••••' : 'Enter PayU Client Secret or Merchant Salt'}
                     value={payuMerchantSaltInput}
                     onChange={(e) => setPayuMerchantSaltInput(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
+                    className="w-full px-3 py-1.5 rounded-none bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -562,7 +562,7 @@ export default function SecurityAuditLogsPage() {
       </div>
 
       {/* Admin Operators Team Table */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden space-y-4 p-6">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden space-y-4 p-6">
         <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/5">
           <div className="flex items-center gap-2">
             <UserCheck className="h-4 w-4 text-primary" />
@@ -580,7 +580,7 @@ export default function SecurityAuditLogsPage() {
               <div className="flex items-center justify-between">
                 <span className="font-bold text-zinc-900 dark:text-white">{op.name}</span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                     op.role === 'SUPERADMIN'
                       ? 'bg-purple-500/10 text-purple-500 border border-purple-500/20'
                       : op.role === 'AUDITOR'
@@ -602,7 +602,7 @@ export default function SecurityAuditLogsPage() {
       </div>
 
       {/* Main Audit Logs Section */}
-      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+      <div className="rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none overflow-hidden">
         <div className="p-6 border-b border-zinc-100 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
@@ -621,7 +621,7 @@ export default function SecurityAuditLogsPage() {
               placeholder="Search action or target ID..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 pr-4 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-56"
+              className="pl-9 pr-4 py-2 rounded-none text-xs bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary w-56"
             />
           </div>
         </div>
@@ -680,7 +680,7 @@ export default function SecurityAuditLogsPage() {
           <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-primary-subtle text-primary flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-none bg-primary-subtle text-primary flex items-center justify-center font-bold">
                   <UserPlus className="h-5 w-5" />
                 </div>
                 <div>
@@ -701,7 +701,7 @@ export default function SecurityAuditLogsPage() {
                   placeholder="e.g. John Doe"
                   value={inviteName}
                   onChange={(e) => setInviteName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   required
                 />
               </div>
@@ -713,7 +713,7 @@ export default function SecurityAuditLogsPage() {
                   placeholder="e.g. jdoe@180core.cloud"
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                   required
                 />
               </div>
@@ -723,7 +723,7 @@ export default function SecurityAuditLogsPage() {
                 <select
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
+                  className="w-full px-3 py-2.5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none"
                 >
                   <option value="SUPERADMIN">SUPERADMIN (Full Sovereignty)</option>
                   <option value="AUDITOR">AUDITOR (Read & Financial Logs)</option>
@@ -735,14 +735,14 @@ export default function SecurityAuditLogsPage() {
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100 dark:border-white/10">
               <button
                 onClick={() => setIsInviteModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Cancel
               </button>
               <button
                 disabled={inviting}
                 onClick={handleAddOperator}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-md shadow-sm transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-primary hover:bg-primary-subtle0 text-white shadow-none shadow-none transition-all"
               >
                 {inviting ? 'Inviting...' : 'Send Operator Invite'}
               </button>
@@ -757,7 +757,7 @@ export default function SecurityAuditLogsPage() {
           <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-none bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold">
                   <Sliders className="h-5 w-5" />
                 </div>
                 <div>
@@ -782,12 +782,12 @@ export default function SecurityAuditLogsPage() {
                   onClick={() =>
                     setSecurityConfig((prev: any) => ({ ...prev, enforce2FA: !prev.enforce2FA }))
                   }
-                  className={`w-12 h-6 flex items-center rounded-full p-1 cursor-pointer transition-colors ${
+                  className={`w-12 h-6 flex items-center rounded-none p-1 cursor-pointer transition-colors ${
                     securityConfig.enforce2FA ? 'bg-emerald-500' : 'bg-zinc-300 dark:bg-zinc-700'
                   }`}
                 >
                   <div
-                    className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
+                    className={`bg-white w-4 h-4 rounded-none shadow-none transform transition-transform ${
                       securityConfig.enforce2FA ? 'translate-x-6' : 'translate-x-0'
                     }`}
                   />
@@ -809,7 +809,7 @@ export default function SecurityAuditLogsPage() {
                       standardFeePercent: parseFloat(e.target.value) || 0,
                     }))
                   }
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                  className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                 />
               </div>
 
@@ -825,7 +825,7 @@ export default function SecurityAuditLogsPage() {
                   onChange={(e) =>
                     setSecurityConfig((prev: any) => ({ ...prev, ipWhitelist: e.target.value }))
                   }
-                  className="w-full px-4 py-2.5 rounded-xl font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                  className="w-full px-4 py-2.5 rounded-none font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                 />
               </div>
             </div>
@@ -833,14 +833,14 @@ export default function SecurityAuditLogsPage() {
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100 dark:border-white/10">
               <button
                 onClick={() => setIsConfigModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
+                className="px-4 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300"
               >
                 Cancel
               </button>
               <button
                 disabled={savingConfig}
                 onClick={handleSaveSecuritySettings}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white shadow-md shadow-purple-500/25 transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white shadow-none shadow-purple-500/25 transition-all"
               >
                 {savingConfig ? 'Saving...' : 'Save & Enforce Policies'}
               </button>

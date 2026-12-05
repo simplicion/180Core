@@ -168,7 +168,7 @@ export function AppModals({
 
           {newSecretRevealed ? (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-emerald-600 dark:text-emerald-400 break-all select-all">
+              <div className="p-3.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-emerald-600 dark:text-emerald-400 break-all select-all">
                 {newSecretRevealed}
               </div>
               <Button
@@ -176,7 +176,7 @@ export function AppModals({
                   copyToClipboard(newSecretRevealed, 'newSecret');
                   setSecretCopied(true);
                 }}
-                className="w-full py-2.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 min-h-[44px] rounded-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-2"
               >
                 {secretCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 <span>{secretCopied ? 'Copied to Clipboard!' : 'Copy New Secret'}</span>
@@ -199,7 +199,7 @@ export function AppModals({
                   setShowRotateModal(false);
                   setNewSecretRevealed(null);
                 }}
-                className="w-full py-2.5 min-h-[44px] rounded-xl bg-primary hover:bg-primary-subtle0 disabled:opacity-40 text-white font-bold text-xs cursor-pointer"
+                className="w-full py-2.5 min-h-[44px] rounded-none bg-primary hover:bg-primary-subtle0 disabled:opacity-40 text-white font-bold text-xs cursor-pointer"
               >
                 Close
               </Button>
@@ -216,7 +216,7 @@ export function AppModals({
               <Button
                 onClick={handleRotateSecret}
                 disabled={isRotating}
-                className="px-4 py-2 min-h-[44px] rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-lg cursor-pointer flex items-center gap-2"
+                className="px-4 py-2 min-h-[44px] rounded-none bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-none cursor-pointer flex items-center gap-2"
               >
                 {isRotating ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <RotateCw className="w-4 h-4" />}
                 <span>Confirm Rotation</span>
@@ -246,7 +246,7 @@ export function AppModals({
             type="text"
             value={deleteConfirmText}
             onChange={(e) => setDeleteConfirmText(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-500 transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-500 transition-colors"
             placeholder="Type app name to confirm"
           />
           <div className="flex justify-end gap-3 pt-2">
@@ -260,7 +260,7 @@ export function AppModals({
             <button
               onClick={handleDeleteApp}
               disabled={deleteConfirmText !== app.name || isDeleting}
-              className="px-4 py-2 min-h-[44px] rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-40 text-white font-bold text-xs cursor-pointer transition-colors flex items-center gap-2"
+              className="px-4 py-2 min-h-[44px] rounded-none bg-red-600 hover:bg-red-500 disabled:opacity-40 text-white font-bold text-xs cursor-pointer transition-colors flex items-center gap-2"
             >
               {isDeleting ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : null}
               <span>Delete Forever</span>
@@ -297,7 +297,7 @@ export function AppModals({
               placeholder="Enter amount (min ₹100)"
               value={payoutAmount}
               onChange={(e) => setPayoutAmount(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+              className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
               required
             />
           </div>
@@ -309,7 +309,7 @@ export function AppModals({
             <select
               value={payoutMethod}
               onChange={(e) => setPayoutMethod(e.target.value as any)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+              className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
             >
               <option value="UPI">UPI ID (Instant Transfer)</option>
               <option value="BANK_TRANSFER">Bank Account (NEFT/IMPS)</option>
@@ -326,7 +326,7 @@ export function AppModals({
                 placeholder="username@okhdfcbank"
                 value={upiId}
                 onChange={(e) => setUpiId(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
                 required
               />
             </div>
@@ -341,7 +341,7 @@ export function AppModals({
                   placeholder="Full Name as per Bank"
                   value={bankHolder}
                   onChange={(e) => setBankHolder(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white"
+                  className="w-full px-3 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white"
                   required
                 />
               </div>
@@ -354,7 +354,7 @@ export function AppModals({
                   placeholder="Bank Account Number"
                   value={bankAccNumber}
                   onChange={(e) => setBankAccNumber(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white"
+                  className="w-full px-3 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white"
                   required
                 />
               </div>
@@ -367,7 +367,7 @@ export function AppModals({
                   placeholder="HDFC0001234"
                   value={bankIfsc}
                   onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
-                  className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white"
+                  className="w-full px-3 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white"
                   required
                 />
               </div>
@@ -386,7 +386,7 @@ export function AppModals({
             <button
               type="submit"
               disabled={isRequestingPayout}
-              className="px-5 py-2 min-h-[44px] rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-bold text-xs cursor-pointer transition-colors shadow-md flex items-center gap-2"
+              className="px-5 py-2 min-h-[44px] rounded-none bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-bold text-xs cursor-pointer transition-colors shadow-none flex items-center gap-2"
             >
               {isRequestingPayout ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : null}
               <span>Submit Request</span>
@@ -421,7 +421,7 @@ export function AppModals({
               placeholder="Full Name as per Bank"
               value={bankHolder}
               onChange={(e) => setBankHolder(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+              className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
               required
             />
           </div>
@@ -436,7 +436,7 @@ export function AppModals({
                 placeholder="000123456789"
                 value={bankAccNumber}
                 onChange={(e) => setBankAccNumber(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
               />
             </div>
             <div>
@@ -448,7 +448,7 @@ export function AppModals({
                 placeholder="HDFC0001234"
                 value={bankIfsc}
                 onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
-                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white uppercase focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white uppercase focus:outline-none focus:border-purple-500"
               />
             </div>
           </div>
@@ -462,7 +462,7 @@ export function AppModals({
               placeholder="developer@okhdfcbank"
               value={upiId}
               onChange={(e) => setUpiId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+              className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
             />
           </div>
 
@@ -478,7 +478,7 @@ export function AppModals({
             <button
               type="submit"
               disabled={savingBank}
-              className="px-5 py-2 min-h-[44px] rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-bold text-xs cursor-pointer transition-colors shadow-md flex items-center gap-2"
+              className="px-5 py-2 min-h-[44px] rounded-none bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-bold text-xs cursor-pointer transition-colors shadow-none flex items-center gap-2"
             >
               {savingBank ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : null}
               <span>Save Settlement Account</span>
@@ -502,7 +502,7 @@ export function AppModals({
         {selectedTx && (
           <div className="space-y-4 text-zinc-900 dark:text-white text-xs max-h-[80vh] overflow-y-auto pr-1">
             {/* Session ID Header */}
-            <div className="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">
+            <div className="flex items-center justify-between p-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">
               <span className="truncate flex-1">Tx: {selectedTx.id}</span>
               <button
                 type="button"
@@ -611,25 +611,25 @@ export function AppModals({
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
                   <span className="text-[10px] text-zinc-400 block">Original Price</span>
                   <span className="font-bold text-zinc-900 dark:text-white font-mono">
                     ₹{(selectedTx.originalAmount || selectedTx.amount || 0).toLocaleString()}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
                   <span className="text-[10px] text-zinc-400 block">Discount Applied</span>
                   <span className="font-bold text-zinc-900 dark:text-white font-mono">
                     {selectedTx.discountAmount ? `-₹${selectedTx.discountAmount}` : '₹0.00'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
                   <span className="text-[10px] text-zinc-400 block">Payment Method</span>
                   <span className="font-bold text-zinc-900 dark:text-white truncate block">
                     {selectedTx.method || selectedTx.paymentMethod || '180 Wallet'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/50 border border-zinc-200/60 dark:border-white/5">
                   <span className="text-[10px] text-zinc-400 block">Settlement Cycle</span>
                   <span className="font-bold text-zinc-900 dark:text-white truncate block">
                     {selectedTx.status === 'CAPTURED' ? 'T+1 Clearing' : 'Zero Required'}
@@ -648,7 +648,7 @@ export function AppModals({
               <div className="relative pl-6 space-y-3 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-zinc-200 dark:before:bg-zinc-800">
                 {/* Step 1: 180 Pay Drawer Opened */}
                 <div className="relative text-xs">
-                  <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">
+                  <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-none bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">
                     <Check className="w-3.5 h-3.5 inline shrink-0" />
                   </div>
                   <div>
@@ -674,7 +674,7 @@ export function AppModals({
                   return (
                     <div className="relative text-xs">
                       <div
-                        className={`absolute -left-6 top-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                        className={`absolute -left-6 top-0.5 w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold ${
                           hasGateway
                             ? 'bg-purple-600 text-white'
                             : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400'
@@ -715,7 +715,7 @@ export function AppModals({
                     return (
                       <>
                         <div
-                          className={`absolute -left-6 top-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                          className={`absolute -left-6 top-0.5 w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold ${
                             isCaptured
                               ? 'bg-emerald-500 text-white'
                               : isGatewayDropped
@@ -767,7 +767,7 @@ export function AppModals({
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <MapPin className="w-3 h-3 text-purple-500" />
                     <span>Customer Location</span>
@@ -777,7 +777,7 @@ export function AppModals({
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                       <Globe className="w-3 h-3 text-purple-500" />
@@ -796,7 +796,7 @@ export function AppModals({
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <Languages className="w-3 h-3 text-purple-500" />
                     <span>Language &amp; Dialog Locale</span>
@@ -806,7 +806,7 @@ export function AppModals({
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <Laptop className="w-3 h-3 text-purple-500" />
                     <span>Platform &amp; Browser</span>
@@ -816,7 +816,7 @@ export function AppModals({
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1 sm:col-span-2">
+                <div className="p-2.5 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1 sm:col-span-2">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
                     <User className="w-3 h-3 text-purple-500" />
                     <span>Customer Profile &amp; Contact</span>
@@ -874,7 +874,7 @@ export function AppModals({
                 placeholder="e.g. UTR1234567890"
                 value={payoutTxRef}
                 onChange={(e) => setPayoutTxRef(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-1.5 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white font-mono focus:outline-none focus:border-purple-500"
               />
             </div>
             <div>
@@ -886,7 +886,7 @@ export function AppModals({
                 placeholder="Optional audit notes"
                 value={payoutAdminNote}
                 onChange={(e) => setPayoutAdminNote(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-1.5 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
               />
             </div>
           </div>
@@ -938,7 +938,7 @@ export function AppModals({
                               type="button"
                               disabled={updatingPayoutId === p.id}
                               onClick={() => handleUpdateAdminPayoutStatus(p.id, 'PAID')}
-                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition-colors cursor-pointer"
+                              className="px-2.5 py-1 rounded-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition-colors cursor-pointer"
                             >
                               Approve
                             </button>
@@ -946,7 +946,7 @@ export function AppModals({
                               type="button"
                               disabled={updatingPayoutId === p.id}
                               onClick={() => handleUpdateAdminPayoutStatus(p.id, 'REJECTED')}
-                              className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] transition-colors cursor-pointer"
+                              className="px-2.5 py-1 rounded-none bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] transition-colors cursor-pointer"
                             >
                               Reject
                             </button>

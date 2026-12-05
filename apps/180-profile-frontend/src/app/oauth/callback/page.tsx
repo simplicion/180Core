@@ -17,7 +17,7 @@ function OAuthCallbackDiagnosticContent() {
     <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
       <div className="max-w-xl w-full bg-slate-900/90 border border-white/10 rounded-none p-6 sm:p-8 backdrop-blur-xl shadow-none space-y-6">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="w-12 h-12 rounded-none bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
@@ -30,7 +30,7 @@ function OAuthCallbackDiagnosticContent() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-200 leading-relaxed space-y-2">
+        <div className="p-4 rounded-none bg-blue-500/10 border border-blue-500/20 text-xs text-blue-200 leading-relaxed space-y-2">
           <div className="flex items-center gap-1.5 font-semibold text-blue-300">
             <Info className="w-4 h-4 shrink-0" />
             <span>Understanding This Endpoint</span>
@@ -44,17 +44,17 @@ function OAuthCallbackDiagnosticContent() {
         </div>
 
         {code && (
-          <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 space-y-2">
+          <div className="p-4 rounded-none bg-emerald-950/40 border border-emerald-500/30 space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold text-emerald-400">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Authorization Code Delivered
               </span>
-              <span className="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded-full font-mono">
+              <span className="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded-none font-mono">
                 Valid for 15 minutes
               </span>
             </div>
-            <div className="p-2.5 rounded-lg bg-black/50 font-mono text-xs text-emerald-300 break-all select-all border border-emerald-500/20">
+            <div className="p-2.5 rounded-none bg-black/50 font-mono text-xs text-emerald-300 break-all select-all border border-emerald-500/20">
               {code}
             </div>
             {state && (
@@ -66,7 +66,7 @@ function OAuthCallbackDiagnosticContent() {
         )}
 
         {error && (
-          <div className="p-4 rounded-xl bg-red-950/40 border border-red-500/30 space-y-1.5">
+          <div className="p-4 rounded-none bg-red-950/40 border border-red-500/30 space-y-1.5">
             <div className="text-xs font-bold text-red-400 uppercase tracking-wider">
               {error}
             </div>
