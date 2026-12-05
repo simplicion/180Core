@@ -5,7 +5,7 @@ import { useParams, useRouter, usePathname } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { DeveloperAppDetail, PaymentAnalyticsData, BankDetailsData, PayoutRecord, AppLedgerEntry, WebhookTestResult } from '@/components/apps/types';
 import { purgeAuthSession, getStoredAuthToken } from '@/lib/auth';
-import { cachedFetch, invalidateCache } from '@/lib/cache';
+import { cachedFetch, getCachedSync, invalidateCache, setCachedSync } from '@/lib/cache';
 import { getAppSlug } from '@/lib/slug';
 
 export function extractAppIdFromPath(path?: string | null): string {
@@ -138,11 +138,18 @@ export function ProjectProvider({
   useEffect(() => {
     pathnameRef.current = pathname;
   }, [pathname]);
-  const [project, setProject] = useState<DeveloperAppDetail | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [project, setProject] = useState<DeveloperAppDetail | null>(() => {
+    const id = getTargetAppId();
+    return id && id !== 'default' ? getCachedSync<DeveloperAppDetail>(`app_${id}`, 300_000) : null;
+  });
+  const [loading, setLoading] = useState<boolean>(() => {
+    const id = getTargetAppId();
+    if (!id || id === 'default') return false;
+    return !getCachedSync<DeveloperAppDetail>(`app_${id}`, 300_000);
+  });
   const [saving, setSaving] = useState(false);
   const [userProfile, setUserProfile] = useState<any>(null);
-  const [allProjects, setAllProjects] = useState<any[]>([]);
+  const [allProjects, setAllProjects] = useState<any[]>(() => getCachedSync<any[]>('dev_dashboard_apps', 300_000) || []);
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -178,9 +185,10 @@ export function ProjectProvider({
     return () => clearTimeout(timer);
   }, [projectId]);
 
-  // Strict Project Isolation: Immediately purge all project-scoped state when navigating between projects
+  // Strict Project Isolation: Switch project-scoped state cleanly when navigating between projects
   useEffect(() => {
-    setProject(null);
+    const cached = projectId && projectId !== 'default' ? getCachedSync<DeveloperAppDetail>(`app_${projectId}`, 300_000) : null;
+    setProject(cached);
     setPaymentAnalytics(null);
     setAuthLogs(null);
     setBankDetails(null);
@@ -249,13 +257,19 @@ export function ProjectProvider({
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  // Fetch Project Details (Cached & In-Flight Deduplicated)
+  // Fetch Project Details (SWR Cached & In-Flight Deduplicated)
   const refreshProject = useCallback(async (forceBypass: boolean | unknown = false) => {
     if (!projectId || projectId === 'default') {
       setLoading(false);
       return;
     }
-    setLoading(true);
+    const existingCached = forceBypass === true ? null : getCachedSync<DeveloperAppDetail>(`app_${projectId}`, 300_000);
+    if (existingCached) {
+      setProject(existingCached);
+      setLoading(false);
+    } else if (!project || project.id !== projectId) {
+      setLoading(true);
+    }
     try {
       const token = getAuthToken();
       if (!token) {
@@ -296,6 +310,7 @@ export function ProjectProvider({
 
       if (appData) {
         setProject(appData);
+        setCachedSync(`app_${projectId}`, appData);
         if (appData.bankDetails) {
           setBankDetails(appData.bankDetails);
         }

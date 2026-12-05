@@ -47,6 +47,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import { purgeAuthSession, getStoredAuthToken } from '@/lib/auth';
 import { getAppSlug } from '@/lib/slug';
 import { createLazyView } from '@/lib/lazy';
+import { getCachedSync, setCachedSync } from '@/lib/cache';
 
 const ProjectSettingsDrawer = createLazyView(
   () => import('@/components/apps').then((mod) => mod.ProjectSettingsDrawer),
@@ -400,6 +401,15 @@ function DeveloperDashboardContent() {
     if (optimisticUser) {
       setUserProfile(optimisticUser);
       setIsAuthenticated(true);
+
+      // Instant Stale-While-Revalidate hydration: render cached projects in 0ms on Back/tab switches
+      const cachedApps = getCachedSync<DeveloperApp[]>('dev_dashboard_apps', 300_000);
+      const cachedBilling = getCachedSync<DeveloperBillingStatus>('dev_dashboard_billing', 300_000);
+      if (cachedApps) {
+        setApps(cachedApps);
+        if (cachedBilling) setBillingStatus(cachedBilling);
+        setLoading(false);
+      }
     }
 
     try {
@@ -458,6 +468,7 @@ function DeveloperDashboardContent() {
           const bData = await billingRes.json();
           if (bData.billing) {
             setBillingStatus(bData.billing);
+            setCachedSync('dev_dashboard_billing', bData.billing);
           }
         } catch (_) {}
       }
@@ -499,6 +510,7 @@ function DeveloperDashboardContent() {
       }
 
       setApps(parsedApps);
+      setCachedSync('dev_dashboard_apps', parsedApps);
     } catch (err) {
       console.error('Failed to load apps:', err);
     } finally {
