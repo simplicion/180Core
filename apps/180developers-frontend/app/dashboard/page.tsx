@@ -1141,33 +1141,29 @@ function DeveloperDashboardContent() {
     };
 
     return (
-      <div className="min-h-screen bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 flex flex-col justify-between relative overflow-hidden transition-colors duration-200">
-        {/* Full Page Minimal Grid Background */}
-        <div className="fixed inset-0 marketing-grid-bg pointer-events-none z-0 opacity-80" />
-
-        {/* Subtle Ambient Gradient Orbs */}
-        <div className="fixed top-0 right-0 w-[450px] h-[450px] bg-primary-subtle0/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="fixed bottom-0 left-0 w-[450px] h-[450px] bg-primary-subtle0/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col justify-between relative overflow-hidden transition-colors duration-200">
+        {/* Centralized Architectural Grid Background */}
+        <div className="bg-grid-architectural fixed inset-0 pointer-events-none z-0" />
 
         {/* Top Header Bar */}
-        <header className="relative z-20 w-full px-4 sm:px-8 py-3.5 flex items-center justify-between border-b border-zinc-200/70 dark:border-white/5 bg-white/70 dark:bg-black/40 backdrop-blur-md">
+        <header className="relative z-20 w-full px-4 sm:px-8 h-16 flex items-center justify-between border-b border-zinc-300 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl">
           {/* Left: Back button + Divider + 180Core Logo & Brand */}
           <div className="flex items-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/20 transition-all shadow-xs cursor-pointer group select-none"
+              className="enterprise-btn-secondary h-9 px-3 cursor-pointer select-none"
               title="Go back to previous page"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400 group-hover:-translate-x-0.5 transition-transform" />
-              <span>Back</span>
+              <ArrowLeft className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+              <span>BACK</span>
             </button>
 
-            <div className="h-4 w-px bg-zinc-200 dark:bg-white/10 hidden sm:block" />
+            <div className="h-4 w-px bg-zinc-300 dark:bg-zinc-800 hidden sm:block" />
 
-            <Link href="/" className="inline-flex items-center gap-2.5 group select-none">
-              <OneEightyCoreLogo variant="icon" height={26} width={26} />
-              <span className="font-bold tracking-tight text-sm text-zinc-900 dark:text-white">
+            <Link href="/" className="inline-flex items-center gap-2.5 select-none">
+              <OneEightyCoreLogo variant="icon" height={24} width={24} />
+              <span className="font-mono font-bold tracking-tight text-xs uppercase text-zinc-900 dark:text-white">
                 180Core
               </span>
             </Link>
@@ -1179,45 +1175,55 @@ function DeveloperDashboardContent() {
           </div>
         </header>
 
-        {/* Center Auth Hero */}
+        {/* Center Framed Auth Panel */}
         <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-12">
-          <div className="flex flex-col items-center text-center max-w-md w-full">
-            {/* 180Core Icon Badge */}
-            <div className="w-16 h-16 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/10 flex items-center justify-center p-3 shadow-sm mb-4">
-              <OneEightyCoreLogo variant="icon" height={38} width={38} />
+          <div className="max-w-md w-full border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+            {/* Panel Spec Header */}
+            <div className="px-6 py-3 border-b border-zinc-300 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900/50">
+              <div className="enterprise-eyebrow">
+                <span className="h-1.5 w-1.5 bg-primary" />
+                <span>Developer Console // Auth</span>
+              </div>
+              <span className="enterprise-spec-tag">OIDC RS256</span>
             </div>
 
-            {/* Heading & Subtitle */}
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white mb-2">
-              180Core
-            </h1>
-            <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-8 max-w-sm leading-relaxed">
-              Universal Sovereign Identity, OAuth 2.0 & Developer Infrastructure. Sign in with your 180 Account to continue.
-            </p>
+            {/* Panel Body */}
+            <div className="p-8 flex flex-col items-center text-center">
+              <div className="w-12 h-12 bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 flex items-center justify-center p-2.5 mb-5">
+                <OneEightyCoreLogo variant="icon" height={28} width={28} />
+              </div>
 
-            {/* Single 180 Identity Button */}
-            <OneEightyIdentityButton
-              clientId={CORE_CLIENT_ID}
-              onClick={() => launch180Identity({ clientId: CORE_CLIENT_ID, onSuccess: () => checkAuthAndFetchApps() })}
-              disabled={isOpeningIdentity}
-              isProcessing={isOpeningIdentity}
-              text="Sign In with 180 Identity"
-              subtitle="Universal Sovereign Account & OAuth 2.0"
-              theme="auto"
-              className="shadow-xl hover:shadow-2xl hover:scale-105 transition-all text-sm px-6 py-3 cursor-pointer"
-            />
+              <h1 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-white mb-2">
+                180 Core Console
+              </h1>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mb-7 max-w-sm leading-relaxed">
+                Universal Sovereign Identity, OAuth 2.0 &amp; Developer Infrastructure. Sign in with your 180 Account to continue.
+              </p>
 
-            {/* Trust badge */}
-            <div className="mt-8 flex items-center gap-1.5 text-xs text-zinc-400 dark:text-zinc-500">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Secured by 180 Sovereign Identity Protocol</span>
+              {/* Single 180 Identity Button */}
+              <OneEightyIdentityButton
+                clientId={CORE_CLIENT_ID}
+                onClick={() => launch180Identity({ clientId: CORE_CLIENT_ID, onSuccess: () => checkAuthAndFetchApps() })}
+                disabled={isOpeningIdentity}
+                isProcessing={isOpeningIdentity}
+                text="Sign In with 180 Identity"
+                subtitle="Universal Sovereign Account & OAuth 2.0"
+                theme="auto"
+                className="w-full rounded-none shadow-none border-zinc-300 dark:border-zinc-700 hover:border-primary transition-colors text-sm px-5 py-3 cursor-pointer"
+              />
+            </div>
+
+            {/* Trust Strip */}
+            <div className="px-6 py-3 border-t border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 flex items-center justify-center gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+              <span>SECURED BY 180 SOVEREIGN IDENTITY PROTOCOL</span>
             </div>
           </div>
         </main>
 
         {/* Bottom Footer */}
-        <footer className="relative z-10 py-4 text-center text-xs text-zinc-400 dark:text-zinc-600 border-t border-zinc-200/40 dark:border-white/5">
-          © {new Date().getFullYear()} 180Core. All rights reserved.
+        <footer className="relative z-10 py-4 text-center text-[11px] font-mono text-zinc-500 dark:text-zinc-500 border-t border-zinc-300 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90">
+          © {new Date().getFullYear()} 180CORE · SIMPLICION PRIVATE LIMITED
         </footer>
       </div>
     );
