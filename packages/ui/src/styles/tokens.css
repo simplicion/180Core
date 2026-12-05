@@ -19,7 +19,7 @@
   --border: #e4e4e7;
   --border-architectural: #d4d4d8;
   --input: #e4e4e7;
-  --grid-line: rgba(24, 24, 27, 0.045);
+  --grid-line: rgba(24, 24, 27, 0.085);
 
   /* Institutional Royal Blue Primary Brand Accent */
   --primary: #2563eb;
@@ -66,7 +66,7 @@
   --border: rgba(255, 255, 255, 0.09);
   --border-architectural: #27272a;
   --input: rgba(255, 255, 255, 0.12);
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-line: rgba(255, 255, 255, 0.06);
 
   --primary: #3b82f6;
   --primary-hover: #2563eb;
@@ -137,9 +137,10 @@ pre, code, kbd {
 /* Crisp Architectural Grid Surface & Centralized Enterprise Primitives */
 .bg-grid-architectural {
   background-image:
+    radial-gradient(60% 45% at 50% 0%, rgba(37, 99, 235, 0.1) 0%, transparent 72%),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 100% 100%, 48px 48px, 48px 48px;
 }
 
 /* Minimalistic Developer Console Canvas: Subtle Ambient Royal Blue Glow + Architectural Grid */

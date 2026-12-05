@@ -10,7 +10,7 @@ import {
   ScanLine,
   Shield,
 } from 'lucide-react';
-import { Button, StatusBadge } from '@workspace/ui';
+import { Button } from '@workspace/ui';
 import { use180Identity, OneEightyVerify } from '@workspace/identity-sdk';
 import toast from 'react-hot-toast';
 import { DEMO_CLIENT_ID, developerLink, docsLink } from '@/lib/urls';
@@ -49,12 +49,6 @@ export function HeroSection() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20 pb-24 md:pt-28 md:pb-32">
         <div className="max-w-3xl mx-auto text-center space-y-6">
-          <div className="flex justify-center">
-            <StatusBadge tone="brand">
-              Sovereign Identity, Passkeys &amp; Payment Infrastructure
-            </StatusBadge>
-          </div>
-
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.08]">
             The Institutional Core for{' '}
             <span className="text-primary">Identity &amp; Payments.</span>
