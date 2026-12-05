@@ -1276,72 +1276,34 @@ function DeveloperDashboardContent() {
               TAB 1: PROJECTS (Default Console List)
               ───────────────────────────────────────────────────────────────────────── */}
           {activeTab === 'apps' && (
-            <div className="animate-in fade-in duration-200">
-              {/* Enterprise Hero Command Band */}
-              <section className="enterprise-hero">
-                <div className="bg-grid-architectural absolute inset-0 pointer-events-none" />
-                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-300 dark:border-zinc-800 pb-6">
-                    <div className="space-y-2">
-                      <div className="enterprise-eyebrow">
-                        <span className="h-1.5 w-1.5 bg-primary" />
-                        <span>Developer Console // Application Registry</span>
-                      </div>
-                      <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-white">
-                        Registered Applications
-                      </h1>
-                      <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
-                        Manage OAuth 2.0 clients, 180 Identity SSO scopes, and 180 Pay dual-gateway ledger configurations.
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={handleOpenCreateModal}
-                      className="enterprise-btn-primary shrink-0 cursor-pointer"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>NEW PROJECT</span>
-                      {billingStatus && !billingStatus.canCreateMore && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 bg-amber-500/20 text-amber-300 font-bold">
-                          UPGRADE
-                        </span>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* 3-Column Telemetry Strip */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 border-x border-b border-zinc-300 dark:border-zinc-800 divide-y sm:divide-y-0 sm:divide-x divide-zinc-300 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
-                    <div className="p-3.5 flex items-center justify-between text-xs font-mono">
-                      <span className="text-zinc-500">REGISTERED APPS</span>
-                      <span className="font-bold text-zinc-950 dark:text-white tabular-nums">{apps.length}</span>
-                    </div>
-                    <div className="p-3.5 flex items-center justify-between text-xs font-mono">
-                      <span className="text-zinc-500">PROTOCOL</span>
-                      <span className="font-bold text-zinc-950 dark:text-white">OIDC RS256 · 180 PAY</span>
-                    </div>
-                    <div className="p-3.5 flex items-center justify-between text-xs font-mono">
-                      <span className="text-zinc-500">WORKSPACE PLAN</span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400 uppercase">
-                        {billingStatus?.planName || 'ACTIVE'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-                {/* Search & Filter Strip */}
-                <div className="relative">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-in fade-in duration-200">
+              {/* Search & New Project Command Bar */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="relative flex-1">
                   <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Filter applications by name or client_id..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 text-xs font-mono text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-primary transition-colors"
+                    className="w-full h-10 pl-10 pr-4 bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 text-xs font-mono text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-primary transition-colors"
                   />
                 </div>
+
+                <button
+                  type="button"
+                  onClick={handleOpenCreateModal}
+                  className="enterprise-btn-primary shrink-0 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>NEW PROJECT</span>
+                  {billingStatus && !billingStatus.canCreateMore && (
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 bg-amber-500/20 text-amber-300 font-bold">
+                      UPGRADE
+                    </span>
+                  )}
+                </button>
+              </div>
 
                 {/* Plan Limit / Capacity Alert Banner */}
                 {billingStatus && !billingStatus.canCreateMore && (
@@ -1410,7 +1372,7 @@ function DeveloperDashboardContent() {
                     </button>
                   </div>
                 ) : (
-                  <div className="enterprise-matrix grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="enterprise-matrix grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
                     {filteredApps.map((app) => (
                       <div
                         key={app.id}
@@ -1513,7 +1475,6 @@ function DeveloperDashboardContent() {
                     ))}
                   </div>
                 )}
-              </div>
             </div>
           )}
 
