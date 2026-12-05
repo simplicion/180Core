@@ -30,6 +30,7 @@ import {
   FileText
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { AdaptiveSkeleton } from '@workspace/ui';
 
 type DocSection =
   | 'overview'
@@ -75,6 +76,8 @@ const DOCS_NAV: DocItem[] = [
 ];
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'https://api.180core.cloud').replace(/\/+$/, '');
+const PAY_URL = (process.env.NEXT_PUBLIC_PAY_URL || 'https://pay.180core.cloud').replace(/\/+$/, '');
+const PROFILE_URL = (process.env.NEXT_PUBLIC_PROFILE_URL || 'https://profile.180core.cloud').replace(/\/+$/, '');
 const WEBSITE_URL = (process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://180core.cloud').replace(/\/+$/, '');
 
 function DocsContent() {
@@ -545,51 +548,323 @@ app.post('/api/webhooks/180', express.raw({ type: 'application/json' }), (req, r
           </article>
         )}
 
-        {/* DEFAULT FALLBACK SECTION */}
-        {(activeSection === 'identity-sso' ||
-          activeSection === 'identity-jwks' ||
-          activeSection === 'identity-sdk' ||
-          activeSection === 'pay-ppp' ||
-          activeSection === 'pay-subscriptions' ||
-          activeSection === 'pay-sdk' ||
-          activeSection === 'api-reference') && (
+        {/* SECTION: 180 IDENTITY SSO & WHATSAPP OTP */}
+        {activeSection === 'identity-sso' && (
           <article className="space-y-8">
             <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
               <span className="text-[11px] font-mono font-bold text-primary uppercase tracking-widest">
-                // SPECIFICATION &amp; REFERENCE
+                // 180 IDENTITY · OIDC 1.0 + PKCE
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-                {DOCS_NAV.find((n) => n.id === activeSection)?.title}
+                Universal SSO &amp; WhatsApp OTP
               </h1>
               <p className="text-sm text-muted-foreground">
-                Detailed integration specification for 180 Core developers.
+                Drop-in OAuth 2.0 + OIDC authentication with 1-tap WhatsApp OTP, Google SSO, and WebAuthn Passkeys — zero custom login screens required.
               </p>
             </div>
 
-            <div className="p-6 bg-zinc-50/50 dark:bg-zinc-950/50 border border-zinc-300 dark:border-zinc-800 space-y-4 text-xs sm:text-sm">
-              <p className="text-muted-foreground">
-                To test live flows, you can launch the live product sandboxes from the product pages or manage your OAuth clients in the Developer Console:
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={`${WEBSITE_URL}/identity`}
-                  className="px-4 py-2 bg-primary text-white font-bold text-xs flex items-center gap-1.5"
-                >
-                  <Shield className="w-3.5 h-3.5" /> 180 Identity Hub
-                </a>
-                <a
-                  href={`${WEBSITE_URL}/pay`}
-                  className="px-4 py-2 bg-purple-600 text-white font-bold text-xs flex items-center gap-1.5"
-                >
-                  <CreditCard className="w-3.5 h-3.5" /> 180 Pay Hub
-                </a>
-                <Link
-                  href="/dashboard"
-                  className="px-4 py-2 border border-zinc-300 dark:border-zinc-700 bg-background text-foreground font-bold text-xs flex items-center gap-1.5"
-                >
-                  <Terminal className="w-3.5 h-3.5" /> Developer Console
-                </Link>
+            <div className="space-y-6 text-xs sm:text-sm">
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">1. Include the CDN SDK (No npm install)</h3>
+                <div className="enterprise-code-block flex items-center justify-between gap-2">
+                  <span>{`<script src="${PROFILE_URL}/sdk/v1/180-core-sdk.min.js" async></script>`}</span>
+                  <button
+                    onClick={() => copyToClipboard(`<script src="${PROFILE_URL}/sdk/v1/180-core-sdk.min.js" async></script>`, 'id-cdn')}
+                    className="text-zinc-400 hover:text-white cursor-pointer shrink-0"
+                  >
+                    {copiedKey === 'id-cdn' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
               </div>
+
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">2. Trigger Sign-In from Any Website or React App</h3>
+                <div className="enterprise-code-block">
+                  <pre>{`// Initialize once (optional) or pass clientId directly to signIn
+window.OneEighty.auth.signIn({
+  clientId: 'YOUR_180_CLIENT_ID',
+  scope: 'openid identity:read identity:email identity:phone',
+  uxMode: 'bottom_sheet', // 'bottom_sheet' | 'popup' | 'modal' | 'full_page'
+  onSuccess: ({ accessToken, idToken, user }) => {
+    console.log('Authenticated User:', user.email, user.username);
+    // Send accessToken / idToken to your backend for RS256 JWKS verification
+  },
+  onError: (err) => console.error('Auth failed:', err.message),
+  onCancel: () => console.log('User closed login sheet'),
+});`}</pre>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">3. Hosted OAuth 2.0 Redirect Endpoint (Server / Mobile)</h3>
+                <div className="enterprise-code-block">
+                  <pre>{`GET ${API_URL}/oauth/authorize?client_id=YOUR_180_CLIENT_ID&redirect_uri=https://yourapp.com/callback&response_type=code&scope=openid%20identity:read&code_challenge=S256_CHALLENGE&code_challenge_method=S256`}</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* SECTION: TOKEN LIFECYCLE & RS256 JWKS */}
+        {activeSection === 'identity-jwks' && (
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-primary uppercase tracking-widest">
+                // CRYPTOGRAPHIC VERIFICATION
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                Token Lifecycle &amp; RS256 JWKS
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Verify 180 Identity tokens locally on your backend using asymmetric RS256 public keys — zero shared JWT secrets.
+              </p>
+            </div>
+
+            <div className="space-y-6 text-xs sm:text-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 border border-zinc-300 dark:border-zinc-800 divide-y sm:divide-y-0 sm:divide-x divide-zinc-300 dark:divide-zinc-800">
+                <div className="p-4 space-y-1">
+                  <span className="text-[10px] font-mono text-muted-foreground uppercase">OIDC Discovery</span>
+                  <p className="font-mono text-xs text-foreground break-all">{`${API_URL}/.well-known/openid-configuration`}</p>
+                </div>
+                <div className="p-4 space-y-1">
+                  <span className="text-[10px] font-mono text-muted-foreground uppercase">Public JWKS Endpoint</span>
+                  <p className="font-mono text-xs text-foreground break-all">{`${API_URL}/.well-known/jwks.json`}</p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">Verify RS256 ID Tokens in Node.js (jose)</h3>
+                <div className="enterprise-code-block">
+                  <pre>{`import { createRemoteJWKSet, jwtVerify } from 'jose';
+
+const JWKS = createRemoteJWKSet(new URL('${API_URL}/.well-known/jwks.json'));
+
+export async function verify180Token(idToken: string) {
+  const { payload } = await jwtVerify(idToken, JWKS, {
+    audience: process.env.ONE_EIGHTY_CLIENT_ID,
+  });
+  return payload; // { sub, email, name, username, iss, aud, exp }
+}`}</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* SECTION: IDENTITY SDK & BOTTOM SHEET */}
+        {activeSection === 'identity-sdk' && (
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-primary uppercase tracking-widest">
+                // CLIENT SDK REFERENCE
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                Identity SDK &amp; Bottom Sheet
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Complete client-side methods exposed by <code className="font-mono">window.OneEighty.auth</code>.
+              </p>
+            </div>
+
+            <div className="space-y-6 text-xs sm:text-sm">
+              <div className="border border-zinc-300 dark:border-zinc-800 divide-y divide-zinc-300 dark:divide-zinc-800">
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code className="font-mono text-xs font-bold text-primary">OneEighty.auth.signIn(options)</code>
+                  <span className="text-xs text-muted-foreground">Opens adaptive bottom sheet or popup and resolves with tokens + user</span>
+                </div>
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code className="font-mono text-xs font-bold text-primary">OneEighty.auth.getUser()</code>
+                  <span className="text-xs text-muted-foreground">Returns cached authenticated user object or null</span>
+                </div>
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code className="font-mono text-xs font-bold text-primary">OneEighty.auth.getAccessToken()</code>
+                  <span className="text-xs text-muted-foreground">Returns current OAuth access token for API calls</span>
+                </div>
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code className="font-mono text-xs font-bold text-primary">OneEighty.auth.signOut()</code>
+                  <span className="text-xs text-muted-foreground">Clears local session and broadcasts sign-out across tabs</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* SECTION: DYNAMIC PPP & GEO-PRICING */}
+        {activeSection === 'pay-ppp' && (
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+                // 180 PAY · GLOBAL PRICING
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                Dynamic PPP (135+ Currencies)
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Automatically localize checkout prices, currency symbols, and regional Purchasing Power Parity discounts configured in your Developer Console.
+              </p>
+            </div>
+
+            <div className="space-y-6 text-xs sm:text-sm">
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">Embeddable Geo-Localized Pricing Table</h3>
+                <div className="enterprise-code-block">
+                  <pre>{`<script src="${PAY_URL}/sdk/v1/180-core-sdk.min.js" async></script>
+
+<one-eighty-pricing-table
+  app-id="YOUR_180_CLIENT_ID"
+  theme="auto">
+</one-eighty-pricing-table>`}</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* SECTION: RECURRING SUBSCRIPTIONS & LEDGER */}
+        {activeSection === 'pay-subscriptions' && (
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+                // 180 PAY · SUBSCRIPTIONS
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                Recurring Subscriptions &amp; Ledger
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Create a subscription checkout session on your backend and let 180 Pay handle Razorpay/Wallet auto-renewals, dunning, and customer portals.
+              </p>
+            </div>
+
+            <div className="space-y-6 text-xs sm:text-sm">
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">Create Subscription Checkout Session (Backend)</h3>
+                <div className="enterprise-code-block">
+                  <pre>{`const res = await fetch('${API_URL}/api/v1/checkout/sessions', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    client_id: process.env.ONE_EIGHTY_CLIENT_ID,
+    client_secret: process.env.ONE_EIGHTY_CLIENT_SECRET,
+    mode: 'subscription',
+    planId: 'plan_pro_monthly',
+    billingInterval: 'MONTHLY',
+    amount: 499,
+    currency: 'INR',
+    title: 'Pro Plan Subscription',
+    returnUrl: 'https://yourapp.com/billing/success',
+  }),
+});
+const { sessionId } = await res.json();`}</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* SECTION: PAY SDK & WEB COMPONENTS */}
+        {activeSection === 'pay-sdk' && (
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+                // 180 PAY · SDK &amp; WEB COMPONENTS
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                Pay SDK &amp; Web Components
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Integrate 180 Pay in any HTML, React, Next.js, or WordPress storefront with zero build step.
+              </p>
+            </div>
+
+            <div className="space-y-6 text-xs sm:text-sm">
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">1. Programmatic Checkout</h3>
+                <div className="enterprise-code-block">
+                  <pre>{`<script src="${PAY_URL}/sdk/v1/180-core-sdk.min.js" async></script>
+<script>
+  async function buyNow(sessionId) {
+    await window.OneEighty.pay.checkout({
+      sessionId,
+      uxMode: 'bottom_sheet',
+      onSuccess: (res) => console.log('Paid:', res.transactionId),
+      onCancel: () => console.log('Checkout dismissed'),
+    });
+  }
+</script>`}</pre>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">2. Drop-in HTML Button</h3>
+                <div className="enterprise-code-block">
+                  <pre>{`<one-eighty-pay-button
+  client-id="YOUR_180_CLIENT_ID"
+  amount="149"
+  currency="INR"
+  title="Starter Bundle">
+</one-eighty-pay-button>`}</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* SECTION: REST ENDPOINTS & SCHEMAS */}
+        {activeSection === 'api-reference' && (
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-primary uppercase tracking-widest">
+                // API REFERENCE
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                REST Endpoints &amp; Schemas
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Base API Gateway: <code className="font-mono">{API_URL}</code>
+              </p>
+            </div>
+
+            <div className="border border-zinc-300 dark:border-zinc-800 divide-y divide-zinc-300 dark:divide-zinc-800 text-xs font-mono">
+              <div className="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">GET /.well-known/openid-configuration</span>
+                <span className="sm:col-span-2 text-muted-foreground">OIDC discovery metadata</span>
+              </div>
+              <div className="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">GET /.well-known/jwks.json</span>
+                <span className="sm:col-span-2 text-muted-foreground">RSA-256 public keys for local token verification</span>
+              </div>
+              <div className="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <span className="font-bold text-primary">POST /api/oauth/token</span>
+                <span className="sm:col-span-2 text-muted-foreground">Exchange authorization code + PKCE verifier for tokens</span>
+              </div>
+              <div className="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">GET /api/oauth/userinfo</span>
+                <span className="sm:col-span-2 text-muted-foreground">Fetch authenticated user profile claims</span>
+              </div>
+              <div className="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <span className="font-bold text-primary">POST /api/v1/checkout/sessions</span>
+                <span className="sm:col-span-2 text-muted-foreground">Create a 180 Pay payment or subscription session</span>
+              </div>
+              <div className="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">GET /api/v1/checkout/sessions/:id/status</span>
+                <span className="sm:col-span-2 text-muted-foreground">Poll or verify checkout session settlement status</span>
+              </div>
+              <div className="p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <span className="font-bold text-primary">POST /api/v1/checkout/sessions/:id/apply-coupon</span>
+                <span className="sm:col-span-2 text-muted-foreground">Validate and apply promotional coupon discount</span>
+              </div>
+            </div>
+
+            <div className="p-5 border border-zinc-300 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50 flex flex-wrap gap-3">
+              <a href={`${WEBSITE_URL}/identity`} className="enterprise-btn-secondary">
+                180 Identity Hub
+              </a>
+              <a href={`${WEBSITE_URL}/pay`} className="enterprise-btn-secondary">
+                180 Pay Hub
+              </a>
+              <Link href="/dashboard" className="enterprise-btn-primary">
+                Open Developer Console
+              </Link>
             </div>
           </article>
         )}
@@ -603,11 +878,8 @@ export default function DocsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-50 dark:bg-black flex items-center justify-center">
-          <div className="flex flex-col items-center gap-3">
-            <div className="w-8 h-8 rounded-full border-2 border-primary-border border-t-transparent animate-spin" />
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Loading Documentation...</p>
-          </div>
+        <div className="max-w-7xl mx-auto p-6 md:p-12">
+          <AdaptiveSkeleton context="page" />
         </div>
       }
     >
