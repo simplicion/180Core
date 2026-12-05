@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* Optimized Non-Render-Blocking Webfonts */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
@@ -51,21 +51,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         />
+        {/* Enforce Dark Mode Only */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                var userSet = localStorage.getItem('180_theme_user_set');
-                var theme = localStorage.getItem('180_theme');
-                if (!userSet) {
-                  theme = 'light';
-                  localStorage.setItem('180_theme', 'light');
-                }
-                if (theme === 'dark') {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('180_theme', 'dark');
               } catch (e) {}
             `,
           }}
@@ -73,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* 180workspace Traffic Director - Dynamic Script Tag */}
         <script src="https://www.180trafficdirector.pro/tag/180core.js" async />
       </head>
-      <body className="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col selection:bg-primary selection:text-white antialiased">
+      <body className="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col selection:bg-primary selection:text-white antialiased">
         <Toaster
           position="top-right"
           toastOptions={{
