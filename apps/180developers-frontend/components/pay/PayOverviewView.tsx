@@ -362,22 +362,44 @@ export function PayOverviewView() {
       return { linePath, areaPath };
     }
 
+    // Fritsch-Carlson monotone cubic interpolation: guarantees 0 overshoot above peaks or below ₹0.00
+    const n = points.length;
+    const dx: number[] = new Array(n - 1);
+    const dy: number[] = new Array(n - 1);
+    const slopes: number[] = new Array(n - 1);
+    for (let i = 0; i < n - 1; i++) {
+      dx[i] = Math.max(1e-6, points[i + 1].x - points[i].x);
+      dy[i] = points[i + 1].y - points[i].y;
+      slopes[i] = dy[i] / dx[i];
+    }
+
+    const tangents: number[] = new Array(n).fill(0);
+    tangents[0] = slopes[0];
+    tangents[n - 1] = slopes[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+      if (slopes[i - 1] * slopes[i] <= 0) {
+        tangents[i] = 0;
+      } else {
+        const common = dx[i - 1] + dx[i];
+        tangents[i] =
+          (3 * common) / ((common + dx[i]) / slopes[i - 1] + (common + dx[i - 1]) / slopes[i]);
+      }
+    }
+
     let linePath = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
-    for (let i = 0; i < points.length - 1; i++) {
-      const p0 = points[Math.max(i - 1, 0)];
+    for (let i = 0; i < n - 1; i++) {
       const p1 = points[i];
       const p2 = points[i + 1];
-      const p3 = points[Math.min(i + 2, points.length - 1)];
-
-      const cp1x = p1.x + (p2.x - p0.x) / 5;
-      const cp1y = p1.y + (p2.y - p0.y) / 5;
-      const cp2x = p2.x - (p3.x - p1.x) / 5;
-      const cp2y = p2.y - (p3.y - p1.y) / 5;
-
-      const clampedCp1y = Math.min(base, Math.max(15, cp1y));
-      const clampedCp2y = Math.min(base, Math.max(15, cp2y));
-
-      linePath += ` C ${cp1x.toFixed(1)} ${clampedCp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${clampedCp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      if (Math.abs(p1.y - p2.y) < 0.1 && Math.abs(p1.y - base) < 0.1) {
+        linePath += ` L ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        continue;
+      }
+      const h = dx[i] / 3;
+      const cp1x = p1.x + h;
+      const cp1y = Math.min(base, Math.max(15, p1.y + tangents[i] * h));
+      const cp2x = p2.x - h;
+      const cp2y = Math.min(base, Math.max(15, p2.y - tangents[i + 1] * h));
+      linePath += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
     }
 
     const first = points[0];
