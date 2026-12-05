@@ -1464,10 +1464,9 @@ function DeveloperDashboardContent() {
                                   e.stopPropagation();
                                   router.push(`/apps/${getAppSlug(app)}/identity/users`);
                                 }}
-                                className="flex-1 h-8 px-2.5 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:border-primary text-[11px] font-mono font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                                className="flex-1 h-8 px-2.5 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:border-primary text-[11px] font-mono font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
                                 title="Open 180 Identity Dashboard"
                               >
-                                <Shield className="w-3 h-3 text-primary shrink-0" />
                                 <span>180 IDENTITY</span>
                               </button>
                             )}
@@ -1478,10 +1477,9 @@ function DeveloperDashboardContent() {
                                   e.stopPropagation();
                                   router.push(`/apps/${getAppSlug(app)}/pay`);
                                 }}
-                                className="flex-1 h-8 px-2.5 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:border-primary text-[11px] font-mono font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                                className="flex-1 h-8 px-2.5 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:border-primary text-[11px] font-mono font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
                                 title="Open 180 Pay Dashboard"
                               >
-                                <CreditCard className="w-3 h-3 text-primary shrink-0" />
                                 <span>180 PAY</span>
                               </button>
                             )}

@@ -183,11 +183,11 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
   const isCancelled = sub.status === 'CANCELLED';
 
   return (
-    <div className="bg-white rounded-none border border-slate-200 shadow-none p-6 sm:p-7 space-y-6 max-w-lg mx-auto font-sans relative">
+    <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-7 space-y-6 max-w-lg mx-auto font-sans relative">
       {/* App & Header */}
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0 font-bold text-sm">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0 font-bold text-sm">
             {sub.app?.name ? sub.app.name.charAt(0) : '1'}
           </div>
           <div>
@@ -210,7 +210,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
       </div>
 
       {/* Plan Card */}
-      <div className="p-4 rounded-none bg-gradient-to-br from-slate-50 to-blue-50/30 border border-blue-100/60 space-y-3">
+      <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/30 border border-blue-100/60 space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-blue-900 tracking-tight">{sub.planName}</span>
           <div className="text-right">
@@ -239,7 +239,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
       </div>
 
       {/* Subscription Timeline & Billing Specs */}
-      <div className="space-y-2 text-xs border border-slate-100 rounded-none p-4 bg-slate-50/50">
+      <div className="space-y-2 text-xs border border-slate-100 rounded-2xl p-4 bg-slate-50/50">
         <div className="flex items-center justify-between text-slate-600">
           <span className="flex items-center gap-1.5 text-slate-500">
             <Clock className="w-3.5 h-3.5 text-blue-500" />
@@ -310,8 +310,8 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
       {/* Confirm Cancellation Modal */}
       {showConfirmModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-none p-6 max-w-sm w-full space-y-4 shadow-none border border-slate-200">
-            <div className="w-12 h-12 rounded-none bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl border border-slate-200">
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
               <XCircle className="w-6 h-6" />
             </div>
 

@@ -206,7 +206,7 @@ export function OAuthErrorCard({
       <div className="w-full space-y-6 animate-in fade-in zoom-in-95 duration-200 text-center font-sans">
         {/* Safe Brand Icon & Header */}
         <div className="flex flex-col items-center justify-center space-y-3 pt-2">
-          <div className="w-14 h-14 rounded-none bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-600 shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-600 shadow-sm">
             <Lock className="w-7 h-7" />
           </div>
           <div className="space-y-1">
@@ -304,7 +304,7 @@ export function OAuthErrorCard({
   return (
     <div className="w-full space-y-4 animate-in fade-in zoom-in-95 duration-200 text-left font-sans">
       {/* ─── Header Alert Badge ─── */}
-      <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/20 text-slate-900 shadow-sm relative overflow-hidden">
+      <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-slate-900 shadow-sm relative overflow-hidden">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
             <ShieldAlert className="w-5 h-5" />
