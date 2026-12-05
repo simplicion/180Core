@@ -2158,7 +2158,7 @@ export function CheckoutClient({
       >
         <div className="relative flex items-center justify-center">
           {/* Revolving glowing aura */}
-          <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-blue-500/20 via-indigo-500/20 to-emerald-500/20 blur-xl animate-pulse" />
+          <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-blue-500/20 via-blue-500/20 to-emerald-500/20 blur-xl animate-pulse" />
           
           {/* Spinning concentric progression rings */}
           <div className="relative w-24 h-24 flex items-center justify-center">
@@ -2272,9 +2272,9 @@ export function CheckoutClient({
 
         {/* Fulfillment Secret Message / License Key */}
         {fulfillment?.fulfillmentMessage && (
-          <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 text-left space-y-2 max-w-sm mx-auto">
+          <div className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30 p-4 text-left space-y-2 max-w-sm mx-auto">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 Digital Access / License Key
               </span>
@@ -2284,7 +2284,7 @@ export function CheckoutClient({
                   navigator.clipboard.writeText(fulfillment.fulfillmentMessage);
                   toast.success('Copied to clipboard');
                 }}
-                className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 transition-colors cursor-pointer"
+                className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copy</span>
@@ -2303,7 +2303,7 @@ export function CheckoutClient({
               href={fulfillment.fulfillmentFileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-lg shadow-indigo-600/20"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-all shadow-lg shadow-blue-600/20"
             >
               <Download className="w-4 h-4" />
               Download Digital Asset
@@ -2733,7 +2733,7 @@ export function CheckoutClient({
           {/* Vendor Header */}
           <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-zinc-800/80 pb-3.5">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 min-w-[44px] min-h-[44px] max-w-[44px] max-h-[44px] rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 p-[1px] shadow-xs shrink-0 overflow-hidden">
+          <div className="w-11 h-11 min-w-[44px] min-h-[44px] max-w-[44px] max-h-[44px] rounded-2xl bg-gradient-to-tr from-blue-600 to-blue-600 p-[1px] shadow-xs shrink-0 overflow-hidden">
             <div className="w-full h-full bg-white dark:bg-zinc-900 rounded-2xl flex items-center justify-center font-bold text-blue-700 dark:text-blue-400 text-xs overflow-hidden">
               {session.app?.logoUrl && !logoFailed ? (
                 <img
@@ -2743,11 +2743,11 @@ export function CheckoutClient({
                   onError={() => setLogoFailed(true)}
                 />
               ) : isTopUpSession ? (
-                <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-emerald-500 rounded-2xl flex items-center justify-center text-white">
+                <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-blue-600 to-emerald-500 rounded-2xl flex items-center justify-center text-white">
                   <Wallet className="w-5 h-5" />
                 </div>
               ) : isDeveloperBilling ? (
-                <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center font-black text-white text-xs tracking-tighter">
+                <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-blue-600 to-blue-600 rounded-2xl flex items-center justify-center font-black text-white text-xs tracking-tighter">
                   180
                 </div>
               ) : (
@@ -2787,7 +2787,7 @@ export function CheckoutClient({
             <div className="flex items-center gap-1.5 mb-1 flex-wrap">
               <h2 className="text-sm font-bold text-slate-900 dark:text-zinc-100 tracking-tight leading-snug">{session.title}</h2>
               {(session.mode === 'subscription' || session.metadata?.isSubscription) && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 shrink-0">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 shrink-0">
                   Recurring {session.billingInterval || 'Monthly'}
                 </span>
               )}
@@ -2796,7 +2796,7 @@ export function CheckoutClient({
               <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">{session.description}</p>
             )}
             {(session.mode === 'subscription' || session.metadata?.isSubscription) && (
-              <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium mt-1">
+              <p className="text-[11px] text-blue-600 dark:text-blue-400 font-medium mt-1">
                 Auto-renews every {session.billingInterval === 'YEARLY' ? 'year' : 'month'}. Cancel anytime.
               </p>
             )}
@@ -3028,19 +3028,19 @@ export function CheckoutClient({
 
       {/* Purchasing Power Parity (PPP) Banner */}
       {!showDirectUpiModal && (session.metadata?.pppApplied || session.geoPricing || session.metadata?.isPpp) && (
-        <div className="rounded-2xl border border-indigo-200/80 dark:border-indigo-800/60 bg-gradient-to-r from-indigo-50/90 to-purple-50/80 dark:from-indigo-950/40 dark:to-purple-950/30 p-3.5 flex items-center justify-between text-xs text-indigo-950 dark:text-indigo-200 shadow-2xs">
+        <div className="rounded-2xl border border-blue-200/80 dark:border-blue-800/60 bg-gradient-to-r from-blue-50/90 to-blue-50/80 dark:from-blue-950/40 dark:to-blue-950/30 p-3.5 flex items-center justify-between text-xs text-blue-950 dark:text-blue-200 shadow-2xs">
           <div className="flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-lg bg-indigo-600/10 dark:bg-indigo-400/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="h-7 w-7 rounded-lg bg-blue-600/10 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
               <Globe className="h-4 w-4" />
             </div>
             <div>
               <span className="font-bold block">Purchasing Power Parity</span>
-              <span className="text-indigo-800/90 dark:text-indigo-300/80 text-[11px]">
+              <span className="text-blue-800/90 dark:text-blue-300/80 text-[11px]">
                 Regional fair price applied for your country
               </span>
             </div>
           </div>
-          <span className="bg-indigo-600 dark:bg-indigo-500 text-white font-bold px-2 py-0.5 rounded-full text-[10px] tracking-wide">
+          <span className="bg-blue-600 dark:bg-blue-500 text-white font-bold px-2 py-0.5 rounded-full text-[10px] tracking-wide">
             PPP ACTIVE
           </span>
         </div>
@@ -3347,7 +3347,7 @@ export function CheckoutClient({
                   type="button"
                   onClick={() => handleDirectPayment('UPI')}
                   disabled={topupLoading || paying}
-                  className="w-full min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                  className="w-full min-h-[46px] rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                 >
                   <QrCode className="w-4 h-4" />
                   <span>

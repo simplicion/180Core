@@ -284,7 +284,7 @@ export default function LivenessCamera({ challenge, onFinished, onAbort }: Props
   const instruction =
     ui.phase === 'DONE' ? 'Done — checking…' : ui.phase === 'STEP_TIMEOUT' ? "We didn't catch that" : step && !overrideText ? stepUi!.text : overrideText ?? 'Get ready';
   const ovalTone =
-    ui.phase === 'DONE' ? 'stroke-emerald-400' : ui.phase === 'STEPS' && ui.guidance === 'DO_STEP' ? 'stroke-indigo-400' : ui.guidance === 'HOLD_STILL' ? 'stroke-emerald-400' : 'stroke-zinc-400';
+    ui.phase === 'DONE' ? 'stroke-emerald-400' : ui.phase === 'STEPS' && ui.guidance === 'DO_STEP' ? 'stroke-blue-400' : ui.guidance === 'HOLD_STILL' ? 'stroke-emerald-400' : 'stroke-zinc-400';
   const camError = cam.status === 'error' && cam.error;
 
   return (
@@ -337,7 +337,7 @@ export default function LivenessCamera({ challenge, onFinished, onAbort }: Props
           </div>
         ) : model === 'loading' || cam.status === 'starting' ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-zinc-950/60" role="status" aria-live="polite">
-            <Loader2 className="w-6 h-6 text-indigo-400 motion-safe:animate-spin" aria-hidden />
+            <Loader2 className="w-6 h-6 text-blue-400 motion-safe:animate-spin" aria-hidden />
             <p className="text-[11px] text-zinc-300">{model === 'loading' ? 'Loading face check…' : 'Starting camera…'}</p>
           </div>
         ) : null}
@@ -350,7 +350,7 @@ export default function LivenessCamera({ challenge, onFinished, onAbort }: Props
               className={cx(
                 'px-3 py-2 rounded-none text-xs font-semibold backdrop-blur-md border flex items-center gap-2 text-center',
                 ui.phase === 'STEPS' && ui.guidance === 'DO_STEP'
-                  ? 'bg-indigo-950/80 text-indigo-100 border-indigo-400/30'
+                  ? 'bg-blue-950/80 text-blue-100 border-blue-400/30'
                   : 'bg-black/75 text-zinc-100 border-white/10',
               )}
             >
@@ -372,7 +372,7 @@ export default function LivenessCamera({ challenge, onFinished, onAbort }: Props
               aria-label={`${STEP_UI[s]?.text ?? s}: ${complete ? 'done' : current ? 'in progress' : 'pending'}`}
               className={cx(
                 'h-1.5 rounded-full transition-all',
-                complete ? 'w-6 bg-emerald-400' : current ? 'w-8 bg-indigo-400' : 'w-6 bg-zinc-700',
+                complete ? 'w-6 bg-emerald-400' : current ? 'w-8 bg-blue-400' : 'w-6 bg-zinc-700',
               )}
             />
           );

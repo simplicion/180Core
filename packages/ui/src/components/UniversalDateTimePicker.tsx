@@ -272,17 +272,17 @@ export function UniversalDateTimePicker({
           "group flex items-center justify-between gap-2 px-3 py-1.5 rounded-none border text-xs font-mono transition-all cursor-pointer select-none",
           disabled && "opacity-50 cursor-not-allowed pointer-events-none",
           isOpen
-            ? "border-purple-500 ring-2 ring-purple-500/20 bg-white dark:bg-zinc-900 text-gray-900 dark:text-white"
+            ? "border-blue-500 ring-2 ring-blue-500/20 bg-white dark:bg-zinc-900 text-gray-900 dark:text-white"
             : selectedDate
-            ? "border-purple-200 dark:border-purple-900/60 bg-purple-50/40 dark:bg-purple-950/20 text-purple-900 dark:text-purple-200 font-semibold hover:border-purple-300"
+            ? "border-blue-200 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 text-blue-900 dark:text-blue-200 font-semibold hover:border-blue-300"
             : "border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-gray-400 dark:text-zinc-500 hover:border-gray-300 dark:hover:border-zinc-700"
         )}
       >
         <div className="flex items-center gap-1.5 truncate">
           {mode === 'time' ? (
-            <Clock className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
+            <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
           ) : (
-            <CalendarIcon className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
+            <CalendarIcon className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
           )}
           <span className="truncate">
             {displayString || placeholder || (mode === 'date' ? 'Select date' : mode === 'time' ? 'Select time' : 'Select date & time')}
@@ -319,7 +319,7 @@ export function UniversalDateTimePicker({
                     key={preset.label}
                     type="button"
                     onClick={() => handleApplyPreset(preset.offsetHours)}
-                    className="px-2 py-0.5 rounded-none bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 font-mono text-[10px] font-bold transition"
+                    className="px-2 py-0.5 rounded-none bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-mono text-[10px] font-bold transition"
                   >
                     {preset.label}
                   </button>
@@ -337,7 +337,7 @@ export function UniversalDateTimePicker({
                 className={clsx(
                   "py-1.5 rounded-none flex items-center justify-center gap-1.5 transition",
                   activeTab === 'calendar'
-                    ? "bg-white dark:bg-zinc-900 text-purple-600 dark:text-purple-400 shadow-none"
+                    ? "bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-none"
                     : "text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200"
                 )}
               >
@@ -349,7 +349,7 @@ export function UniversalDateTimePicker({
                 className={clsx(
                   "py-1.5 rounded-none flex items-center justify-center gap-1.5 transition",
                   activeTab === 'time'
-                    ? "bg-white dark:bg-zinc-900 text-purple-600 dark:text-purple-400 shadow-none"
+                    ? "bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-none"
                     : "text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200"
                 )}
               >
@@ -406,9 +406,9 @@ export function UniversalDateTimePicker({
                       item.isDisabled
                         ? "text-gray-300 dark:text-zinc-600 cursor-not-allowed opacity-40"
                         : item.isSelected
-                        ? "bg-purple-600 text-white font-bold shadow-none shadow-purple-500/20"
+                        ? "bg-blue-600 text-white font-bold shadow-none shadow-blue-500/20"
                         : item.isToday
-                        ? "border border-purple-500 text-purple-600 dark:text-purple-400 font-bold hover:bg-purple-50 dark:hover:bg-purple-950/50"
+                        ? "border border-blue-500 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-50 dark:hover:bg-blue-950/50"
                         : item.isCurrentMonth
                         ? "text-gray-700 dark:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800"
                         : "text-gray-300 dark:text-zinc-600 hover:bg-gray-50 dark:hover:bg-zinc-800/40"
@@ -425,11 +425,11 @@ export function UniversalDateTimePicker({
           {(mode === 'time' || (mode === 'datetime' && activeTab === 'time')) && (
             <div className="space-y-3.5 animate-in fade-in duration-150 py-1">
               {/* Digital Time Preview Card */}
-              <div className="p-3 rounded-none bg-purple-50 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900/40 text-center space-y-1">
-                <span className="text-[10px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
+              <div className="p-3 rounded-none bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/40 text-center space-y-1">
+                <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
                   Target Time
                 </span>
-                <div className="text-2xl font-black font-mono text-purple-900 dark:text-purple-200">
+                <div className="text-2xl font-black font-mono text-blue-900 dark:text-blue-200">
                   {String(display12Hour).padStart(2, '0')}:{String(minutes).padStart(2, '0')}{' '}
                   <span className="text-sm font-bold">{isPm ? 'PM' : 'AM'}</span>
                 </div>
@@ -443,7 +443,7 @@ export function UniversalDateTimePicker({
                   className={clsx(
                     "py-1 rounded-none transition",
                     !isPm
-                      ? "bg-white dark:bg-zinc-900 text-purple-600 shadow-none"
+                      ? "bg-white dark:bg-zinc-900 text-blue-600 shadow-none"
                       : "text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200"
                   )}
                 >
@@ -455,7 +455,7 @@ export function UniversalDateTimePicker({
                   className={clsx(
                     "py-1 rounded-none transition",
                     isPm
-                      ? "bg-white dark:bg-zinc-900 text-purple-600 shadow-none"
+                      ? "bg-white dark:bg-zinc-900 text-blue-600 shadow-none"
                       : "text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200"
                   )}
                 >
@@ -475,7 +475,7 @@ export function UniversalDateTimePicker({
                       className={clsx(
                         "h-7 rounded-none text-xs font-mono font-bold transition",
                         display12Hour === h
-                          ? "bg-purple-600 text-white shadow-none"
+                          ? "bg-blue-600 text-white shadow-none"
                           : "bg-gray-50 dark:bg-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-700 text-gray-700 dark:text-zinc-300"
                       )}
                     >
@@ -497,7 +497,7 @@ export function UniversalDateTimePicker({
                       className={clsx(
                         "h-7 rounded-none text-xs font-mono font-bold transition",
                         minutes === m
-                          ? "bg-purple-600 text-white shadow-none"
+                          ? "bg-blue-600 text-white shadow-none"
                           : "bg-gray-50 dark:bg-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-700 text-gray-700 dark:text-zinc-300"
                       )}
                     >
@@ -521,7 +521,7 @@ export function UniversalDateTimePicker({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-semibold shadow-none transition"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-none bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-none transition"
             >
               <Check className="w-3.5 h-3.5" /> Done
             </button>

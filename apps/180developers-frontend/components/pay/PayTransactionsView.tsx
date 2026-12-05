@@ -151,7 +151,7 @@ export function PayTransactionsView() {
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-none bg-purple-500/10 dark:bg-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                <div className="w-9 h-9 rounded-none bg-blue-500/10 dark:bg-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
                   <Receipt className="w-4 h-4" />
                 </div>
                 <div>
@@ -315,7 +315,7 @@ export function PayTransactionsView() {
             {/* Behavioral Checkout Journey Stepper */}
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <h4 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-purple-500" />
+                <Compass className="w-3.5 h-3.5 text-blue-500" />
                 <span>Customer Checkout Journey &amp; Audit Trail</span>
               </h4>
 
@@ -350,7 +350,7 @@ export function PayTransactionsView() {
                       <div
                         className={`absolute -left-6 top-0.5 w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold ${
                           hasGateway
-                            ? 'bg-purple-600 text-white'
+                            ? 'bg-blue-600 text-white'
                             : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-400'
                         }`}
                       >
@@ -436,7 +436,7 @@ export function PayTransactionsView() {
             {/* Client Context, Telemetry & User Details */}
             <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
               <h4 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5 text-purple-500" />
+                <Globe className="w-3.5 h-3.5 text-blue-500" />
                 <span>Client Telemetry &amp; Device Context</span>
               </h4>
 
@@ -444,7 +444,7 @@ export function PayTransactionsView() {
                 {/* Location */}
                 <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
-                    <MapPin className="w-3 h-3 text-purple-500" />
+                    <MapPin className="w-3 h-3 text-blue-500" />
                     <span>Customer Location</span>
                   </div>
                   <div className="font-bold text-zinc-900 dark:text-white">
@@ -456,7 +456,7 @@ export function PayTransactionsView() {
                 <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
-                      <Globe className="w-3 h-3 text-purple-500" />
+                      <Globe className="w-3 h-3 text-blue-500" />
                       <span>Client IP Address</span>
                     </div>
                     <button
@@ -475,7 +475,7 @@ export function PayTransactionsView() {
                 {/* Language / Dialog Locale */}
                 <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
-                    <Languages className="w-3 h-3 text-purple-500" />
+                    <Languages className="w-3 h-3 text-blue-500" />
                     <span>Language &amp; Dialog Locale</span>
                   </div>
                   <div className="font-semibold text-zinc-900 dark:text-white">
@@ -486,7 +486,7 @@ export function PayTransactionsView() {
                 {/* Device & Browser */}
                 <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
-                    <Laptop className="w-3 h-3 text-purple-500" />
+                    <Laptop className="w-3 h-3 text-blue-500" />
                     <span>Platform &amp; Browser</span>
                   </div>
                   <div className="font-semibold text-zinc-900 dark:text-white truncate">
@@ -497,7 +497,7 @@ export function PayTransactionsView() {
                 {/* Customer Contact */}
                 <div className="p-3 rounded-none bg-white dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-white/5 space-y-1 sm:col-span-2">
                   <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] uppercase font-semibold">
-                    <User className="w-3 h-3 text-purple-500" />
+                    <User className="w-3 h-3 text-blue-500" />
                     <span>Customer Profile &amp; Contact</span>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
@@ -542,7 +542,7 @@ export function PayTransactionsView() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <Receipt className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>Incoming Transaction Receipts</span>
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -573,7 +573,7 @@ export function PayTransactionsView() {
                 setTxSearchQuery(e.target.value);
                 setDisplayedCount(15);
               }}
-              className="w-full pl-9 pr-4 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500 transition-colors"
+              className="w-full pl-9 pr-4 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors"
             />
           </div>
 
@@ -610,7 +610,7 @@ export function PayTransactionsView() {
         <div className="space-y-3">
           {loadingAnalytics && rawTxs.length === 0 ? (
             <div className="p-12 flex flex-col items-center justify-center space-y-2">
-              <Loader2 className="w-6 h-6 animate-spin text-purple-600 dark:text-purple-400" />
+              <Loader2 className="w-6 h-6 animate-spin text-blue-600 dark:text-blue-400" />
               <p className="text-xs text-zinc-400">Loading payment ledger...</p>
             </div>
           ) : visibleTxs.length > 0 ? (
@@ -700,7 +700,7 @@ export function PayTransactionsView() {
           {/* Lazy loading infinite scroll anchor */}
           {displayedCount < filteredTxs.length && (
             <div ref={observerTarget} className="py-4 flex items-center justify-center gap-2 text-xs text-zinc-400 font-mono">
-              <Loader2 className="w-4 h-4 animate-spin text-purple-600" />
+              <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
               <span>Loading more transactions ({displayedCount} of {filteredTxs.length})...</span>
             </div>
           )}

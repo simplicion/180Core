@@ -28,7 +28,7 @@ export function VerifyChrome({
       <header className="px-4 py-3 border-b border-zinc-800/80 bg-zinc-900/50 backdrop-blur-md sticky top-0 z-20">
         <div className="max-w-lg mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 shrink-0 rounded-none bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-none shadow-indigo-500/20">
+            <div className="w-8 h-8 shrink-0 rounded-none bg-gradient-to-tr from-blue-600 to-blue-500 flex items-center justify-center shadow-none shadow-blue-500/20">
               <ScanLine className="w-4 h-4" aria-hidden />
             </div>
             <div className="min-w-0">
@@ -43,7 +43,7 @@ export function VerifyChrome({
                   {i > 0 && <ChevronRight className="w-3 h-3 text-zinc-600" aria-hidden />}
                   <span
                     aria-current={i === currentIdx ? 'step' : undefined}
-                    className={cx('px-2 py-0.5 rounded-none', i === currentIdx && 'bg-indigo-500/20 text-indigo-300 font-bold', i < currentIdx && 'text-emerald-400')}
+                    className={cx('px-2 py-0.5 rounded-none', i === currentIdx && 'bg-blue-500/20 text-blue-300 font-bold', i < currentIdx && 'text-emerald-400')}
                   >
                     {s.label}
                   </span>

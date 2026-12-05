@@ -53,7 +53,7 @@ export function AppShellLayout({
   const getBadgeClasses = (color: string) => {
     switch (color) {
       case 'purple':
-        return 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20';
+        return 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20';
       case 'emerald':
         return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20';
       case 'amber':

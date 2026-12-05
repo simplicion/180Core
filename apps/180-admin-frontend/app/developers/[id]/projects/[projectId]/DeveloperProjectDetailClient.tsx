@@ -843,13 +843,13 @@ export default function DeveloperProjectDetailClient({
           <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Webhook className="h-4 w-4 text-purple-500" />
+                <Webhook className="h-4 w-4 text-blue-500" />
                 <h4 className="font-bold text-xs text-zinc-900 dark:text-white">Webhooks & Events</h4>
               </div>
               <span
                 className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                   services.webhooks.isEnabled
-                    ? 'bg-purple-500/10 text-purple-500'
+                    ? 'bg-blue-500/10 text-blue-500'
                     : 'bg-zinc-100 dark:bg-white/5 text-zinc-400'
                 }`}
               >

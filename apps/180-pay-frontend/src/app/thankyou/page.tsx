@@ -163,16 +163,16 @@ function ThankYouContent() {
 
             {/* Digital Fulfillment / License Key */}
             {fulfillment?.fulfillmentMessage && (
-              <div className="rounded-none border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 p-4 space-y-2 text-left">
+              <div className="rounded-none border border-blue-200 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/20 p-4 space-y-2 text-left">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     Digital Access / License Key
                   </span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(fulfillment.fulfillmentMessage, 'License Key')}
-                    className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 transition-colors cursor-pointer"
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 transition-colors cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>Copy</span>
@@ -191,7 +191,7 @@ function ThankYouContent() {
                   href={fulfillment.fulfillmentFileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-none shadow-indigo-600/20"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-all shadow-none shadow-blue-600/20"
                 >
                   <Download className="w-4 h-4" />
                   Download Purchased Asset

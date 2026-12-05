@@ -1702,7 +1702,7 @@ function DeveloperDashboardContent() {
               {revealedCredentials?.webhookSecret && (
                 <div className="flex items-baseline gap-2">
                   <span className="text-zinc-500 select-none shrink-0">180_WEBHOOK_SECRET=</span>
-                  <span className="text-purple-400 break-all select-all font-medium">
+                  <span className="text-blue-400 break-all select-all font-medium">
                     {revealedCredentials.webhookSecret}
                   </span>
                 </div>

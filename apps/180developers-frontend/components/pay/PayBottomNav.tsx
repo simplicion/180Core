@@ -111,7 +111,7 @@ export function PayBottomNav() {
                       <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-none shrink-0 ${
                         isActive
                           ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
-                          : 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
+                          : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
                       }`}>
                         {item.badge}
                       </span>

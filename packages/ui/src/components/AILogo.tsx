@@ -40,7 +40,7 @@ export function AILogoIcon({
             <defs>
                 <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#4F46E5" />
-                    <stop offset="50%" stopColor="#9333EA" />
+                    <stop offset="50%" stopColor="#2563eb" />
                     <stop offset="100%" stopColor="#EC4899" />
                 </linearGradient>
             </defs>

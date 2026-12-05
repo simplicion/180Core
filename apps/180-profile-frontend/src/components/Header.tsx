@@ -122,7 +122,7 @@ export function Header({ balance, user }: HeaderProps) {
             title="Quick Support"
             aria-label="Open Quick Support"
           >
-            <div className="w-5 h-5 rounded-none bg-gradient-to-tr from-purple-600 via-fuchsia-600 to-indigo-500 flex items-center justify-center text-white shrink-0 shadow-none">
+            <div className="w-5 h-5 rounded-none bg-gradient-to-tr from-blue-600 via-fuchsia-600 to-blue-500 flex items-center justify-center text-white shrink-0 shadow-none">
               <LifeBuoy className="w-3 h-3 text-white" />
             </div>
             <span className="hidden sm:inline text-xs font-medium">Support</span>
@@ -143,7 +143,7 @@ export function Header({ balance, user }: HeaderProps) {
                   aria-label="User Account Menu"
                   aria-expanded={userDropdownOpen}
                 >
-                  <div className="w-9 h-9 min-h-[36px] min-w-[36px] rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 p-[1.5px] shadow-none overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-9 h-9 min-h-[36px] min-w-[36px] rounded-none bg-gradient-to-tr from-blue-600 to-blue-600 p-[1.5px] shadow-none overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
                     <img
                       src={resolveUserAvatar(user)}
                       alt={user.name || 'User'}
@@ -165,7 +165,7 @@ export function Header({ balance, user }: HeaderProps) {
                   <div className="absolute right-0 mt-2 w-64 rounded-none bg-white border border-slate-200/90 shadow-none py-1.5 z-50 animate-in fade-in-0 zoom-in-95 duration-150">
                     {/* User info card */}
                     <div className="px-4 py-3 border-b border-slate-100 flex items-center gap-3">
-                      <div className="w-10 h-10 min-w-[40px] rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 p-[1.5px] overflow-hidden shrink-0">
+                      <div className="w-10 h-10 min-w-[40px] rounded-none bg-gradient-to-tr from-blue-600 to-blue-600 p-[1.5px] overflow-hidden shrink-0">
                         <img
                           src={resolveUserAvatar(user)}
                           alt={user.name || ''}
@@ -222,9 +222,9 @@ export function Header({ balance, user }: HeaderProps) {
                           setUserDropdownOpen(false);
                           window.dispatchEvent(new Event('180_OPEN_SUPPORT'));
                         }}
-                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/70 transition-colors cursor-pointer text-left"
+                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50/70 transition-colors cursor-pointer text-left"
                       >
-                        <LifeBuoy className="w-4 h-4 text-purple-500" />
+                        <LifeBuoy className="w-4 h-4 text-blue-500" />
                         <span>Quick Support</span>
                       </button>
                     </div>

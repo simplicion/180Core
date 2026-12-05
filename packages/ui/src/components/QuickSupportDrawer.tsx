@@ -326,7 +326,7 @@ export function QuickSupportDrawer({
                 onDrop={handleDrop}
                 className={clsx(
                     "w-[420px] max-w-[calc(100vw-32px)] bg-white dark:bg-zinc-950 rounded-none shadow-none border flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200",
-                    isDragging ? "border-primary-border ring-2 ring-indigo-500/20" : "border-zinc-200 dark:border-zinc-800"
+                    isDragging ? "border-primary-border ring-2 ring-blue-500/20" : "border-zinc-200 dark:border-zinc-800"
                 )}
             >
                 {/* Header */}

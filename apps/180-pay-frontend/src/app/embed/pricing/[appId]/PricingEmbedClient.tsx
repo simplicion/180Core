@@ -227,7 +227,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
       <div className={`min-h-[400px] flex flex-col items-center justify-center p-8 transition-colors ${
         isDark ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950'
       }`}>
-        <LogoLoader size={36} className="w-9 h-9 text-purple-500" />
+        <LogoLoader size={36} className="w-9 h-9 text-blue-500" />
         <p className={`text-xs font-medium mt-3 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
           Loading pricing plans...
         </p>
@@ -395,7 +395,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
                   plan.isPopular
                     ? isDark
                       ? 'border-2 bg-gradient-to-b from-white/[0.04] via-zinc-900/90 to-zinc-950 shadow-none'
-                      : 'border-2 bg-gradient-to-b from-indigo-50/50 via-white to-white shadow-none'
+                      : 'border-2 bg-gradient-to-b from-blue-50/50 via-white to-white shadow-none'
                     : isDark
                     ? 'border border-white/10 bg-zinc-900/70 hover:border-white/20'
                     : 'border border-zinc-200 bg-white hover:border-zinc-300 shadow-none hover:shadow-none'
@@ -467,7 +467,7 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
                           </span>
                         </div>
                         {plan.regionalPricing?.isApplied && (
-                          <div className="mt-1 flex items-center gap-1.5 text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
+                          <div className="mt-1 flex items-center gap-1.5 text-[11px] text-blue-600 dark:text-blue-400 font-medium">
                             <span>{plan.regionalPricing.flag}</span>
                             <span>Localized for {plan.regionalPricing.countryName}</span>
                           </div>

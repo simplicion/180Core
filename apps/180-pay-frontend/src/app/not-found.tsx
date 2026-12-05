@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="text-zinc-400 mb-6">The page or profile you are looking for does not exist or has been moved.</p>
       <Link
         href="/"
-        className="px-5 py-2.5 rounded-none bg-purple-600 hover:bg-purple-500 font-bold text-sm transition-colors"
+        className="px-5 py-2.5 rounded-none bg-blue-600 hover:bg-blue-500 font-bold text-sm transition-colors"
       >
         Return Home
       </Link>

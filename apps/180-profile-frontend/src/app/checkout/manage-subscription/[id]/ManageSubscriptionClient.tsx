@@ -187,7 +187,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
       {/* App & Header */}
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0 font-bold text-sm">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0 font-bold text-sm">
             {sub.app?.name ? sub.app.name.charAt(0) : '1'}
           </div>
           <div>

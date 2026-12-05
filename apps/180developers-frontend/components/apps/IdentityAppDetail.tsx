@@ -133,7 +133,7 @@ export function IdentityAppDetail({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <Users className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>Connected Users & Universal Identities</span>
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -188,7 +188,7 @@ export function IdentityAppDetail({
                       <tr key={log.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/30 transition-colors">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-none bg-purple-500/10 border border-purple-500/20 flex items-center justify-center font-bold text-purple-600 text-xs overflow-hidden shrink-0">
+                            <div className="w-8 h-8 rounded-none bg-blue-500/10 border border-blue-500/20 flex items-center justify-center font-bold text-blue-600 text-xs overflow-hidden shrink-0">
                               {log.user?.avatar ? (
                                 <img src={log.user.avatar} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -301,7 +301,7 @@ export function IdentityAppDetail({
           ) : (
             <div className="p-6 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-center space-y-2">
               <p className="text-xs text-zinc-500">No users have signed into this app yet.</p>
-              <p className="text-[11px] text-purple-600 dark:text-purple-400 font-medium">
+              <p className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">
                 Embed the &lt;OneEightyIdentityButton /&gt; or identity SDK to start authenticating users.
               </p>
             </div>
@@ -344,7 +344,7 @@ export function IdentityAppDetail({
         </div>
 
         {/* Interactive Live Sandbox Preview */}
-        <div className="p-4 rounded-none bg-gradient-to-r bg-primary-subtle0/5 to-purple-500/5 border border-primary-border space-y-3">
+        <div className="p-4 rounded-none bg-gradient-to-r bg-primary-subtle0/5 to-blue-500/5 border border-primary-border space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h4 className="text-xs font-bold text-zinc-950 dark:text-white flex items-center gap-1.5">
@@ -402,12 +402,12 @@ export function IdentityAppDetail({
             <div className="space-y-1.5">
               <label className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 flex items-center justify-between">
                 <span>Refresh Token Retention Cycle</span>
-                <span className="font-mono text-purple-600 dark:text-purple-400 font-bold">{refreshTokenDays} Days</span>
+                <span className="font-mono text-blue-600 dark:text-blue-400 font-bold">{refreshTokenDays} Days</span>
               </label>
               <select
                 value={refreshTokenDays}
                 onChange={(e) => setRefreshTokenDays(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 rounded-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
               >
                 <option value={1}>1 Day (24 hours)</option>
                 <option value={3}>3 Days</option>

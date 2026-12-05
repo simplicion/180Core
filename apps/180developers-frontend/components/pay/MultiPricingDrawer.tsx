@@ -404,7 +404,7 @@ export function MultiPricingDrawer({
                   onClick={() => setMode('HYBRID')}
                   className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                     mode === 'HYBRID'
-                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-none'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-blue-900 dark:text-blue-200 shadow-none'
                       : 'border-zinc-200 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10'
                   }`}
                 >
@@ -422,7 +422,7 @@ export function MultiPricingDrawer({
                   onClick={() => setMode('CUSTOM_ONLY')}
                   className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                     mode === 'CUSTOM_ONLY'
-                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-none'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-blue-900 dark:text-blue-200 shadow-none'
                       : 'border-zinc-200 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10'
                   }`}
                 >
@@ -440,7 +440,7 @@ export function MultiPricingDrawer({
                   onClick={() => setMode('PPP_FALLBACK')}
                   className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                     mode === 'PPP_FALLBACK'
-                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-indigo-900 dark:text-indigo-200 shadow-none'
+                      ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle text-blue-900 dark:text-blue-200 shadow-none'
                       : 'border-zinc-200 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10'
                   }`}
                 >

@@ -82,7 +82,7 @@ export function FloatingSupportWidget() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Open Sovereign Telemetry Support Desk"
           title="Open Sovereign Telemetry Support Desk"
-          className="group relative flex items-center justify-center h-14 w-14 rounded-none bg-gradient-to-tr bg-primary via-indigo-600 to-purple-600 hover:bg-primary-subtle0 hover:to-purple-500 text-white shadow-none shadow-none border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 min-h-[44px] min-w-[44px]"
+          className="group relative flex items-center justify-center h-14 w-14 rounded-none bg-gradient-to-tr bg-primary via-blue-600 to-blue-600 hover:bg-primary-subtle0 hover:to-blue-500 text-white shadow-none shadow-none border border-white/20 transition-all duration-300 hover:scale-105 active:scale-95 min-h-[44px] min-w-[44px]"
         >
           {isOpen ? (
             <X className="h-6 w-6 transition-transform duration-200 group-hover:rotate-90" />

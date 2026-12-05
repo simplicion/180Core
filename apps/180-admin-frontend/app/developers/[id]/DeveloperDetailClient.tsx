@@ -780,7 +780,7 @@ export default function DeveloperDetailClient({
                             {svc.includes('Pay') && <CreditCard className="h-3 w-3 text-emerald-500" />}
                             {svc.includes('Identity') && <Key className="h-3 w-3 text-primary" />}
                             {svc.includes('Wallet') && <Wallet className="h-3 w-3 text-emerald-500" />}
-                            {svc.includes('Webhook') && <Webhook className="h-3 w-3 text-purple-500" />}
+                            {svc.includes('Webhook') && <Webhook className="h-3 w-3 text-blue-500" />}
                             {svc.includes('BYOG') && <Sliders className="h-3 w-3 text-amber-500" />}
                             {svc.includes('Domain') && <Globe className="h-3 w-3 text-primary" />}
                             {svc.includes('Subscriptions') && <Receipt className="h-3 w-3 text-cyan-500" />}

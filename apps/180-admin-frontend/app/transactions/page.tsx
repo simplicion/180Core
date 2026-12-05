@@ -336,7 +336,7 @@ export default function TransactionsLedgerPage() {
                               : isPending
                               ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
                               : isRefunded
-                              ? 'bg-purple-500/10 text-purple-500 border border-purple-500/20'
+                              ? 'bg-blue-500/10 text-blue-500 border border-blue-500/20'
                               : 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
                           }`}
                         >
@@ -428,7 +428,7 @@ export default function TransactionsLedgerPage() {
                         selectedTx.status === 'PAID' || selectedTx.status === 'COMPLETED'
                           ? 'text-emerald-500'
                           : selectedTx.status === 'REFUNDED'
-                          ? 'text-purple-500'
+                          ? 'text-blue-500'
                           : 'text-amber-500'
                       }`}
                     >
@@ -474,7 +474,7 @@ export default function TransactionsLedgerPage() {
                     <span>Issue Refund</span>
                   </button>
                 ) : (
-                  <div className="w-1/2 py-2.5 text-center text-xs font-semibold text-purple-500 bg-purple-500/10 rounded-none border border-purple-500/20">
+                  <div className="w-1/2 py-2.5 text-center text-xs font-semibold text-blue-500 bg-blue-500/10 rounded-none border border-blue-500/20">
                     Already Refunded
                   </div>
                 )}

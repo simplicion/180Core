@@ -199,9 +199,9 @@ export default function TreasuryPage() {
         <div className="p-6 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-none">
           <div className="text-xs text-zinc-500 flex items-center justify-between">
             <span>Developer Float (Escrow)</span>
-            <Building2 className="h-4 w-4 text-purple-500" />
+            <Building2 className="h-4 w-4 text-blue-500" />
           </div>
-          <div className="text-2xl font-black font-mono text-purple-600 dark:text-purple-400 mt-3">
+          <div className="text-2xl font-black font-mono text-blue-600 dark:text-blue-400 mt-3">
             ${escrowFloat.toLocaleString('en-US', { minimumFractionDigits: 2 })}
           </div>
           <div className="text-[11px] text-zinc-500 mt-1">Sovereign wallet balances held</div>
@@ -419,7 +419,7 @@ export default function TreasuryPage() {
                       <td className="py-3.5 px-4 font-bold text-zinc-900 dark:text-white">
                         ${(row.totalCollected || row.totalGmv || 0).toFixed(2)}
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-purple-600 dark:text-purple-400">
+                      <td className="py-3.5 px-4 font-semibold text-blue-600 dark:text-blue-400">
                         ${(row.totalWalletBalance || row.walletBalance || 0).toFixed(2)}
                       </td>
                       <td className="py-3.5 px-4 font-bold text-amber-500">
@@ -491,7 +491,7 @@ export default function TreasuryPage() {
                           {row.gatewayType || '180_PAY'}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-purple-600 dark:text-purple-400">
+                      <td className="py-3.5 px-4 font-semibold text-blue-600 dark:text-blue-400">
                         ${(row.walletBalance || 0).toFixed(2)}
                       </td>
                       <td className="py-3.5 px-4 font-bold text-zinc-900 dark:text-white">
@@ -628,7 +628,7 @@ export default function TreasuryPage() {
                   </div>
                   <div className="flex justify-between py-2 border-b border-zinc-100 dark:border-white/5">
                     <span className="text-zinc-500">Current Wallet Escrow</span>
-                    <span className="font-mono font-bold text-purple-600 dark:text-purple-400">
+                    <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
                       ${(drilldownItem.totalWalletBalance || drilldownItem.walletBalance || 0).toFixed(2)}
                     </span>
                   </div>

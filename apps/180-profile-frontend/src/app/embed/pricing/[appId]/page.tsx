@@ -18,7 +18,7 @@ export default async function PricingEmbedPage({ params }: PageProps) {
     <Suspense
       fallback={
         <div className="min-h-screen bg-transparent flex flex-col items-center justify-center p-4">
-          <LogoLoader size={36} className="w-9 h-9 text-indigo-500" />
+          <LogoLoader size={36} className="w-9 h-9 text-blue-500" />
           <p className="text-xs text-zinc-400 font-medium mt-3">Loading pricing plans...</p>
         </div>
       }

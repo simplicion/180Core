@@ -93,7 +93,7 @@ export default function DocumentStep({ sessionId, token, docs, drafts, results, 
                 onClick={() => setActive(d.raw)}
                 className={cx(
                   'flex-1 min-w-[84px] min-h-[40px] px-2 py-1.5 text-xs font-semibold rounded-none transition-colors flex flex-col items-center gap-0.5',
-                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400',
+                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400',
                   selected ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-zinc-200',
                 )}
               >

@@ -377,7 +377,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
       {/* Top Header Card */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-none dark:shadow-none">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-none bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-none bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
             <Tag className="w-5 h-5" />
           </div>
           <div>
@@ -401,7 +401,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
           <Button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="rounded-none bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-none shadow-purple-500/20"
+            className="rounded-none bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-none shadow-blue-500/20"
           >
             <Plus className="w-4 h-4" />
             <span>Create Coupon</span>
@@ -419,7 +419,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
         </div>
         <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950">
           <span className="text-xs text-zinc-500 dark:text-zinc-400">Total Redemptions</span>
-          <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-1">
+          <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">
             {coupons.reduce((acc, c) => acc + c.redemptionsCount, 0)}
           </div>
         </div>
@@ -439,7 +439,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
           placeholder="Filter coupon codes..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+          className="w-full pl-10 pr-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
@@ -510,7 +510,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                             {coupon.allowedOrigins.map((dom, i) => (
                               <span
                                 key={i}
-                                className="px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-400 text-[10px] font-medium border border-purple-500/20"
+                                className="px-2 py-0.5 rounded-none bg-blue-500/10 text-blue-400 text-[10px] font-medium border border-blue-500/20"
                               >
                                 {dom}
                               </span>
@@ -548,7 +548,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(coupon)}
-                            className="p-1.5 rounded-none text-zinc-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-500/10 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-none text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/10 transition-colors cursor-pointer"
                             title="Edit Coupon"
                           >
                             <Edit2 className="w-4 h-4" />
@@ -556,7 +556,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                           <button
                             type="button"
                             onClick={() => handleViewRedemptions(coupon)}
-                            className="p-1.5 rounded-none text-zinc-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-none text-zinc-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors cursor-pointer"
                             title="View Redemptions"
                           >
                             <History className="w-4 h-4" />
@@ -586,7 +586,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
           <div className="w-full max-w-lg rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-white/10">
               <div className="flex items-center gap-2">
-                <Tag className="w-5 h-5 text-purple-400" />
+                <Tag className="w-5 h-5 text-blue-400" />
                 <h3 className="text-lg font-bold text-zinc-950 dark:text-white">Create Promotional Coupon</h3>
               </div>
               <button
@@ -610,7 +610,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     placeholder="e.g. LAUNCH50"
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
-                    className="flex-1 px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm font-mono font-bold uppercase text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="flex-1 px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm font-mono font-bold uppercase text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <Button
                     type="button"
@@ -618,7 +618,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     onClick={handleGenerateCode}
                     className="rounded-none flex items-center gap-1.5 text-xs"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                    <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                     <span>Generate</span>
                   </Button>
                 </div>
@@ -633,7 +633,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                   <select
                     value={discountType}
                     onChange={(e: any) => setDiscountType(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="PERCENTAGE">Percentage (%)</option>
                     <option value="FIXED_AMOUNT">Fixed Amount (₹)</option>
@@ -651,7 +651,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     max={discountType === 'PERCENTAGE' ? '100' : '999999'}
                     value={discountValue}
                     onChange={(e) => setDiscountValue(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -668,7 +668,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                       placeholder="e.g. 500"
                       value={maxDiscountAmount}
                       onChange={(e) => setMaxDiscountAmount(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 )}
@@ -681,7 +681,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     placeholder="e.g. 100"
                     value={minOrderAmount}
                     onChange={(e) => setMinOrderAmount(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -697,7 +697,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     placeholder="e.g. 20 (First 20 users)"
                     value={maxRedemptions}
                     onChange={(e) => setMaxRedemptions(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <div>
@@ -708,7 +708,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     type="number"
                     value={perCustomerLimit}
                     onChange={(e) => setPerCustomerLimit(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -723,7 +723,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                   placeholder={`https://theirsass.com\nhttps://checkout.theirsass.com\nhttp://localhost:3000`}
                   value={allowedOriginsText}
                   onChange={(e) => setAllowedOriginsText(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 <p className="text-[11px] text-zinc-500 mt-1">
                   Leave empty to allow this coupon globally, or enter specific origin URLs to prevent misuse on other websites.
@@ -739,7 +739,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                   type="datetime-local"
                   value={validUntil}
                   onChange={(e) => setValidUntil(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -755,7 +755,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                 <Button
                   type="submit"
                   disabled={creating}
-                  className="rounded-none bg-purple-600 hover:bg-purple-500 text-white font-semibold"
+                  className="rounded-none bg-blue-600 hover:bg-blue-500 text-white font-semibold"
                 >
                   {creating ? 'Creating...' : 'Create Coupon'}
                 </Button>
@@ -771,12 +771,12 @@ export function CouponsTab({ appId }: CouponsTabProps) {
           <div className="w-full max-w-lg rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none overflow-y-auto max-h-[90vh]">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <Edit2 className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-zinc-950 dark:text-white">Edit Promotional Coupon</h3>
-                  <p className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 mt-0.5">
+                  <p className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 mt-0.5">
                     {editingCoupon.code}
                   </p>
                 </div>
@@ -808,7 +808,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                   aria-checked={editIsActive}
                   onClick={() => setEditIsActive(!editIsActive)}
                   className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                    editIsActive ? 'bg-purple-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                    editIsActive ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
                   }`}
                 >
                   <span
@@ -830,7 +830,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     onClick={() => setEditDiscountType('PERCENTAGE')}
                     className={`py-2 rounded-none text-xs font-semibold border transition-all cursor-pointer ${
                       editDiscountType === 'PERCENTAGE'
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-none'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-none'
                         : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10'
                     }`}
                   >
@@ -841,7 +841,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     onClick={() => setEditDiscountType('FIXED_AMOUNT')}
                     className={`py-2 rounded-none text-xs font-semibold border transition-all cursor-pointer ${
                       editDiscountType === 'FIXED_AMOUNT'
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-none'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-none'
                         : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10'
                     }`}
                   >
@@ -863,7 +863,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     required
                     value={editDiscountValue}
                     onChange={(e) => setEditDiscountValue(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 {editDiscountType === 'PERCENTAGE' && (
@@ -877,7 +877,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                       placeholder="e.g. 500"
                       value={editMaxDiscountAmount}
                       onChange={(e) => setEditMaxDiscountAmount(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 )}
@@ -895,7 +895,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     placeholder="e.g. 100"
                     value={editMinOrderAmount}
                     onChange={(e) => setEditMinOrderAmount(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <div>
@@ -908,7 +908,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                     placeholder="Unlimited if empty"
                     value={editMaxRedemptions}
                     onChange={(e) => setEditMaxRedemptions(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -924,7 +924,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                   required
                   value={editPerCustomerLimit}
                   onChange={(e) => setEditPerCustomerLimit(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -938,7 +938,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                   placeholder={`https://theirsass.com\nhttps://checkout.theirsass.com\nhttp://localhost:3000`}
                   value={editAllowedOriginsText}
                   onChange={(e) => setEditAllowedOriginsText(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 <p className="text-[11px] text-zinc-500 mt-1">
                   Leave empty to allow this coupon globally, or enter specific origin URLs to restrict redemption.
@@ -954,7 +954,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                   type="datetime-local"
                   value={editValidUntil}
                   onChange={(e) => setEditValidUntil(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -973,7 +973,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
                 <Button
                   type="submit"
                   disabled={editing}
-                  className="rounded-none bg-purple-600 hover:bg-purple-500 text-white font-semibold flex items-center gap-2 cursor-pointer"
+                  className="rounded-none bg-blue-600 hover:bg-blue-500 text-white font-semibold flex items-center gap-2 cursor-pointer"
                 >
                   {editing && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>{editing ? 'Saving Changes...' : 'Save Coupon Changes'}</span>
@@ -991,7 +991,7 @@ export function CouponsTab({ appId }: CouponsTabProps) {
             <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-white/10">
               <div>
                 <h3 className="text-base font-bold text-zinc-950 dark:text-white">Redemption Audit Log</h3>
-                <p className="text-xs font-mono text-purple-400">{selectedCoupon.code}</p>
+                <p className="text-xs font-mono text-blue-400">{selectedCoupon.code}</p>
               </div>
               <button onClick={() => setSelectedCoupon(null)} className="text-zinc-400 hover:text-white"><X className="w-3.5 h-3.5 inline shrink-0" /></button>
             </div>

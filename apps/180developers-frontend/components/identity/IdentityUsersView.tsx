@@ -349,7 +349,7 @@ export function IdentityUsersView() {
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Identity Providers
             </span>
-            <div className="w-8 h-8 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
               <Fingerprint className="w-4 h-4" />
             </div>
           </div>
@@ -417,7 +417,7 @@ export function IdentityUsersView() {
               <span className="text-zinc-600 dark:text-zinc-300 font-medium">Cumulative Total</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-sm bg-indigo-400/50" />
+              <span className="w-3 h-3 rounded-sm bg-blue-400/50" />
               <span className="text-zinc-600 dark:text-zinc-300 font-medium">Monthly New Signups</span>
             </div>
           </div>
@@ -455,7 +455,7 @@ export function IdentityUsersView() {
                         />
                         <div
                           style={{ height: `${newHeightPct}%` }}
-                          className="w-1/2 rounded-t-lg bg-primary-subtle0/40 dark:bg-indigo-400/30 transition-all duration-500"
+                          className="w-1/2 rounded-t-lg bg-primary-subtle0/40 dark:bg-blue-400/30 transition-all duration-500"
                         />
                       </div>
 
@@ -696,7 +696,7 @@ export function IdentityUsersView() {
                             </span>
                           </div>
                           {log.user?.hasPasskey && (
-                            <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-purple-600 dark:text-purple-400 font-mono">
+                            <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-blue-600 dark:text-blue-400 font-mono">
                               <Fingerprint className="w-2.5 h-2.5" />
                               <span>Passkey enrolled</span>
                             </span>

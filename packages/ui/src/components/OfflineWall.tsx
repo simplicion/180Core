@@ -178,7 +178,7 @@ export function OfflineWall({
                                 className="group p-3 rounded-none bg-zinc-50 hover:bg-white dark:bg-zinc-900/60 dark:hover:bg-zinc-800/80 border border-zinc-200/70 hover:border-primary-border dark:border-zinc-800 dark:hover:border-primary-border transition-all shadow-none hover:shadow-none flex flex-col justify-between"
                             >
                                 <div>
-                                    <div className="w-8 h-8 rounded-none bg-primary-subtle dark:bg-indigo-950/60 text-primary dark:text-primary flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                                    <div className="w-8 h-8 rounded-none bg-primary-subtle dark:bg-blue-950/60 text-primary dark:text-primary flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                                         <Icon className="w-4 h-4" />
                                     </div>
                                     <h4 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-primary dark:group-hover:text-primary transition-colors">

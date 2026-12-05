@@ -60,7 +60,7 @@ const NAV_ITEMS: NavItem[] = [
     href: '/settings',
     icon: Sliders,
     badge: 'Flags',
-    badgeColor: 'bg-purple-500/10 text-purple-500 border border-purple-500/20',
+    badgeColor: 'bg-blue-500/10 text-blue-500 border border-blue-500/20',
   },
 ];
 

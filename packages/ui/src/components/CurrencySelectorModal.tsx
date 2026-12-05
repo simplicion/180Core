@@ -75,7 +75,7 @@ export function CurrencySelectorModal({
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-zinc-100 dark:border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5" />
             </div>
             <div>
@@ -106,7 +106,7 @@ export function CurrencySelectorModal({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search country, currency (USD, INR, EUR), or ISO code..."
-              className="w-full pl-10 pr-12 py-2.5 bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-white/10 rounded-none text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
+              className="w-full pl-10 pr-12 py-2.5 bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-white/10 rounded-none text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
               autoFocus
             />
             {search && (
@@ -144,13 +144,13 @@ export function CurrencySelectorModal({
                       }}
                       className={`px-2.5 py-1.5 rounded-none text-[11px] font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-none ring-2 ring-purple-500/20'
-                          : 'bg-white dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:border-purple-400 dark:hover:border-purple-500 hover:bg-zinc-50 dark:hover:bg-zinc-700/60'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow-none ring-2 ring-blue-500/20'
+                          : 'bg-white dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-zinc-50 dark:hover:bg-zinc-700/60'
                       }`}
                     >
                       <span>{c.flag}</span>
                       <span>{pop.label}</span>
-                      <span className={`text-[10px] font-mono ${isSelected ? 'text-purple-100 font-bold' : 'text-zinc-400 dark:text-zinc-500'}`}>
+                      <span className={`text-[10px] font-mono ${isSelected ? 'text-blue-100 font-bold' : 'text-zinc-400 dark:text-zinc-500'}`}>
                         ({pop.currency})
                       </span>
                     </button>
@@ -183,7 +183,7 @@ export function CurrencySelectorModal({
                   }}
                   className={`w-full px-3.5 py-2.5 rounded-none flex items-center justify-between text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-900 dark:text-purple-100 font-bold border border-purple-200/80 dark:border-purple-800/50 shadow-none'
+                      ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-100 font-bold border border-blue-200/80 dark:border-blue-800/50 shadow-none'
                       : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/60 text-zinc-700 dark:text-zinc-300'
                   }`}
                 >
@@ -201,12 +201,12 @@ export function CurrencySelectorModal({
                   <div className="text-right shrink-0 flex items-center gap-2">
                     <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-none border ${
                       isSelected
-                        ? 'bg-purple-600 text-white border-purple-600'
+                        ? 'bg-blue-600 text-white border-blue-600'
                         : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-white/10'
                     }`}>
                       {meta.symbol} {curr}
                     </span>
-                    {isSelected && <Check className="w-4 h-4 text-purple-600 dark:text-purple-400" />}
+                    {isSelected && <Check className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
                   </div>
                 </button>
               );

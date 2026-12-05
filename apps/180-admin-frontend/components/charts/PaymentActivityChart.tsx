@@ -474,7 +474,7 @@ export function PaymentActivityChart({
 
               <div className="flex items-center justify-between gap-4">
                 <span className="text-zinc-400 flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-indigo-400" />
+                  <span className="h-2 w-2 rounded-full bg-blue-400" />
                   Sessions Attempted:
                 </span>
                 <span className="font-bold font-mono text-primary">{hoveredPoint.totalAttempts || 0}</span>

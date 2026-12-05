@@ -261,7 +261,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
   if (loading) {
     return (
       <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-8 flex items-center justify-center">
-        <RefreshCw className="w-5 h-5 animate-spin text-purple-600" />
+        <RefreshCw className="w-5 h-5 animate-spin text-blue-600" />
         <span className="text-xs text-zinc-500 ml-2">Loading gateway settings...</span>
       </div>
     );
@@ -274,7 +274,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-white/10">
           <div>
             <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <Server className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <Server className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>Bring Your Own Gateway (BYOG) & Custom Domain</span>
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -286,7 +286,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs px-4 py-2 rounded-none flex items-center gap-2 shadow-none shadow-purple-600/20"
+            className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs px-4 py-2 rounded-none flex items-center gap-2 shadow-none shadow-blue-600/20"
           >
             {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Settings</span>
@@ -307,13 +307,13 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
           {/* Rail 1: Direct Native UPI */}
           <div className={`rounded-none border transition-all p-5 space-y-4 ${
             enableDirectUpi
-              ? 'border-purple-600/50 bg-purple-500/[0.03] dark:bg-purple-500/[0.05]'
+              ? 'border-blue-600/50 bg-blue-500/[0.03] dark:bg-blue-500/[0.05]'
               : 'border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/30'
           }`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <CreditCard className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                  <CreditCard className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span className="text-sm font-bold text-zinc-950 dark:text-white">
                     Rail 1: Direct Native UPI (Zero API Keys or Secrets)
                   </span>
@@ -334,7 +334,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                 type="button"
                 onClick={() => setEnableDirectUpi(!enableDirectUpi)}
                 className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-none transition-colors focus:outline-none cursor-pointer ${
-                  enableDirectUpi ? 'bg-purple-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                  enableDirectUpi ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
@@ -346,7 +346,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
             </div>
 
             {enableDirectUpi ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-purple-500/10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-blue-500/10">
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                     Receiving UPI ID / VPA <span className="text-rose-500">*</span>
@@ -356,7 +356,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     placeholder="e.g. yourname@okhdfc or business@icici"
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <span className="text-[11px] text-zinc-400 mt-1 block">
                     The UPI ID linked to your bank account. Tip: Use a Business/Merchant UPI ID (PhonePe Business, GPay for Business, Paytm for Business) so 1-tap mobile UPI intents are never blocked by NPCI personal-VPA limits.
@@ -372,7 +372,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     placeholder="e.g. Acme Studio"
                     value={upiName}
                     onChange={(e) => setUpiName(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <span className="text-[11px] text-zinc-400 mt-1 block">
                     The payee name shown to customers inside Google Pay, PhonePe, and Paytm.
@@ -527,13 +527,13 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
           {/* Rail 2: 180 Pay Gateway */}
           <div className={`rounded-none border transition-all p-5 space-y-4 ${
             enablePlatformGateway
-              ? 'border-purple-600/50 bg-purple-500/[0.03] dark:bg-purple-500/[0.05]'
+              ? 'border-blue-600/50 bg-blue-500/[0.03] dark:bg-blue-500/[0.05]'
               : 'border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/30'
           }`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Server className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                  <Server className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span className="text-sm font-bold text-zinc-950 dark:text-white">
                     Rail 2: 180 Pay Gateway (Cards, Netbanking & Aggregator)
                   </span>
@@ -554,7 +554,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                 type="button"
                 onClick={() => setEnablePlatformGateway(!enablePlatformGateway)}
                 className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-none transition-colors focus:outline-none cursor-pointer ${
-                  enablePlatformGateway ? 'bg-purple-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                  enablePlatformGateway ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span
@@ -566,7 +566,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
             </div>
 
             {enablePlatformGateway ? (
-              <div className="space-y-4 pt-3 border-t border-purple-500/10">
+              <div className="space-y-4 pt-3 border-t border-blue-500/10">
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                   Gateway Processing Architecture
                 </label>
@@ -577,13 +577,13 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     onClick={() => { if (gatewayType !== 'PAYTM_BUSINESS') setGatewayType('NONE'); }}
                     className={`rounded-none p-3.5 border cursor-pointer transition-all ${
                       gatewayType === 'NONE' || gatewayType === 'PAYTM_BUSINESS'
-                        ? 'border-purple-600 bg-purple-500/10 ring-1 ring-purple-600'
+                        ? 'border-blue-600 bg-blue-500/10 ring-1 ring-blue-600'
                         : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 bg-white dark:bg-zinc-900'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-xs font-bold text-zinc-950 dark:text-white">180 Managed Processing</span>
-                      {(gatewayType === 'NONE' || gatewayType === 'PAYTM_BUSINESS') && <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />}
+                      {(gatewayType === 'NONE' || gatewayType === 'PAYTM_BUSINESS') && <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />}
                     </div>
                     <p className="text-[11px] text-zinc-500 leading-relaxed">
                       Default. 180 Core collects funds and automatically manages merchant settlements via RazorpayX.
@@ -601,13 +601,13 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     }}
                     className={`rounded-none p-3.5 border cursor-pointer transition-all ${
                       gatewayType === 'RAZORPAY'
-                        ? 'border-purple-600 bg-purple-500/10 ring-1 ring-purple-600'
+                        ? 'border-blue-600 bg-blue-500/10 ring-1 ring-blue-600'
                         : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 bg-white dark:bg-zinc-900'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-xs font-bold text-zinc-950 dark:text-white">Custom Razorpay (BYOG)</span>
-                      {gatewayType === 'RAZORPAY' && <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />}
+                      {gatewayType === 'RAZORPAY' && <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />}
                     </div>
                     <p className="text-[11px] text-zinc-500 leading-relaxed">
                       Funds settle 100% directly into your verified Razorpay account. Zero platform intermediary holding.
@@ -625,13 +625,13 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     }}
                     className={`rounded-none p-3.5 border cursor-pointer transition-all ${
                       gatewayType === 'STRIPE'
-                        ? 'border-purple-600 bg-purple-500/10 ring-1 ring-purple-600'
+                        ? 'border-blue-600 bg-blue-500/10 ring-1 ring-blue-600'
                         : 'border-zinc-200 dark:border-white/10 hover:border-zinc-300 bg-white dark:bg-zinc-900'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-xs font-bold text-zinc-950 dark:text-white">Custom Stripe (BYOG)</span>
-                      {gatewayType === 'STRIPE' && <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />}
+                      {gatewayType === 'STRIPE' && <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />}
                     </div>
                     <p className="text-[11px] text-zinc-500 leading-relaxed">
                       Direct international card and Apple Pay processing deposited straight into your Stripe bank account.
@@ -652,7 +652,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
           <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/50 p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 flex items-center gap-2">
-                <Key className="w-4 h-4 text-purple-600" />
+                <Key className="w-4 h-4 text-blue-600" />
                 <span>{gatewayType === 'RAZORPAY' ? 'Razorpay API Credentials' : 'Stripe API Credentials'}</span>
               </h3>
               <Button
@@ -676,7 +676,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                   placeholder={gatewayType === 'RAZORPAY' ? 'rzp_live_xxxxxxxxxxxxxx' : 'pk_live_xxxxxxxxxxxxxx'}
                   value={keyId}
                   onChange={(e) => setKeyId(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -691,7 +691,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     placeholder={hasSecret ? '••••••••••••••••••••••••' : 'Enter secret key'}
                     value={keySecret}
                     onChange={(e) => setKeySecret(e.target.value)}
-                    className="w-full pl-3.5 pr-10 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full pl-3.5 pr-10 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <button
                     type="button"
@@ -713,7 +713,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                 placeholder="whsec_xxxxxxxxxxxxxxxxxxxxxx"
                 value={webhookSecret}
                 onChange={(e) => setWebhookSecret(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -739,7 +739,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
 
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
             Payment gateways like Razorpay verify your business website during KYC onboarding. Connecting a subdomain like{' '}
-            <code className="text-purple-600 dark:text-purple-400 font-mono">pay.yourdomain.com</code> ensures all checkout requests originate from your approved domain, eliminating origin rejection errors.
+            <code className="text-blue-600 dark:text-blue-400 font-mono">pay.yourdomain.com</code> ensures all checkout requests originate from your approved domain, eliminating origin rejection errors.
           </p>
 
           <div className="space-y-3">
@@ -753,7 +753,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                   placeholder="e.g. pay.mysaasbrand.com"
                   value={payDomain}
                   onChange={(e) => setPayDomain(e.target.value)}
-                  className="flex-1 px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="flex-1 px-3.5 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 <Button
                   type="button"
@@ -787,8 +787,8 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2.5 rounded-none bg-black/40 font-mono text-[11px] text-zinc-200 border border-white/5">
-                <div>Type: <span className="text-purple-400">CNAME</span></div>
-                <div>Host: <span className="text-purple-400">{payDomain ? payDomain.split('.')[0] : 'pay'}</span></div>
+                <div>Type: <span className="text-blue-400">CNAME</span></div>
+                <div>Host: <span className="text-blue-400">{payDomain ? payDomain.split('.')[0] : 'pay'}</span></div>
                 <div>Target: <span className="text-emerald-400">cname.180core.cloud</span></div>
               </div>
 
@@ -799,7 +799,7 @@ export function CustomGatewayTab({ appId }: CustomGatewayTabProps) {
                     href={`https://${payDomain}/checkout/test`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 font-medium"
+                    className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 font-medium"
                   >
                     <span>Test on Subdomain</span>
                     <ExternalLink className="w-3 h-3" />

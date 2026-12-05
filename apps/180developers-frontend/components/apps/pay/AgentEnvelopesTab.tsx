@@ -333,15 +333,15 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
   return (
     <div className="space-y-8">
       {/* 1. COMING SOON GRAND HERO BANNER */}
-      <div className="relative overflow-hidden rounded-none border border-purple-500/30 bg-gradient-to-br from-purple-500/[0.08] bg-primary-subtle0/[0.04] to-cyan-500/[0.06] p-6 sm:p-8 backdrop-blur-xl shadow-none shadow-purple-500/[0.03]">
-        <div className="absolute top-0 right-0 -mt-16 -mr-16 w-72 h-72 rounded-none bg-purple-500/10 blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-none border border-blue-500/30 bg-gradient-to-br from-blue-500/[0.08] bg-primary-subtle0/[0.04] to-cyan-500/[0.06] p-6 sm:p-8 backdrop-blur-xl shadow-none shadow-blue-500/[0.03]">
+        <div className="absolute top-0 right-0 -mt-16 -mr-16 w-72 h-72 rounded-none bg-blue-500/10 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 -mb-16 w-60 h-60 rounded-none bg-cyan-500/10 blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30">
-                <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold bg-blue-500/15 text-blue-600 dark:text-blue-300 border border-blue-500/30">
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
                 COMING SOON
               </span>
               <span className="px-2.5 py-1 rounded-none text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-white/10">
@@ -359,7 +359,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               We are building the first sovereign machine-to-machine checkout protocol for autonomous
               AI agents. Issue pre-authorized budget envelopes and scoped cryptographic keys (
-              <code className="text-xs font-mono bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 px-1.5 py-0.5 rounded text-purple-600 dark:text-purple-300">
+              <code className="text-xs font-mono bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 px-1.5 py-0.5 rounded text-blue-600 dark:text-blue-300">
                 180_agent_key_...
               </code>
               ). Agents can execute micro-purchases, tool execution credits, or API compute with strict
@@ -368,7 +368,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
 
             <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-zinc-500 dark:text-zinc-400">
               <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-purple-500" />
+                <Clock className="w-3.5 h-3.5 text-blue-500" />
                 <span>
                   Target Release: <strong className="text-zinc-800 dark:text-zinc-200">Q4 2026</strong>
                 </span>
@@ -401,7 +401,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(true)}
-                  className="text-xs text-purple-600 dark:text-purple-400 hover:underline font-semibold pt-1 block cursor-pointer mx-auto"
+                  className="text-xs text-blue-600 dark:text-blue-400 hover:underline font-semibold pt-1 block cursor-pointer mx-auto"
                 >
                   Preview Sandbox Creator &rarr;
                 </button>
@@ -412,7 +412,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                 className="rounded-none border border-zinc-200/80 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 p-5 space-y-3 shadow-none backdrop-blur-md"
               >
                 <div className="flex items-center gap-2 text-xs font-bold text-zinc-950 dark:text-white">
-                  <Sparkles className="w-4 h-4 text-purple-500" />
+                  <Sparkles className="w-4 h-4 text-blue-500" />
                   <span>Request Developer Early Access</span>
                 </div>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -424,12 +424,12 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                     value={waitlistEmail}
                     onChange={(e) => setWaitlistEmail(e.target.value)}
                     placeholder="developer@company.com"
-                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950 text-xs text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950 text-xs text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     required
                   />
                   <button
                     type="submit"
-                    className="w-full py-2.5 px-4 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs shadow-none shadow-purple-600/20 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-none bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-none shadow-blue-600/20 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Join Beta Waitlist</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -444,14 +444,14 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
       {/* 2. COMING SOON CAPABILITY PILLARS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-none space-y-2.5">
-          <div className="w-9 h-9 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-none bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
             <Key className="w-4 h-4" />
           </div>
           <h4 className="font-bold text-sm text-zinc-950 dark:text-white tracking-tight">
             Scoped Agent Keys
           </h4>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Generate dedicated <code className="font-mono text-[11px] text-purple-600 dark:text-purple-400">180_agent_key_...</code> tokens bound strictly to scopes like <code className="font-mono text-[10px]">compute:spend</code> or <code className="font-mono text-[10px]">assets:purchase</code>.
+            Generate dedicated <code className="font-mono text-[11px] text-blue-600 dark:text-blue-400">180_agent_key_...</code> tokens bound strictly to scopes like <code className="font-mono text-[10px]">compute:spend</code> or <code className="font-mono text-[10px]">assets:purchase</code>.
           </p>
         </div>
 
@@ -500,7 +500,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
               <h3 className="text-base font-bold text-zinc-950 dark:text-white">
                 Active Budget Envelopes
               </h3>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                 Coming Soon
               </span>
             </div>
@@ -521,7 +521,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   setShowWaitlistModal(true);
                 }
               }}
-              className="bg-purple-600 hover:bg-purple-700 text-white shadow-none font-medium text-xs whitespace-nowrap cursor-pointer h-8 px-3 rounded-none"
+              className="bg-blue-600 hover:bg-blue-700 text-white shadow-none font-medium text-xs whitespace-nowrap cursor-pointer h-8 px-3 rounded-none"
             >
               <Plus className="h-3.5 w-3.5 mr-1" />
               Issue Agent Envelope
@@ -546,7 +546,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   className={`rounded-none border p-5 transition-all ${
                     isRevoked
                       ? 'border-zinc-200/60 dark:border-white/5 bg-zinc-100/50 dark:bg-zinc-950/40 opacity-60'
-                      : 'border-zinc-200 dark:border-white/10 bg-zinc-50/60 dark:bg-zinc-900/40 hover:border-purple-500/40 hover:shadow-none'
+                      : 'border-zinc-200 dark:border-white/10 bg-zinc-50/60 dark:bg-zinc-900/40 hover:border-blue-500/40 hover:shadow-none'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4 mb-3">
@@ -571,7 +571,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                         )}
                       </div>
                       <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                        <Key className="h-3 w-3 text-purple-600 dark:text-purple-400" />
+                        <Key className="h-3 w-3 text-blue-600 dark:text-blue-400" />
                         <span>{env.keyPrefix}...</span>
                       </div>
                     </div>
@@ -607,7 +607,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                             ? 'bg-red-500'
                             : percent >= 70
                             ? 'bg-amber-500'
-                            : 'bg-gradient-to-r from-purple-500 to-cyan-400'
+                            : 'bg-gradient-to-r from-blue-500 to-cyan-400'
                         }`}
                         style={{ width: `${percent}%` }}
                       />
@@ -639,10 +639,10 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
         )}
 
         {/* Interactive Simulated Preview Card */}
-        <div className="rounded-none border border-purple-500/20 bg-gradient-to-b from-purple-500/[0.03] to-transparent p-5 sm:p-6 space-y-4">
+        <div className="rounded-none border border-blue-500/20 bg-gradient-to-b from-blue-500/[0.03] to-transparent p-5 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200/80 dark:border-white/5">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                 <Sliders className="w-4 h-4" />
               </div>
               <div>
@@ -655,7 +655,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
               </div>
             </div>
 
-            <span className="px-2.5 py-0.5 rounded-none text-[10px] font-mono font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 self-start sm:self-auto">
+            <span className="px-2.5 py-0.5 rounded-none text-[10px] font-mono font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 self-start sm:self-auto">
               Simulated Preview
             </span>
           </div>
@@ -686,7 +686,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   )}
                 </div>
                 <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                  <Key className="h-3 w-3 text-purple-600 dark:text-purple-400" />
+                  <Key className="h-3 w-3 text-blue-600 dark:text-blue-400" />
                   <span>180_agent_key_preview_9f3a...</span>
                   <button
                     type="button"
@@ -713,7 +713,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   }}
                   className="text-xs h-8 px-2.5 cursor-pointer rounded-none border-zinc-200 dark:border-white/10"
                 >
-                  <RotateCcw className="h-3.5 w-3.5 mr-1 text-purple-500" />
+                  <RotateCcw className="h-3.5 w-3.5 mr-1 text-blue-500" />
                   Restore Simulation
                 </Button>
               ) : (
@@ -746,7 +746,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
               <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
                 <div
                   className={`h-full transition-all duration-500 rounded-none ${
-                    simulatedRevoked ? 'bg-zinc-400' : 'bg-gradient-to-r from-purple-500 to-cyan-400'
+                    simulatedRevoked ? 'bg-zinc-400' : 'bg-gradient-to-r from-blue-500 to-cyan-400'
                   }`}
                   style={{ width: '28.5%' }}
                 />
@@ -791,7 +791,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
             <button
               type="button"
               onClick={() => setShowWaitlistModal(true)}
-              className="text-purple-600 dark:text-purple-400 font-semibold hover:underline inline-flex items-center gap-1 cursor-pointer self-start sm:self-auto"
+              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline inline-flex items-center gap-1 cursor-pointer self-start sm:self-auto"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{isWaitlisted ? 'Manage Beta Registration' : 'Request Invitation'}</span>
@@ -805,7 +805,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <h3 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <Code2 className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+              <Code2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
               Upcoming Autonomous Agent Checkout Specification (AP2)
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -874,7 +874,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
           <div className="w-full max-w-md rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 shadow-none space-y-5">
             <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
@@ -909,13 +909,13 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   value={waitlistEmail}
                   onChange={(e) => setWaitlistEmail(e.target.value)}
                   placeholder="agent-architect@company.com"
-                  className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   required
                 />
               </div>
 
-              <div className="p-3.5 rounded-none bg-purple-500/[0.06] border border-purple-500/20 text-xs text-zinc-700 dark:text-zinc-300 space-y-1">
-                <span className="font-bold text-purple-600 dark:text-purple-400 block">
+              <div className="p-3.5 rounded-none bg-blue-500/[0.06] border border-blue-500/20 text-xs text-zinc-700 dark:text-zinc-300 space-y-1">
+                <span className="font-bold text-blue-600 dark:text-blue-400 block">
                   Included in Beta Access:
                 </span>
                 <ul className="list-disc pl-4 space-y-0.5 text-zinc-500 dark:text-zinc-400">
@@ -938,7 +938,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                 <Button
                   type="submit"
                   size="sm"
-                  className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs cursor-pointer shadow-none rounded-none"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs cursor-pointer shadow-none rounded-none"
                 >
                   Confirm Priority Access
                 </Button>
@@ -954,7 +954,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
           <div className="w-full max-w-md rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 shadow-none space-y-5">
             <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/10 pb-4">
               <h3 className="font-bold text-zinc-950 dark:text-white flex items-center gap-2 text-base">
-                <Bot className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+                <Bot className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 Issue Agent Spending Envelope (Preview)
               </h3>
               <button
@@ -975,7 +975,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   type="text"
                   value={agentName}
                   onChange={(e) => setAgentName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
                   placeholder="e.g. Researcher-Agent-01"
                   required
                 />
@@ -994,7 +994,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                       min="0.01"
                       value={maxSpendTotal}
                       onChange={(e) => setMaxSpendTotal(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
                       placeholder="100.00"
                       required
                     />
@@ -1013,7 +1013,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                       min="0.01"
                       value={maxSpendPerTx}
                       onChange={(e) => setMaxSpendPerTx(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
                       placeholder="15.00"
                       required
                     />
@@ -1029,7 +1029,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
                   >
                     <option value="USD">USD ($)</option>
                     <option value="EUR">EUR (€)</option>
@@ -1047,7 +1047,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                     min="1"
                     value={expiresInDays}
                     onChange={(e) => setExpiresInDays(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900/60 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-zinc-900 transition-all"
                     placeholder="30"
                   />
                 </div>
@@ -1071,7 +1071,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                         type="checkbox"
                         checked={selectedScopes.includes(scope.id)}
                         onChange={() => toggleScope(scope.id)}
-                        className="rounded border-zinc-300 dark:border-zinc-700 text-purple-600 focus:ring-purple-500"
+                        className="rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500"
                       />
                       <span>{scope.label}</span>
                     </label>
@@ -1093,7 +1093,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   type="submit"
                   disabled={creating}
                   size="sm"
-                  className="bg-purple-600 hover:bg-purple-700 text-white font-medium text-xs cursor-pointer shadow-none rounded-none"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs cursor-pointer shadow-none rounded-none"
                 >
                   {creating ? 'Issuing...' : 'Issue Scoped Key'}
                 </Button>
@@ -1108,7 +1108,7 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
           <div className="w-full max-w-lg rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 shadow-none space-y-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-none bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400">
+              <span className="flex h-10 w-10 items-center justify-center rounded-none bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400">
                 <Key className="h-5 w-5" />
               </span>
               <div>
@@ -1139,12 +1139,12 @@ print(f"Status: {purchase.status}, Remaining: \${purchase.remaining_budget}")`;
                   type="text"
                   readOnly
                   value={createdKey}
-                  className="w-full bg-transparent font-mono text-xs text-purple-300 focus:outline-none select-all font-semibold"
+                  className="w-full bg-transparent font-mono text-xs text-blue-300 focus:outline-none select-all font-semibold"
                 />
                 <Button
                   size="sm"
                   onClick={handleCopyKey}
-                  className="bg-purple-600 hover:bg-purple-700 text-white h-8 px-3 text-xs flex items-center gap-1.5 cursor-pointer flex-shrink-0 rounded-none"
+                  className="bg-blue-600 hover:bg-blue-700 text-white h-8 px-3 text-xs flex items-center gap-1.5 cursor-pointer flex-shrink-0 rounded-none"
                 >
                   {copiedKey ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   {copiedKey ? 'Copied' : 'Copy'}

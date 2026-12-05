@@ -132,7 +132,7 @@ export function AppOverviewDetail({
                   <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-primary-subtle text-primary dark:text-primary border border-primary-border">
                     WordPress 5.6+
                   </span>
-                  <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                  <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                     WooCommerce
                   </span>
                 </div>
@@ -180,10 +180,10 @@ export function AppOverviewDetail({
           </div>
 
           {/* Integration 2: Shopify & Headless Checkout */}
-          <div className="p-6 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 flex flex-col justify-between space-y-5 hover:border-purple-500/40 transition-all">
+          <div className="p-6 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 flex flex-col justify-between space-y-5 hover:border-blue-500/40 transition-all">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-lg border border-purple-500/20">
+                <div className="w-10 h-10 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-lg border border-blue-500/20">
                   <ShoppingBag className="w-5 h-5" />
                 </div>
                 <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">

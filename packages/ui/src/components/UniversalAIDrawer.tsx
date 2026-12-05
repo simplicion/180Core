@@ -56,7 +56,7 @@ const MODE_CONFIG: Record<AIDrawerMode, {
         title: 'AI Form Architect',
         subtitle: 'Live Dynamic Question & Theme Engine',
         icon: <Layers className="w-4 h-4 text-primary" />,
-        themeGradient: 'bg-primary via-indigo-600 to-purple-600',
+        themeGradient: 'bg-primary via-blue-600 to-blue-600',
         welcomeText: (name) => `Hello! I am your **180 Core AI Form Architect**.\n\nI have full live awareness of your form${name ? ` **"${name}"**` : ''}. Instruct me to generate new questions, change color themes, add 5-star ratings or resume uploads, or split your form into multi-step pages.`,
         quickPrompts: [
             { label: 'Client Onboarding', prompt: 'Build a comprehensive Client Onboarding form with contact info, company size, budget range, timeline, and requirements' },
@@ -72,7 +72,7 @@ const MODE_CONFIG: Record<AIDrawerMode, {
         title: 'AI Website Architect',
         subtitle: 'Live Landing Page & AST Synthesizer',
         icon: <Globe className="w-4 h-4 text-primary" />,
-        themeGradient: 'bg-primary via-primary to-purple-600',
+        themeGradient: 'bg-primary via-primary to-blue-600',
         welcomeText: (name) => `Hello! I am your **180 Core AI Website Architect**.\n\nI have full live awareness of your website canvas${name ? ` **"${name}"**` : ''}. Instruct me to generate complete landing pages, change visual themes, add pricing matrices, or insert customer testimonials.`,
         quickPrompts: [
             { label: 'SaaS Landing Page', prompt: 'Generate a high-converting modern dark-mode SaaS landing page with hero, 3 feature cards, pricing tiers, and contact CTA' },
@@ -103,7 +103,7 @@ const MODE_CONFIG: Record<AIDrawerMode, {
         title: 'Orbit Copilot',
         subtitle: 'Powered by Orbit Intelligence',
         icon: <Sparkles className="w-4 h-4 text-amber-300" />,
-        themeGradient: 'bg-primary via-purple-600 to-pink-600',
+        themeGradient: 'bg-primary via-blue-600 to-pink-600',
         welcomeText: () => `Hello! I am your **Orbit Copilot**.\n\nHow can I help you automate, design, or execute today?`,
         quickPrompts: [
             { label: 'Summarize Context', prompt: 'Summarize the key objectives and action items for this workspace.' },
@@ -543,7 +543,7 @@ export function UniversalAIDrawer({
 
                 {/* Bottom Input Box Area */}
                 <div className="flex-shrink-0 p-3.5 bg-zinc-50/90 dark:bg-zinc-900/90 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-2">
-                    <div className="relative rounded-none bg-white dark:bg-zinc-950 border border-zinc-300/80 dark:border-zinc-700 focus-within:border-primary-border focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all shadow-inner">
+                    <div className="relative rounded-none bg-white dark:bg-zinc-950 border border-zinc-300/80 dark:border-zinc-700 focus-within:border-primary-border focus-within:ring-2 focus-within:ring-blue-500/20 transition-all shadow-inner">
                         <textarea
                             ref={textareaRef}
                             value={inputPrompt}
@@ -644,7 +644,7 @@ function DrawerCodeBlock({ codeText }: { codeText: string }) {
                 const payload = parsed.payload || {};
                 const targetName = payload.name || payload.title || payload.description || '';
                 return (
-                    <div className="my-2 p-3 rounded-none bg-gradient-to-r from-zinc-900 via-indigo-950 to-zinc-900 border border-primary-border text-white shadow-none flex items-center justify-between gap-3">
+                    <div className="my-2 p-3 rounded-none bg-gradient-to-r from-zinc-900 via-blue-950 to-zinc-900 border border-primary-border text-white shadow-none flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
                             <div className="w-7 h-7 rounded-none bg-primary/30 border border-primary-border flex items-center justify-center text-primary">
                                 <Sparkles className="w-3.5 h-3.5" />

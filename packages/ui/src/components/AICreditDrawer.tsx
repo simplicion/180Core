@@ -199,7 +199,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
     ? "from-rose-500 to-red-600"
     : usedPct > 85
     ? "from-amber-500 to-rose-500"
-    : "from-purple-500 via-indigo-600 bg-primary-subtle0";
+    : "from-blue-500 via-blue-600 bg-primary-subtle0";
 
   return createPortal(
     <AnimatePresence>
@@ -226,9 +226,9 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
             {/* Drawer Header */}
             <div className="p-5 md:p-6 border-b border-gray-100 dark:border-zinc-800 flex items-start justify-between shrink-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-none bg-gradient-to-tr from-purple-600 bg-primary p-0.5 shadow-none flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-none bg-gradient-to-tr from-blue-600 bg-primary p-0.5 shadow-none flex items-center justify-center shrink-0">
                   <div className="w-full h-full bg-white dark:bg-zinc-900 rounded-[14px] flex items-center justify-center">
-                    <AILogoIcon className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                    <AILogoIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                   </div>
                 </div>
                 <div>
@@ -236,7 +236,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
                     <h2 className="text-lg font-bold text-gray-900 dark:text-zinc-100 tracking-tight">
                       AI Platform Credits & Usage Hub
                     </h2>
-                    <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800 uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800 uppercase tracking-wider">
                       {accountStatus?.tier || "PRO"}
                     </span>
                   </div>
@@ -254,7 +254,7 @@ export const AICreditDrawer: React.FC<AICreditDrawerProps> = ({
                   className="p-2 rounded-none text-gray-400 hover:text-gray-700 dark:hover:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                   title="Refresh Balance & Ledger"
                 >
-                  <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin text-purple-600" : ""}`} />
+                  <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin text-blue-600" : ""}`} />
                 </button>
                 <button
                   type="button"

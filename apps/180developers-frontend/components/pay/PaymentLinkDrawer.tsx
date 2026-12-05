@@ -480,7 +480,7 @@ export function PaymentLinkDrawer({
                 onClick={() => setAmountType('FIXED')}
                 className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                   amountType === 'FIXED'
-                    ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-1 ring-indigo-600'
+                    ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-1 ring-blue-600'
                     : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:border-zinc-300'
                 }`}
               >
@@ -498,7 +498,7 @@ export function PaymentLinkDrawer({
                 onClick={() => setAmountType('CUSTOM')}
                 className={`p-3 rounded-none border text-left transition-all cursor-pointer ${
                   amountType === 'CUSTOM'
-                    ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-1 ring-indigo-600'
+                    ? 'border-primary-border bg-primary-subtle/50 dark:bg-primary-subtle ring-1 ring-blue-600'
                     : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:border-zinc-300'
                 }`}
               >

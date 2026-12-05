@@ -134,7 +134,7 @@ export default function PayoutsSettlementDeskPage() {
           <div
             className={`px-3 py-1 rounded-none text-xs font-bold border flex items-center gap-1.5 ${
               b.isUpi
-                ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20'
+                ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
                 : 'bg-primary-subtle text-primary dark:text-primary border-primary-border'
             }`}
           >
@@ -172,7 +172,7 @@ export default function PayoutsSettlementDeskPage() {
             <div className="flex items-center justify-between py-0.5">
               <span className="text-[11px] font-semibold text-zinc-500">Settlement UPI ID (VPA):</span>
               <div className="flex items-center gap-1.5">
-                <span className="font-mono font-bold text-xs text-purple-600 dark:text-purple-400">
+                <span className="font-mono font-bold text-xs text-blue-600 dark:text-blue-400">
                   {b.upiId || '—'}
                 </span>
                 {b.upiId && (
@@ -676,7 +676,7 @@ export default function PayoutsSettlementDeskPage() {
                       <td className="py-3.5 px-4 font-bold text-zinc-900 dark:text-white text-sm">
                         {formatMoney(payout.amount, payout.currency || 'INR')}
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-purple-600 dark:text-purple-400">
+                      <td className="py-3.5 px-4 font-semibold text-blue-600 dark:text-blue-400">
                         {formatMoney(walletBal, payout.app?.wallet?.currency || payout.currency || 'INR')}
                       </td>
                       <td className="py-3.5 px-4 font-sans text-zinc-700 dark:text-zinc-300">
@@ -688,7 +688,7 @@ export default function PayoutsSettlementDeskPage() {
                                 <span
                                   className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
                                     b.isUpi
-                                      ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20'
+                                      ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
                                       : 'bg-primary-subtle text-primary dark:text-primary border-primary-border'
                                   }`}
                                 >
@@ -705,7 +705,7 @@ export default function PayoutsSettlementDeskPage() {
                               <div className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
                                 {b.isUpi ? (
                                   <div className="flex items-center gap-1">
-                                    <span className="text-purple-600 dark:text-purple-400 font-medium">VPA:</span>
+                                    <span className="text-blue-600 dark:text-blue-400 font-medium">VPA:</span>
                                     <span className="truncate max-w-[140px] text-zinc-800 dark:text-zinc-200 font-semibold">{b.upiId || '—'}</span>
                                     {b.upiId && (
                                       <button
@@ -1195,7 +1195,7 @@ export default function PayoutsSettlementDeskPage() {
                       onClick={() => setEditMethod('UPI')}
                       className={`px-3 py-1 rounded-none text-[11px] font-bold transition-colors ${
                         editMethod === 'UPI'
-                          ? 'bg-purple-600 text-white'
+                          ? 'bg-blue-600 text-white'
                           : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                       }`}
                     >
@@ -1238,7 +1238,7 @@ export default function PayoutsSettlementDeskPage() {
                       value={editUpiId}
                       onChange={(e) => setEditUpiId(e.target.value)}
                       placeholder="name@bank"
-                      className="w-full px-3.5 py-2.5 rounded-none font-mono text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                      className="w-full px-3.5 py-2.5 rounded-none font-mono text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                     />
                   </div>
                 ) : (

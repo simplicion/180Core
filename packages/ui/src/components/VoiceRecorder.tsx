@@ -134,11 +134,11 @@ export function VoiceRecorder({ onRecordingComplete, onDiscard }: VoiceRecorderP
 
     if (audioBlob) {
         return (
-            <div className="flex items-center gap-3 bg-primary-subtle dark:bg-zinc-900 border border-indigo-100 dark:border-zinc-800 rounded-none py-1.5 px-3">
+            <div className="flex items-center gap-3 bg-primary-subtle dark:bg-zinc-900 border border-blue-100 dark:border-zinc-800 rounded-none py-1.5 px-3">
                 <button type="button" onClick={togglePlay} className="w-8 h-8 rounded-none bg-primary text-white flex items-center justify-center hover:bg-primary transition-colors">
                     {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
                 </button>
-                <div className="flex-1 h-1.5 bg-indigo-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                <div className="flex-1 h-1.5 bg-blue-200 dark:bg-zinc-700 rounded-full overflow-hidden">
                     <div className="h-full bg-primary rounded-none" style={{ width: '100%' }} />
                 </div>
                 <span className="text-xs font-semibold text-primary dark:text-primary w-10">{formatTime(recordingTime)}</span>

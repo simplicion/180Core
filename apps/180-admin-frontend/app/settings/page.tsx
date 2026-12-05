@@ -303,12 +303,12 @@ export default function SecurityAuditLogsPage() {
         </div>
 
         <div className="p-5 rounded-none bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center gap-4 shadow-none">
-          <div className="h-10 w-10 rounded-none bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
+          <div className="h-10 w-10 rounded-none bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
             <Lock className="h-5 w-5" />
           </div>
           <div>
             <div className="text-xs font-semibold text-zinc-900 dark:text-white">Two-Factor Authentication</div>
-            <div className="text-[11px] text-purple-500 font-medium">
+            <div className="text-[11px] text-blue-500 font-medium">
               {securityConfig.enforce2FA ? 'Enforced for All Admins' : 'Optional'}
             </div>
           </div>
@@ -582,7 +582,7 @@ export default function SecurityAuditLogsPage() {
                 <span
                   className={`px-2 py-0.5 rounded-none text-[10px] font-bold ${
                     op.role === 'SUPERADMIN'
-                      ? 'bg-purple-500/10 text-purple-500 border border-purple-500/20'
+                      ? 'bg-blue-500/10 text-blue-500 border border-blue-500/20'
                       : op.role === 'AUDITOR'
                       ? 'bg-primary-subtle text-primary border border-primary-border'
                       : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
@@ -757,7 +757,7 @@ export default function SecurityAuditLogsPage() {
           <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 rounded-none p-6 shadow-none space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-none bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-none bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
                   <Sliders className="h-5 w-5" />
                 </div>
                 <div>
@@ -809,7 +809,7 @@ export default function SecurityAuditLogsPage() {
                       standardFeePercent: parseFloat(e.target.value) || 0,
                     }))
                   }
-                  className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                  className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                 />
               </div>
 
@@ -825,7 +825,7 @@ export default function SecurityAuditLogsPage() {
                   onChange={(e) =>
                     setSecurityConfig((prev: any) => ({ ...prev, ipWhitelist: e.target.value }))
                   }
-                  className="w-full px-4 py-2.5 rounded-none font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                  className="w-full px-4 py-2.5 rounded-none font-mono text-xs bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                 />
               </div>
             </div>
@@ -840,7 +840,7 @@ export default function SecurityAuditLogsPage() {
               <button
                 disabled={savingConfig}
                 onClick={handleSaveSecuritySettings}
-                className="px-5 py-2 rounded-none text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white shadow-none shadow-purple-500/25 transition-all"
+                className="px-5 py-2 rounded-none text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-none shadow-blue-500/25 transition-all"
               >
                 {savingConfig ? 'Saving...' : 'Save & Enforce Policies'}
               </button>

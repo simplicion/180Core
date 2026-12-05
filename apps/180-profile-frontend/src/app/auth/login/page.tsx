@@ -1029,7 +1029,7 @@ function LoginFormContent() {
 
           <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/90 flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full p-[2px] bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-xs shrink-0">
+              <div className="w-11 h-11 rounded-full p-[2px] bg-gradient-to-tr from-blue-600 to-blue-600 shadow-xs shrink-0">
                 <div className="w-full h-full bg-white rounded-full flex items-center justify-center font-bold text-sm text-blue-600 overflow-hidden relative">
                   <img
                     src={resolveUserAvatar(cachedUser)}
@@ -1505,7 +1505,7 @@ function LoginFormContent() {
       {mode === 'onboarding' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 p-[2px] mx-auto mb-2 shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-blue-600 p-[2px] mx-auto mb-2 shadow-sm">
               <div className="w-full h-full bg-slate-50 rounded-2xl flex items-center justify-center overflow-hidden relative">
                 {onboardAvatarUrl ? (
                   <img

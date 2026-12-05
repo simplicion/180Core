@@ -365,7 +365,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
       <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-none dark:shadow-none">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-none bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400">
+            <span className="flex h-9 w-9 items-center justify-center rounded-none bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400">
               <Sliders className="h-4.5 w-4.5" />
             </span>
             <div>
@@ -451,7 +451,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
           </div>
 
           {/* Calculated Output Card */}
-          <div className="rounded-none border border-primary-border dark:border-primary-border bg-primary-subtle/50 dark:bg-indigo-950/20 p-6 flex flex-col justify-between space-y-6">
+          <div className="rounded-none border border-primary-border dark:border-primary-border bg-primary-subtle/50 dark:bg-blue-950/20 p-6 flex flex-col justify-between space-y-6">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary dark:text-primary">
@@ -530,7 +530,7 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </p>
           </div>
 
-          <div className="p-5 rounded-none border border-primary-border dark:border-primary-border bg-primary-subtle/40 dark:bg-indigo-950/20 space-y-1.5">
+          <div className="p-5 rounded-none border border-primary-border dark:border-primary-border bg-primary-subtle/40 dark:bg-blue-950/20 space-y-1.5">
             <div className="text-xs font-bold text-primary dark:text-primary uppercase tracking-wider">Tier 2: Upper Middle</div>
             <div className="text-2xl font-extrabold text-primary dark:text-primary">30% Off</div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
@@ -538,9 +538,9 @@ export function GeoPricingTab({ appId }: GeoPricingTabProps) {
             </p>
           </div>
 
-          <div className="p-5 rounded-none border border-purple-200/80 dark:border-purple-500/20 bg-purple-50/40 dark:bg-purple-950/20 space-y-1.5">
-            <div className="text-xs font-bold text-purple-700 dark:text-purple-400 uppercase tracking-wider">Tier 3: Middle Income</div>
-            <div className="text-2xl font-extrabold text-purple-700 dark:text-purple-300">50% Off</div>
+          <div className="p-5 rounded-none border border-blue-200/80 dark:border-blue-500/20 bg-blue-50/40 dark:bg-blue-950/20 space-y-1.5">
+            <div className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider">Tier 3: Middle Income</div>
+            <div className="text-2xl font-extrabold text-blue-700 dark:text-blue-300">50% Off</div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
               Brazil, Mexico, Turkey, South Africa, Colombia, Argentina
             </p>

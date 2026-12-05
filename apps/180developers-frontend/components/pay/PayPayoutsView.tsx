@@ -437,9 +437,9 @@ export function PayPayoutsView() {
       case 'PAYOUT':
         return {
           label: 'Withdrawal Payout',
-          icon: <ArrowUpRight className="w-3.5 h-3.5 text-purple-500" />,
-          badgeClass: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
-          amountClass: 'text-purple-600 dark:text-purple-400 font-bold',
+          icon: <ArrowUpRight className="w-3.5 h-3.5 text-blue-500" />,
+          badgeClass: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+          amountClass: 'text-blue-600 dark:text-blue-400 font-bold',
           prefix: '-',
         };
       case 'REFUND':
@@ -480,7 +480,7 @@ export function PayPayoutsView() {
           >
             <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
               <span className="font-bold text-sm text-zinc-950 dark:text-white flex items-center gap-2">
-                <Landmark className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <Landmark className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>Withdraw to Bank or UPI</span>
               </span>
               <button
@@ -512,13 +512,13 @@ export function PayPayoutsView() {
                     value={payoutAmount}
                     onChange={(e) => setPayoutAmount(e.target.value)}
                     placeholder={`Max ${formatCurrency(effectiveAvailableBalance)}`}
-                    className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                    className="w-full px-3.5 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
                   />
                   {effectiveAvailableBalance > 0 && (
                     <button
                       type="button"
                       onClick={() => setPayoutAmount(String(effectiveAvailableBalance))}
-                      className="absolute right-2 top-2 px-2 py-0.5 rounded text-[10px] font-bold bg-purple-600/10 text-purple-600 dark:text-purple-400 hover:bg-purple-600/20 cursor-pointer"
+                      className="absolute right-2 top-2 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-600/10 text-blue-600 dark:text-blue-400 hover:bg-blue-600/20 cursor-pointer"
                     >
                       MAX
                     </button>
@@ -530,7 +530,7 @@ export function PayPayoutsView() {
               <div className="p-3.5 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/5 space-y-1.5 text-[11px]">
                 <div className="flex items-center justify-between text-zinc-500">
                   <span>180 Pay Split Fee ({feePercent}%):</span>
-                  <span className="font-mono text-purple-600 dark:text-purple-400 font-semibold">
+                  <span className="font-mono text-blue-600 dark:text-blue-400 font-semibold">
                     Already settled at capture
                   </span>
                 </div>
@@ -558,7 +558,7 @@ export function PayPayoutsView() {
                     onClick={() => setPayoutMethod('UPI')}
                     className={`py-2 px-3 rounded-none border text-xs font-semibold cursor-pointer transition-colors ${
                       payoutMethod === 'UPI'
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-none'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-none'
                         : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-white/10'
                     }`}
                   >
@@ -569,7 +569,7 @@ export function PayPayoutsView() {
                     onClick={() => setPayoutMethod('BANK_TRANSFER')}
                     className={`py-2 px-3 rounded-none border text-xs font-semibold cursor-pointer transition-colors ${
                       payoutMethod === 'BANK_TRANSFER'
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-none'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-none'
                         : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-white/10'
                     }`}
                   >
@@ -591,7 +591,7 @@ export function PayPayoutsView() {
                       value={bankHolder}
                       onChange={(e) => setBankHolder(e.target.value)}
                       placeholder="e.g. Acme Tech Private Limited or Rahul Sharma"
-                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div className="space-y-1">
@@ -604,7 +604,7 @@ export function PayPayoutsView() {
                       value={upiId}
                       onChange={(e) => setUpiId(e.target.value)}
                       placeholder="e.g. merchant@okaxis"
-                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -620,7 +620,7 @@ export function PayPayoutsView() {
                       value={bankHolder}
                       onChange={(e) => setBankHolder(e.target.value)}
                       placeholder="e.g. Acme Technologies Pvt Ltd"
-                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div className="space-y-1">
@@ -632,7 +632,7 @@ export function PayPayoutsView() {
                       value={bankName}
                       onChange={(e) => setBankName(e.target.value)}
                       placeholder="e.g. HDFC Bank, ICICI Bank, SBI"
-                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div className="space-y-1">
@@ -645,7 +645,7 @@ export function PayPayoutsView() {
                       value={bankAccNumber}
                       onChange={(e) => setBankAccNumber(e.target.value)}
                       placeholder="e.g. 501004561234"
-                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div className="space-y-1">
@@ -659,7 +659,7 @@ export function PayPayoutsView() {
                       maxLength={11}
                       onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
                       placeholder="e.g. HDFC0001234"
-                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500 uppercase"
+                      className="w-full px-3.5 py-2 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500 uppercase"
                     />
                   </div>
                 </div>
@@ -677,7 +677,7 @@ export function PayPayoutsView() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-5 py-2 rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-none flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 rounded-none bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-none flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -912,10 +912,10 @@ export function PayPayoutsView() {
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
               <h2 className="text-base font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-                <Landmark className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <Landmark className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>Settlements &amp; Financial Ledger</span>
               </h2>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[10px] font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[10px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                 <Percent className="w-3 h-3" />
                 <span>{feePercent}% Platform Split Fee</span>
               </span>
@@ -933,7 +933,7 @@ export function PayPayoutsView() {
               title="Settlement Bank & UPI Settings"
               aria-label="Settlement Bank & UPI Settings"
             >
-              <Landmark className="w-4 h-4 text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform duration-200" />
+              <Landmark className="w-4 h-4 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform duration-200" />
               <span className="text-xs font-semibold">Settlement Bank &amp; UPI</span>
             </button>
 
@@ -941,7 +941,7 @@ export function PayPayoutsView() {
               type="button"
               onClick={() => setShowPayoutModal(true)}
               disabled={effectiveAvailableBalance <= 0}
-              className="px-4 py-2.5 rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-none flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="px-4 py-2.5 rounded-none bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-none flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               <ArrowUpRight className="w-4 h-4" />
               <span>Request Payout</span>
@@ -978,19 +978,19 @@ export function PayPayoutsView() {
           </div>
 
           {/* Card 2: 180 PAY KEEPS (10%) */}
-          <div className="p-5 rounded-none bg-gradient-to-br from-purple-500/5 via-zinc-50 to-transparent dark:from-purple-950/20 dark:via-zinc-900/60 dark:to-transparent border border-purple-500/20 space-y-3 relative overflow-hidden group hover:border-purple-500/30 transition-colors flex flex-col justify-between">
+          <div className="p-5 rounded-none bg-gradient-to-br from-blue-500/5 via-zinc-50 to-transparent dark:from-blue-950/20 dark:via-zinc-900/60 dark:to-transparent border border-blue-500/20 space-y-3 relative overflow-hidden group hover:border-blue-500/30 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <Percent className="w-3.5 h-3.5 text-purple-500" />
+                <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <Percent className="w-3.5 h-3.5 text-blue-500" />
                   <span>180 Pay Split</span>
                 </span>
-                <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                   {feePercent}% Fee
                 </span>
               </div>
               <div className="mt-3">
-                <div className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 font-mono">
+                <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-mono">
                   -{formatCurrency(whatWeKeep)}
                 </div>
               </div>
@@ -1075,8 +1075,8 @@ export function PayPayoutsView() {
                 <span className="w-2 h-2 rounded-full bg-primary-subtle0"></span>
                 <span>Gross: {formatCurrency(grossVolume)}</span>
               </span>
-              <span className="flex items-center gap-1.5 text-purple-600 dark:text-purple-400 font-semibold">
-                <span className="w-2 h-2 rounded-full bg-purple-500"></span>
+              <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-semibold">
+                <span className="w-2 h-2 rounded-full bg-blue-500"></span>
                 <span>Fee ({feePercent}%): -{formatCurrency(whatWeKeep)}</span>
               </span>
               <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-semibold">
@@ -1115,7 +1115,7 @@ export function PayPayoutsView() {
               title="Already Withdrawn"
             />
             <div
-              className="h-full bg-purple-600 transition-all duration-500"
+              className="h-full bg-blue-600 transition-all duration-500"
               style={{ width: `${grossVolume > 0 ? (whatWeKeep / grossVolume) * 100 : 1.5}%` }}
               title={`180 Pay Platform Fee (${feePercent}%)`}
             />
@@ -1132,7 +1132,7 @@ export function PayPayoutsView() {
                 onClick={() => setActiveTab('ledger')}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${
                   activeTab === 'ledger'
-                    ? 'bg-purple-600 text-white shadow-none'
+                    ? 'bg-blue-600 text-white shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                 }`}
               >
@@ -1154,7 +1154,7 @@ export function PayPayoutsView() {
                 onClick={() => setActiveTab('payouts')}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${
                   activeTab === 'payouts'
-                    ? 'bg-purple-600 text-white shadow-none'
+                    ? 'bg-blue-600 text-white shadow-none'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                 }`}
               >
@@ -1182,7 +1182,7 @@ export function PayPayoutsView() {
                 placeholder={
                   activeTab === 'ledger' ? 'Search ledger entries...' : 'Search payouts...'
                 }
-                className="w-full pl-8 pr-3 py-1.5 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-purple-500"
+                className="w-full pl-8 pr-3 py-1.5 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
@@ -1192,7 +1192,7 @@ export function PayPayoutsView() {
             <div className="space-y-3">
               {loadingPayoutHistory && ledgerEntries.length === 0 ? (
                 <div className="p-12 flex flex-col items-center justify-center gap-2 text-zinc-400">
-                  <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
+                  <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
                   <span className="text-xs">Loading transaction ledger...</span>
                 </div>
               ) : filteredLedger.length > 0 ? (
@@ -1235,7 +1235,7 @@ export function PayPayoutsView() {
                                 <button
                                   type="button"
                                   onClick={() => handleCopy(item.referenceId, item.id)}
-                                  className="inline-flex items-center gap-1 hover:text-purple-600 dark:hover:text-purple-400 cursor-pointer font-mono text-[11px]"
+                                  className="inline-flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer font-mono text-[11px]"
                                   title="Click to copy Reference ID"
                                 >
                                   <span>{item.referenceId.slice(0, 16)}...</span>
@@ -1281,7 +1281,7 @@ export function PayPayoutsView() {
             <div className="space-y-3">
               {loadingPayoutHistory && payoutHistory.length === 0 ? (
                 <div className="p-12 flex flex-col items-center justify-center gap-2 text-zinc-400">
-                  <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
+                  <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
                   <span className="text-xs">Loading payout records...</span>
                 </div>
               ) : filteredPayouts.length > 0 ? (
@@ -1321,7 +1321,7 @@ export function PayPayoutsView() {
                               <button
                                 type="button"
                                 onClick={() => handleCopy(p.id, p.id)}
-                                className="inline-flex items-center gap-1 hover:text-purple-600 dark:hover:text-purple-400 cursor-pointer"
+                                className="inline-flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
                                 title="Click to copy Payout ID"
                               >
                                 <span>{p.id?.slice(0, 14)}...</span>
@@ -1342,7 +1342,7 @@ export function PayPayoutsView() {
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                                   isUpi
-                                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
+                                    ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
                                     : 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
                                 }`}>
                                   {isUpi ? 'UPI' : 'BANK'}

@@ -335,7 +335,7 @@ export function IdentitySecurityView() {
             {/* 4. SMS OTP Authentication (Coming Soon) */}
             <div className="p-4 rounded-none border border-zinc-200 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between gap-4 opacity-75">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-none bg-purple-500/15 border border-purple-500/25 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-none bg-blue-500/15 border border-blue-500/25 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                   <Smartphone className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">

@@ -234,7 +234,7 @@ export function BillingView() {
                     billingStatus.planTier === 'PRO'
                       ? 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
                       : billingStatus.planTier === 'STARTER'
-                      ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
+                      ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
                       : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700'
                   }`}
                 >
@@ -442,17 +442,17 @@ export function BillingView() {
         <div
           className={`rounded-none border p-6 sm:p-7 flex flex-col justify-between space-y-6 interactive-lift ${
             billingStatus?.planTier === 'PRO'
-              ? 'border-purple-500 dark:border-purple-500 bg-purple-500/5 dark:bg-purple-500/10 ring-2 ring-purple-500 shadow-none'
+              ? 'border-blue-500 dark:border-blue-500 bg-blue-500/5 dark:bg-blue-500/10 ring-2 ring-blue-500 shadow-none'
               : 'border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101012] hover:border-zinc-300 dark:hover:border-white/20 transition-all'
           }`}
         >
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400 font-bold">
+              <span className="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-bold">
                 Scale
               </span>
               {billingStatus?.planTier === 'PRO' && (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-purple-500 text-white font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-blue-500 text-white font-bold">
                   Active
                 </span>
               )}
@@ -490,7 +490,7 @@ export function BillingView() {
 
           <div className="pt-4">
             {billingStatus?.planTier === 'PRO' ? (
-              <div className="w-full py-2.5 rounded-none text-xs font-bold text-center bg-purple-600 text-white flex items-center justify-center gap-1.5">
+              <div className="w-full py-2.5 rounded-none text-xs font-bold text-center bg-blue-600 text-white flex items-center justify-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Active Subscription</span>
               </div>
@@ -628,7 +628,7 @@ export function BillingView() {
                 ) : (
                   <Button
                     onClick={handleOpenContactForm}
-                    className="w-full py-1.5 rounded-none text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white cursor-pointer"
+                    className="w-full py-1.5 rounded-none text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white cursor-pointer"
                   >
                     Contact Enterprise
                   </Button>
@@ -640,9 +640,9 @@ export function BillingView() {
       </div>
 
       {/* 5. Custom Volume & Enterprise Contact Banner */}
-      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-gradient-to-r from-purple-500/10 bg-primary-subtle bg-primary-subtle p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="rounded-none border border-zinc-200 dark:border-white/10 bg-gradient-to-r from-blue-500/10 bg-primary-subtle bg-primary-subtle p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold font-mono">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold font-mono">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Enterprise Scale</span>
           </div>

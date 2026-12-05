@@ -443,7 +443,7 @@ export const DomainManagerModal: React.FC<DomainManagerModalProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center rounded-none border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
+                    <div className="flex items-center rounded-none border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
                       <input
                         type="text"
                         value={subdomainSlug}

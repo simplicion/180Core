@@ -45,7 +45,7 @@ export default function WebhookSimulatorTab({
     <div className="space-y-6 animate-in fade-in duration-200">
       <div className="space-y-1">
         <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white flex items-center gap-2">
-          <Webhook className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+          <Webhook className="w-6 h-6 text-blue-600 dark:text-blue-400" />
           <span>Webhook Dispatch Simulator</span>
         </h2>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -95,22 +95,22 @@ export default function WebhookSimulatorTab({
             value={simWebhookUrl}
             onChange={(e) => setSimWebhookUrl(e.target.value)}
             placeholder="https://api.yourdomain.com/webhooks/180"
-            className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-purple-500"
+            className="w-full px-4 py-2.5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
           />
         </div>
 
         <Button
           onClick={handleSimulateWebhook}
           disabled={simIsSending}
-          className="w-full sm:w-auto px-6 py-2.5 rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-none shadow-purple-500/20 flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full sm:w-auto px-6 py-2.5 rounded-none bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-none shadow-blue-500/20 flex items-center justify-center gap-2 cursor-pointer"
         >
           {simIsSending ? <LogoLoader className="w-4 h-4 animate-spin text-white" /> : <Send className="w-4 h-4" />}
           <span>Dispatch Simulated Webhook</span>
         </Button>
 
         {simResult && (
-          <div className="p-4 rounded-none bg-zinc-950 border border-purple-500/30 space-y-3 font-mono text-xs">
-            <div className="flex items-center justify-between text-purple-400 font-bold font-sans">
+          <div className="p-4 rounded-none bg-zinc-950 border border-blue-500/30 space-y-3 font-mono text-xs">
+            <div className="flex items-center justify-between text-blue-400 font-bold font-sans">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Dispatch Result ({simResult.statusCode} OK)
               </span>

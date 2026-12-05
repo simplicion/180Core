@@ -50,11 +50,11 @@ export function AppCard({
       actionText: 'text-primary dark:text-primary',
     },
     purple: {
-      activeBorder: 'border-purple-500/40 hover:border-purple-500/70',
-      activeBg: 'bg-purple-500/5 hover:bg-purple-500/10',
-      iconActive: 'bg-purple-500/20 text-purple-600 dark:text-purple-400',
-      badgeActive: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
-      actionText: 'text-purple-600 dark:text-purple-400',
+      activeBorder: 'border-blue-500/40 hover:border-blue-500/70',
+      activeBg: 'bg-blue-500/5 hover:bg-blue-500/10',
+      iconActive: 'bg-blue-500/20 text-blue-600 dark:text-blue-400',
+      badgeActive: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+      actionText: 'text-blue-600 dark:text-blue-400',
     },
     emerald: {
       activeBorder: 'border-emerald-500/40 hover:border-emerald-500/70',

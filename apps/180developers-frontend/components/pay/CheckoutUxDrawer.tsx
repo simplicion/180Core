@@ -50,15 +50,15 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
       onClose={onClose}
       title="Checkout Presentation & UX Modes"
       icon={Sliders}
-      iconColorClass="text-purple-600 dark:text-purple-400"
-      iconBgClass="bg-purple-500/10"
+      iconColorClass="text-blue-600 dark:text-blue-400"
+      iconBgClass="bg-blue-500/10"
       maxWidthClass="max-w-xl"
       subHeader={
         <div className="px-6 py-3 bg-zinc-50 dark:bg-zinc-900/50 border-b border-zinc-200 dark:border-white/5 flex items-center justify-between">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             180 Pay uses an adaptive in-DOM presentation model across mobile and desktop.
           </p>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-semibold shrink-0">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 font-semibold shrink-0">
             Zero-Config UX
           </span>
         </div>
@@ -68,7 +68,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-none shadow-purple-600/20 cursor-pointer transition-all active:scale-95 min-h-[40px]"
+            className="px-5 py-2.5 rounded-none bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-none shadow-blue-600/20 cursor-pointer transition-all active:scale-95 min-h-[40px]"
           >
             Close
           </button>
@@ -80,7 +80,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
         <div className="p-5 rounded-none bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 space-y-3">
           <div className="flex items-center justify-between pb-2.5 border-b border-zinc-200 dark:border-white/5">
             <div className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <CreditCard className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span className="text-xs font-bold text-zinc-900 dark:text-white">
                 Adaptive Display Model
               </span>
@@ -96,13 +96,13 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
         </div>
 
         {/* Interactive SDK Experience Tester */}
-        <div className="p-5 rounded-none bg-gradient-to-br from-purple-500/5 bg-primary-subtle0/5 to-transparent border border-purple-500/20 space-y-3.5">
+        <div className="p-5 rounded-none bg-gradient-to-br from-blue-500/5 bg-primary-subtle0/5 to-transparent border border-blue-500/20 space-y-3.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
-              <Play className="w-3.5 h-3.5 text-purple-500" />
+              <Play className="w-3.5 h-3.5 text-blue-500" />
               <span>Interactive SDK Experience Tester</span>
             </span>
-            <span className="text-[10px] text-purple-600 dark:text-purple-400 font-mono font-semibold">
+            <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono font-semibold">
               Simulate User Flow
             </span>
           </div>
@@ -114,7 +114,7 @@ export function CheckoutUxDrawer({ isOpen, onClose }: CheckoutUxDrawerProps) {
             <button
               type="button"
               onClick={onTestCheckout}
-              className="w-full px-4 py-2.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs shadow-none shadow-purple-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-95"
+              className="w-full px-4 py-2.5 rounded-none bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-none shadow-blue-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01] active:scale-95"
             >
               <Smartphone className="w-3.5 h-3.5 text-white" />
               <span>Launch Sovereign Checkout Sheet</span>

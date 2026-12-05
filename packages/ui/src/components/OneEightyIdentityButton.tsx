@@ -250,7 +250,7 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
 
   const containerStyle: React.CSSProperties = isGradient
     ? {
-        background: 'linear-gradient(135deg, #6d28d9, #4f46e5, #7c3aed, #5b21b6)',
+        background: 'linear-gradient(135deg, #2563eb, #4f46e5, #3b82f6, #1d4ed8)',
         boxShadow: isBusy
           ? '0 0 0 2px rgba(37, 99, 235, 0.35), 0 6px 20px rgba(37, 99, 235, 0.4)'
           : '0 4px 14px -1px rgba(37, 99, 235, 0.3), 0 2px 4px rgba(0, 0, 0, 0.05)',
@@ -258,8 +258,8 @@ export const OneEightyIdentityButton: React.FC<OneEightyIdentityButtonProps> = (
     : {
         border: '1.5px solid transparent',
         background: isDark
-          ? 'linear-gradient(#09090b, #09090b) padding-box, linear-gradient(135deg, #6d28d9, #4f46e5, #7c3aed, #5b21b6) border-box'
-          : 'linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(135deg, #6d28d9, #4f46e5, #7c3aed, #5b21b6) border-box',
+          ? 'linear-gradient(#09090b, #09090b) padding-box, linear-gradient(135deg, #2563eb, #4f46e5, #3b82f6, #1d4ed8) border-box'
+          : 'linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(135deg, #2563eb, #4f46e5, #3b82f6, #1d4ed8) border-box',
         backgroundSize: '100% 100%, 250% 250%',
         animation: isBusy ? undefined : 'identity-border-flow 4s ease infinite',
         boxShadow: isBusy

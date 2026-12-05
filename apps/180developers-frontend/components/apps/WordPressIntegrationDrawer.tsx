@@ -67,7 +67,7 @@ export function WordPressIntegrationDrawer({
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-6">
           {/* Official Flagship Plugin Download Banner */}
-          <div className="p-4 rounded-none bg-gradient-to-r bg-primary-subtle via-purple-500/10 to-emerald-500/10 dark:bg-primary-subtle dark:via-purple-950/30 dark:to-emerald-950/30 border border-primary-border dark:border-primary-border shadow-none space-y-3">
+          <div className="p-4 rounded-none bg-gradient-to-r bg-primary-subtle via-blue-500/10 to-emerald-500/10 dark:bg-primary-subtle dark:via-blue-950/30 dark:to-emerald-950/30 border border-primary-border dark:border-primary-border shadow-none space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -168,7 +168,7 @@ export function WordPressIntegrationDrawer({
               {activeStep === 4 && (
                 <div className="space-y-2">
                   <h4 className="font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-purple-500" />
+                    <CreditCard className="w-4 h-4 text-blue-500" />
                     <span>Enable 180 Pay WooCommerce Gateway</span>
                   </h4>
                   <p>In WordPress Admin under <span className="font-semibold">180 Core → 180 Pay</span> (or WooCommerce → Settings → Payments):</p>

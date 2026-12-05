@@ -66,7 +66,7 @@ export function PaymentLinkQRDialog({
       <div className="w-full max-w-sm rounded-none border border-zinc-200 bg-white p-6 space-y-5 shadow-none text-center">
         <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
           <div className="flex items-center gap-2 text-xs font-bold text-zinc-900">
-            <QrCode className="w-4 h-4 text-indigo-600" />
+            <QrCode className="w-4 h-4 text-blue-600" />
             <span>Scan & Pay on Mobile</span>
           </div>
           <button
@@ -110,7 +110,7 @@ export function PaymentLinkQRDialog({
           <button
             type="button"
             onClick={handleDownload}
-            className="py-2 px-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-none shadow-indigo-500/20"
+            className="py-2 px-3 rounded-none bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-none shadow-blue-500/20"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Save QR</span>

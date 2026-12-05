@@ -368,7 +368,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
                     </span>
                   )}
                 </div>
-                <div className="flex items-center rounded-none border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500">
+                <div className="flex items-center rounded-none border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
                   <input
                     type="text"
                     value={subdomainSlug}
@@ -446,7 +446,7 @@ export const DomainManager: React.FC<DomainManagerProps> = ({
         <div className="space-y-4">
           <div className="p-3 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-none bg-primary-subtle dark:bg-indigo-950/60 text-primary dark:text-primary flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-none bg-primary-subtle dark:bg-blue-950/60 text-primary dark:text-primary flex items-center justify-center shrink-0">
                 <Globe className="w-4 h-4" />
               </div>
               <div className="min-w-0">

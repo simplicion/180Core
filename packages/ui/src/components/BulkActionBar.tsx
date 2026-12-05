@@ -118,7 +118,7 @@ export function BulkActionBar({
                     "fixed bottom-6 left-1/2 -translate-x-1/2 z-50",
                     "w-[95%] max-w-4xl",
                     "backdrop-blur-xl bg-white/95 dark:bg-zinc-950/95",
-                    "border border-indigo-100 dark:border-zinc-800",
+                    "border border-blue-100 dark:border-zinc-800",
                     "shadow-[0_20px_50px_rgba(79,70,229,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.8)]",
                     "rounded-none p-3 sm:px-5 sm:py-3.5",
                     "flex flex-wrap items-center justify-between gap-3 sm:gap-4",

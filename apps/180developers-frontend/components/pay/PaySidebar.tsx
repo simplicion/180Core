@@ -109,7 +109,7 @@ export function PaySidebar({
       <div className="p-3.5 border-b border-zinc-200/80 dark:border-white/10 flex items-center justify-between gap-2 shrink-0 min-h-[64px]">
         {isExpanded ? (
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-none bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
               <CreditCard className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -123,7 +123,7 @@ export function PaySidebar({
             </div>
           </div>
         ) : (
-          <div className="w-10 h-10 rounded-none bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
+          <div className="w-10 h-10 rounded-none bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
             <CreditCard className="w-5 h-5" />
           </div>
         )}
@@ -209,7 +209,7 @@ export function PaySidebar({
                     isActive
                       ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
                       : item.badge === 'Soon'
-                      ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
+                      ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
                       : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700'
                   }`}
                 >
@@ -232,7 +232,7 @@ export function PaySidebar({
           }`}
           title="180 Pay Documentation"
         >
-          <Code2 className="w-4 h-4 shrink-0 text-purple-500" />
+          <Code2 className="w-4 h-4 shrink-0 text-blue-500" />
           {isExpanded && (
             <div className="flex items-center justify-between flex-1 min-w-0">
               <span className="truncate">Pay Docs</span>

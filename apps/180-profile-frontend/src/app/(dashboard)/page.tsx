@@ -117,7 +117,7 @@ export default function HomePage() {
         <div className="space-y-0.5 sm:space-y-1">
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             {getGreeting()},{' '}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-600 via-blue-600 to-blue-700 bg-clip-text text-transparent">
               {user.name || user.username || 'User'}
             </span>
           </h1>
@@ -215,7 +215,7 @@ export default function HomePage() {
           <div>
             <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-none sm:rounded-none bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0 shadow-none">
+                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-none sm:rounded-none bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0 shadow-none">
                   <AppWindow className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
@@ -239,8 +239,8 @@ export default function HomePage() {
                 <div className="flex items-center -space-x-1.5 sm:-space-x-3 overflow-hidden p-0.5">
                   {visibleApps.map((app, idx) => {
                     const bgGradients = [
-                      'from-blue-600 to-indigo-600',
-                      'from-indigo-600 to-violet-600',
+                      'from-blue-600 to-blue-600',
+                      'from-blue-600 to-blue-600',
                       'from-sky-600 to-cyan-600',
                     ];
                     return (

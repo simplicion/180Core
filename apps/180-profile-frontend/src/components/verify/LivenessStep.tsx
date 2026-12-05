@@ -133,17 +133,17 @@ export default function LivenessStep({ sessionId, token, onComplete, onFatal, on
               <Sun className="w-4 h-4 text-amber-300 shrink-0" aria-hidden /> Face a light source; avoid bright windows behind you.
             </li>
             <li className="p-3 rounded-none bg-zinc-900/70 border border-zinc-800 flex gap-2">
-              <ScanFace className="w-4 h-4 text-indigo-400 shrink-0" aria-hidden /> Remove sunglasses, masks or caps.
+              <ScanFace className="w-4 h-4 text-blue-400 shrink-0" aria-hidden /> Remove sunglasses, masks or caps.
             </li>
             <li className="p-3 rounded-none bg-zinc-900/70 border border-zinc-800 flex gap-2">
-              <Eye className="w-4 h-4 text-indigo-400 shrink-0" aria-hidden /> Follow the prompts: blink, smile or turn
+              <Eye className="w-4 h-4 text-blue-400 shrink-0" aria-hidden /> Follow the prompts: blink, smile or turn
               <span className="inline-flex gap-0.5" aria-hidden>
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </li>
             <li className="p-3 rounded-none bg-zinc-900/70 border border-zinc-800 flex gap-2">
-              <Smile className="w-4 h-4 text-indigo-400 shrink-0" aria-hidden /> Only you should be in view.
+              <Smile className="w-4 h-4 text-blue-400 shrink-0" aria-hidden /> Only you should be in view.
             </li>
           </ul>
           <div className="flex gap-2">

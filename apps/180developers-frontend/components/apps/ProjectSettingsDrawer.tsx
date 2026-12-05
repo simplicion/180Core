@@ -248,7 +248,7 @@ export function ProjectSettingsDrawer({
                 aria-checked={internalPay}
                 onClick={handleTogglePay}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  internalPay ? 'bg-purple-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                  internalPay ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
                 }`}
               >
                 <span

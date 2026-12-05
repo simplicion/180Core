@@ -63,7 +63,7 @@ export default function PayOverviewPage() {
           <button
             type="button"
             onClick={handleTestCheckout}
-            className="px-3.5 py-1.5 rounded-none bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-none transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+            className="px-3.5 py-1.5 rounded-none bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-none transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
             title="Launch test checkout sheet demo"
           >
             <Smartphone className="w-3.5 h-3.5 text-white" />
@@ -103,7 +103,7 @@ export default function PayOverviewPage() {
               onClick={handleToggleEnablePay}
               disabled={isTogglingPay || saving}
               className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-none border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                enablePay ? 'bg-purple-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                enablePay ? 'bg-blue-600' : 'bg-zinc-300 dark:bg-zinc-700'
               } disabled:opacity-50`}
               title={enablePay ? 'Click to disable 180 Pay' : 'Click to enable 180 Pay'}
             >

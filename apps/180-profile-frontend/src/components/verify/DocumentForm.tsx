@@ -144,7 +144,7 @@ export default function DocumentForm({ doc, draft, onChange, result, submitting,
     <div className="p-4 rounded-none bg-zinc-900/70 border border-zinc-800 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-bold text-zinc-300 flex items-center gap-1.5 min-w-0">
-          <FileText className="w-3.5 h-3.5 text-indigo-400 shrink-0" aria-hidden />
+          <FileText className="w-3.5 h-3.5 text-blue-400 shrink-0" aria-hidden />
           <span className="truncate">{cfg.label}</span>
         </span>
         <span className="text-[10px] text-zinc-500 truncate">{cfg.issuer}</span>
@@ -231,7 +231,7 @@ export default function DocumentForm({ doc, draft, onChange, result, submitting,
           id={id('dob')}
           label={
             <>
-              <Calendar className="w-3 h-3 text-indigo-400" aria-hidden /> Date of birth{cfg.dobRequired ? '' : ' (optional)'}
+              <Calendar className="w-3 h-3 text-blue-400" aria-hidden /> Date of birth{cfg.dobRequired ? '' : ' (optional)'}
             </>
           }
           error={errors.dob}
@@ -252,7 +252,7 @@ export default function DocumentForm({ doc, draft, onChange, result, submitting,
           id={id('father')}
           label={
             <>
-              <User className="w-3 h-3 text-indigo-400" aria-hidden /> {cfg.relativeLabel} (optional)
+              <User className="w-3 h-3 text-blue-400" aria-hidden /> {cfg.relativeLabel} (optional)
             </>
           }
           error={errors.fatherName}
@@ -306,7 +306,7 @@ export default function DocumentForm({ doc, draft, onChange, result, submitting,
             </div>
           ) : (
             <Button variant="secondary" className="w-full border-dashed" onClick={() => setScanning(true)}>
-              <Camera className="w-4 h-4 text-indigo-400" aria-hidden /> Scan front of {cfg.shortLabel}
+              <Camera className="w-4 h-4 text-blue-400" aria-hidden /> Scan front of {cfg.shortLabel}
             </Button>
           )}
           {errors.image && !scanning && (

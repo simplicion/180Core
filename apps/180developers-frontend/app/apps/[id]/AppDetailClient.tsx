@@ -830,7 +830,7 @@ export default function AppDetailClient({ initialView }: AppDetailClientProps) {
                     </span>
                   )}
                   {activeView === 'pay' && (
-                    <span className={`px-2.5 py-0.5 rounded-none text-[10px] font-semibold ${enablePay ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
+                    <span className={`px-2.5 py-0.5 rounded-none text-[10px] font-semibold ${enablePay ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
                       {enablePay ? 'Active' : 'Disabled'}
                     </span>
                   )}

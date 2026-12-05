@@ -160,7 +160,7 @@ export default function AdminOverviewPage() {
             href="/settings"
             className="px-3.5 py-2 rounded-none text-xs font-semibold bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/10 shadow-none transition-all flex items-center gap-1.5 min-h-[40px]"
           >
-            <Sliders className="h-3.5 w-3.5 text-purple-500" />
+            <Sliders className="h-3.5 w-3.5 text-blue-500" />
             <span>Gateway Flags</span>
           </Link>
 
@@ -438,10 +438,10 @@ export default function AdminOverviewPage() {
 
             <div className="flex items-center justify-between">
               <span className="text-zinc-500 flex items-center gap-2">
-                <Cpu className="h-3.5 w-3.5 text-purple-500" />
+                <Cpu className="h-3.5 w-3.5 text-blue-500" />
                 BYOG Gateway Nodes
               </span>
-              <span className="font-mono font-bold text-purple-400">
+              <span className="font-mono font-bold text-blue-400">
                 {fleetCapabilities.customGatewayEnabled} apps
               </span>
             </div>
@@ -624,14 +624,14 @@ export default function AdminOverviewPage() {
                   : isPending
                   ? 'bg-amber-500'
                   : isRefunded
-                  ? 'bg-purple-500'
+                  ? 'bg-blue-500'
                   : 'bg-rose-500';
                 const badgeColor = isPaid
                   ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
                   : isPending
                   ? 'bg-amber-500/10 text-amber-500 border-amber-500/20'
                   : isRefunded
-                  ? 'bg-purple-500/10 text-purple-500 border-purple-500/20'
+                  ? 'bg-blue-500/10 text-blue-500 border-blue-500/20'
                   : 'bg-rose-500/10 text-rose-500 border-rose-500/20';
 
                 return (

@@ -174,14 +174,14 @@ export default function ApiPlaygroundTab({
               <Button
                 onClick={handleRunPlaygroundTest}
                 size="sm"
-                className="rounded-none bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer"
+                className="rounded-none bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer"
               >
                 <span>Decode Active Token</span>
               </Button>
             </div>
 
             {playgroundOutput && (
-              <pre className="p-4 rounded-none bg-zinc-950 text-purple-400 font-mono text-xs border border-white/5 overflow-x-auto select-all">
+              <pre className="p-4 rounded-none bg-zinc-950 text-blue-400 font-mono text-xs border border-white/5 overflow-x-auto select-all">
                 {JSON.stringify(playgroundOutput, null, 2)}
               </pre>
             )}

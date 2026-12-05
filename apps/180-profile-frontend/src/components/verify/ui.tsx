@@ -10,7 +10,7 @@ export function cx(...parts: Array<string | false | null | undefined>) {
 type ButtonVariant = 'primary' | 'secondary' | 'success' | 'ghost';
 
 const BTN: Record<ButtonVariant, string> = {
-  primary: 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-none shadow-indigo-600/25',
+  primary: 'bg-blue-600 hover:bg-blue-500 text-white shadow-none shadow-blue-600/25',
   secondary: 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800',
   success: 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-none shadow-emerald-600/25',
   ghost: 'bg-transparent hover:bg-zinc-900 text-zinc-300',
@@ -32,7 +32,7 @@ export function Button({
       aria-busy={loading || undefined}
       className={cx(
         'min-h-[44px] px-4 py-2.5 rounded-none font-bold text-xs tracking-wide flex items-center justify-center gap-2',
-        'transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950',
+        'transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950',
         'disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer',
         BTN[variant],
         className,
@@ -79,7 +79,7 @@ export function Field({
 export const inputClass = (invalid?: boolean) =>
   cx(
     'w-full px-3 py-2 rounded-none bg-zinc-950 border text-sm text-white placeholder:text-zinc-600',
-    'focus:outline-none focus:border-indigo-500 focus-visible:ring-1 focus-visible:ring-indigo-500',
+    'focus:outline-none focus:border-blue-500 focus-visible:ring-1 focus-visible:ring-blue-500',
     invalid ? 'border-red-500/70' : 'border-zinc-800',
   );
 
@@ -115,7 +115,7 @@ export function Notice({
   const map = {
     warn: 'bg-amber-500/10 border-amber-500/25 text-amber-200',
     error: 'bg-red-500/10 border-red-500/25 text-red-200',
-    info: 'bg-indigo-500/10 border-indigo-500/25 text-indigo-200',
+    info: 'bg-blue-500/10 border-blue-500/25 text-blue-200',
     ok: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-200',
   } as const;
   const Icon = tone === 'ok' ? CheckCircle2 : tone === 'info' ? Clock : AlertTriangle;
@@ -134,7 +134,7 @@ export function Notice({
 export function Spinner({ label }: { label: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-10 gap-3" role="status" aria-live="polite">
-      <div className="w-9 h-9 border-2 border-indigo-500 border-t-transparent rounded-full motion-safe:animate-spin" aria-hidden />
+      <div className="w-9 h-9 border-2 border-blue-500 border-t-transparent rounded-full motion-safe:animate-spin" aria-hidden />
       <p className="text-xs text-zinc-400">{label}</p>
     </div>
   );

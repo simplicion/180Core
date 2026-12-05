@@ -47,7 +47,7 @@ export default function NotFound() {
             href="https://profile.180core.cloud"
             className="w-full py-3 min-h-[44px] rounded-none bg-zinc-50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 border border-zinc-200 dark:border-white/5 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <Code2 className="w-4 h-4 text-purple-500" />
+            <Code2 className="w-4 h-4 text-blue-500" />
             <span>Switch to 180 Profile</span>
           </a>
         </div>

@@ -138,7 +138,7 @@ export function SkeletonFinancialTrajectory() {
                     {[
                         { bg: 'bg-emerald-50/60 dark:bg-emerald-950/30', border: 'border-emerald-100/60 dark:border-emerald-900/40' },
                         { bg: 'bg-rose-50/60 dark:bg-rose-950/30', border: 'border-rose-100/60 dark:border-rose-900/40' },
-                        { bg: 'bg-primary-subtle/60 dark:bg-primary-subtle', border: 'border-indigo-100/60 dark:border-indigo-900/40' },
+                        { bg: 'bg-primary-subtle/60 dark:bg-primary-subtle', border: 'border-blue-100/60 dark:border-blue-900/40' },
                     ].map((style, i) => (
                         <div key={i} className={`flex flex-col gap-2 p-2.5 rounded-none border ${style.border} ${style.bg}`}>
                             <div className="flex items-center gap-1.5">
@@ -295,8 +295,8 @@ export function SkeletonKanbanCard() {
             <div className="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800/80 ml-4">
                 <div className="h-3 w-12 bg-zinc-100 dark:bg-zinc-800 rounded" />
                 <div className="flex items-center gap-1">
-                    <div className="w-4 h-4 rounded-none bg-purple-200 dark:bg-purple-900/50" />
-                    <div className="w-4 h-4 rounded-none bg-indigo-200 dark:bg-indigo-900/50" />
+                    <div className="w-4 h-4 rounded-none bg-blue-200 dark:bg-blue-900/50" />
+                    <div className="w-4 h-4 rounded-none bg-blue-200 dark:bg-blue-900/50" />
                 </div>
             </div>
         </div>
@@ -537,7 +537,7 @@ export function SkeletonCalendarView() {
                     >
                         <div className="h-3 w-4 bg-zinc-200 dark:bg-zinc-700 rounded" />
                         {j % 3 === 0 && (
-                            <div className="h-4 w-full bg-primary-subtle dark:bg-indigo-950/60 rounded text-[9px] px-1" />
+                            <div className="h-4 w-full bg-primary-subtle dark:bg-blue-950/60 rounded text-[9px] px-1" />
                         )}
                         {j % 5 === 0 && (
                             <div className="h-4 w-3/4 bg-emerald-100 dark:bg-emerald-950/60 rounded text-[9px] px-1" />

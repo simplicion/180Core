@@ -320,14 +320,14 @@ export function DeveloperOnboardingChart({
           >
             <defs>
               <linearGradient id={`blueArea_${gradientId}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.35" />
-                <stop offset="60%" stopColor="#7c3aed" stopOpacity="0.10" />
-                <stop offset="100%" stopColor="#7c3aed" stopOpacity="0.0" />
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.35" />
+                <stop offset="60%" stopColor="#3b82f6" stopOpacity="0.10" />
+                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.0" />
               </linearGradient>
 
               <linearGradient id={`barGrad_${gradientId}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#6d28d9" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="#2563eb" stopOpacity="0.3" />
               </linearGradient>
             </defs>
 
@@ -383,7 +383,7 @@ export function DeveloperOnboardingChart({
               <path
                 d={linePath}
                 fill="none"
-                stroke="#7c3aed"
+                stroke="#3b82f6"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -399,7 +399,7 @@ export function DeveloperOnboardingChart({
                   cx={c.x}
                   cy={c.y}
                   r={isSelected ? 6 : pointsCount > 35 ? 0 : 3}
-                  fill={isSelected ? '#60a5fa' : '#7c3aed'}
+                  fill={isSelected ? '#60a5fa' : '#3b82f6'}
                   stroke="#ffffff"
                   strokeWidth={isSelected ? 2.5 : 1.5}
                   className="transition-all duration-150"
@@ -433,7 +433,7 @@ export function DeveloperOnboardingChart({
                   y1={padTop}
                   x2={hoveredCoord.x}
                   y2={padTop + plotHeight}
-                  stroke="#7c3aed"
+                  stroke="#3b82f6"
                   strokeWidth="1.5"
                   strokeDasharray="3 3"
                   className="opacity-70"
@@ -442,7 +442,7 @@ export function DeveloperOnboardingChart({
                   cx={hoveredCoord.x}
                   cy={hoveredCoord.y}
                   r="7"
-                  fill="#7c3aed"
+                  fill="#3b82f6"
                   stroke="#ffffff"
                   strokeWidth="3"
                   className="animate-pulse"
@@ -477,7 +477,7 @@ export function DeveloperOnboardingChart({
 
               <div className="flex items-center justify-between gap-4">
                 <span className="text-zinc-400 flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-indigo-400" />
+                  <span className="h-2 w-2 rounded-full bg-blue-400" />
                   New Sovereign Users:
                 </span>
                 <span className="font-bold font-mono text-primary">+{hoveredPoint.newUsers}</span>
