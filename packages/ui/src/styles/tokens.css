@@ -134,10 +134,6 @@ pre, code, kbd {
   font-family: var(--font-mono, 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
 }
 
-input, textarea, select, button {
-  border-radius: 0px;
-}
-
 /* Crisp Architectural Grid Surface & Centralized Enterprise Primitives */
 .bg-grid-architectural {
   background-image:

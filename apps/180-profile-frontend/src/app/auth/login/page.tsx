@@ -40,17 +40,17 @@ function AuthScreenSkeleton() {
       {/* App Header Skeleton */}
       <div className="flex flex-col items-center gap-2.5 pb-2">
         <div className="w-16 h-16 rounded-none bg-slate-100 border border-slate-200/60 animate-pulse flex items-center justify-center p-2.5">
-          <div className="w-8 h-8 rounded-none bg-slate-200/60" />
+          <div className="w-8 h-8 rounded-lg bg-slate-200/60" />
         </div>
         <div className="space-y-1.5 flex flex-col items-center">
-          <div className="h-5 w-36 bg-slate-200/80 rounded-none animate-pulse" />
-          <div className="h-3.5 w-48 bg-slate-100 rounded-none animate-pulse" />
+          <div className="h-5 w-36 bg-slate-200/80 rounded-md animate-pulse" />
+          <div className="h-3.5 w-48 bg-slate-100 rounded-md animate-pulse" />
         </div>
       </div>
 
       {/* Social Button Skeleton */}
       <div className="space-y-2.5">
-        <div className="w-full h-[42px] bg-slate-100/90 border border-slate-200/60 rounded-none animate-pulse" />
+        <div className="w-full h-[42px] bg-slate-100/90 border border-slate-200/60 rounded-xl animate-pulse" />
       </div>
 
       {/* Divider */}
@@ -65,16 +65,16 @@ function AuthScreenSkeleton() {
       <div className="space-y-3.5">
         <div>
           <div className="h-3 w-20 bg-slate-200/70 rounded mb-1.5 animate-pulse" />
-          <div className="w-full h-[42px] bg-slate-50 border border-slate-200/80 rounded-none animate-pulse" />
+          <div className="w-full h-[42px] bg-slate-50 border border-slate-200/80 rounded-xl animate-pulse" />
         </div>
         <div>
           <div className="flex justify-between mb-1.5">
             <div className="h-3 w-16 bg-slate-200/70 rounded animate-pulse" />
             <div className="h-3 w-24 bg-slate-100 rounded animate-pulse" />
           </div>
-          <div className="w-full h-[42px] bg-slate-50 border border-slate-200/80 rounded-none animate-pulse" />
+          <div className="w-full h-[42px] bg-slate-50 border border-slate-200/80 rounded-xl animate-pulse" />
         </div>
-        <div className="w-full h-[44px] bg-blue-600/30 rounded-none animate-pulse" />
+        <div className="w-full h-[44px] bg-blue-600/30 rounded-xl animate-pulse" />
       </div>
 
       {/* Switch Link Skeleton */}
@@ -1027,15 +1027,15 @@ function LoginFormContent() {
             </div>
           )}
 
-          <div className="p-3.5 rounded-none bg-slate-50/80 border border-slate-200/90 flex items-center justify-between shadow-none">
+          <div className="p-3.5 rounded-none bg-slate-50/80 border border-slate-200/90 flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-none p-[2px] bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-none shrink-0">
-                <div className="w-full h-full bg-white rounded-none flex items-center justify-center font-bold text-sm text-blue-600 overflow-hidden relative">
+              <div className="w-11 h-11 rounded-full p-[2px] bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-xs shrink-0">
+                <div className="w-full h-full bg-white rounded-full flex items-center justify-center font-bold text-sm text-blue-600 overflow-hidden relative">
                   <img
                     src={resolveUserAvatar(cachedUser)}
                     alt={cachedUser.name || 'User Profile'}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover rounded-none"
+                    className="w-full h-full object-cover rounded-full"
                     onError={(e) => {
                       const fallback = getFallbackAvatar(cachedUser.name || cachedUser.username || cachedUser.email || 'User');
                       if (e.currentTarget.src !== fallback) {
@@ -1062,7 +1062,7 @@ function LoginFormContent() {
             type="button"
             onClick={handleQuickLogin}
             disabled={loading}
-            className="identity-gradient-btn identity-btn-shimmer w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-sm text-gray-900 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+            className="identity-gradient-btn identity-btn-shimmer w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-sm text-gray-900 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
           >
             {loading ? (
               <LogoLoader size={18} className="w-4 h-4 text-blue-600" />
@@ -1166,7 +1166,7 @@ function LoginFormContent() {
                   placeholder="name@company.com"
                   value={loginEmailOrPhone}
                   onChange={(e) => setLoginEmailOrPhone(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-none pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   required
                   autoFocus
                 />
@@ -1189,7 +1189,7 @@ function LoginFormContent() {
                 placeholder="••••••••••••"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 required
               />
             </div>
@@ -1197,7 +1197,7 @@ function LoginFormContent() {
             <button
               type="submit"
               disabled={loading || !loginEmailOrPhone || !loginPassword}
-              className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
             >
               {loading ? (
                 <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -1307,7 +1307,7 @@ function LoginFormContent() {
                   placeholder="e.g. Alex Smith"
                   value={signupName}
                   onChange={(e) => setSignupName(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-none pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   required
                   autoFocus
                 />
@@ -1325,7 +1325,7 @@ function LoginFormContent() {
                   placeholder="name@company.com"
                   value={signupEmailOrPhone}
                   onChange={(e) => setSignupEmailOrPhone(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-none pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   required
                 />
               </div>
@@ -1337,7 +1337,7 @@ function LoginFormContent() {
             <button
               type="submit"
               disabled={loading || !signupName.trim() || !signupEmailOrPhone.trim()}
-              className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
             >
               {loading ? (
                 <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -1409,7 +1409,7 @@ function LoginFormContent() {
                 placeholder="••••••"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-4 py-3 min-h-[48px] text-center tracking-[0.4em] text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-4 py-3 min-h-[48px] text-center tracking-[0.4em] text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
                 required
                 autoFocus
               />
@@ -1424,7 +1424,7 @@ function LoginFormContent() {
             <button
               type="submit"
               disabled={loading || otp.length < 4}
-              className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
             >
               {loading ? <LogoLoader size={16} className="w-4 h-4 text-white" /> : <ShieldCheck className="w-4 h-4 text-white" />}
               <span>Verify Code & Continue</span>
@@ -1467,7 +1467,7 @@ function LoginFormContent() {
                 placeholder="At least 6 characters"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 required
                 minLength={6}
                 autoFocus
@@ -1481,7 +1481,7 @@ function LoginFormContent() {
                 placeholder="Re-enter your password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 required
                 minLength={6}
               />
@@ -1490,7 +1490,7 @@ function LoginFormContent() {
             <button
               type="submit"
               disabled={loading || newPassword.length < 6 || newPassword !== confirmPassword}
-              className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
             >
               {loading ? <LogoLoader size={16} className="w-4 h-4 text-white" /> : <Lock className="w-3.5 h-3.5 text-white" />}
               <span>Save Password & Setup Profile</span>
@@ -1505,7 +1505,7 @@ function LoginFormContent() {
       {mode === 'onboarding' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-12 h-12 rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 p-[2px] mx-auto mb-2 shadow-none">
+            <div className="w-12 h-12 rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 p-[2px] mx-auto mb-2 shadow-sm">
               <div className="w-full h-full bg-slate-50 rounded-none flex items-center justify-center overflow-hidden relative">
                 {onboardAvatarUrl ? (
                   <img
@@ -1534,7 +1534,7 @@ function LoginFormContent() {
                   <Lock className="w-3 h-3 text-slate-400" />
                   <span>Verified Email Address</span>
                 </label>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-none flex items-center gap-1 border border-emerald-200">
+                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200">
                   <CheckCircle2 className="w-2.5 h-2.5" /> Verified
                 </span>
               </div>
@@ -1542,7 +1542,7 @@ function LoginFormContent() {
                 type="text"
                 disabled
                 value={currentUser?.email || signupEmailOrPhone}
-                className="w-full bg-slate-100/80 border border-slate-200 rounded-none px-3.5 py-2 text-xs font-mono text-slate-500 cursor-not-allowed select-none"
+                className="w-full bg-slate-100/80 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-mono text-slate-500 cursor-not-allowed select-none"
               />
             </div>
 
@@ -1575,7 +1575,7 @@ function LoginFormContent() {
                     setOnboardUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))
                   }
                   placeholder="username"
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-none pl-8 pr-4 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-8 pr-4 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
                   required
                 />
               </div>
@@ -1592,7 +1592,7 @@ function LoginFormContent() {
                   placeholder="24"
                   value={onboardAge}
                   onChange={(e) => setOnboardAge(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-3 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
 
@@ -1605,7 +1605,7 @@ function LoginFormContent() {
                   placeholder="Software Engineer & Creator"
                   value={onboardHeadline}
                   onChange={(e) => setOnboardHeadline(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-3.5 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
             </div>
@@ -1621,7 +1621,7 @@ function LoginFormContent() {
                   type="button"
                   onClick={handleDetectLocation}
                   disabled={detectingLocation}
-                  className="py-1 px-2.5 rounded-none bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 text-[11px] font-bold flex items-center gap-1.5 shadow-none transition-all cursor-pointer disabled:opacity-50"
+                  className="py-1 px-2.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 text-[11px] font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer disabled:opacity-50"
                 >
                   {detectingLocation ? (
                     <LogoLoader size={12} className="w-3 h-3 text-blue-600" />
@@ -1633,7 +1633,7 @@ function LoginFormContent() {
               </div>
 
               {onboardLatitude && onboardLongitude && (
-                <div className="text-[10px] text-blue-700 font-mono bg-white/70 px-2 py-1 rounded-none border border-blue-100 inline-flex items-center gap-1.5">
+                <div className="text-[10px] text-blue-700 font-mono bg-white/70 px-2 py-1 rounded-md border border-blue-100 inline-flex items-center gap-1.5">
                   <Compass className="w-3 h-3 text-blue-600 shrink-0" />
                   <span>Coordinates: {onboardLatitude.toFixed(4)}, {onboardLongitude.toFixed(4)}</span>
                 </div>
@@ -1645,14 +1645,14 @@ function LoginFormContent() {
                   placeholder="City"
                   value={onboardCity}
                   onChange={(e) => setOnboardCity(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-none px-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
                 <input
                   type="text"
                   placeholder="Country"
                   value={onboardCountry}
                   onChange={(e) => setOnboardCountry(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-none px-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
             </div>
@@ -1661,7 +1661,7 @@ function LoginFormContent() {
               <button
                 type="submit"
                 disabled={loading || !onboardUsername.trim()}
-                className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
               >
                 {loading ? (
                   <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -1675,7 +1675,7 @@ function LoginFormContent() {
                 type="button"
                 onClick={handleQuickComplete}
                 disabled={loading}
-                className="w-full py-2 px-3 rounded-none font-medium text-xs text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer text-center"
+                className="w-full py-2 px-3 rounded-xl font-medium text-xs text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer text-center"
               >
                 Skip optional fields & continue with defaults
               </button>

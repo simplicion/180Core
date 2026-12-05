@@ -144,7 +144,7 @@ function CheckoutEntryPoint() {
         </div>
         <Button
           onClick={() => router.push('/')}
-          className="mt-2 w-full py-2.5 rounded-none bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 dark:hover:bg-zinc-700 text-white text-xs font-semibold"
+          className="mt-2 w-full py-2.5 rounded-xl bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 dark:hover:bg-zinc-700 text-white text-xs font-semibold"
         >
           Return to 180 Core
         </Button>
@@ -154,7 +154,7 @@ function CheckoutEntryPoint() {
 
   return (
     <div className="w-full text-center space-y-6 font-sans py-2">
-      <div className="w-14 h-14 rounded-none bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-100 dark:border-blue-900/50 shadow-none">
+      <div className="w-14 h-14 rounded-none bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-100 dark:border-blue-900/50 shadow-2xs">
         <CreditCard className="w-7 h-7" />
       </div>
 
@@ -170,14 +170,14 @@ function CheckoutEntryPoint() {
           <Sparkles className="w-3.5 h-3.5 text-blue-600" />
           <span>Quick SDK Integration:</span>
         </div>
-        <pre className="text-[11px] font-mono text-slate-600 bg-white p-2.5 rounded-none border border-slate-200 overflow-x-auto">
+        <pre className="text-[11px] font-mono text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200 overflow-x-auto">
           OneEighty.pay.checkout(&#123;{'\n'}  clientId: '180_client_your_id',{'\n'}  amount: order.amount,{'\n'}  currency: order.currency,{'\n'}  title: order.title{'\n'}&#125;);
         </pre>
       </div>
 
       <Button
         onClick={() => router.push('/')}
-        className="w-full py-3 rounded-none bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-none shadow-blue-500/20"
+        className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md shadow-blue-500/20"
       >
         <span>Open 180 Profile Dashboard</span>
         <ArrowRight className="w-4 h-4 ml-1.5" />

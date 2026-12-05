@@ -228,7 +228,7 @@ function ResetPasswordContent() {
       {step === 'request' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-none">
+            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
               <KeyRound className="w-5 h-5" />
             </div>
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">Reset Password</h2>
@@ -251,7 +251,7 @@ function ResetPasswordContent() {
                   onChange={(e) => setEmailOrPhone(e.target.value)}
                   required
                   autoFocus
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50/80 border border-slate-200 rounded-none text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 />
               </div>
             </div>
@@ -259,7 +259,7 @@ function ResetPasswordContent() {
             <button
               type="submit"
               disabled={loading || !emailOrPhone.trim()}
-              className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
             >
               {loading ? (
                 <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -298,7 +298,7 @@ function ResetPasswordContent() {
       {step === 'otp' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-2">
-            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-none">
+            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
               <ShieldCheck className="w-5 h-5 text-blue-600" />
             </div>
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">
@@ -307,7 +307,7 @@ function ResetPasswordContent() {
             <p className="text-xs text-slate-500 leading-relaxed">
               We dispatched a 6-digit verification code to
             </p>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">
               <Mail className="w-3.5 h-3.5 text-blue-600" />
               <span>{emailOrPhone || 'your email'}</span>
             </div>
@@ -333,7 +333,7 @@ function ResetPasswordContent() {
                 placeholder="••••••"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-4 py-3 min-h-[48px] text-center tracking-[0.4em] font-mono text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-4 py-3 min-h-[48px] text-center tracking-[0.4em] font-mono text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 required
                 autoFocus
               />
@@ -342,7 +342,7 @@ function ResetPasswordContent() {
             <button
               type="submit"
               disabled={loading || otp.trim().length < 4}
-              className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50"
             >
               {loading ? (
                 <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -392,7 +392,7 @@ function ResetPasswordContent() {
       {step === 'password' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="text-center space-y-1">
-            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-none">
+            <div className="w-11 h-11 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2 border border-blue-100 shadow-xs">
               <Lock className="w-5 h-5 text-blue-600" />
             </div>
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">Set New Password</h2>
@@ -410,7 +410,7 @@ function ResetPasswordContent() {
                   placeholder="At least 6 characters"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-3.5 py-2.5 pr-10 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   required
                   autoFocus
                 />
@@ -432,7 +432,7 @@ function ResetPasswordContent() {
                   placeholder="Re-enter your new password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-none px-3.5 py-2.5 pr-10 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 min-h-[42px] text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   required
                 />
                 <button
@@ -460,7 +460,7 @@ function ResetPasswordContent() {
             <button
               type="submit"
               disabled={loading || newPassword.length < 6 || newPassword !== confirmPassword}
-              className="w-full min-h-[44px] py-2.5 px-4 rounded-none font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-none hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50 mt-1"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.005] active:scale-[0.99] disabled:opacity-50 mt-1"
             >
               {loading ? (
                 <LogoLoader size={16} className="w-4 h-4 text-white" />
@@ -490,7 +490,7 @@ function ResetPasswordContent() {
       ───────────────────────────────────────────────────────────────────────────── */}
       {step === 'success' && (
         <div className="text-center py-6 space-y-4 animate-in fade-in duration-300">
-          <div className="w-14 h-14 rounded-none bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-none">
+          <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <div className="space-y-1">

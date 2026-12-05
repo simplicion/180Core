@@ -67,8 +67,8 @@ export default function AuthStandaloneLayout({
       <div className="fixed inset-0 marketing-grid-bg pointer-events-none z-0 opacity-70" />
 
       {/* Subtle ambient gradient orbs */}
-      <div className="fixed top-0 right-0 w-[400px] h-[400px] bg-zinc-500/5 rounded-none blur-3xl pointer-events-none" />
-      <div className="fixed bottom-0 left-0 w-[400px] h-[400px] bg-zinc-400/5 rounded-none blur-3xl pointer-events-none" />
+      <div className="fixed top-0 right-0 w-[400px] h-[400px] bg-zinc-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="fixed bottom-0 left-0 w-[400px] h-[400px] bg-zinc-400/5 rounded-full blur-3xl pointer-events-none" />
 
       {/* Watermark logo - only on standalone direct access */}
       <Suspense fallback={null}>

@@ -93,7 +93,7 @@ function GitHubCallbackContent() {
       </div>
 
       {error ? (
-        <div className="max-w-md bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-none text-sm">
+        <div className="max-w-md bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-sm">
           <p className="font-semibold mb-1">Authentication Error</p>
           <p>{error}</p>
         </div>

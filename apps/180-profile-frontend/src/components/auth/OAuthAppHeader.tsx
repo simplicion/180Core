@@ -101,8 +101,8 @@ export function OAuthAppHeader({
       <div className={`flex flex-col items-center gap-2.5 pb-2 animate-pulse ${className}`}>
         <div className="w-16 h-16 rounded-none bg-slate-100 border border-slate-200/60 p-2.5" />
         <div className="space-y-1.5 flex flex-col items-center">
-          <div className="h-5 w-32 bg-slate-200/80 rounded-none" />
-          <div className="h-3 w-44 bg-slate-100 rounded-none" />
+          <div className="h-5 w-32 bg-slate-200/80 rounded-md" />
+          <div className="h-3 w-44 bg-slate-100 rounded-md" />
         </div>
       </div>
     );
@@ -116,7 +116,7 @@ export function OAuthAppHeader({
         - Fallback: Official black favicon icon (/black-icon.svg) if no logo, image error, or no app
       */}
       <div className="relative">
-        <div className="w-16 h-16 rounded-none border border-slate-200/90 shadow-none bg-white overflow-hidden flex items-center justify-center p-2.5">
+        <div className="w-16 h-16 rounded-none border border-slate-200/90 shadow-sm bg-white overflow-hidden flex items-center justify-center p-2.5">
           {hasValidLogo ? (
             <img
               src={app!.logoUrl}
@@ -141,7 +141,7 @@ export function OAuthAppHeader({
           )}
         </div>
         {(app?.isVerified ?? true) && (
-          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-none bg-emerald-500 border-2 border-white flex items-center justify-center shadow-none">
+          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center shadow-xs">
             <ShieldCheck className="w-3 h-3 text-white" />
           </div>
         )}

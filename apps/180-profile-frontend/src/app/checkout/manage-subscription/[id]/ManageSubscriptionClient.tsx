@@ -187,7 +187,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
       {/* App & Header */}
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-none shadow-blue-500/20 shrink-0 font-bold text-sm">
+          <div className="w-10 h-10 rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0 font-bold text-sm">
             {sub.app?.name ? sub.app.name.charAt(0) : '1'}
           </div>
           <div>
@@ -199,7 +199,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
           </div>
         </div>
 
-        <div className={`px-2.5 py-1 rounded-none text-[10px] font-extrabold tracking-wide uppercase flex items-center gap-1.5 ${
+        <div className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide uppercase flex items-center gap-1.5 ${
           isCancelled
             ? 'bg-slate-100 text-slate-600 border border-slate-200'
             : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
@@ -272,14 +272,14 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
 
       {/* Information Notice */}
       {!isCancelled ? (
-        <div className="p-3.5 rounded-none bg-amber-50 border border-amber-200/70 flex items-start gap-2.5 text-[11px] text-amber-800 leading-relaxed">
+        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200/70 flex items-start gap-2.5 text-[11px] text-amber-800 leading-relaxed">
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div>
             <strong>Dual-Revocation Notice:</strong> When you cancel this subscription, 180 Pay will automatically revoke the underlying recurring bank mandate with the gateway, and notify {sub.app?.name || 'the service'}. Your quota remains active until the end of the billing period.
           </div>
         </div>
       ) : (
-        <div className="p-3.5 rounded-none bg-slate-100 border border-slate-200 flex items-start gap-2.5 text-[11px] text-slate-700 leading-relaxed">
+        <div className="p-3.5 rounded-xl bg-slate-100 border border-slate-200 flex items-start gap-2.5 text-[11px] text-slate-700 leading-relaxed">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
           <div>
             <strong>Mandate Revoked:</strong> This subscription is officially cancelled. The underlying gateway mandate has been closed and zero future charges will occur.
@@ -292,7 +292,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
         {!isCancelled ? (
           <button
             onClick={() => setShowConfirmModal(true)}
-            className="w-full py-2.5 rounded-none text-xs font-bold bg-white text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full py-2.5 rounded-xl text-xs font-bold bg-white text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <XCircle className="w-4 h-4" />
             <span>Cancel Subscription & Revoke Mandate</span>
@@ -301,7 +301,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
 
         <button
           onClick={handleClose}
-          className="w-full py-2.5 rounded-none text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="w-full py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
         >
           Close Manager
         </button>
@@ -329,7 +329,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
               <select
                 value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)}
-                className="w-full px-3 py-2 rounded-none text-xs bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"
               >
                 <option value="Found an alternative solution">Found an alternative solution</option>
                 <option value="Too expensive / cutting costs">Too expensive / cutting costs</option>
@@ -343,7 +343,7 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
               <Button
                 onClick={handleCancelSubscription}
                 disabled={cancelling}
-                className="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2.5 rounded-none shadow-none shadow-rose-600/20"
+                className="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2.5 rounded-xl shadow-md shadow-rose-600/20"
               >
                 {cancelling ? 'Revoking Mandate...' : 'Confirm & Cancel Subscription'}
               </Button>

@@ -160,7 +160,7 @@ export function GitHubSSOButton({
         type="button"
         disabled={githubLoading}
         onClick={handleButtonClick}
-        className="w-full py-2.5 px-4 rounded-none border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-white dark:bg-zinc-900 text-slate-800 dark:text-slate-100 font-semibold text-xs transition-all shadow-none hover:shadow-none active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
+        className="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-white dark:bg-zinc-900 text-slate-800 dark:text-slate-100 font-semibold text-xs transition-all shadow-xs hover:shadow-sm active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
       >
         {githubLoading ? (
           <div className="flex items-center gap-2">

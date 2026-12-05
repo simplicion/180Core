@@ -2158,7 +2158,7 @@ export function CheckoutClient({
       >
         <div className="relative flex items-center justify-center">
           {/* Revolving glowing aura */}
-          <div className="absolute -inset-4 rounded-none bg-gradient-to-tr from-blue-500/20 via-indigo-500/20 to-emerald-500/20 blur-xl animate-pulse" />
+          <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-blue-500/20 via-indigo-500/20 to-emerald-500/20 blur-xl animate-pulse" />
           
           {/* Spinning concentric progression rings */}
           <div className="relative w-24 h-24 flex items-center justify-center">
@@ -2196,7 +2196,7 @@ export function CheckoutClient({
 
             {/* Inner 180 Core Icon */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-12 h-12 rounded-none bg-white dark:bg-slate-900 shadow-none border border-slate-100 dark:border-slate-800 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-white dark:bg-slate-900 shadow-md border border-slate-100 dark:border-slate-800 flex items-center justify-center">
                 <OneEightyCoreIcon className="w-7 h-7 text-blue-600 dark:text-blue-400 animate-pulse" />
               </div>
             </div>
@@ -2212,7 +2212,7 @@ export function CheckoutClient({
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-none bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 font-medium">
           <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping inline-block" />
           <span>Confirming with banking network...</span>
         </div>
@@ -2229,7 +2229,7 @@ export function CheckoutClient({
         aria-live="assertive"
         className="w-full py-10 px-4 text-center space-y-5 animate-in zoom-in-95 font-sans"
       >
-        <div className="w-16 h-16 rounded-none bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-none">
+        <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-sm">
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <div className="space-y-1">
@@ -2290,7 +2290,7 @@ export function CheckoutClient({
                 <span>Copy</span>
               </button>
             </div>
-            <div className="p-3 rounded-none bg-white dark:bg-slate-900 font-mono text-xs text-slate-800 dark:text-slate-200 select-all break-all border border-slate-200 dark:border-slate-800">
+            <div className="p-3 rounded-xl bg-white dark:bg-slate-900 font-mono text-xs text-slate-800 dark:text-slate-200 select-all break-all border border-slate-200 dark:border-slate-800">
               {fulfillment.fulfillmentMessage}
             </div>
           </div>
@@ -2303,7 +2303,7 @@ export function CheckoutClient({
               href={fulfillment.fulfillmentFileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-none shadow-indigo-600/20"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all shadow-lg shadow-indigo-600/20"
             >
               <Download className="w-4 h-4" />
               Download Digital Asset
@@ -2320,7 +2320,7 @@ export function CheckoutClient({
                 e.preventDefault();
                 notifyParentAndClose(undefined, undefined, session?.returnUrl || fulfillment?.redirectUrl);
               }}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold text-xs transition-all shadow-none cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold text-xs transition-all shadow-sm cursor-pointer"
             >
               <span>Continue to {session?.app?.name || 'Merchant'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -2344,12 +2344,12 @@ export function CheckoutClient({
       >
         <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/20 text-slate-900 relative overflow-hidden">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-none bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-none bg-amber-500/20 text-amber-700">
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700">
                   180 PAY DEV DIAGNOSTIC
                 </span>
                 <span className="text-[10px] font-mono text-slate-600">
@@ -2367,7 +2367,7 @@ export function CheckoutClient({
         </div>
 
         {/* Diagnostics Summary */}
-        <div className="rounded-none bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5 text-xs">
+        <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5 text-xs">
           <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/60">
             <span className="font-bold text-slate-700 flex items-center gap-1.5">
               <Terminal className="w-3.5 h-3.5 text-slate-500" />
@@ -2436,7 +2436,7 @@ export function CheckoutClient({
         </div>
 
         {/* How to Fix This */}
-        <div className="p-3 rounded-none bg-blue-50/80 border border-blue-100 flex items-start gap-2.5 text-xs text-blue-900">
+        <div className="p-3 rounded-xl bg-blue-50/80 border border-blue-100 flex items-start gap-2.5 text-xs text-blue-900">
           <HelpCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold text-blue-950">How to Fix This</p>
@@ -2451,7 +2451,7 @@ export function CheckoutClient({
           <button
             type="button"
             onClick={fetchSessionAndWallet}
-            className="flex-1 py-2 px-3 rounded-none bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-800 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[38px]"
+            className="flex-1 py-2 px-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-800 active:scale-[0.99] transition-all cursor-pointer shadow-xs min-h-[38px]"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Re-verify</span>
@@ -2461,7 +2461,7 @@ export function CheckoutClient({
             href={isProduction ? 'https://developer.180core.cloud' : 'http://localhost:3008'}
             target="_blank"
             rel="noreferrer"
-            className="flex-1 py-2 px-3 rounded-none bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[38px]"
+            className="flex-1 py-2 px-3 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-xs min-h-[38px]"
           >
             <span>Developer Console</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -2481,7 +2481,7 @@ export function CheckoutClient({
           className="w-full py-10 text-center space-y-6 font-sans animate-in zoom-in-95"
         >
           {/* Brand & Security Status */}
-          <div className="w-16 h-16 rounded-none bg-rose-500/10 border border-rose-500/20 text-rose-600 flex items-center justify-center mx-auto shadow-none">
+          <div className="w-16 h-16 rounded-none bg-rose-500/10 border border-rose-500/20 text-rose-600 flex items-center justify-center mx-auto shadow-sm">
             <Lock className="w-8 h-8" />
           </div>
 
@@ -2499,7 +2499,7 @@ export function CheckoutClient({
             <button
               type="button"
               onClick={fetchSessionAndWallet}
-              className="w-full py-2.5 px-4 rounded-none bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[42px]"
+              className="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-sm min-h-[42px]"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Try Again</span>
@@ -2508,7 +2508,7 @@ export function CheckoutClient({
             <button
               type="button"
               onClick={handleReturnToApp}
-              className="w-full py-2.5 px-4 rounded-none bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-[0.99] font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer min-h-[42px]"
+              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-[0.99] font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer min-h-[42px]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to Application</span>
@@ -2517,7 +2517,7 @@ export function CheckoutClient({
 
           {/* Reference Code Telemetry Box */}
           <div className="pt-2 border-t border-slate-100">
-            <div className="bg-slate-50 border border-slate-200/80 rounded-none p-3 flex items-center justify-between gap-3 text-left">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between gap-3 text-left">
               <div className="min-w-0">
                 <span className="text-[10px] uppercase font-bold tracking-wider text-slate-600 block">
                   Reference Code
@@ -2529,7 +2529,7 @@ export function CheckoutClient({
               <button
                 type="button"
                 onClick={handleCopyReferenceCode}
-                className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-white border border-slate-200 px-2.5 py-1.5 rounded-none shadow-none transition-colors shrink-0 cursor-pointer"
+                className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg shadow-2xs transition-colors shrink-0 cursor-pointer"
               >
                 {copiedCode ? (
                   <>
@@ -2570,12 +2570,12 @@ export function CheckoutClient({
       >
         <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/20 text-slate-900 relative overflow-hidden">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-none bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-600">
               <AlertCircle className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-none bg-amber-500/20 text-amber-700">
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700">
                   180 Pay Dev Diagnostic
                 </span>
                 <span className="text-[10px] font-mono text-slate-600">
@@ -2593,7 +2593,7 @@ export function CheckoutClient({
         </div>
 
         {/* Diagnostics Box */}
-        <div className="rounded-none bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5 text-xs">
+        <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5 text-xs">
           <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/60">
             <span className="font-bold text-slate-700 flex items-center gap-1.5">
               <Terminal className="w-3.5 h-3.5 text-slate-500" />
@@ -2634,7 +2634,7 @@ export function CheckoutClient({
         </div>
 
         {/* Resolution Guide Callout */}
-        <div className="p-3 rounded-none bg-blue-50/80 border border-blue-100 flex items-start gap-2.5 text-xs text-blue-900">
+        <div className="p-3 rounded-xl bg-blue-50/80 border border-blue-100 flex items-start gap-2.5 text-xs text-blue-900">
           <HelpCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold text-blue-950">Local Testing Recommendation</p>
@@ -2657,7 +2657,7 @@ export function CheckoutClient({
           <button
             type="button"
             onClick={fetchSessionAndWallet}
-            className="flex-1 py-2 px-3 rounded-none bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-800 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[38px]"
+            className="flex-1 py-2 px-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-800 active:scale-[0.99] transition-all cursor-pointer shadow-xs min-h-[38px]"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Retry Fetch</span>
@@ -2667,7 +2667,7 @@ export function CheckoutClient({
             href={isProduction ? 'https://developer.180core.cloud' : 'http://localhost:3008'}
             target="_blank"
             rel="noreferrer"
-            className="flex-1 py-2 px-3 rounded-none bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-none min-h-[38px]"
+            className="flex-1 py-2 px-3 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-blue-700 active:scale-[0.99] transition-all cursor-pointer shadow-xs min-h-[38px]"
           >
             <span>Developer Console</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -2676,7 +2676,7 @@ export function CheckoutClient({
           <button
             type="button"
             onClick={handleReturnToApp}
-            className="py-2 px-3 rounded-none bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-[0.99] font-bold text-xs transition-all cursor-pointer min-h-[38px]"
+            className="py-2 px-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-[0.99] font-bold text-xs transition-all cursor-pointer min-h-[38px]"
           >
             Close
           </button>
@@ -2733,7 +2733,7 @@ export function CheckoutClient({
           {/* Vendor Header */}
           <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-zinc-800/80 pb-3.5">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 min-w-[44px] min-h-[44px] max-w-[44px] max-h-[44px] rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 p-[1px] shadow-none shrink-0 overflow-hidden">
+          <div className="w-11 h-11 min-w-[44px] min-h-[44px] max-w-[44px] max-h-[44px] rounded-none bg-gradient-to-tr from-blue-600 to-indigo-600 p-[1px] shadow-xs shrink-0 overflow-hidden">
             <div className="w-full h-full bg-white dark:bg-zinc-900 rounded-none flex items-center justify-center font-bold text-blue-700 dark:text-blue-400 text-xs overflow-hidden">
               {session.app?.logoUrl && !logoFailed ? (
                 <img
@@ -2768,7 +2768,7 @@ export function CheckoutClient({
         <button
           type="button"
           onClick={openCountrySheet}
-          className="group px-2.5 py-1.5 rounded-none bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-800 dark:text-zinc-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 shadow-none shrink-0"
+          className="group px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-800 dark:text-zinc-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 shadow-2xs shrink-0"
           title="Click to select billing country and currency"
         >
           <span className="text-base leading-none">{activeCountry.flag}</span>
@@ -2781,13 +2781,13 @@ export function CheckoutClient({
       </div>
 
       {/* Item Summary */}
-      <div className="bg-white dark:bg-zinc-900/70 rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 shadow-none space-y-2">
+      <div className="bg-white dark:bg-zinc-900/70 rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 shadow-2xs space-y-2">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 mb-1 flex-wrap">
               <h2 className="text-sm font-bold text-slate-900 dark:text-zinc-100 tracking-tight leading-snug">{session.title}</h2>
               {(session.mode === 'subscription' || session.metadata?.isSubscription) && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-none bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 shrink-0">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 shrink-0">
                   Recurring {session.billingInterval || 'Monthly'}
                 </span>
               )}
@@ -2885,7 +2885,7 @@ export function CheckoutClient({
             {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-none bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 shadow-none">
+                <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 shadow-2xs">
                   <Globe className="w-4.5 h-4.5" />
                 </div>
                 <div>
@@ -2900,7 +2900,7 @@ export function CheckoutClient({
               <button
                 type="button"
                 onClick={closeCountrySheet}
-                className="p-1.5 rounded-none text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 title="Close"
               >
                 <X className="w-4 h-4" />
@@ -2915,7 +2915,7 @@ export function CheckoutClient({
                 value={countrySearch}
                 onChange={(e) => setCountrySearch(e.target.value)}
                 placeholder="Search country name, ISO code, or currency..."
-                className="w-full pl-9 pr-12 py-2.5 bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 rounded-none text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-blue-500 transition-all"
+                className="w-full pl-9 pr-12 py-2.5 bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-blue-500 transition-all"
                 autoFocus
               />
               {countrySearch && (
@@ -2959,9 +2959,9 @@ export function CheckoutClient({
                         key={c.code}
                         type="button"
                         onClick={() => handleSelectCountry(c)}
-                        className={`px-2.5 py-1.5 rounded-none text-[11px] font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
+                        className={`px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-blue-600 text-white border-blue-600 shadow-none ring-2 ring-blue-500/20'
+                            ? 'bg-blue-600 text-white border-blue-600 shadow-xs ring-2 ring-blue-500/20'
                             : 'bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 hover:bg-slate-100 dark:hover:bg-zinc-700/60'
                         }`}
                       >
@@ -2992,7 +2992,7 @@ export function CheckoutClient({
                       key={c.code}
                       type="button"
                       onClick={() => handleSelectCountry(c)}
-                      className={`w-full px-3 py-2.5 rounded-none flex items-center justify-between text-left transition-all cursor-pointer ${
+                      className={`w-full px-3 py-2.5 rounded-xl flex items-center justify-between text-left transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-100 font-bold border border-blue-200/60 dark:border-blue-900/40'
                           : 'hover:bg-slate-50 dark:hover:bg-zinc-800/60 text-slate-700 dark:text-zinc-300'
@@ -3008,7 +3008,7 @@ export function CheckoutClient({
                         </div>
                       </div>
                       <div className="text-right shrink-0 flex items-center gap-2">
-                        <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-none ${
+                        <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md ${
                           isSelected
                             ? 'bg-blue-600 text-white'
                             : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400'
@@ -3028,9 +3028,9 @@ export function CheckoutClient({
 
       {/* Purchasing Power Parity (PPP) Banner */}
       {!showDirectUpiModal && (session.metadata?.pppApplied || session.geoPricing || session.metadata?.isPpp) && (
-        <div className="rounded-none border border-indigo-200/80 dark:border-indigo-800/60 bg-gradient-to-r from-indigo-50/90 to-purple-50/80 dark:from-indigo-950/40 dark:to-purple-950/30 p-3.5 flex items-center justify-between text-xs text-indigo-950 dark:text-indigo-200 shadow-none">
+        <div className="rounded-none border border-indigo-200/80 dark:border-indigo-800/60 bg-gradient-to-r from-indigo-50/90 to-purple-50/80 dark:from-indigo-950/40 dark:to-purple-950/30 p-3.5 flex items-center justify-between text-xs text-indigo-950 dark:text-indigo-200 shadow-2xs">
           <div className="flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-none bg-indigo-600/10 dark:bg-indigo-400/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="h-7 w-7 rounded-lg bg-indigo-600/10 dark:bg-indigo-400/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
               <Globe className="h-4 w-4" />
             </div>
             <div>
@@ -3040,7 +3040,7 @@ export function CheckoutClient({
               </span>
             </div>
           </div>
-          <span className="bg-indigo-600 dark:bg-indigo-500 text-white font-bold px-2 py-0.5 rounded-none text-[10px] tracking-wide">
+          <span className="bg-indigo-600 dark:bg-indigo-500 text-white font-bold px-2 py-0.5 rounded-full text-[10px] tracking-wide">
             PPP ACTIVE
           </span>
         </div>
@@ -3050,7 +3050,7 @@ export function CheckoutClient({
       {!showDirectUpiModal && isTopUpSession && (
         <div className="bg-slate-50 dark:bg-zinc-800/60 rounded-none p-4 border border-slate-200/80 dark:border-zinc-700/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-none bg-blue-50 dark:bg-blue-950/50 border border-blue-200/80 dark:border-blue-800/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200/80 dark:border-blue-800/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
               <Wallet className="w-5 h-5" />
             </div>
             <div>
@@ -3063,7 +3063,7 @@ export function CheckoutClient({
             </div>
           </div>
           <div className="text-right">
-            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-none">
+            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full">
               Universal 180 Pay Ledger
             </span>
           </div>
@@ -3074,7 +3074,7 @@ export function CheckoutClient({
         <>
           {/* Select Amount & Custom Amount Selector */}
           {isCustomAmountAllowed && (
-        <div className="bg-white dark:bg-zinc-900/70 rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 shadow-none space-y-3.5">
+        <div className="bg-white dark:bg-zinc-900/70 rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 shadow-2xs space-y-3.5">
           <div>
             <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-2">
               Select Amount ({activeCurrency})
@@ -3094,9 +3094,9 @@ export function CheckoutClient({
                       prewarmedOrderRef.current = null;
                       prewarmingPromiseRef.current = null;
                     }}
-                    className={`py-2 px-1 rounded-none text-xs font-bold transition-all cursor-pointer border ${
+                    className={`py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                       isSelected
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-none'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
                         : 'bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 border-slate-200 dark:border-zinc-700 hover:border-blue-400'
                     }`}
                   >
@@ -3128,7 +3128,7 @@ export function CheckoutClient({
                   prewarmingPromiseRef.current = null;
                 }}
                 placeholder="e.g. 1500"
-                className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-none text-xs font-bold text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-all font-mono"
+                className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs font-bold text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-all font-mono"
               />
             </div>
           </div>
@@ -3152,7 +3152,7 @@ export function CheckoutClient({
       )}
 
       {/* Coupon / Promo Code Box */}
-      <div className="rounded-none border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/50 p-3.5 space-y-2 shadow-none">
+      <div className="rounded-none border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/50 p-3.5 space-y-2 shadow-2xs">
         {session.couponCode ? (
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs text-emerald-800 dark:text-emerald-300 font-semibold">
@@ -3168,7 +3168,7 @@ export function CheckoutClient({
               <button
                 type="button"
                 onClick={handleRemoveCoupon}
-                className="text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 p-1 rounded-none hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 p-1 rounded-md hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
                 title="Remove coupon"
               >
                 <X className="w-3.5 h-3.5" />
@@ -3195,7 +3195,7 @@ export function CheckoutClient({
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                     placeholder="ENTER PROMO CODE"
-                    className="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-none text-xs font-mono text-slate-900 dark:text-zinc-100 uppercase placeholder:normal-case placeholder:font-sans focus:outline-none focus:border-blue-500"
+                    className="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs font-mono text-slate-900 dark:text-zinc-100 uppercase placeholder:normal-case placeholder:font-sans focus:outline-none focus:border-blue-500"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
@@ -3231,7 +3231,7 @@ export function CheckoutClient({
 
       {/* Payment Options: Wallet (Only if Authenticated) */}
       {!isTopUpSession && isAuthenticatedWithWallet && (
-        <div className="rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 shadow-none space-y-2.5">
+        <div className="rounded-none p-4 border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-2.5">
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-600 dark:text-zinc-300 flex items-center gap-1.5 font-medium">
               <Wallet className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
@@ -3250,7 +3250,7 @@ export function CheckoutClient({
               </span>
             </div>
           ) : (
-            <div className="text-[11px] text-slate-600 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-800/50 p-2.5 rounded-none border border-slate-200/70 dark:border-zinc-700/60 flex items-center justify-between">
+            <div className="text-[11px] text-slate-600 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-800/50 p-2.5 rounded-xl border border-slate-200/70 dark:border-zinc-700/60 flex items-center justify-between">
               <span>{isIndia ? 'Pay remaining with UPI / Cards:' : 'Pay remaining with Card:'}</span>
               <span className="font-bold text-slate-900 dark:text-zinc-200">
                 {currencyService.format(Math.max(0, activeFinalAmount - userBalance), activeCurrency)}
@@ -3266,7 +3266,7 @@ export function CheckoutClient({
           <Button
             onClick={handleDirectPayment}
             disabled={topupLoading || paying}
-            className="w-full min-h-[46px] rounded-none bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-sm shadow-none shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+            className="w-full min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
           >
             <Sparkles className="w-4 h-4" />
             <span>
@@ -3282,7 +3282,7 @@ export function CheckoutClient({
             <Button
               onClick={handleDirectPayment}
               disabled={topupLoading || paying || activeFinalAmount <= 0}
-              className="w-full min-h-[46px] rounded-none bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-sm shadow-none shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+              className="w-full min-h-[46px] rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
             >
               <CreditCard className="w-4 h-4" />
               <span>
@@ -3308,7 +3308,7 @@ export function CheckoutClient({
             <Button
               onClick={handlePay}
               disabled={paying || topupLoading}
-              className="w-full min-h-[46px] rounded-none bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-sm shadow-none shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+              className="w-full min-h-[46px] rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
             >
               <Lock className="w-4 h-4" />
               <span>
@@ -3324,7 +3324,7 @@ export function CheckoutClient({
               type="button"
               onClick={() => handleDirectPayment(isDirectUpiAvailable && !isGatewayAvailable ? 'UPI' : undefined)}
               disabled={paying || topupLoading}
-              className="w-full py-2.5 min-h-[42px] rounded-none border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800/60 text-slate-700 dark:text-zinc-300 font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-none"
+              className="w-full py-2.5 min-h-[42px] rounded-xl border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800/60 text-slate-700 dark:text-zinc-300 font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
             >
               <CreditCard className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
               <span>
@@ -3347,7 +3347,7 @@ export function CheckoutClient({
                   type="button"
                   onClick={() => handleDirectPayment('UPI')}
                   disabled={topupLoading || paying}
-                  className="w-full min-h-[46px] rounded-none bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-bold text-sm shadow-none shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                  className="w-full min-h-[46px] rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                 >
                   <QrCode className="w-4 h-4" />
                   <span>
@@ -3380,10 +3380,10 @@ export function CheckoutClient({
                 type="button"
                 onClick={() => handleDirectPayment('GATEWAY')}
                 disabled={topupLoading || paying}
-                className={`w-full min-h-[46px] rounded-none font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-60 ${
+                className={`w-full min-h-[46px] rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-60 ${
                   isDirectUpiAvailable
-                    ? 'border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-900 dark:text-white shadow-none'
-                    : 'bg-blue-600 hover:bg-blue-700 text-white shadow-none shadow-blue-600/20'
+                    ? 'border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs'
+                    : 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20'
                 }`}
               >
                 {topupLoading ? (
@@ -3406,7 +3406,7 @@ export function CheckoutClient({
               <Button
                 onClick={() => handleDirectPayment('GATEWAY')}
                 disabled={topupLoading || paying}
-                className="w-full min-h-[46px] rounded-none bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-sm shadow-none shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                className="w-full min-h-[46px] rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
                 <CreditCard className="w-4 h-4" />
                 <span>
@@ -3432,12 +3432,12 @@ export function CheckoutClient({
               <button
                 type="button"
                 onClick={() => setShowDirectUpiModal(false)}
-                className="w-8 h-8 rounded-none border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+                className="w-8 h-8 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center cursor-pointer shrink-0 transition-colors"
                 aria-label="Back to checkout options"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <div className="w-9 h-9 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 flex items-center justify-center font-bold text-xs text-primary overflow-hidden shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 flex items-center justify-center font-bold text-xs text-primary overflow-hidden shrink-0">
                 {session.app?.logoUrl && !logoFailed ? (
                   <img
                     src={session.app.logoUrl}
@@ -3476,7 +3476,7 @@ export function CheckoutClient({
           </div>
 
           {paymentTimerSeconds <= 0 ? (
-            <div className="p-5 rounded-none border border-red-200 dark:border-red-900/50 bg-red-50/50 dark:bg-red-950/20 text-center space-y-3">
+            <div className="p-5 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50/50 dark:bg-red-950/20 text-center space-y-3">
               <p className="text-xs font-semibold text-red-700 dark:text-red-300">
                 This 15-minute payment session window has expired.
               </p>
@@ -3486,7 +3486,7 @@ export function CheckoutClient({
                   setPaymentTimerSeconds(15 * 60);
                   setShowDirectUpiModal(false);
                 }}
-                className="min-h-[40px] px-5 rounded-none bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-bold"
+                className="min-h-[40px] px-5 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-bold"
               >
                 Start New Session
               </Button>
@@ -3494,7 +3494,7 @@ export function CheckoutClient({
           ) : (
             <>
               {/* 2. Above QR Code: 12-Digit UTR Verification */}
-              <div className="p-3.5 rounded-none bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-2">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-2">
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
                   Enter 12-Digit UTR to Verify Payment
                 </label>
@@ -3506,15 +3506,15 @@ export function CheckoutClient({
                     placeholder="12-digit UTR (e.g. 633242074393)"
                     value={utrInput}
                     onChange={(e) => setUtrInput(e.target.value.replace(/\D/g, '').slice(0, 12))}
-                    className="flex-1 px-3 py-2.5 rounded-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-hidden focus:border-primary"
+                    className="flex-1 px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-hidden focus:border-primary"
                   />
                   <button
                     type="button"
                     onClick={() => handleConfirmCompletedPayment()}
                     disabled={utrInput.trim().length === 0 || isVerifyingPayment}
-                    className={`min-h-[40px] px-4 rounded-none font-bold text-xs flex items-center justify-center gap-1.5 transition-all shrink-0 ${
+                    className={`min-h-[40px] px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all shrink-0 ${
                       utrInput.trim().length > 0 && !isVerifyingPayment
-                        ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-none cursor-pointer active:scale-[0.99]'
+                        ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm cursor-pointer active:scale-[0.99]'
                         : 'bg-slate-200 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 cursor-not-allowed'
                     }`}
                   >
@@ -3538,7 +3538,7 @@ export function CheckoutClient({
                 <Button
                   type="button"
                   onClick={() => handleLaunchDirectUpiApp(directUpiData.genericUri)}
-                  className="w-full min-h-[42px] rounded-none bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[42px] rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Smartphone className="w-4 h-4" />
                   <span>Open Installed UPI Apps</span>
@@ -3546,7 +3546,7 @@ export function CheckoutClient({
               )}
 
               {/* Hindi Payment Instructions */}
-              <div className="p-3 rounded-none bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 text-left space-y-1">
+              <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 text-left space-y-1">
                 <p className="text-xs font-bold text-amber-900 dark:text-amber-200">
                   UPI से पेमेंट कैसे करें:
                 </p>
@@ -3558,15 +3558,15 @@ export function CheckoutClient({
               </div>
 
               {(nativeUpiQrUrl || directUpiQrUrl) && (
-                <div className="p-4 rounded-none border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/40 flex flex-col items-center text-center space-y-3">
-                  <div className="p-2.5 bg-white rounded-none border border-slate-200 shadow-none">
+                <div className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/40 flex flex-col items-center text-center space-y-3">
+                  <div className="p-2.5 bg-white rounded-xl border border-slate-200 shadow-2xs">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={nativeUpiQrUrl || directUpiQrUrl} alt="UPI payment QR code" className="w-52 h-52 object-contain" />
                   </div>
                   <Button
                     type="button"
                     onClick={handleSaveQrScreenshot}
-                    className="w-full max-w-xs min-h-[40px] rounded-none bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full max-w-xs min-h-[40px] rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>QR स्क्रीनशॉट सेव करें (Save QR)</span>
@@ -3582,7 +3582,7 @@ export function CheckoutClient({
                           setTimeout(() => setCopiedUpiId(false), 2000);
                         }
                       }}
-                      className="flex-1 py-2 px-3 rounded-none bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-mono font-semibold text-slate-800 dark:text-zinc-100 flex items-center justify-center gap-1.5 cursor-pointer hover:border-primary-border transition-colors"
+                      className="flex-1 py-2 px-3 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-[11px] font-mono font-semibold text-slate-800 dark:text-zinc-100 flex items-center justify-center gap-1.5 cursor-pointer hover:border-primary-border transition-colors"
                     >
                       {copiedUpiId ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-primary" />}
                       <span className="truncate">{directUpiData.upiId}</span>
