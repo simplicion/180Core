@@ -11,7 +11,7 @@ export function FinalCtaSection() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 md:pb-28">
       <div className="relative overflow-hidden rounded-3xl bg-zinc-950 dark:bg-zinc-950 border border-zinc-800 dark:border-white/10 p-8 sm:p-12 md:p-16 text-white shadow-2xl">
         <div className="absolute -top-24 -right-24 h-72 w-72 rounded-none bg-primary-subtle blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-none bg-purple-600/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-none bg-blue-600/20 blur-3xl pointer-events-none" />
 
         <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
@@ -76,7 +76,7 @@ export function FinalCtaSection() {
           </Link>
           <Link
             href="/security"
-            className="interactive-lift p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-purple-500/40"
+            className="interactive-lift p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-blue-500/40"
           >
             <span className="text-xs font-bold text-white block">Security Doctrine</span>
             <span className="text-[11px] font-mono text-zinc-400 mt-0.5 block">

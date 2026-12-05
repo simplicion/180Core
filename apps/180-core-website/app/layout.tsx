@@ -66,29 +66,27 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Optimized Non-Render-Blocking Webfonts */}
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://api.fontshare.com" />
+        {/* Serious Enterprise Webfonts: IBM Plex Sans & IBM Plex Mono */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link
           rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
         />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-        />
-        {/* Enforce Dark Mode Only */}
+        {/* Light / Dark Theme Boot Script */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('180_theme', 'dark');
+                var theme = localStorage.getItem('180_theme') || 'dark';
+                if (theme === 'dark') {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
               } catch (e) {}
             `,
           }}
@@ -96,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* 180workspace Traffic Director - Dynamic Script Tag */}
         <script src="https://www.180trafficdirector.pro/tag/180core.js" async />
       </head>
-      <body className="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col selection:bg-primary selection:text-white antialiased">
+      <body className="bg-background text-foreground min-h-screen flex flex-col selection:bg-primary selection:text-white antialiased">
         <Toaster
           position="top-right"
           toastOptions={{

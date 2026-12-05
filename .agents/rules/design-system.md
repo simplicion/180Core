@@ -15,7 +15,7 @@ The 180 ecosystem design language is **Enterprise Technical Precision**, modeled
 - **Customer-Facing Exception (180 Pay & 180 Identity Popups / Bottom Sheets):** End-user checkout (`apps/180-pay-frontend/src/app/checkout/*`, `apps/180-profile-frontend/src/app/checkout/*`) and OAuth/Identity login popups (`apps/180-profile-frontend/src/app/auth/*`, `apps/180-profile-frontend/src/components/auth/*`) use friendly consumer-grade rounded corners (`rounded-xl`, `rounded-2xl`, `rounded-lg`) rather than strict `0px` developer corners.
 - **Equal-Proportion Framing:** Content is framed inside a `max-w-7xl` (`80rem`) architectural shell with equal left/right proportions (e.g., 50/50 split grids, balanced 3-column strips, and symmetrical `border-x` rails).
 - **Zero Floating Card Bloat:** No soft rounded-2xl/3xl floating cards, no drop shadows (`shadow-lg`, `shadow-2xl`), no hover bounce animations (`hover:-translate-y`), no gradient text clipping that risks invisibility, and zero emoji characters in UI copy.
-- **Zero-Blue Mandate:** Blue (`#2563EB`, `#3B82F6`, `bg-blue-*`, `text-blue-*`, `from-blue-*`, `to-blue-*`) and blue gradients are **strictly prohibited** as brand or interactive accents.
+- **Zero-Blue Mandate:** Removed — the primary brand accent across the entire 180 ecosystem is **Institutional Royal Blue** (`#2563EB` light / `#3B82F6` dark).
 
 ---
 
@@ -26,13 +26,13 @@ The 180 ecosystem design language is **Enterprise Technical Precision**, modeled
 - Frontend components and pages MUST NOT contain hardcoded CSS styles, inline `style={{...}}` color/font/border overrides, or hardcoded hex color values.
 - Use the centralized classes from `tokens.css` (`bg-grid-architectural`, `enterprise-hero`, `enterprise-shell`, `enterprise-strip`, `enterprise-matrix`, `enterprise-cell`, `enterprise-spec-tag`, `enterprise-eyebrow`, `enterprise-btn-primary`, `enterprise-btn-secondary`, `enterprise-code-block`) or semantic Tailwind tokens mapped to `tokens.css`.
 
-### Primary Brand Accent: Sovereign Plum / Royal Violet
-- `--primary`: `#6D28D9` (Light) / `#7C3AED` (Dark)
-- `--primary-hover`: `#5B21B6` (Light) / `#6D28D9` (Dark)
+### Primary Brand Accent: Institutional Royal Blue
+- `--primary`: `#2563EB` (Light) / `#3B82F6` (Dark)
+- `--primary-hover`: `#1D4ED8` (Light) / `#2563EB` (Dark)
 - `--primary-foreground`: `#FFFFFF`
-- `--primary-subtle`: `rgba(109, 40, 217, 0.08)`
-- `--primary-border`: `rgba(109, 40, 217, 0.22)`
-- `--ring`: `#6D28D9`
+- `--primary-subtle`: `rgba(37, 99, 235, 0.08)`
+- `--primary-border`: `rgba(37, 99, 235, 0.24)`
+- `--ring`: `#2563EB`
 
 ### Surface & Neutral Ink Tokens
 | Token | Light Mode | Dark Mode | Usage |
@@ -83,8 +83,8 @@ Every primary marketing, product, documentation, and corporate page MUST follow 
 
 ## 4. Typography & Font System
 
-- **Primary Sans Font:** `'Satoshi', 'Inter', ui-sans-serif, system-ui, sans-serif`
-- **Technical / Monospace Font:** `'Fira Code', 'JetBrains Mono', ui-monospace, monospace` (mandatory for spec codes, currency totals, transaction IDs, API keys, endpoints, and tabular metrics with `tabular-nums`).
+- **Primary Sans Font:** `'IBM Plex Sans', 'Inter', ui-sans-serif, system-ui, sans-serif`
+- **Technical / Monospace Font:** `'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace` (mandatory for spec codes, currency totals, transaction IDs, API keys, endpoints, and tabular metrics with `tabular-nums`).
 
 ---
 

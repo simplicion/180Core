@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { CorporateHeader, OneEightyCoreLogo } from '@workspace/ui';
+import { ThemeToggle } from './ThemeToggle';
 import { docsLink } from '@/lib/urls';
 
 export function SiteHeader() {
@@ -13,6 +14,7 @@ export function SiteHeader() {
           <OneEightyCoreLogo variant="compact" height={28} />
         </Link>
       }
+      rightSlot={<ThemeToggle />}
       navItems={[
         {
           label: '180 Pay',

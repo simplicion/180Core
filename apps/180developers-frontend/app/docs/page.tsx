@@ -239,7 +239,7 @@ function DocsContent() {
 
                 <div className="p-6 space-y-2 bg-zinc-50/50 dark:bg-zinc-950/50">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-bold text-sm">
+                    <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm">
                       <CreditCard className="w-4 h-4" /> 180 Pay &amp; Ledger
                     </div>
                     <span className="text-[10px] font-mono text-muted-foreground">MOD-02</span>
@@ -443,7 +443,7 @@ console.log(data.status); // "APPROVED"`}</pre>
         {activeSection === 'pay-checkout' && (
           <article className="space-y-8">
             <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
-              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+              <span className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
                 // 180 PAY SUITE
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
@@ -503,7 +503,7 @@ function handleCheckout(sessionId) {
         {activeSection === 'pay-webhooks' && (
           <article className="space-y-8">
             <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
-              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+              <span className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
                 // SECURITY &amp; EVENTS
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
@@ -693,7 +693,7 @@ export async function verify180Token(idToken: string) {
         {activeSection === 'pay-ppp' && (
           <article className="space-y-8">
             <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
-              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+              <span className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
                 // 180 PAY · GLOBAL PRICING
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
@@ -724,7 +724,7 @@ export async function verify180Token(idToken: string) {
         {activeSection === 'pay-subscriptions' && (
           <article className="space-y-8">
             <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
-              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+              <span className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
                 // 180 PAY · SUBSCRIPTIONS
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
@@ -765,7 +765,7 @@ const { sessionId } = await res.json();`}</pre>
         {activeSection === 'pay-sdk' && (
           <article className="space-y-8">
             <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
-              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+              <span className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
                 // 180 PAY · SDK &amp; WEB COMPONENTS
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
