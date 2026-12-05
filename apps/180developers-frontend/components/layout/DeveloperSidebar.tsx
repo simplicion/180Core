@@ -165,25 +165,24 @@ export function DeveloperSidebar({
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white/95 dark:bg-[#101012] backdrop-blur-xl border-r border-zinc-200/80 dark:border-white/10 select-none overflow-x-hidden">
+    <div className="flex flex-col h-full bg-white dark:bg-zinc-950 border-r border-zinc-300 dark:border-zinc-800 select-none overflow-x-hidden">
       {/* 1. Header with Official 180 Logo & Expand/Collapse Toggle */}
-      <div className="p-3.5 border-b border-zinc-200/80 dark:border-white/10 flex items-center justify-between gap-2 shrink-0 min-h-[64px]">
+      <div className="p-3.5 border-b border-zinc-300 dark:border-zinc-800 flex items-center justify-between gap-2 shrink-0 min-h-[64px]">
         {isExpanded ? (
           <>
             <Link
               href="/dashboard"
               onClick={onMobileClose}
-              className="flex items-center gap-2 p-1 rounded-xl group transition-all min-h-[44px] min-w-0"
+              className="flex items-center gap-2 p-1 group transition-all min-h-[40px] min-w-0"
             >
               <div className="flex flex-col min-w-0">
                 <OneEightyCoreLogo
                   variant="compact"
                   height={28}
-                  className="group-hover:scale-105 transition-transform"
                 />
-                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium tracking-wide flex items-center gap-1.5 pl-0.5 mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  Console
+                <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 pl-0.5 mt-0.5">
+                  <span className="w-1.5 h-1.5 bg-emerald-500 shrink-0" />
+                  CONSOLE
                 </span>
               </div>
             </Link>
@@ -191,7 +190,7 @@ export function DeveloperSidebar({
             <button
               type="button"
               onClick={toggleCollapse}
-              className="hidden lg:flex p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0 cursor-pointer"
+              className="hidden lg:flex p-1.5 border border-zinc-300 dark:border-zinc-800 text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-primary transition-colors shrink-0 cursor-pointer"
               title={isCollapsed ? 'Pin Sidebar Expanded' : 'Collapse Sidebar'}
               aria-label="Toggle Sidebar Collapse"
             >
@@ -202,7 +201,7 @@ export function DeveloperSidebar({
           <Link
             href="/dashboard"
             onClick={onMobileClose}
-            className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center justify-center mx-auto hover:scale-105 transition-all shadow-xs p-1.5"
+            className="w-10 h-10 bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 hover:border-primary flex items-center justify-center mx-auto transition-colors p-1.5"
             title="180 Core Developer Console"
           >
             <OneEightyCoreIcon size={24} />
@@ -213,21 +212,21 @@ export function DeveloperSidebar({
         <button
           type="button"
           onClick={onMobileClose}
-          className="lg:hidden p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+          className="lg:hidden p-2 border border-zinc-300 dark:border-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
           title="Close Navigation"
           aria-label="Close Navigation"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
       </div>
 
       {/* 2. Navigation List */}
       <nav className="flex-1 overflow-y-auto px-2.5 py-4 space-y-5 text-xs hidden-scrollbar">
-        {/* Projects Section with Sub-Dropdown */}
+        {/* Command Section */}
         <div className="space-y-1">
           {isExpanded && (
-            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-1">
-              Command
+            <p className="px-2 text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-500 mb-1.5">
+              // COMMAND
             </p>
           )}
 
@@ -238,24 +237,24 @@ export function DeveloperSidebar({
               if (activeTab !== 'apps') onTabChange('apps');
               onMobileClose();
             }}
-            className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-all duration-200 font-semibold group cursor-pointer min-h-[44px] ${
+            className={`w-full flex items-center justify-between p-2 border transition-colors font-semibold group cursor-pointer min-h-[42px] ${
               isProjectsActive && pathname === '/dashboard'
-                ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs'
-                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100/80 dark:hover:bg-zinc-900 border border-transparent'
+                ? 'bg-primary text-white border-primary'
+                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 border-transparent hover:border-zinc-300 dark:hover:border-zinc-800'
             } ${!isExpanded ? 'justify-center' : ''}`}
             title={!isExpanded ? 'Dashboard' : undefined}
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                className={`w-7 h-7 border flex items-center justify-center shrink-0 transition-colors ${
                   isProjectsActive && pathname === '/dashboard'
-                    ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
-                    : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-800'
+                    ? 'border-white/25 bg-white/10 text-white'
+                    : 'border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400'
                 }`}
               >
-                <LayoutDashboard className="w-4 h-4" />
+                <LayoutDashboard className="w-3.5 h-3.5" />
               </div>
-              {isExpanded && <span className="truncate text-left text-sm font-bold">Dashboard</span>}
+              {isExpanded && <span className="truncate text-left text-xs font-mono font-bold uppercase tracking-wider">Dashboard</span>}
             </div>
           </Link>
 
@@ -263,39 +262,39 @@ export function DeveloperSidebar({
           <Link
             href="/billing"
             onClick={onMobileClose}
-            className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-all duration-200 font-semibold group cursor-pointer min-h-[44px] ${
+            className={`w-full flex items-center justify-between p-2 border transition-colors font-semibold group cursor-pointer min-h-[42px] ${
               pathname === '/billing'
-                ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs'
-                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100/80 dark:hover:bg-zinc-900 border border-transparent'
+                ? 'bg-primary text-white border-primary'
+                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 border-transparent hover:border-zinc-300 dark:hover:border-zinc-800'
             } ${!isExpanded ? 'justify-center' : ''}`}
             title={!isExpanded ? 'Billing & Plans' : undefined}
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                className={`w-7 h-7 border flex items-center justify-center shrink-0 transition-colors ${
                   pathname === '/billing'
-                    ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
-                    : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-800'
+                    ? 'border-white/25 bg-white/10 text-white'
+                    : 'border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400'
                 }`}
               >
-                <CreditCard className="w-4 h-4" />
+                <CreditCard className="w-3.5 h-3.5" />
               </div>
-              {isExpanded && <span className="truncate text-left text-sm font-bold">Billing & Plans</span>}
+              {isExpanded && <span className="truncate text-left text-xs font-mono font-bold uppercase tracking-wider">Billing &amp; Plans</span>}
             </div>
 
             {isExpanded && (
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                Active
+              <span className="enterprise-spec-tag text-emerald-600 dark:text-emerald-400">
+                ACTIVE
               </span>
             )}
           </Link>
         </div>
 
         {/* Developer Tools Section */}
-        <div className="space-y-1 pt-2">
+        <div className="space-y-1 pt-2 border-t border-zinc-200 dark:border-zinc-800">
           {isExpanded && (
-            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-1">
-              Developer Tools
+            <p className="px-2 text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-500 mb-1.5">
+              // DEVELOPER TOOLS
             </p>
           )}
 
@@ -308,39 +307,35 @@ export function DeveloperSidebar({
                 key={item.id}
                 type="button"
                 onClick={() => handleToolClick(item)}
-                className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-all duration-200 font-semibold group cursor-pointer min-h-[44px] ${
+                className={`w-full flex items-center justify-between p-2 border transition-colors font-semibold group cursor-pointer min-h-[42px] ${
                   isActive
-                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-xs'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100/80 dark:hover:bg-zinc-900 border border-transparent'
+                    ? 'bg-primary text-white border-primary'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 border-transparent hover:border-zinc-300 dark:hover:border-zinc-800'
                 } ${!isExpanded ? 'justify-center' : ''}`}
                 title={!isExpanded ? item.label : undefined}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                    className={`w-7 h-7 border flex items-center justify-center shrink-0 transition-colors ${
                       isActive
-                        ? 'bg-white/20 text-white dark:bg-black/20 dark:text-zinc-950'
-                        : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-800'
+                        ? 'border-white/25 bg-white/10 text-white'
+                        : 'border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400'
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-3.5 h-3.5" />
                   </div>
-                  {isExpanded && <span className="truncate text-left">{item.label}</span>}
+                  {isExpanded && <span className="truncate text-left text-xs font-mono font-semibold">{item.label}</span>}
                 </div>
 
                 {isExpanded && (
                   <div className="flex items-center gap-1.5 shrink-0 ml-2">
                     {item.badge && (
-                      <span
-                        className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${getBadgeClasses(
-                          item.badgeColor
-                        )}`}
-                      >
+                      <span className="enterprise-spec-tag uppercase">
                         {item.badge}
                       </span>
                     )}
                     {item.isExternal && (
-                      <ExternalLink className="w-3.5 h-3.5 text-zinc-400 opacity-60" />
+                      <ExternalLink className="w-3 h-3 text-zinc-400 opacity-70" />
                     )}
                   </div>
                 )}
@@ -351,10 +346,10 @@ export function DeveloperSidebar({
       </nav>
 
       {/* 3. Developer Account Profile Widget */}
-      <div className="p-3 border-t border-zinc-200/80 dark:border-white/10 bg-zinc-50/50 dark:bg-zinc-950/50 shrink-0">
+      <div className="p-3 border-t border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 shrink-0">
         {isExpanded ? (
-          <div className="flex items-center gap-2.5 p-2 rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/10 shadow-xs">
-            <div className="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs border border-zinc-700/50 dark:border-white/20">
+          <div className="flex items-center gap-2.5 p-2 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800">
+            <div className="w-8 h-8 bg-primary text-white flex items-center justify-center font-mono font-bold text-xs shrink-0">
               {userProfile?.name?.[0]?.toUpperCase() ||
                 userProfile?.email?.[0]?.toUpperCase() ||
                 'D'}
@@ -372,9 +367,9 @@ export function DeveloperSidebar({
               onClick={onSignOut}
               title="Sign Out of Developer Console"
               aria-label="Sign Out"
-              className="p-2 rounded-xl text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer"
+              className="p-2 border border-transparent hover:border-red-500/40 text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 transition-colors shrink-0 min-h-[36px] min-w-[36px] flex items-center justify-center cursor-pointer"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-3.5 h-3.5" />
             </button>
           </div>
         ) : (
@@ -383,7 +378,7 @@ export function DeveloperSidebar({
             onClick={onSignOut}
             title={userProfile?.name ? `Sign Out (${userProfile.name})` : 'Sign Out'}
             aria-label="Sign Out"
-            className="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center font-bold text-xs mx-auto shadow-xs border border-zinc-700/50 dark:border-white/20 hover:opacity-90 transition-opacity cursor-pointer"
+            className="w-10 h-10 bg-primary text-white flex items-center justify-center font-mono font-bold text-xs mx-auto hover:opacity-90 transition-opacity cursor-pointer"
           >
             {userProfile?.name?.[0]?.toUpperCase() ||
               userProfile?.email?.[0]?.toUpperCase() ||
@@ -400,7 +395,7 @@ export function DeveloperSidebar({
       <aside
         onMouseEnter={() => isCollapsed && setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className={`hidden lg:flex flex-col fixed inset-y-0 left-0 z-40 shadow-xs transition-all duration-300 ease-in-out ${
+        className={`hidden lg:flex flex-col fixed inset-y-0 left-0 z-40 transition-all duration-300 ease-in-out ${
           isExpanded ? 'w-[280px]' : 'w-[80px]'
         }`}
       >
@@ -414,7 +409,7 @@ export function DeveloperSidebar({
           onClick={onMobileClose}
         >
           <div
-            className="w-72 max-w-[85vw] h-full shadow-2xl transition-transform duration-300 animate-in slide-in-from-left"
+            className="w-72 max-w-[85vw] h-full transition-transform duration-300 animate-in slide-in-from-left"
             onClick={(e) => e.stopPropagation()}
           >
             {sidebarContent}
