@@ -17,6 +17,7 @@
 
   /* Borders & Inputs */
   --border: #e4e4e7;
+  --border-architectural: #d4d4d8;
   --input: #e4e4e7;
   --grid-line: rgba(24, 24, 27, 0.045);
 
@@ -48,7 +49,7 @@
   --status-danger-bg: rgba(185, 28, 28, 0.08);
   --status-danger-border: rgba(185, 28, 28, 0.22);
 
-  --radius: 0.5rem;
+  --radius: 0px;
 }
 
 .dark {
@@ -63,6 +64,7 @@
   --popover-foreground: #fafafa;
 
   --border: rgba(255, 255, 255, 0.09);
+  --border-architectural: #27272a;
   --input: rgba(255, 255, 255, 0.12);
   --grid-line: rgba(255, 255, 255, 0.04);
 
@@ -132,7 +134,7 @@ pre, code, kbd {
   font-family: var(--font-mono, 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
 }
 
-/* Crisp Architectural Grid Surface (Keitaro-inspired) */
+/* Crisp Architectural Grid Surface & Centralized Enterprise Primitives */
 .bg-grid-architectural {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -142,5 +144,111 @@ pre, code, kbd {
 
 .corporate-surface {
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-architectural);
+}
+
+.enterprise-hero {
+  position: relative;
+  border-bottom: 1px solid var(--border-architectural);
+  background-color: var(--surface);
+}
+
+.enterprise-shell {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  border-left: 1px solid var(--border-architectural);
+  border-right: 1px solid var(--border-architectural);
+}
+
+.enterprise-strip {
+  border: 1px solid var(--border-architectural);
+  background-color: var(--surface);
+}
+
+.enterprise-matrix {
+  border-top: 1px solid var(--border-architectural);
+  border-left: 1px solid var(--border-architectural);
+  background-color: var(--surface);
+}
+
+.enterprise-cell {
+  padding: 1.5rem;
+  border-right: 1px solid var(--border-architectural);
+  border-bottom: 1px solid var(--border-architectural);
+  transition: background-color 150ms ease;
+}
+
+.enterprise-cell:hover {
+  background-color: var(--surface-muted);
+}
+
+.enterprise-spec-tag {
+  font-family: var(--font-mono, 'Fira Code', 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  border: 1px solid var(--border-architectural);
+  padding: 0.125rem 0.5rem;
+}
+
+.enterprise-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono, 'Fira Code', 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary);
+}
+
+.enterprise-btn-primary {
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--primary);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-mono, 'Fira Code', 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 150ms ease;
+}
+
+.enterprise-btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.enterprise-btn-secondary {
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border-architectural);
+  background-color: var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-mono, 'Fira Code', 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: border-color 150ms ease;
+}
+
+.enterprise-btn-secondary:hover {
+  border-color: var(--primary);
+}
+
+.enterprise-code-block {
+  background-color: #09090b;
+  border: 1px solid var(--border-architectural);
+  padding: 1rem;
+  font-family: var(--font-mono, 'Fira Code', 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: #d4d4d8;
+  overflow-x: auto;
 }
