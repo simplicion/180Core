@@ -249,6 +249,7 @@ jobs:
           NEXT_PUBLIC_PAY_URL: 'https://pay.vaishora.com'
           NEXT_PUBLIC_DEVELOPERS_URL: 'https://developer.180core.cloud'
           NEXT_PUBLIC_WEBSITE_URL: 'https://180core.cloud'
+          NEXT_PUBLIC_180_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_180_CLIENT_ID || '180_client_80b8261179875ef12abd7e9be7bc63ca' }}
         run: pnpm --filter 180developers-frontend build
 
       - name: Deploy to Cloudflare Pages (180workspace-developer)
