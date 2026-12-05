@@ -502,8 +502,8 @@ export function PaymentQRModal({
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                       <div className="w-11 h-11 rounded-none bg-white p-1.5 shadow-none border border-zinc-200 flex items-center justify-center">
                         <img
-                          src="/180-core-infinity-icon.svg"
-                          alt="180"
+                          src="/180-core-icon.png"
+                          alt="180 Core"
                           className="w-full h-full object-contain"
                         />
                       </div>

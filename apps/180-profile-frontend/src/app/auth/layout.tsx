@@ -12,14 +12,7 @@ function AuthWatermark() {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center opacity-[0.025] pointer-events-none">
-      <img
-        src="/180-core-logo.png"
-        alt=""
-        className="w-[480px] max-w-full object-contain"
-        onError={(e) => {
-          (e.currentTarget as HTMLElement).style.display = 'none';
-        }}
-      />
+      <OneEightyCoreLogo variant="icon" height={360} />
     </div>
   );
 }
