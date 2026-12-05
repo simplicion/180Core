@@ -1249,7 +1249,7 @@ function DeveloperDashboardContent() {
   // AUTHENTICATED DEVELOPER CONSOLE SHELL
   // ─────────────────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 flex transition-colors duration-200">
+    <div className="min-h-screen bg-console-canvas text-zinc-900 dark:text-zinc-100 flex transition-colors duration-200">
       {/* 1. Left Side Menu Navigation with Hover Expand */}
       <DeveloperSidebar
         activeTab={activeTab}

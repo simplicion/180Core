@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
+import { AdaptiveSkeleton } from '@workspace/ui';
 import { useProject } from '@/context/ProjectContext';
 import DeveloperHeader from '@/components/layout/DeveloperHeader';
 import { purgeAuthSession } from '@/lib/auth';
@@ -79,16 +80,8 @@ export function AppShellLayout({
             userProfile={userProfile}
             breadcrumbs={breadcrumbs || [{ label: 'Projects', href: '/dashboard' }, { label: title }]}
           />
-          <main className="w-full flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
-            <div className="animate-pulse space-y-6">
-              <div className="h-8 bg-zinc-200 dark:bg-zinc-800 rounded-none w-48" />
-              <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-none w-72" />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-none" />
-                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-none" />
-                <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-none" />
-              </div>
-            </div>
+          <main className="w-full flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
+            <AdaptiveSkeleton context="page" />
           </main>
         </div>
       </div>
@@ -132,7 +125,7 @@ export function AppShellLayout({
 
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 flex transition-colors duration-200">
+    <div className="min-h-screen bg-console-canvas text-zinc-900 dark:text-zinc-100 flex transition-colors duration-200">
       {/* 1. App Dedicated Sidebar */}
       {sidebar}
 

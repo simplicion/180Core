@@ -112,7 +112,7 @@ export default function AdminShellLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <div className="min-h-screen flex bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 selection:bg-primary selection:text-white">
+    <div className="min-h-screen flex bg-console-canvas text-zinc-900 dark:text-zinc-100 selection:bg-primary selection:text-white">
       {/* Mobile Drawer Backdrop */}
       {isMobileMenuOpen && (
         <div
