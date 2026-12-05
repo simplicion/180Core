@@ -19,214 +19,165 @@ import {
   ScanLine,
   Shield,
   Smartphone,
+  Terminal,
   Users,
 } from 'lucide-react';
-import { Button, Card, CardContent, PlatformModal } from '@workspace/ui';
+import { Button, PlatformModal } from '@workspace/ui';
 import { use180Identity, OneEightyVerify } from '@workspace/identity-sdk';
 import toast from 'react-hot-toast';
-import { DEMO_CLIENT_ID, developerLink, docsLink } from '@/lib/urls';
+import { API_URL, DEMO_CLIENT_ID, PROFILE_URL, developerLink, docsLink } from '@/lib/urls';
 
-type IdentityCodeTab = 'nextauth' | 'verify' | 'react' | 'node' | 'python' | 'flutter';
+type IdentityCodeTab = 'cdn-auth' | 'verify' | 'nextauth' | 'node' | 'python';
 
 const CODE_SNIPPETS: Record<IdentityCodeTab, { label: string; filename: string; code: string }> = {
-  nextauth: {
-    label: 'NextAuth.js',
-    filename: 'pages/api/auth/[...nextauth].ts',
-    code: `// NextAuth.js OIDC Configuration (RFC 6749 / OpenID Connect)
-import NextAuth from 'next-auth';
+  'cdn-auth': {
+    label: '1. Auth CDN',
+    filename: 'auth.html',
+    code: `<!-- Load Auto-Updating CDN Script (No npm install) -->
+<script src="${PROFILE_URL}/sdk/v1/180-core-sdk.min.js" async></script>
 
+<script>
+  function handleSignIn() {
+    window.OneEighty.auth.signIn({
+      clientId: 'YOUR_180_CLIENT_ID',
+      uxMode: 'bottom_sheet',
+      onSuccess: ({ tokens, user }) => {
+        console.log('Verified RS256 Access Token:', tokens.accessToken);
+        console.log('User:', user.email);
+      },
+    });
+  }
+</script>`,
+  },
+  verify: {
+    label: '2. 180 Verify',
+    filename: 'verify.html',
+    code: `<!-- Load Auto-Updating CDN Script (No npm install) -->
+<script src="${PROFILE_URL}/sdk/v1/180-core-sdk.min.js" async></script>
+
+<script>
+  function runCitizenVerification() {
+    window.OneEightyVerify.launch({
+      clientId: 'YOUR_180_CLIENT_ID',
+      documents: ['PAN', 'DRIVING_LICENSE', 'BANK_ACCOUNT', 'FACE_MATCH'],
+      onSuccess: ({ sessionId, status }) => {
+        console.log('Verification Complete:', status, sessionId);
+      },
+    });
+  }
+</script>`,
+  },
+  nextauth: {
+    label: '3. NextAuth OIDC',
+    filename: 'auth/[...nextauth].ts',
+    code: `// NextAuth.js OIDC Configuration (RFC 6749 / OpenID Connect)
 export const authOptions = {
   providers: [
     {
       id: '180-identity',
       name: '180 Identity',
       type: 'oauth',
-      wellKnown: 'https://api.180core.cloud/.well-known/openid-configuration',
+      wellKnown: '${API_URL}/.well-known/openid-configuration',
       clientId: process.env.ONE_EIGHTY_CLIENT_ID,
       clientSecret: process.env.ONE_EIGHTY_CLIENT_SECRET,
       authorization: { params: { scope: 'openid identity:profile identity:email' } },
       idToken: true,
-      profile(profile) {
-        return {
-          id: profile.sub,
-          name: profile.name,
-          email: profile.email,
-          image: profile.avatarUrl,
-        };
-      },
     },
   ],
-};
-
-export default NextAuth(authOptions);`,
-  },
-  verify: {
-    label: '180 Verify',
-    filename: 'verify.ts (Client SDK)',
-    code: `// 180 Verify: Sovereign Document, Bank & Face Match Integration
-import { OneEightyVerify } from '@workspace/identity-sdk';
-
-export function runCitizenVerification() {
-  OneEightyVerify.launch({
-    clientId: process.env.NEXT_PUBLIC_180_CLIENT_ID!,
-    documents: ['PAN', 'DRIVING_LICENSE', 'BANK_ACCOUNT', 'FACE_MATCH'],
-    onSuccess: ({ sessionId, status }) => {
-      console.log('Verification Complete:', status, sessionId);
-    },
-    onError: (err) => {
-      console.error('Verification failed:', err.message);
-    },
-  });
-}`,
-  },
-  react: {
-    label: 'React / Web SDK',
-    filename: 'App.tsx',
-    code: `// Option A: React / Next.js Component Hook
-import { use180Identity, OneEightyIdentity } from '@workspace/identity-sdk';
-
-export function LoginButton() {
-  const { isOpeningIdentity } = use180Identity();
-
-  const handleSignIn = () => {
-    OneEightyIdentity.openBottomSheet({
-      clientId: process.env.NEXT_PUBLIC_180_CLIENT_ID!,
-      onSuccess: async (auth) => {
-        await fetch('/api/auth/exchange', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code: auth.code }),
-        });
-      },
-    });
-  };
-
-  return (
-    <button onClick={handleSignIn} disabled={isOpeningIdentity}>
-      {isOpeningIdentity ? 'Connecting...' : 'Continue with 180 Profile'}
-    </button>
-  );
-}
-
-// Option B: Vanilla HTML Script Tag
-// <script src="https://profile.180core.cloud/sdk/v1/180-core-sdk.js" async></script>`,
+};`,
   },
   node: {
-    label: 'Node.js Express',
-    filename: 'authController.ts',
-    code: `// Node.js Asymmetric RS256 JWT Verification via Remote JWKS
-import { createRemoteJWKSet, jwtVerify } from 'jose';
+    label: '4. Node.js JWKS',
+    filename: 'verify-token.ts',
+    code: `import { createRemoteJWKSet, jwtVerify } from 'jose';
 
-const JWKS = createRemoteJWKSet(new URL('https://api.180core.cloud/certs/jwks.json'));
+const JWKS = createRemoteJWKSet(new URL('${API_URL}/certs/jwks.json'));
 
 export async function verify180BearerToken(token: string) {
   const { payload } = await jwtVerify(token, JWKS, {
     algorithms: ['RS256'],
-    issuer: 'https://profile.180core.cloud',
+    issuer: '${PROFILE_URL}',
     audience: process.env.ONE_EIGHTY_CLIENT_ID,
   });
   return payload;
 }`,
   },
   python: {
-    label: 'Python FastAPI',
+    label: '5. Python FastAPI',
     filename: 'auth.py',
-    code: `# Python FastAPI Token Verification with PyJWT & Remote JWKS
-from fastapi import FastAPI, Depends, HTTPException, Security
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-import jwt
+    code: `import jwt
 from jwt import PyJWKClient
 
-app = FastAPI()
-security = HTTPBearer()
-jwks_client = PyJWKClient("https://api.180core.cloud/certs/jwks.json")
+jwks_client = PyJWKClient("${API_URL}/certs/jwks.json")
 
-def verify_180_token(credentials: HTTPAuthorizationCredentials = Security(security)):
-    token = credentials.credentials
-    try:
-        signing_key = jwks_client.get_signing_key_from_jwt(token)
-        return jwt.decode(
-            token,
-            signing_key.key,
-            algorithms=["RS256"],
-            issuer="https://profile.180core.cloud",
-        )
-    except Exception as e:
-        raise HTTPException(status_code=401, detail=f"Invalid RS256 token: {str(e)}")`,
-  },
-  flutter: {
-    label: 'Flutter Mobile',
-    filename: 'auth_service.dart',
-    code: `// Flutter Mobile (Android / iOS): OAuth 2.0 + PKCE (S256)
-import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
-
-Future<void> signInWith180Mobile() async {
-  final authUrl = 'https://profile.180core.cloud/oauth/authorize'
-      '?client_id=YOUR_CLIENT_ID'
-      '&redirect_uri=myapp://oauth-callback'
-      '&response_type=code'
-      '&code_challenge=S256_CHALLENGE'
-      '&code_challenge_method=S256'
-      '&scope=openid identity:profile';
-
-  final result = await FlutterWebAuth2.authenticate(
-    url: authUrl,
-    callbackUrlScheme: 'myapp',
-  );
-
-  final code = Uri.parse(result).queryParameters['code'];
-  // Exchange code at: https://api.180core.cloud/api/oauth/token
-}`,
+def verify_180_token(token: str):
+    signing_key = jwks_client.get_signing_key_from_jwt(token)
+    return jwt.decode(
+        token,
+        signing_key.key,
+        algorithms=["RS256"],
+        audience=ONE_EIGHTY_CLIENT_ID,
+    )`,
   },
 };
 
 const AUTH_CAPABILITIES = [
   {
+    code: 'ID-01',
     icon: Smartphone,
-    title: 'WhatsApp OTP & Google SSO',
+    title: 'Zero-Password WhatsApp & SMS OTP',
     description:
-      'Users log in with their verified phone number via WhatsApp or Google with 1 tap. No passwords to remember or reset.',
+      'Frictionless 1-tap authentication via WhatsApp Business OTP, SMS, Google SSO, and FIDO2 WebAuthn passkeys.',
+    spec: 'AUTH: PASSKEY · OTP · OIDC',
   },
   {
+    code: 'ID-02',
     icon: Lock,
-    title: 'Zero Shared Secrets',
+    title: 'Asymmetric RS256 & Remote JWKS',
     description:
-      'Tokens are signed with RSA-2048 private keys. Your server verifies JWTs locally using public JWKS without contacting auth servers.',
+      'Every access and ID token is signed with RSA private keys. Verify tokens locally via /.well-known/jwks.json with zero shared secrets.',
+    spec: 'ALG: RS256 · PKCE S256',
   },
   {
+    code: 'ID-03',
     icon: Users,
-    title: 'Universal Identity Passport',
+    title: 'Per-App Identity Isolation',
     description:
-      'Users carry their verified profile (@username, avatar, KYC, and 180 wallet) seamlessly across all ecosystem applications.',
+      'Unique per-application usernames and scoped consent claims prevent cross-origin tracking or credential correlation.',
+    spec: 'ISOLATION: TENANT-SCOPED',
   },
 ];
 
 const VERIFY_MODULES = [
   {
+    code: 'KYC-01',
     icon: FileText,
     title: 'Income Tax PAN',
-    detail: "10-Digit PAN validation, registered name, father's name, and Aadhaar seeding status via API Setu.",
+    detail: 'Real-time PAN registry verification with strict DOB & legal name consensus.',
   },
   {
+    code: 'KYC-02',
     icon: DLIcon,
-    title: 'MoRTH DL & RC',
-    detail: 'Parivahan registry check: validity dates, vehicle classes (LMV/MCWG), and Vehicle RC fitness.',
+    title: 'Driving License & RC',
+    detail: 'MoRTH Sarathi & Vahan registry lookup for license validity and vehicle ownership.',
   },
   {
+    code: 'KYC-03',
     icon: Building2,
-    title: 'Bank IMPS & UPI',
-    detail: 'Razorpay ₹1 penny drop and NPCI UPI VPA lookup to prove bank account ownership.',
+    title: 'Bank IMPS Penny Drop',
+    detail: 'Instant ₹1 IMPS account verification and NPCI UPI VPA ownership match.',
   },
   {
+    code: 'KYC-04',
     icon: Eye,
-    title: 'ArcFace Biometrics',
+    title: 'ArcFace AI Biometrics',
     detail: '512-D normalized vector face match with eye-blink liveness anti-spoofing.',
   },
 ];
 
 export function IdentityShowcase() {
   const { launch180Identity, isOpeningIdentity } = use180Identity(DEMO_CLIENT_ID);
-  const [activeCodeTab, setActiveCodeTab] = useState<IdentityCodeTab>('nextauth');
+  const [activeCodeTab, setActiveCodeTab] = useState<IdentityCodeTab>('cdn-auth');
   const [copied, setCopied] = useState(false);
   const [showDemoModal, setShowDemoModal] = useState(false);
   const [authPayload, setAuthPayload] = useState<any>(null);
@@ -274,243 +225,208 @@ export function IdentityShowcase() {
   };
 
   return (
-    <div className="space-y-20 py-12 md:py-16 animate-page-enter">
-      {/* Breadcrumb & Hero */}
-      <section className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
-
-        <div className="flex items-center justify-center gap-2 text-xs">
-          <Link
-            href="/"
-            className="font-semibold text-zinc-500 hover:text-zinc-950 dark:hover:text-white inline-flex items-center gap-1 transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>180 Core</span>
-          </Link>
-          <span className="text-zinc-400">•</span>
-          <span className="font-semibold text-primary dark:text-primary">Products</span>
-          <span className="text-zinc-400">•</span>
-          <span className="text-zinc-500 dark:text-zinc-400">180 Identity</span>
-        </div>
-
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-subtle border border-primary-border text-primary dark:text-primary text-xs font-semibold">
-          <Shield className="h-3.5 w-3.5" />
-          <span>Universal Authentication Protocol</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-950 dark:text-white leading-[1.08]">
-          Universal Authentication.{' '}
-          <br />
-          <span className="bg-gradient-to-r text-primary text-primary text-primary text-primary text-primary text-primary bg-clip-text text-transparent">
-            One-Tap WhatsApp &amp; Google SSO.
-          </span>
-        </h1>
-
-        <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-          Provide your users instant passwordless access with their universal 180 Profile. Standard
-          OpenID Connect 1.0, RFC 7636 PKCE, and cryptographic RS256 asymmetric token verification.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <Button
-            type="button"
-            size="lg"
-            onClick={handleLaunchAuth}
-            disabled={isOpeningIdentity}
-            className="w-full sm:w-auto h-12 rounded-2xl px-6 bg-primary hover:bg-primary text-white font-bold text-xs shadow-lg shadow-sm"
-          >
-            <Key className="h-4 w-4 mr-2" />
-            <span>{isOpeningIdentity ? 'Connecting...' : 'Launch Live 180 Identity Popup'}</span>
-            <ExternalLink className="h-3.5 w-3.5 ml-1.5 opacity-75" />
-          </Button>
-
-          <Button
-            type="button"
-            size="lg"
-            onClick={handleLaunchVerify}
-            className="w-full sm:w-auto h-12 rounded-2xl px-6 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/25"
-          >
-            <ScanLine className="h-4 w-4 mr-2" />
-            <span>Launch 180 Verify Bottom Sheet</span>
-            <ExternalLink className="h-3.5 w-3.5 ml-1.5 opacity-75" />
-          </Button>
-
-          <Button
-            variant="outline"
-            size="lg"
-            asChild
-            className="w-full sm:w-auto h-12 rounded-2xl px-6 text-xs font-semibold"
-          >
-            <a href={docsLink('identity-verify')} target="_blank" rel="noopener noreferrer">
-              <Code2 className="h-4 w-4 mr-2 text-primary dark:text-primary" />
-              <span>Verification Docs</span>
-              <ArrowRight className="h-3.5 w-3.5 ml-1.5 text-zinc-400" />
-            </a>
-          </Button>
-        </div>
-
-        {/* Highlight Badges */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 text-left">
-          {[
-            { value: 'RS256', label: 'Asymmetric JWKS Keys', color: 'text-zinc-950 dark:text-white' },
-            { value: '1-Tap', label: 'WhatsApp & Google Login', color: 'text-primary dark:text-primary' },
-            { value: 'OIDC 1.0', label: 'Standard Spec Compliant', color: 'text-emerald-600 dark:text-emerald-400' },
-            { value: 'PKCE', label: 'Mobile & SPA Security', color: 'text-purple-600 dark:text-purple-400' },
-          ].map((stat) => (
-            <div
-              key={stat.value}
-              className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-1"
+    <div className="bg-zinc-50/70 dark:bg-zinc-950">
+      {/* Enterprise Hero + 4-Column Spec Bar */}
+      <section className="relative border-b border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+        <div className="bg-grid-architectural absolute inset-0 pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 space-y-10">
+          <div className="flex items-center gap-2 text-[11px] font-mono">
+            <Link
+              href="/"
+              className="font-semibold text-zinc-500 hover:text-zinc-950 dark:hover:text-white inline-flex items-center gap-1 transition-colors"
             >
-              <div className={`text-2xl font-black font-mono tracking-tight ${stat.color}`}>{stat.value}</div>
-              <div className="text-xs text-zinc-500 dark:text-zinc-400">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>180 CORE</span>
+            </Link>
+            <span className="text-zinc-400">/</span>
+            <span className="font-bold text-primary uppercase">180 IDENTITY &amp; VERIFY</span>
+          </div>
 
-      {/* Core Architectural Advantages */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="text-center space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-white">
-            Why Switch to 180 Identity?
-          </h2>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Eliminate traditional database credential leaks and password friction.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {AUTH_CAPABILITIES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Card key={item.title} className="bg-white dark:bg-zinc-950 border-zinc-200/80 dark:border-white/10">
-                <CardContent className="p-6 space-y-3">
-                  <div className="h-11 w-11 rounded-2xl bg-primary-subtle border border-primary-border text-primary dark:text-primary flex items-center justify-center">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-base font-bold text-zinc-950 dark:text-white">{item.title}</h3>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    {item.description}
-                  </p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 180 Verify Suite */}
-      <section id="verify" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-white dark:bg-zinc-950 border border-emerald-500/25 p-6 sm:p-10 space-y-8 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                Sovereign Document &amp; Biometric Suite
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-white">
-                180 Verify: Trustless Citizen KYC
-              </h2>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Official API Setu Government Registries, Razorpay IMPS Penny Drop, ArcFace AI Face
-                Match, and strict DOB/Name multi-attribute consensus.
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-zinc-300 dark:border-zinc-800 pb-10">
+            <div className="max-w-3xl space-y-4">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-primary">
+                <span className="h-1.5 w-1.5 bg-primary" />
+                <span>Universal Authentication Protocol // OIDC 1.0</span>
+              </div>
+              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-zinc-950 dark:text-white leading-[1.08]">
+                Universal Authentication.{' '}
+                <span className="text-primary">One-Tap WhatsApp &amp; Google SSO.</span>
+              </h1>
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+                Provide your users instant passwordless access with their universal 180 Profile. Standard OpenID Connect 1.0, RFC 7636 PKCE, and cryptographic RS256 asymmetric token verification.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2.5 shrink-0">
-              <Button
+
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleLaunchAuth}
+                disabled={isOpeningIdentity}
+                className="h-11 px-4 border border-primary bg-primary hover:bg-primary/90 text-white font-mono font-bold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+              >
+                <Key className="h-4 w-4" />
+                <span>{isOpeningIdentity ? 'CONNECTING...' : 'TEST 180 IDENTITY'}</span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+              </button>
+              <button
                 type="button"
                 onClick={handleLaunchVerify}
-                className="h-11 rounded-xl px-5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/20"
+                className="h-11 px-4 border border-emerald-600 bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <ScanLine className="h-4 w-4 mr-1.5" />
-                <span>Launch Bottom Sheet</span>
-              </Button>
-              <Button
-                variant="outline"
-                asChild
-                className="h-11 rounded-xl px-5 text-xs font-semibold"
+                <ScanLine className="h-4 w-4" />
+                <span>TEST 180 VERIFY</span>
+              </button>
+              <a
+                href={docsLink('identity-verify')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-11 px-4 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-primary text-xs font-mono font-semibold text-zinc-900 dark:text-zinc-100 inline-flex items-center gap-2 transition-colors"
               >
-                <a href={developerLink('/dashboard')} target="_blank" rel="noopener noreferrer">
-                  <span>Enable in Console</span>
-                  <ArrowRight className="h-4 w-4 ml-1.5" />
-                </a>
-              </Button>
+                <Code2 className="h-4 w-4 text-primary" />
+                <span>DOCS</span>
+                <ArrowRight className="h-3.5 w-3.5 text-zinc-400" />
+              </a>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 border border-zinc-300 dark:border-zinc-800 divide-y sm:divide-y-0 sm:divide-x divide-zinc-300 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
+            {[
+              { value: 'RS256', label: 'Asymmetric JWKS Keys' },
+              { value: '1-TAP', label: 'WhatsApp & Google Login' },
+              { value: 'OIDC 1.0', label: 'Standard Spec Compliant' },
+              { value: 'PKCE S256', label: 'Mobile & SPA Security' },
+            ].map((stat) => (
+              <div key={stat.value} className="p-4">
+                <div className="text-base font-black font-mono text-zinc-950 dark:text-white">{stat.value}</div>
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content Grids */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        {/* 3-Column Auth Capabilities */}
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+          {AUTH_CAPABILITIES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.code}
+                className="p-6 border-r border-b border-zinc-300 dark:border-zinc-800 flex flex-col justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="h-9 w-9 border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-primary flex items-center justify-center">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <span className="text-[10px] font-mono font-bold text-zinc-500 border border-zinc-200 dark:border-zinc-800 px-2 py-0.5">
+                      {item.code}
+                    </span>
+                  </div>
+                  <h2 className="text-sm font-bold text-zinc-950 dark:text-white">{item.title}</h2>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.description}</p>
+                </div>
+                <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 text-[10px] font-mono font-semibold text-zinc-500">
+                  {item.spec}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 180 Verify Suite */}
+        <div id="verify" className="border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+          <div className="px-6 py-4 border-b border-zinc-300 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-zinc-50 dark:bg-zinc-900/60">
+            <div>
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+                180 Verify // Sovereign Document &amp; Biometric Suite
+              </span>
+              <h2 className="text-base font-bold text-zinc-950 dark:text-white">
+                Trustless Citizen KYC Registries
+              </h2>
+            </div>
+            <span className="text-[11px] font-mono text-zinc-500">API SETU · ARCFACE 512-D</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-300 dark:divide-zinc-800">
             {VERIFY_MODULES.map((mod) => {
               const Icon = mod.icon;
               return (
-                <div
-                  key={mod.title}
-                  className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-white/10 space-y-2"
-                >
-                  <div className="flex items-center gap-2 text-xs font-bold text-zinc-950 dark:text-white">
-                    <Icon className="h-4 w-4 text-emerald-500 shrink-0" />
-                    <span>{mod.title}</span>
+                <div key={mod.code} className="p-5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <Icon className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-[10px] font-mono text-zinc-400">{mod.code}</span>
                   </div>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    {mod.detail}
-                  </p>
+                  <h3 className="text-xs font-bold text-zinc-950 dark:text-white">{mod.title}</h3>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">{mod.detail}</p>
                 </div>
               );
             })}
           </div>
         </div>
-      </section>
 
-      {/* Code Implementation Snippets */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/10 pb-4">
-          <div>
-            <h2 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-white">
-              Drop-In Integration in &lt;30 Lines
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
-              Choose your framework to view client and backend integration code
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-white/10 overflow-x-auto">
-            {(Object.keys(CODE_SNIPPETS) as IdentityCodeTab[]).map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setActiveCodeTab(tab)}
-                className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                  activeCodeTab === tab
-                    ? 'bg-primary text-white shadow-sm'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
-                }`}
-              >
-                {CODE_SNIPPETS[tab].label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-5 sm:p-6 shadow-2xl">
-          <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-              <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-              <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-              <span className="ml-2 text-xs font-mono text-zinc-400">{activeSnippet.filename}</span>
+        {/* Strict 1px Bordered Code Terminal */}
+        <div className="border border-zinc-300 dark:border-zinc-800 bg-zinc-950 text-zinc-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-zinc-800 bg-zinc-900">
+            <div className="flex flex-wrap items-center gap-1">
+              {(Object.keys(CODE_SNIPPETS) as IdentityCodeTab[]).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveCodeTab(tab)}
+                  className={`min-h-[32px] px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wide border transition-colors cursor-pointer ${
+                    activeCodeTab === tab
+                      ? 'bg-primary border-primary text-white'
+                      : 'border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
+                  }`}
+                >
+                  {CODE_SNIPPETS[tab].label}
+                </button>
+              ))}
             </div>
-            <Button
+            <button
               type="button"
-              variant="ghost"
-              size="sm"
               onClick={handleCopy}
-              className="h-9 px-3 rounded-lg text-xs text-zinc-300 hover:text-white hover:bg-white/10"
+              className="h-8 px-3 border border-zinc-700 bg-zinc-950 hover:bg-zinc-800 text-[11px] font-mono text-zinc-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              {copied ? <Check className="h-3.5 w-3.5 mr-1.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5 mr-1.5" />}
-              <span>{copied ? 'Copied' : 'Copy'}</span>
-            </Button>
+              {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copied ? 'COPIED' : 'COPY'}</span>
+            </button>
           </div>
-          <pre className="text-xs sm:text-sm text-zinc-200 overflow-x-auto leading-relaxed font-mono">
+          <div className="flex items-center justify-between px-4 py-2 border-b border-zinc-800/80 text-[11px] font-mono text-zinc-400">
+            <span className="inline-flex items-center gap-1.5">
+              <Terminal className="h-3.5 w-3.5 text-primary" />
+              {activeSnippet.filename}
+            </span>
+            <span>180 IDENTITY // INTEGRATION SPEC</span>
+          </div>
+          <pre className="p-5 text-xs text-zinc-200 overflow-x-auto leading-relaxed font-mono">
             <code>{activeSnippet.code}</code>
           </pre>
+        </div>
+
+        {/* Bottom Enterprise Console Bar */}
+        <div className="border border-zinc-800 bg-zinc-950 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-primary uppercase tracking-widest">
+              <Shield className="h-3.5 w-3.5" />
+              Sovereign Identity Infrastructure
+            </span>
+            <h2 className="text-xl font-black text-white">Register Your OAuth Application</h2>
+            <p className="text-xs text-zinc-400">
+              Generate your Client ID, configure Allowed Origins, and test 180 Identity &amp; Verify.
+            </p>
+          </div>
+          <a
+            href={developerLink('/dashboard')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-11 px-5 bg-white hover:bg-zinc-200 text-zinc-950 font-mono font-bold text-xs inline-flex items-center gap-2 shrink-0 transition-colors"
+          >
+            <span>OPEN DEVELOPER CONSOLE</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
 
@@ -518,7 +434,7 @@ export function IdentityShowcase() {
       <PlatformModal
         isOpen={showDemoModal && !!authPayload}
         onClose={() => setShowDemoModal(false)}
-        title="180 Identity Verification Complete"
+        title="180 Identity Handshake Verified"
         icon={CheckCircle2}
         iconBgClass="bg-emerald-500/10"
         iconColorClass="text-emerald-600 dark:text-emerald-400"
@@ -526,41 +442,15 @@ export function IdentityShowcase() {
       >
         {authPayload && (
           <div className="space-y-4 text-zinc-900 dark:text-white">
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Your application received the verified 180 Identity / Verify payload.
-            </p>
-            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 space-y-2 text-xs font-mono">
-              {authPayload.user?.name && (
-                <div>
-                  <span className="text-zinc-500">Name:</span>{' '}
-                  <span className="font-bold">{authPayload.user.name}</span>
-                </div>
-              )}
-              {authPayload.sessionId && (
-                <div>
-                  <span className="text-zinc-500">Session ID:</span>{' '}
-                  <span className="text-emerald-500">{authPayload.sessionId}</span>
-                </div>
-              )}
-              {authPayload.status && (
-                <div>
-                  <span className="text-zinc-500">Status:</span>{' '}
-                  <span className="text-primary font-bold">{authPayload.status}</span>
-                </div>
-              )}
-              {authPayload.code && (
-                <div>
-                  <span className="text-zinc-500">Auth Code:</span>{' '}
-                  <span className="text-purple-500 break-all">{authPayload.code}</span>
-                </div>
-              )}
-            </div>
+            <pre className="p-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-[11px] font-mono overflow-x-auto max-h-64">
+              {JSON.stringify(authPayload, null, 2)}
+            </pre>
             <Button
               type="button"
               onClick={() => setShowDemoModal(false)}
-              className="w-full h-11 rounded-xl bg-primary hover:bg-primary text-white font-bold text-xs"
+              className="w-full h-10 rounded-none bg-primary hover:bg-primary/90 text-white font-mono font-bold text-xs"
             >
-              Done &amp; Return
+              CLOSE
             </Button>
           </div>
         )}

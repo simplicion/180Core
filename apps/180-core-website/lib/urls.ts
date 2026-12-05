@@ -17,6 +17,10 @@ export const PROFILE_URL = trimTrailingSlash(
   process.env.NEXT_PUBLIC_PROFILE_URL || 'https://profile.180core.cloud'
 );
 
+export const PAY_URL = trimTrailingSlash(
+  process.env.NEXT_PUBLIC_PAY_URL || 'https://pay.180core.cloud'
+);
+
 export const DOCS_URL = trimTrailingSlash(
   process.env.NEXT_PUBLIC_DOCS_URL || `${DEVELOPERS_URL}/docs`
 );

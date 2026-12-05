@@ -7,8 +7,6 @@ import {
   Code2,
   Menu,
   X,
-  Shield,
-  CreditCard,
   ChevronDown,
   LogOut,
   ArrowRight,
@@ -26,12 +24,10 @@ import { purgeAuthSession, getStoredAuthToken } from '@/lib/auth';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [userProfile, setUserProfile] = useState<{ id?: string; name?: string; email?: string; username?: string } | null>(null);
 
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
@@ -144,15 +140,11 @@ export default function Navbar() {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setProductsDropdownOpen(false);
     setUserDropdownOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setProductsDropdownOpen(false);
-      }
       if (userDropdownRef.current && !userDropdownRef.current.contains(event.target as Node)) {
         setUserDropdownOpen(false);
       }
@@ -169,13 +161,8 @@ export default function Navbar() {
     toast.success('Signed out successfully');
   };
 
-  const isProductsActive =
-    pathname.startsWith('/products') ||
-    pathname === '/identity' ||
-    pathname === '/pay';
-
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200/80 dark:border-white/10 bg-white/90 dark:bg-black/85 backdrop-blur-xl transition-colors duration-200 shadow-xs">
+    <header className="sticky top-0 z-50 border-b border-zinc-300 dark:border-zinc-800 bg-white/95 dark:bg-black/90 backdrop-blur-xl transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Left: Clean Brand Logo */}
         <div className="flex items-center gap-6 shrink-0">
@@ -191,87 +178,26 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Center: Clean, Modern Tech Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-semibold">
-          {/* 1. Products Hover / Click Dropdown (Links to 180core.cloud main website) */}
-          <div
-            className="relative"
-            ref={dropdownRef}
-            onMouseEnter={() => setProductsDropdownOpen(true)}
-            onMouseLeave={() => setProductsDropdownOpen(false)}
+        {/* Center: Clean Enterprise Navigation Links */}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-semibold">
+          <a
+            href={`${getWebsiteUrl()}/pay`}
+            className="py-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
-            <button
-              type="button"
-              onClick={() => setProductsDropdownOpen(!productsDropdownOpen)}
-              className={`flex items-center gap-1.5 py-2 transition-colors cursor-pointer ${
-                productsDropdownOpen
-                  ? 'text-primary dark:text-primary font-bold'
-                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
-              }`}
-            >
-              <span>Products</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  productsDropdownOpen ? 'rotate-180 text-primary dark:text-primary' : 'opacity-60'
-                }`}
-              />
-            </button>
-
-            {/* Products Floating Dropdown */}
-            {productsDropdownOpen && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-80 z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/10 shadow-2xl p-2.5 space-y-1.5 backdrop-blur-xl">
-                  <a
-                    href={`${getWebsiteUrl()}/products/identity`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setProductsDropdownOpen(false)}
-                    className="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-900/80 transition-colors group"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-primary-subtle dark:bg-primary border border-primary-border dark:border-primary-border text-primary dark:text-primary flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
-                      <Shield className="w-4.5 h-4.5" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
-                        <span>180 Identity</span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-primary-subtle dark:bg-primary text-primary dark:text-primary border border-primary-border dark:border-primary-border">
-                          Auth &amp; SSO
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                        Universal Single Sign-On, 1-tap WhatsApp OTP, and RS256 JWKS tokens.
-                      </p>
-                    </div>
-                  </a>
-
-                  <a
-                    href={`${getWebsiteUrl()}/products/pay`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setProductsDropdownOpen(false)}
-                    className="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-900/80 transition-colors group"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
-                      <CreditCard className="w-4.5 h-4.5" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
-                        <span>180 Pay</span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-purple-50 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-500/30">
-                          1-Click Pay
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                        Instant popup checkouts, 180 wallet balances, and 2-way signed webhooks.
-                      </p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* 2. Docs Link */}
+            180 Pay
+          </a>
+          <a
+            href={`${getWebsiteUrl()}/identity`}
+            className="py-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+          >
+            180 Identity
+          </a>
+          <a
+            href={`${getWebsiteUrl()}/security`}
+            className="py-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+          >
+            Security
+          </a>
           <Link
             href="/docs"
             className={`py-2 transition-colors flex items-center gap-1 cursor-pointer ${
@@ -396,53 +322,44 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-black/95 px-4 pt-3 pb-6 space-y-3 backdrop-blur-2xl shadow-xl animate-in slide-in-from-top-2 duration-200">
-          <div className="space-y-1">
-            <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider px-4">
-              Products (180core.cloud)
-            </span>
-            <a
-              href={`${getWebsiteUrl()}/products/identity`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5"
-            >
-              <div className="flex items-center gap-2.5">
-                <Shield className="w-4 h-4 text-primary dark:text-primary" />
-                <span>180 Identity (Auth &amp; SSO)</span>
-              </div>
-              <span className="text-[10px] text-primary dark:text-primary font-bold">OIDC 1.0</span>
-            </a>
-
-            <a
-              href={`${getWebsiteUrl()}/products/pay`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5"
-            >
-              <div className="flex items-center gap-2.5">
-                <CreditCard className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                <span>180 Pay (Payments)</span>
-              </div>
-              <span className="text-[10px] text-purple-600 dark:text-purple-400 font-bold">1-Click</span>
-            </a>
-          </div>
+        <div className="md:hidden border-t border-zinc-300 dark:border-zinc-800 bg-white/95 dark:bg-black/95 px-4 pt-3 pb-6 space-y-1 backdrop-blur-2xl animate-in slide-in-from-top-2 duration-200">
+          <a
+            href={`${getWebsiteUrl()}/pay`}
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between px-3 py-3 min-h-[44px] border-b border-zinc-200 dark:border-zinc-800 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5"
+          >
+            <span>180 Pay</span>
+            <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+          </a>
 
           <a
-            href={getDocsUrl(DOCS_LINKS.CORE_OVERVIEW)}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`${getWebsiteUrl()}/identity`}
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5 min-h-[44px]"
+            className="flex items-center justify-between px-3 py-3 min-h-[44px] border-b border-zinc-200 dark:border-zinc-800 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5"
           >
-            <div className="flex items-center gap-3">
-              <Code2 className="w-4 h-4 text-primary dark:text-primary" />
+            <span>180 Identity</span>
+            <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+          </a>
+
+          <a
+            href={`${getWebsiteUrl()}/security`}
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between px-3 py-3 min-h-[44px] border-b border-zinc-200 dark:border-zinc-800 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5"
+          >
+            <span>Security</span>
+            <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+          </a>
+
+          <Link
+            href="/docs"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between px-3 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/5 min-h-[44px]"
+          >
+            <div className="flex items-center gap-2.5">
+              <Code2 className="w-4 h-4 text-primary" />
               <span>Docs</span>
             </div>
-            <ExternalLink className="w-3 h-3 text-zinc-400" />
-          </a>
+          </Link>
 
           {/* Auth Action on Mobile */}
           <div className="pt-3 border-t border-zinc-200 dark:border-white/10">

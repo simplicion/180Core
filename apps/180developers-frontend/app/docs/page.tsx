@@ -74,6 +74,9 @@ const DOCS_NAV: DocItem[] = [
   { id: 'api-reference', title: 'REST Endpoints & Schemas', category: 'API Reference' },
 ];
 
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'https://api.180core.cloud').replace(/\/+$/, '');
+const WEBSITE_URL = (process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://180core.cloud').replace(/\/+$/, '');
+
 function DocsContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -110,9 +113,10 @@ function DocsContent() {
   const categories = ['Getting Started', '180 Identity', '180 Pay', 'API Reference'] as const;
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 flex font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-background text-foreground font-sans transition-colors duration-200">
+      <div className="max-w-7xl mx-auto border-x border-zinc-300 dark:border-zinc-800 flex min-h-screen">
       {/* ── SIDEBAR NAVIGATION ────────────────────────────────────────────── */}
-      <aside className="w-72 shrink-0 border-r border-zinc-200 dark:border-white/10 p-6 hidden md:flex flex-col justify-between sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto bg-zinc-50/70 dark:bg-zinc-950/70 backdrop-blur-md">
+      <aside className="w-72 shrink-0 border-r border-zinc-300 dark:border-zinc-800 p-6 hidden md:flex flex-col justify-between sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto bg-background">
         <div className="space-y-6">
           {/* Search Box */}
           <div className="relative">
@@ -122,7 +126,7 @@ function DocsContent() {
               placeholder="Search documentation..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs focus:outline-none focus:border-primary-border transition-colors"
+              className="w-full pl-9 pr-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 text-xs font-mono focus:outline-none focus:border-primary transition-colors"
             />
           </div>
 
@@ -133,29 +137,29 @@ function DocsContent() {
               if (items.length === 0) return null;
 
               return (
-                <div key={cat} className="space-y-2">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 block px-2">
-                    {cat}
+                <div key={cat} className="space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-muted-foreground block px-2">
+                    // {cat}
                   </span>
-                  <div className="space-y-1">
+                  <div className="border border-zinc-300 dark:border-zinc-800 divide-y divide-zinc-300 dark:divide-zinc-800">
                     {items.map((item) => (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => selectSection(item.id)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-left ${
+                        className={`w-full flex items-center justify-between px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer text-left ${
                           activeSection === item.id
-                            ? 'bg-primary text-white shadow-sm'
-                            : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-white'
+                            ? 'bg-primary text-white'
+                            : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-white'
                         }`}
                       >
                         <span className="truncate">{item.title}</span>
                         {item.badge && (
                           <span
-                            className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold ${
+                            className={`text-[9px] font-mono px-1.5 py-0.5 font-bold uppercase ${
                               activeSection === item.id
                                 ? 'bg-white/20 text-white'
-                                : 'bg-primary-subtle text-primary dark:text-primary border border-primary-border'
+                                : 'bg-zinc-100 dark:bg-zinc-900 text-primary border border-zinc-300 dark:border-zinc-700'
                             }`}
                           >
                             {item.badge}
@@ -171,23 +175,23 @@ function DocsContent() {
         </div>
 
         {/* Sidebar Footer */}
-        <div className="pt-6 border-t border-zinc-200 dark:border-white/10 text-[11px] text-zinc-500 space-y-1">
-          <div className="flex items-center gap-1.5 font-bold text-zinc-700 dark:text-zinc-300">
+        <div className="pt-6 border-t border-zinc-300 dark:border-zinc-800 text-[11px] font-mono text-muted-foreground space-y-1">
+          <div className="flex items-center gap-1.5 font-bold text-foreground">
             <Lock className="w-3 h-3 text-emerald-500" />
-            <span>Sovereign Security Standard</span>
+            <span>SOVEREIGN SECURITY</span>
           </div>
           <p>OIDC 1.0 • RS256 • DPDP Act 2023</p>
         </div>
       </aside>
 
       {/* ── MAIN DOCUMENTATION CONTENT ────────────────────────────────────── */}
-      <main className="flex-1 max-w-4xl mx-auto p-6 md:p-12 space-y-10 min-w-0">
+      <main className="flex-1 p-6 md:p-12 space-y-10 min-w-0">
         {/* Mobile Category Selector */}
         <div className="md:hidden">
           <select
             value={activeSection}
             onChange={(e) => selectSection(e.target.value as DocSection)}
-            className="w-full p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold"
+            className="w-full p-2.5 bg-background border border-zinc-300 dark:border-zinc-800 text-xs font-mono font-semibold"
           >
             {DOCS_NAV.map((i) => (
               <option key={i.id} value={i.id}>
@@ -199,45 +203,51 @@ function DocsContent() {
 
         {/* SECTION 1: OVERVIEW */}
         {activeSection === 'overview' && (
-          <article className="space-y-6">
-            <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-primary dark:text-primary uppercase tracking-wider">
-                Getting Started
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-primary uppercase tracking-widest">
+                // GETTING STARTED
               </span>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
-                Platform Architecture & Overview
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                Platform Architecture &amp; Overview
               </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                180 Core provides enterprise-grade sovereign identity, document & biometric verification, and global payment infrastructure.
+              <p className="text-sm text-muted-foreground">
+                180 Core provides enterprise-grade sovereign identity, document &amp; biometric verification, and global payment infrastructure.
               </p>
             </div>
 
-            <div className="prose prose-zinc dark:prose-invert max-w-none text-xs sm:text-sm space-y-4">
-              <p>
+            <div className="space-y-6 text-xs sm:text-sm">
+              <p className="text-muted-foreground leading-relaxed">
                 Modern applications waste thousands of engineering hours building authentication screens, OTP providers, KYC workflows, and payment checkouts. 180 Core solves this by decoupling the identity and payment layers into an autonomous, sovereign engine.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose pt-2">
-                <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2 shadow-xs">
-                  <div className="flex items-center gap-2 text-primary dark:text-primary font-bold text-sm">
-                    <Shield className="w-4 h-4" /> 180 Identity & Verify
+              <div className="grid grid-cols-1 sm:grid-cols-2 border border-zinc-300 dark:border-zinc-800 divide-y sm:divide-y-0 sm:divide-x divide-zinc-300 dark:divide-zinc-800">
+                <div className="p-6 space-y-2 bg-zinc-50/50 dark:bg-zinc-950/50">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-primary font-bold text-sm">
+                      <Shield className="w-4 h-4" /> 180 Identity &amp; Verify
+                    </div>
+                    <span className="text-[10px] font-mono text-muted-foreground">MOD-01</span>
                   </div>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
                     OIDC / OAuth 2.0 PKCE Universal SSO, WhatsApp 1-tap login, WebAuthn Passkeys, and the 180 Verify suite (API Setu, Razorpay Penny Drop, ArcFace Face Match, and strict DOB/Name matching).
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2 shadow-xs">
-                  <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-bold text-sm">
-                    <CreditCard className="w-4 h-4" /> 180 Pay & Ledger
+                <div className="p-6 space-y-2 bg-zinc-50/50 dark:bg-zinc-950/50">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-bold text-sm">
+                      <CreditCard className="w-4 h-4" /> 180 Pay &amp; Ledger
+                    </div>
+                    <span className="text-[10px] font-mono text-muted-foreground">MOD-02</span>
                   </div>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
                     Dual-Gateway checkout (Razorpay + Stripe), real-time Purchasing Power Parity (PPP) in 135+ currencies, automated subscriptions, and cryptographic HMAC webhooks.
                   </p>
                 </div>
               </div>
 
-              <h3 className="text-base font-bold text-zinc-950 dark:text-white pt-4">Zero-Custom-Screen Architecture</h3>
+              <h3 className="text-base font-bold text-foreground pt-2">Zero-Custom-Screen Architecture</h3>
               <p>
                 Relying applications do not need to install any npm package or design/maintain login or checkout screens. Simply include the official auto-updating CDN <code className="text-xs bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded">&lt;script&gt;</code> tag (<code className="text-xs bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded">180-core-sdk.min.js</code>), which provides turnkey bottom sheets (80% viewport) and popups that handle end-to-end user workflows and post signed responses back to your app.
               </p>
@@ -247,23 +257,23 @@ function DocsContent() {
 
         {/* SECTION 2: QUICKSTART */}
         {activeSection === 'quickstart' && (
-          <article className="space-y-6">
-            <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-primary dark:text-primary uppercase tracking-wider">
-                Getting Started
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-primary uppercase tracking-widest">
+                // GETTING STARTED
               </span>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                 5-Minute Quickstart
               </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="text-sm text-muted-foreground">
                 Drop in one auto-updating CDN script tag — no npm install or package bundling required.
               </p>
             </div>
 
             <div className="space-y-6 text-xs sm:text-sm">
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">1. Add the Auto-Updating CDN Script (No Install Required)</h3>
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 flex items-center justify-between gap-2 text-zinc-300 font-mono text-xs overflow-x-auto">
+                <h3 className="font-bold text-sm text-foreground">1. Add the Auto-Updating CDN Script (No Install Required)</h3>
+                <div className="bg-zinc-950 p-4 border border-zinc-800 flex items-center justify-between gap-2 text-zinc-300 font-mono text-xs overflow-x-auto">
                   <span>{`<script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>`}</span>
                   <button
                     onClick={() => copyToClipboard(`<script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>`, 'install')}
@@ -272,7 +282,7 @@ function DocsContent() {
                     {copiedKey === 'install' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-muted-foreground">
                   Always loads the latest 180 Pay &amp; Identity SDK automatically (mirrored on{' '}
                   <code>{`${process.env.NEXT_PUBLIC_PROFILE_URL || ''}/sdk/v1/180-core-sdk.min.js`}</code> and{' '}
                   <code>{`${process.env.NEXT_PUBLIC_DEVELOPERS_URL || ''}/sdk/v1/180-core-sdk.min.js`}</code>).
@@ -280,8 +290,8 @@ function DocsContent() {
               </div>
 
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">2. Launch 180 Identity SSO</h3>
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 relative font-mono text-xs text-zinc-300 overflow-x-auto">
+                <h3 className="font-bold text-sm text-foreground">2. Launch 180 Identity SSO</h3>
+                <div className="bg-zinc-950 p-4 border border-zinc-800 relative font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Add once in <head> or layout -->
 <script src="${process.env.NEXT_PUBLIC_PROFILE_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
@@ -298,8 +308,8 @@ function DocsContent() {
               </div>
 
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">3. Launch 180 Pay Checkout (Bottom Sheet)</h3>
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 relative font-mono text-xs text-zinc-300 overflow-x-auto">
+                <h3 className="font-bold text-sm text-foreground">3. Launch 180 Pay Checkout (Bottom Sheet)</h3>
+                <div className="bg-zinc-950 p-4 border border-zinc-800 relative font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Add once in <head> or layout (auto-updates automatically) -->
 <script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
@@ -320,59 +330,59 @@ function DocsContent() {
 
         {/* SECTION 3: 180 VERIFY */}
         {activeSection === 'identity-verify' && (
-          <article className="space-y-6">
-            <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                180 Identity Suite
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+                // 180 IDENTITY SUITE
               </span>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
-                180 Verify: Sovereign Documents, Banking & Biometrics
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                180 Verify: Sovereign Documents, Banking &amp; Biometrics
               </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="text-sm text-muted-foreground">
                 Official Government of India (API Setu) registry lookups, Razorpay IMPS Penny Drop, ArcFace AI face matching, and strict multi-attribute cross-document consensus.
               </p>
             </div>
 
             <div className="space-y-6 text-xs sm:text-sm">
-              <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 space-y-1">
-                <div className="font-bold flex items-center gap-1.5">
+              <div className="p-5 border border-emerald-500/40 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300 space-y-1.5">
+                <div className="font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" /> Multi-Attribute Consistency Engine Active
                 </div>
                 <p className="text-xs leading-relaxed">
-                  180 Verify strictly checks <strong>Date of Birth (DOB)</strong>, <strong>Father's Name</strong>, and <strong>Gender</strong> in addition to Name across PAN, DL, Aadhaar, and Bank records. If conflicting DOBs or names are presented, the request is immediately rejected with <code className="bg-emerald-950/20 px-1 py-0.5 rounded font-mono">DOCUMENT_DOB_MISMATCH</code>.
+                  180 Verify strictly checks <strong>Date of Birth (DOB)</strong>, <strong>Father&apos;s Name</strong>, and <strong>Gender</strong> in addition to Name across PAN, DL, Aadhaar, and Bank records. If conflicting DOBs or names are presented, the request is immediately rejected with <code className="bg-emerald-950/20 px-1 py-0.5 font-mono">DOCUMENT_DOB_MISMATCH</code>.
                 </p>
               </div>
 
               {/* Supported Registries */}
               <div className="space-y-3">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">Supported Verification Modules</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
-                    <span className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">Supported Verification Modules</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 border border-zinc-300 dark:border-zinc-800 divide-y sm:divide-y-0 sm:divide-x divide-zinc-300 dark:divide-zinc-800">
+                  <div className="p-4 space-y-1.5 border-b border-zinc-300 dark:border-zinc-800">
+                    <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                       <FileText className="w-3.5 h-3.5 text-primary" /> Income Tax PAN
                     </span>
-                    <p className="text-[11px] text-zinc-500">10-Digit PAN validation, registered legal name, father's name, and Aadhaar seeding status.</p>
+                    <p className="text-[11px] text-muted-foreground">10-Digit PAN validation, registered legal name, father&apos;s name, and Aadhaar seeding status.</p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
-                    <span className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
-                      <CreditCard className="w-3.5 h-3.5 text-primary" /> MoRTH Driving License & RC
+                  <div className="p-4 space-y-1.5 border-b border-zinc-300 dark:border-zinc-800">
+                    <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                      <CreditCard className="w-3.5 h-3.5 text-primary" /> MoRTH Driving License &amp; RC
                     </span>
-                    <p className="text-[11px] text-zinc-500">Parivahan registry check: validity dates, vehicle classes (LMV, MCWG), and Vehicle RC fitness.</p>
+                    <p className="text-[11px] text-muted-foreground">Parivahan registry check: validity dates, vehicle classes (LMV, MCWG), and Vehicle RC fitness.</p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
-                    <span className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-primary" /> Bank IMPS Penny Drop & UPI
+                  <div className="p-4 space-y-1.5">
+                    <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                      <Building2 className="w-3.5 h-3.5 text-primary" /> Bank IMPS Penny Drop &amp; UPI
                     </span>
-                    <p className="text-[11px] text-zinc-500">Razorpay fund validation deposits ₹1 into user account to retrieve official bank holder name.</p>
+                    <p className="text-[11px] text-muted-foreground">Razorpay fund validation deposits ₹1 into user account to retrieve official bank holder name.</p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
-                    <span className="font-bold text-xs text-zinc-950 dark:text-white flex items-center gap-1.5">
+                  <div className="p-4 space-y-1.5">
+                    <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
                       <Eye className="w-3.5 h-3.5 text-primary" /> ArcFace AI Biometrics
                     </span>
-                    <p className="text-[11px] text-zinc-500">512-D normalized vector cosine similarity comparing live camera selfie to ID card photos with eye-blink liveness.</p>
+                    <p className="text-[11px] text-muted-foreground">512-D normalized vector cosine similarity comparing live camera selfie to ID card photos with eye-blink liveness.</p>
                   </div>
                 </div>
               </div>
@@ -380,13 +390,13 @@ function DocsContent() {
               {/* Code Example: Full KYC Orchestration */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-zinc-950 dark:text-white">Full KYC Orchestration API</h3>
-                  <span className="text-[10px] font-mono bg-zinc-200 dark:bg-zinc-800 px-2 py-0.5 rounded">POST /api/v1/identity/verify/full-kyc</span>
+                  <h3 className="font-bold text-sm text-foreground">Full KYC Orchestration API</h3>
+                  <span className="text-[10px] font-mono border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-2 py-0.5">POST /api/v1/identity/verify/full-kyc</span>
                 </div>
 
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
+                <div className="bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`// Request Payload: Full Multi-Document KYC
-const response = await fetch('https://api.180core.cloud/api/v1/identity/verify/full-kyc', {
+const response = await fetch('${API_URL}/api/v1/identity/verify/full-kyc', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
@@ -405,8 +415,8 @@ console.log(data.status); // "APPROVED"`}</pre>
 
               {/* SDK One-Liner */}
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">One-Liner Client SDK Bottom Sheet</h3>
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
+                <h3 className="font-bold text-sm text-foreground">One-Liner Client SDK Bottom Sheet</h3>
+                <div className="bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Include CDN SDK once in <head> -->
 <script src="${process.env.NEXT_PUBLIC_PROFILE_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
@@ -428,27 +438,27 @@ console.log(data.status); // "APPROVED"`}</pre>
 
         {/* SECTION 4: 180 PAY CHECKOUT */}
         {activeSection === 'pay-checkout' && (
-          <article className="space-y-6">
-            <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
-                180 Pay Suite
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+                // 180 PAY SUITE
               </span>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                 Universal 1-Click Checkout
               </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="text-sm text-muted-foreground">
                 Hybrid routing between Razorpay (Domestic) and Stripe (Global) with zero custom checkout screens.
               </p>
             </div>
 
             <div className="space-y-6 text-xs sm:text-sm">
-              <p>
-                180 Pay dynamically assesses the customer's region, currency, and device. Domestic Indian transactions route via Razorpay (UPI auto-pay, netbanking, cards), while international orders route via Stripe (Apple Pay, Google Pay, global credit cards).
+              <p className="text-muted-foreground leading-relaxed">
+                180 Pay dynamically assesses the customer&apos;s region, currency, and device. Domestic Indian transactions route via Razorpay (UPI auto-pay, netbanking, cards), while international orders route via Stripe (Apple Pay, Google Pay, global credit cards).
               </p>
 
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">Launch Universal Checkout via CDN Script (React / Next.js / HTML)</h3>
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
+                <h3 className="font-bold text-sm text-foreground">Launch Universal Checkout via CDN Script (React / Next.js / HTML)</h3>
+                <div className="bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- 1. Load the auto-updating CDN script in index.html / layout.tsx (NO npm install) -->
 <script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
@@ -469,8 +479,8 @@ function handleCheckout(sessionId) {
               </div>
 
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">HTML / Web Component Drop-In</h3>
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
+                <h3 className="font-bold text-sm text-foreground">HTML / Web Component Drop-In</h3>
+                <div className="bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`<!-- Drop-in Web Component for static HTML or Shopify -->
 <script src="${process.env.NEXT_PUBLIC_PAY_URL || ''}/sdk/v1/180-core-sdk.min.js" async></script>
 
@@ -488,27 +498,27 @@ function handleCheckout(sessionId) {
 
         {/* SECTION 5: WEBHOOKS */}
         {activeSection === 'pay-webhooks' && (
-          <article className="space-y-6">
-            <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
-                Security & Events
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+                // SECURITY &amp; EVENTS
               </span>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                 Cryptographic Webhook Verification
               </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="text-sm text-muted-foreground">
                 Verify HMAC SHA-256 signatures with replay attack protection.
               </p>
             </div>
 
             <div className="space-y-6 text-xs sm:text-sm">
-              <p>
-                All webhook requests dispatched by 180 Core carry the <code className="bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded font-mono">X-180-Signature</code> header. Verify it using your webhook secret to prevent tampering.
+              <p className="text-muted-foreground">
+                All webhook requests dispatched by 180 Core carry the <code className="bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 font-mono">X-180-Signature</code> header. Verify it using your webhook secret to prevent tampering.
               </p>
 
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-zinc-950 dark:text-white">Node.js Express Webhook Verification</h3>
-                <div className="rounded-2xl bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
+                <h3 className="font-bold text-sm text-foreground">Node.js Express Webhook Verification</h3>
+                <div className="bg-zinc-950 p-4 border border-zinc-800 font-mono text-xs text-zinc-300 overflow-x-auto">
                   <pre>{`import express from 'express';
 import crypto from 'crypto';
 
@@ -543,39 +553,39 @@ app.post('/api/webhooks/180', express.raw({ type: 'application/json' }), (req, r
           activeSection === 'pay-subscriptions' ||
           activeSection === 'pay-sdk' ||
           activeSection === 'api-reference') && (
-          <article className="space-y-6">
-            <div className="space-y-2 border-b border-zinc-200 dark:border-white/10 pb-6">
-              <span className="text-xs font-mono font-bold text-primary dark:text-primary uppercase tracking-wider">
-                Specification & Reference
+          <article className="space-y-8">
+            <div className="space-y-2 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+              <span className="text-[11px] font-mono font-bold text-primary uppercase tracking-widest">
+                // SPECIFICATION &amp; REFERENCE
               </span>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                 {DOCS_NAV.find((n) => n.id === activeSection)?.title}
               </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="text-sm text-muted-foreground">
                 Detailed integration specification for 180 Core developers.
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-4 text-xs sm:text-sm">
-              <p className="text-zinc-700 dark:text-zinc-300">
-                To test live flows, you can launch the live product simulators from the product pages:
+            <div className="p-6 bg-zinc-50/50 dark:bg-zinc-950/50 border border-zinc-300 dark:border-zinc-800 space-y-4 text-xs sm:text-sm">
+              <p className="text-muted-foreground">
+                To test live flows, you can launch the live product sandboxes from the product pages or manage your OAuth clients in the Developer Console:
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/products/identity"
-                  className="px-4 py-2 rounded-xl bg-primary text-white font-bold text-xs flex items-center gap-1.5 shadow-sm"
+                <a
+                  href={`${WEBSITE_URL}/identity`}
+                  className="px-4 py-2 bg-primary text-white font-bold text-xs flex items-center gap-1.5"
                 >
                   <Shield className="w-3.5 h-3.5" /> 180 Identity Hub
-                </Link>
-                <Link
-                  href="/products/pay"
-                  className="px-4 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm"
+                </a>
+                <a
+                  href={`${WEBSITE_URL}/pay`}
+                  className="px-4 py-2 bg-purple-600 text-white font-bold text-xs flex items-center gap-1.5"
                 >
                   <CreditCard className="w-3.5 h-3.5" /> 180 Pay Hub
-                </Link>
+                </a>
                 <Link
                   href="/dashboard"
-                  className="px-4 py-2 rounded-xl bg-zinc-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 border border-zinc-300 dark:border-zinc-700 bg-background text-foreground font-bold text-xs flex items-center gap-1.5"
                 >
                   <Terminal className="w-3.5 h-3.5" /> Developer Console
                 </Link>
@@ -584,6 +594,7 @@ app.post('/api/webhooks/180', express.raw({ type: 'application/json' }), (req, r
           </article>
         )}
       </main>
+      </div>
     </div>
   );
 }
