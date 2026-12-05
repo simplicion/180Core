@@ -16,32 +16,16 @@ export function SiteHeader() {
       }
       navItems={[
         {
-          label: 'Product',
-          children: [
-            {
-              label: '180 Identity (OIDC)',
-              href: '/identity',
-              description: 'Passwordless OpenID Connect, passkeys, and biometric KYC.',
-            },
-            {
-              label: '180 Pay',
-              href: '/pay',
-              description: 'Multi-gateway checkout, Direct UPI, and instant payment links.',
-            },
-            {
-              label: 'Security & Compliance',
-              href: '/security',
-              description: 'AES-256-GCM encryption, signed webhooks, and audit trails.',
-            },
-          ],
-        },
-        {
           label: '180 Pay',
           href: '/pay',
         },
         {
-          label: 'Identity',
+          label: '180 Identity',
           href: '/identity',
+        },
+        {
+          label: 'Security',
+          href: '/security',
         },
         {
           label: 'Docs',
