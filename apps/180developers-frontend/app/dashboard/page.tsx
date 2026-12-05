@@ -1265,213 +1265,249 @@ function DeveloperDashboardContent() {
         />
 
         {/* Dynamic Dashboard Page Content */}
-        <main className="p-4 sm:p-6 lg:p-8 max-w-[1600px] mx-auto w-full space-y-8 flex-1 relative z-10 animate-page-enter">
+        <main className="w-full flex-1 relative z-10 animate-page-enter">
           {/* ─────────────────────────────────────────────────────────────────────────
               TAB 1: PROJECTS (Default Console List)
               ───────────────────────────────────────────────────────────────────────── */}
           {activeTab === 'apps' && (
-            <div className="space-y-6 animate-in fade-in duration-200">
-              {/* Search & Filter Controls */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2" />
+            <div className="animate-in fade-in duration-200">
+              {/* Enterprise Hero Command Band */}
+              <section className="enterprise-hero">
+                <div className="bg-grid-architectural absolute inset-0 pointer-events-none" />
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-300 dark:border-zinc-800 pb-6">
+                    <div className="space-y-2">
+                      <div className="enterprise-eyebrow">
+                        <span className="h-1.5 w-1.5 bg-primary" />
+                        <span>Developer Console // Application Registry</span>
+                      </div>
+                      <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-white">
+                        Registered Applications
+                      </h1>
+                      <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                        Manage OAuth 2.0 clients, 180 Identity SSO scopes, and 180 Pay dual-gateway ledger configurations.
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleOpenCreateModal}
+                      className="enterprise-btn-primary shrink-0 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>NEW PROJECT</span>
+                      {billingStatus && !billingStatus.canCreateMore && (
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 bg-amber-500/20 text-amber-300 font-bold">
+                          UPGRADE
+                        </span>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* 3-Column Telemetry Strip */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 border-x border-b border-zinc-300 dark:border-zinc-800 divide-y sm:divide-y-0 sm:divide-x divide-zinc-300 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
+                    <div className="p-3.5 flex items-center justify-between text-xs font-mono">
+                      <span className="text-zinc-500">REGISTERED APPS</span>
+                      <span className="font-bold text-zinc-950 dark:text-white tabular-nums">{apps.length}</span>
+                    </div>
+                    <div className="p-3.5 flex items-center justify-between text-xs font-mono">
+                      <span className="text-zinc-500">PROTOCOL</span>
+                      <span className="font-bold text-zinc-950 dark:text-white">OIDC RS256 · 180 PAY</span>
+                    </div>
+                    <div className="p-3.5 flex items-center justify-between text-xs font-mono">
+                      <span className="text-zinc-500">WORKSPACE PLAN</span>
+                      <span className="font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                        {billingStatus?.planName || 'ACTIVE'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+                {/* Search & Filter Strip */}
+                <div className="relative">
+                  <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Filter applications by name or client_id..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-[#101012] border border-zinc-200/80 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-primary-border shadow-xs"
+                    className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 text-xs font-mono text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:border-primary transition-colors"
                   />
                 </div>
 
-
-
-                {/* + New Project Action Button */}
-                <Button
-                  onClick={handleOpenCreateModal}
-                  className="rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 font-bold text-xs py-3 px-4 shadow-sm flex items-center gap-2 shrink-0 cursor-pointer min-h-[44px]"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>New Project</span>
-                  {billingStatus && !billingStatus.canCreateMore && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold">
-                      Upgrade
-                    </span>
-                  )}
-                </Button>
-              </div>
-
-              {/* Plan Limit / Capacity Alert Banner */}
-              {billingStatus && !billingStatus.canCreateMore && (
-                <div className="rounded-2xl p-4 sm:p-5 border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in duration-200">
-                  <div className="flex items-start sm:items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-sm font-bold text-zinc-950 dark:text-white">
-                          Project Limit Reached ({billingStatus.totalProjects}/{billingStatus.maxProjectsAllowed})
-                        </h4>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">
-                          {billingStatus.planName}
-                        </span>
+                {/* Plan Limit / Capacity Alert Banner */}
+                {billingStatus && !billingStatus.canCreateMore && (
+                  <div className="p-4 sm:p-5 border border-amber-500/40 bg-amber-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-start sm:items-center gap-3.5">
+                      <div className="w-10 h-10 border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <Sparkles className="w-4 h-4" />
                       </div>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
-                        {billingStatus.message ||
-                          'You have reached your included project limit. Upgrade with 180 Pay to create more applications.'}
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h4 className="text-sm font-bold text-zinc-950 dark:text-white">
+                            Project Limit Reached ({billingStatus.totalProjects}/{billingStatus.maxProjectsAllowed})
+                          </h4>
+                          <span className="enterprise-spec-tag text-amber-600 dark:text-amber-400">
+                            {billingStatus.planName}
+                          </span>
+                        </div>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
+                          {billingStatus.message ||
+                            'You have reached your included project limit. Upgrade with 180 Pay to create more applications.'}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setShowPlanLimitModal(true)}
+                        className="h-9 px-3.5 border border-amber-600 bg-amber-600 hover:bg-amber-500 text-white font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Wallet className="w-3.5 h-3.5" />
+                        <span>UPGRADE PLAN</span>
+                      </button>
+                      <Link
+                        href="/billing"
+                        className="h-9 px-3.5 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 hover:border-primary inline-flex items-center"
+                      >
+                        BILLING
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
+                {/* Applications Matrix */}
+                {filteredApps.length === 0 ? (
+                  <div className="border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-12 text-center space-y-4">
+                    <div className="w-11 h-11 border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-primary mx-auto flex items-center justify-center">
+                      <Key className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-sm font-bold text-zinc-950 dark:text-white uppercase font-mono tracking-wider">
+                        No Applications Found
+                      </h3>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
+                        {searchQuery
+                          ? `No applications matched "${searchQuery}". Clear your search query to see all applications.`
+                          : 'You have not registered any applications yet. Register your first OAuth 2.0 client to start building.'}
                       </p>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <Button
-                      onClick={() => setShowPlanLimitModal(true)}
-                      size="sm"
-                      className="rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs px-4 py-2 shadow-sm cursor-pointer"
+                    <button
+                      type="button"
+                      onClick={handleOpenCreateModal}
+                      className="enterprise-btn-primary mx-auto cursor-pointer"
                     >
-                      <Wallet className="w-3.5 h-3.5 mr-1.5" />
-                      <span>Upgrade Plan</span>
-                    </Button>
-                    <Link
-                      href="/billing"
-                      className="text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 transition-colors"
-                    >
-                      View Billing
-                    </Link>
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>REGISTER FIRST APP</span>
+                    </button>
                   </div>
-                </div>
-              )}
+                ) : (
+                  <div className="enterprise-matrix grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    {filteredApps.map((app) => (
+                      <div
+                        key={app.id}
+                        onClick={() => {
+                          const slug = getAppSlug(app);
+                          if (app.enablePay ?? true) {
+                            router.push(`/apps/${slug}/pay`);
+                          } else if (app.enableAuth) {
+                            router.push(`/apps/${slug}/identity/users`);
+                          } else {
+                            handleOpenSettingsDrawer(app);
+                          }
+                        }}
+                        className="enterprise-cell flex flex-col justify-between gap-5 cursor-pointer group"
+                      >
+                        <div className="space-y-3">
+                          {/* Top Row: Square Icon + Status Code + Actions */}
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-3 min-w-0">
+                              {app.logoUrl ? (
+                                <img
+                                  src={app.logoUrl}
+                                  alt={app.name}
+                                  className="w-9 h-9 object-cover border border-zinc-300 dark:border-zinc-700 shrink-0"
+                                />
+                              ) : (
+                                <div className="w-9 h-9 border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-primary flex items-center justify-center font-mono font-bold text-xs shrink-0">
+                                  {app.name[0]?.toUpperCase() || 'A'}
+                                </div>
+                              )}
+                              <span className="enterprise-spec-tag text-emerald-600 dark:text-emerald-400">
+                                ACTIVE
+                              </span>
+                            </div>
 
-              {/* Applications Grid */}
-              {filteredApps.length === 0 ? (
-                <div className="rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-12 text-center space-y-4 shadow-xs">
-                  <div className="w-12 h-12 rounded-2xl bg-primary-subtle dark:bg-primary-subtle border border-primary dark:border-primary-border text-primary dark:text-primary mx-auto flex items-center justify-center">
-                    <Key className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-base font-bold text-zinc-950 dark:text-white">
-                      No Applications Found
-                    </h3>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
-                      {searchQuery
-                        ? `No applications matched "${searchQuery}". Clear your search query to see all applications.`
-                        : 'You have not registered any applications yet. Register your first OAuth 2.0 client to start building.'}
-                    </p>
-                  </div>
-                  <Button
-                    onClick={handleOpenCreateModal}
-                    size="sm"
-                    className="rounded-xl bg-primary hover:bg-primary-subtle0 text-white font-bold text-xs shadow-md shadow-sm"
-                  >
-                    <Plus className="w-4 h-4 mr-1.5" />
-                    <span>Register First App</span>
-                  </Button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 xl:gap-5">
-                  {filteredApps.map((app) => (
-                    <div
-                      key={app.id}
-                      onClick={() => {
-                        const slug = getAppSlug(app);
-                        if (app.enablePay ?? true) {
-                          router.push(`/apps/${slug}/pay`);
-                        } else if (app.enableAuth) {
-                          router.push(`/apps/${slug}/identity/users`);
-                        } else {
-                          handleOpenSettingsDrawer(app);
-                        }
-                      }}
-                      className="rounded-2xl sm:rounded-3xl border border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#101012] p-4 sm:p-4.5 shadow-xs hover:border-zinc-300 dark:hover:border-white/20 hover:shadow-md hover:-translate-y-0.5 transition-all group flex flex-col justify-between cursor-pointer"
-                    >
-                      <div>
-                        {/* Header with App Logo, Badges, and Action Icons */}
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="flex items-start gap-2.5 min-w-0">
-                            {app.logoUrl ? (
-                              <img
-                                src={app.logoUrl}
-                                alt={app.name}
-                                className="w-10 h-10 rounded-2xl object-cover border border-zinc-200 dark:border-white/10 shrink-0"
-                              />
-                            ) : (
-                              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr bg-primary bg-primary text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
-                                {app.name[0]?.toUpperCase() || 'A'}
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleOpenSettingsDrawer(app);
+                                }}
+                                className="w-8 h-8 border border-transparent hover:border-zinc-300 dark:hover:border-zinc-700 flex items-center justify-center text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer"
+                                title="Project Settings"
+                                aria-label="Project Settings"
+                              >
+                                <Settings className="w-3.5 h-3.5" />
+                              </button>
+                              <div className="w-8 h-8 flex items-center justify-center text-zinc-400 group-hover:text-primary transition-colors">
+                                <ArrowRight className="w-3.5 h-3.5" />
                               </div>
+                            </div>
+                          </div>
+
+                          {/* App Name & Monospace Client ID */}
+                          <div className="space-y-1 min-w-0">
+                            <h3 className="font-bold text-sm text-zinc-950 dark:text-white tracking-tight truncate" title={app.name}>
+                              {app.name}
+                            </h3>
+                            <p className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 truncate" title={app.clientId}>
+                              {app.clientId}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Strict 1px Bordered Footer Action Strip */}
+                        {((app.enablePay ?? true) || app.enableAuth) && (
+                          <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+                            {app.enableAuth && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  router.push(`/apps/${getAppSlug(app)}/identity/users`);
+                                }}
+                                className="flex-1 h-8 px-2.5 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:border-primary text-[11px] font-mono font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                                title="Open 180 Identity Dashboard"
+                              >
+                                <Shield className="w-3 h-3 text-primary shrink-0" />
+                                <span>180 IDENTITY</span>
+                              </button>
                             )}
-                            <div className="space-y-0.5 min-w-0">
-                              <div className="flex items-center gap-1.5 flex-wrap">
-                                <h3 className="font-bold text-sm text-zinc-950 dark:text-white tracking-tight truncate max-w-[120px]" title={app.name}>
-                                  {app.name}
-                                </h3>
-                                <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 shrink-0">
-                                  Active
-                                </span>
-                              </div>
-                              <p className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 truncate max-w-[160px]" title={app.clientId}>
-                                {app.clientId}
-                              </p>
-                            </div>
+                            {(app.enablePay ?? true) && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  router.push(`/apps/${getAppSlug(app)}/pay`);
+                                }}
+                                className="flex-1 h-8 px-2.5 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:border-primary text-[11px] font-mono font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                                title="Open 180 Pay Dashboard"
+                              >
+                                <CreditCard className="w-3 h-3 text-primary shrink-0" />
+                                <span>180 PAY</span>
+                              </button>
+                            )}
                           </div>
-
-                          {/* Quick Actions: Settings Icon and Drawer Arrow */}
-                          <div className="flex items-center gap-1 shrink-0">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleOpenSettingsDrawer(app);
-                              }}
-                              className="w-8 h-8 rounded-xl flex items-center justify-center text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
-                              title="Project Settings"
-                              aria-label="Project Settings"
-                            >
-                              <Settings className="w-4 h-4" />
-                            </button>
-                            <div className="w-8 h-8 rounded-xl flex items-center justify-center text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white group-hover:bg-zinc-100 dark:group-hover:bg-white/10 transition-all">
-                              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                            </div>
-                          </div>
-                        </div>
+                        )}
                       </div>
-
-                      {/* Improved Size & Visibility CTAs for 180 Pay and 180 Identity - Strictly Side-by-Side Pills */}
-                      {((app.enablePay ?? true) || app.enableAuth) && (
-                        <div className="pt-2.5 mt-2.5 border-t border-zinc-100 dark:border-white/5 flex items-center justify-end gap-1.5 sm:gap-2 flex-nowrap shrink-0">
-                          {app.enableAuth && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                router.push(`/apps/${getAppSlug(app)}/identity/users`);
-                              }}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-primary-subtle/80 hover:bg-primary dark:bg-primary dark:hover:bg-primary text-primary hover:text-white dark:text-primary dark:hover:text-white border border-primary-border dark:border-primary hover:border-primary-border shadow-xs transition-all cursor-pointer group/cta shrink-0 whitespace-nowrap"
-                              title="Open 180 Identity Dashboard"
-                            >
-                              <Shield className="w-3.5 h-3.5 text-primary group-hover/cta:text-white dark:text-primary transition-colors shrink-0" />
-                              <span>180 Identity</span>
-                            </button>
-                          )}
-                          {(app.enablePay ?? true) && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                router.push(`/apps/${getAppSlug(app)}/pay`);
-                              }}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-purple-50/80 hover:bg-purple-600 dark:bg-purple-950/60 dark:hover:bg-purple-600 text-purple-600 hover:text-white dark:text-purple-300 dark:hover:text-white border border-purple-200 dark:border-purple-800 hover:border-purple-600 shadow-xs transition-all cursor-pointer group/cta shrink-0 whitespace-nowrap"
-                              title="Open 180 Pay Dashboard"
-                            >
-                              <CreditCard className="w-3.5 h-3.5 text-purple-600 group-hover/cta:text-white dark:text-purple-400 transition-colors shrink-0" />
-                              <span>180 Pay</span>
-                            </button>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
