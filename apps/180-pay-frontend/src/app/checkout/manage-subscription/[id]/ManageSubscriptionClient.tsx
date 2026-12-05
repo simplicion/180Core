@@ -16,7 +16,7 @@ import {
   RotateCcw,
   CreditCard,
 } from 'lucide-react';
-import { Button, LogoLoader } from '@workspace/ui';
+import { AdaptiveSkeleton, Button, LogoLoader } from '@workspace/ui';
 import toast from 'react-hot-toast';
 import { getCoreApiUrl } from '@/lib/api';
 
@@ -161,20 +161,19 @@ export function ManageSubscriptionClient({ id: initialId }: { id?: string } = {}
 
   if (loading) {
     return (
-      <div className="bg-white rounded-3xl p-8 text-center space-y-4 max-w-lg mx-auto flex flex-col items-center justify-center border border-slate-200 shadow-xl font-sans">
-        <LogoLoader size={36} className="w-9 h-9 text-blue-600" />
-        <p className="text-xs text-slate-500 font-medium">Loading subscription details from 180 Pay...</p>
+      <div className="max-w-lg mx-auto">
+        <AdaptiveSkeleton context="bottom_sheet" />
       </div>
     );
   }
 
   if (!sub) {
     return (
-      <div className="bg-white rounded-3xl p-8 text-center space-y-4 max-w-lg mx-auto border border-slate-200 shadow-xl font-sans">
+      <div className="bg-surface p-8 text-center space-y-4 max-w-lg mx-auto border border-zinc-300 dark:border-zinc-800 font-sans">
         <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
-        <h3 className="text-base font-bold text-slate-900">Subscription Not Found</h3>
-        <p className="text-xs text-slate-500">The subscription ID could not be retrieved or has expired.</p>
-        <Button onClick={handleClose} className="w-full mt-4 bg-slate-900 text-white rounded-xl text-xs py-2.5">
+        <h3 className="text-base font-bold text-foreground">Subscription Not Found</h3>
+        <p className="text-xs text-muted-foreground">The subscription ID could not be retrieved or has expired.</p>
+        <Button onClick={handleClose} className="w-full mt-4 bg-primary text-white text-xs py-2.5">
           Close Window
         </Button>
       </div>

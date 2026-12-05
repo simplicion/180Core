@@ -64,30 +64,35 @@ export function PlatformModal({
     const ContentWrapper = (onSubmit ? 'form' : 'div') as any;
 
     return createPortal(
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/60 dark:bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-            <div className={`bg-white dark:bg-zinc-950 rounded-3xl shadow-2xl w-full ${maxWidthClass} max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200 border border-gray-100 dark:border-white/10 overflow-hidden text-zinc-900 dark:text-zinc-100`}>
-                <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 dark:border-white/10 flex-shrink-0">
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-150">
+            <div
+                data-surface="modal"
+                role="dialog"
+                aria-modal="true"
+                className={`enterprise-modal w-full ${maxWidthClass} max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-150 overflow-hidden`}
+            >
+                <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-300 dark:border-zinc-800 flex-shrink-0">
                     <div className="flex items-center gap-3">
                         {Icon && (
-                            <div className={`w-10 h-10 rounded-2xl ${iconBgClass} flex items-center justify-center flex-shrink-0`}>
-                                <Icon className={`w-5 h-5 ${iconColorClass}`} />
+                            <div className={`w-9 h-9 border border-zinc-300 dark:border-zinc-700 ${iconBgClass} flex items-center justify-center flex-shrink-0`}>
+                                <Icon className={`w-4 h-4 ${iconColorClass}`} />
                             </div>
                         )}
-                        <h2 className="text-lg font-bold text-gray-900 dark:text-white tracking-tight">{title}</h2>
+                        <h2 className="text-base font-bold text-zinc-950 dark:text-white tracking-tight">{title}</h2>
                     </div>
                     <button 
                         onClick={onClose} 
                         type="button"
                         aria-label="Close modal" 
                         title="Close modal" 
-                        className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-xl hover:bg-gray-100 dark:hover:bg-zinc-900 flex items-center justify-center transition-colors flex-shrink-0 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
+                        className="w-9 h-9 border border-transparent hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900 flex items-center justify-center transition-colors flex-shrink-0 text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                     >
-                        <X className="w-5 h-5" aria-hidden="true" />
+                        <X className="w-4 h-4" aria-hidden="true" />
                     </button>
                 </div>
 
                 {subHeader && (
-                    <div className="flex-shrink-0 border-b border-gray-100 dark:border-white/10">
+                    <div className="flex-shrink-0 border-b border-zinc-300 dark:border-zinc-800">
                         {subHeader}
                     </div>
                 )}
@@ -101,7 +106,7 @@ export function PlatformModal({
                     </div>
 
                     {footer && (
-                        <div className="px-6 py-4 border-t border-gray-100 dark:border-white/10 flex items-center justify-end gap-3 flex-shrink-0 bg-gray-50 dark:bg-zinc-900/80">
+                        <div className="px-6 py-4 border-t border-zinc-300 dark:border-zinc-800 flex items-center justify-end gap-3 flex-shrink-0 bg-zinc-50 dark:bg-zinc-900/60">
                             {footer}
                         </div>
                     )}

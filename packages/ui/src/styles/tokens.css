@@ -252,3 +252,94 @@ pre, code, kbd {
   color: #d4d4d8;
   overflow-x: auto;
 }
+
+/* Centralized Overlays: Modals, Drawers, Bottom Sheets, Side Menus */
+.enterprise-modal {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border-architectural);
+  border-radius: 0px;
+}
+
+.enterprise-drawer {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-left: 1px solid var(--border-architectural);
+  border-radius: 0px;
+}
+
+.enterprise-bottom-sheet {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-top: 1px solid var(--border-architectural);
+  border-left: 1px solid var(--border-architectural);
+  border-right: 1px solid var(--border-architectural);
+  border-radius: 0px;
+}
+
+.enterprise-side-menu {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-right: 1px solid var(--border-architectural);
+}
+
+.enterprise-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-architectural);
+  background-color: var(--surface);
+}
+
+.enterprise-table-row {
+  border-bottom: 1px solid var(--border-architectural);
+  transition: background-color 150ms ease;
+}
+
+.enterprise-table-row:hover {
+  background-color: var(--surface-muted);
+}
+
+.enterprise-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border-architectural);
+  border-radius: 0px;
+  font-size: 0.75rem;
+  transition: border-color 150ms ease;
+}
+
+.enterprise-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Centralized Auto-Adapting Skeleton Primitives */
+.enterprise-skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 0px;
+  user-select: none;
+}
+
+@keyframes enterprise-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.enterprise-skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  animation: enterprise-shimmer 1.4s infinite;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}

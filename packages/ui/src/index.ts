@@ -2,6 +2,16 @@ export { default as ConfirmModal } from './components/ConfirmModal';
 export { default as TimeProgressBar } from './components/TimeProgressBar';
 export { default as HelpIcon } from './components/HelpIcon';
 export { default as FavoriteButton } from './components/FavoriteButton';
+export {
+    AutoAdaptiveSkeleton,
+    type AutoAdaptiveSkeletonProps,
+    type AdaptiveSurfaceContext,
+} from './components/AutoAdaptiveSkeleton';
+export {
+    LazySection,
+    createLazyView,
+    type LazySectionProps,
+} from './lib/lazy';
 export { 
     default as Skeleton, 
     UniversalSkeleton,

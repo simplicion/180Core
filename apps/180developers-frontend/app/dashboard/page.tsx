@@ -46,27 +46,27 @@ import { OneEightyCoreLogo } from '@/components/OneEightyCoreLogo';
 import ThemeToggle from '@/components/ThemeToggle';
 import { purgeAuthSession, getStoredAuthToken } from '@/lib/auth';
 import { getAppSlug } from '@/lib/slug';
-import dynamic from 'next/dynamic';
+import { createLazyView } from '@/lib/lazy';
 
-const ProjectSettingsDrawer = dynamic(
+const ProjectSettingsDrawer = createLazyView(
   () => import('@/components/apps').then((mod) => mod.ProjectSettingsDrawer),
-  { ssr: false }
+  'drawer'
 );
 
-const AppLogoUploader = dynamic(
+const AppLogoUploader = createLazyView(
   () => import('@/components/apps/AppLogoUploader').then((mod) => mod.AppLogoUploader),
-  { ssr: false }
+  'card'
 );
 
-const ApiPlaygroundTab = dynamic(() => import('@/components/dashboard/ApiPlaygroundTab'), {
-  loading: () => <AdaptiveSkeleton screen="developer-dashboard" />,
-  ssr: false,
-});
+const ApiPlaygroundTab = createLazyView(
+  () => import('@/components/dashboard/ApiPlaygroundTab'),
+  'page'
+);
 
-const WebhookSimulatorTab = dynamic(() => import('@/components/dashboard/WebhookSimulatorTab'), {
-  loading: () => <AdaptiveSkeleton screen="developer-dashboard" />,
-  ssr: false,
-});
+const WebhookSimulatorTab = createLazyView(
+  () => import('@/components/dashboard/WebhookSimulatorTab'),
+  'page'
+);
 
 export interface DeveloperBillingStatus {
   totalProjects: number;

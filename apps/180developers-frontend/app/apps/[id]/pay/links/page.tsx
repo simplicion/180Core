@@ -4,8 +4,13 @@ import React from 'react';
 import { AppShellLayout } from '@/components/common/AppShellLayout';
 import { PaySidebar } from '@/components/pay/PaySidebar';
 import { PayBottomNav } from '@/components/pay/PayBottomNav';
-import { PaymentLinksTab } from '@/components/apps/pay/PaymentLinksTab';
+import { createLazyView } from '@/lib/lazy';
 import { useProject } from '@/context/ProjectContext';
+
+const PaymentLinksTab = createLazyView(
+  () => import('@/components/apps/pay/PaymentLinksTab').then((m) => m.PaymentLinksTab),
+  'table'
+);
 
 export default function PayLinksPage() {
   const { project, projectId } = useProject();

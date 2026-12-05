@@ -2,6 +2,7 @@
 
 import React from 'react';
 import clsx from 'clsx';
+import { AutoAdaptiveSkeleton, type AdaptiveSurfaceContext } from './AutoAdaptiveSkeleton';
 
 export interface SkeletonProps {
     className?: string;
@@ -1701,9 +1702,9 @@ export function UniversalSkeleton({
 }
 
 /**
- * Universal Adaptive Skeleton alias
+ * Universal Adaptive Skeleton — automatically adapts to its container (modal, bottom_sheet, drawer, side_menu, table, page).
  */
-export const AdaptiveSkeleton = UniversalSkeleton;
+export const AdaptiveSkeleton = AutoAdaptiveSkeleton;
 
 /* ─────────────────────────────────────────────────────────────
  * 18. Smart Skeleton Lifecycle Boundary
@@ -1714,6 +1715,7 @@ export interface SkeletonBoundaryProps {
     empty?: boolean;
     skeleton?: React.ReactNode;
     skeletonType?: SkeletonType;
+    context?: AdaptiveSurfaceContext;
     emptyMessage?: string;
     emptyIcon?: React.ReactNode;
     emptyAction?: React.ReactNode;
@@ -1729,7 +1731,8 @@ export function SkeletonBoundary({
     error,
     empty,
     skeleton,
-    skeletonType = 'table',
+    skeletonType,
+    context = 'auto',
     emptyMessage = 'No items found',
     emptyIcon,
     emptyAction,
@@ -1738,15 +1741,15 @@ export function SkeletonBoundary({
 }: SkeletonBoundaryProps) {
     if (loading) {
         return (
-            <div className={clsx('w-full transition-opacity duration-300', className)} aria-busy="true">
-                {skeleton || <UniversalSkeleton type={skeletonType} />}
+            <div className={clsx('w-full transition-opacity duration-200', className)} aria-busy="true">
+                {skeleton || (skeletonType ? <UniversalSkeleton type={skeletonType} /> : <AutoAdaptiveSkeleton context={context} />)}
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 text-sm flex items-center justify-between">
+            <div className="p-4 bg-rose-500/5 border border-rose-500/40 text-rose-600 dark:text-rose-400 text-xs font-mono flex items-center justify-between">
                 <span>{typeof error === 'string' ? error : 'Failed to load content. Please try again.'}</span>
             </div>
         );
@@ -1754,9 +1757,9 @@ export function SkeletonBoundary({
 
     if (empty) {
         return (
-            <div className="p-8 sm:p-12 text-center rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col items-center justify-center gap-3">
+            <div className="p-8 sm:p-12 text-center border border-zinc-300 dark:border-zinc-800 bg-surface flex flex-col items-center justify-center gap-3">
                 {emptyIcon}
-                <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">{emptyMessage}</p>
+                <p className="text-xs font-mono font-semibold text-muted-foreground">{emptyMessage}</p>
                 {emptyAction}
             </div>
         );

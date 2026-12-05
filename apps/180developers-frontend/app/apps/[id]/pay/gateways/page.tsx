@@ -5,7 +5,12 @@ import { AppShellLayout } from '@/components/common/AppShellLayout';
 import { PaySidebar } from '@/components/pay/PaySidebar';
 import { PayBottomNav } from '@/components/pay/PayBottomNav';
 import { useProject } from '@/context/ProjectContext';
-import { CustomGatewayTab } from '@/components/apps/pay/CustomGatewayTab';
+import { createLazyView } from '@/lib/lazy';
+
+const CustomGatewayTab = createLazyView(
+  () => import('@/components/apps/pay/CustomGatewayTab').then((m) => m.CustomGatewayTab),
+  'form'
+);
 
 export default function PayGatewaysPage() {
   const { projectId } = useProject();

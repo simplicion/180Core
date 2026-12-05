@@ -20,8 +20,9 @@ export function DataTableShell({
 }: DataTableShellProps) {
   return (
     <div
+      data-surface="table"
       className={cn(
-        'rounded-xl border border-border bg-surface overflow-hidden',
+        'border border-zinc-300 dark:border-zinc-800 bg-surface overflow-hidden',
         className
       )}
     >

@@ -87,21 +87,22 @@ export function PlatformDrawer({
 
                     {/* Drawer Panel */}
                     <motion.div
-                        className={`relative bg-white dark:bg-zinc-950 w-full ${maxWidthClass} h-full shadow-2xl flex flex-col z-10 border-l border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 overflow-hidden`}
+                        data-surface="drawer"
+                        className={`enterprise-drawer relative w-full ${maxWidthClass} h-full flex flex-col z-10 overflow-hidden`}
                         initial={{ x: isLeft ? '-100%' : '100%' }}
                         animate={{ x: 0 }}
                         exit={{ x: isLeft ? '-100%' : '100%' }}
-                        transition={{ type: 'spring', damping: 26, stiffness: 220 }}
+                        transition={{ type: 'spring', damping: 28, stiffness: 260 }}
                     >
                         {/* Drawer Header */}
-                        <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-100 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md shrink-0">
+                        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 shrink-0">
                             <div className="flex items-center gap-3 min-w-0">
                                 {Icon && (
-                                    <div className={`w-10 h-10 rounded-2xl ${iconBgClass} flex items-center justify-center shrink-0`}>
-                                        <Icon className={`w-5 h-5 ${iconColorClass}`} />
+                                    <div className={`w-9 h-9 border border-zinc-300 dark:border-zinc-700 ${iconBgClass} flex items-center justify-center shrink-0`}>
+                                        <Icon className={`w-4 h-4 ${iconColorClass}`} />
                                     </div>
                                 )}
-                                <h2 className="text-lg font-bold text-zinc-900 dark:text-white tracking-tight truncate">
+                                <h2 className="text-base font-bold text-zinc-950 dark:text-white tracking-tight truncate">
                                     {title}
                                 </h2>
                             </div>
@@ -110,14 +111,14 @@ export function PlatformDrawer({
                                 type="button"
                                 aria-label="Close drawer"
                                 title="Close drawer"
-                                className="w-10 h-10 min-h-[40px] min-w-[40px] rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-900 flex items-center justify-center transition-colors shrink-0 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                                className="w-9 h-9 border border-transparent hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900 flex items-center justify-center transition-colors shrink-0 text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                             >
-                                <X className="w-5 h-5" aria-hidden="true" />
+                                <X className="w-4 h-4" aria-hidden="true" />
                             </button>
                         </div>
 
                         {subHeader && (
-                            <div className="shrink-0 border-b border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/30">
+                            <div className="shrink-0 border-b border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40">
                                 {subHeader}
                             </div>
                         )}
@@ -132,7 +133,7 @@ export function PlatformDrawer({
                             </div>
 
                             {footer && (
-                                <div className="px-6 py-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-end gap-3 shrink-0 bg-zinc-50/80 dark:bg-zinc-900/60 backdrop-blur-xs">
+                                <div className="px-6 py-4 border-t border-zinc-300 dark:border-zinc-800 flex items-center justify-end gap-3 shrink-0 bg-zinc-50 dark:bg-zinc-900/60">
                                     {footer}
                                 </div>
                             )}
