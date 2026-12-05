@@ -1,0 +1,16 @@
+# 180 Core
+
+> Sovereign identity, citizen KYC verification, and multi-gateway payment infrastructure by SIMPLICION PRIVATE LIMITED.
+
+## Core Products
+- **180 Core Platform**: https://180core.cloud/
+- **180 Pay (Payment Gateway, Direct UPI, Subscriptions & Dynamic PPP)**: https://180core.cloud/pay
+- **180 Identity & 180 Verify (OIDC 1.0, PKCE, WhatsApp OTP, Passkeys, PAN/DL/Bank/Face KYC)**: https://180core.cloud/identity
+- **Security & Cryptography (RS256 JWKS, RFC 7636 PKCE, HMAC-SHA256 Webhooks)**: https://180core.cloud/security
+- **Corporate & Compliance Details**: https://180core.cloud/contact
+
+## Developer Resources
+- **Developer Console**: https://developer.180core.cloud/dashboard
+- **Integration Documentation (CDN SDK & REST API)**: https://developer.180core.cloud/docs
+- **OIDC Discovery**: https://api.180core.cloud/.well-known/openid-configuration
+- **JWKS Endpoint**: https://api.180core.cloud/.well-known/jwks.json

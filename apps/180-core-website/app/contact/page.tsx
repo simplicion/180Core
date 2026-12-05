@@ -1,10 +1,15 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { Building2, Mail, MapPin, Phone } from 'lucide-react';
+import { SITE_URL } from '@/lib/urls';
 
-export const metadata = {
-  title: 'Contact & Corporate Information | 180 Core — SIMPLICION PRIVATE LIMITED',
+export const metadata: Metadata = {
+  title: 'Contact & Corporate Information | SIMPLICION PRIVATE LIMITED',
   description:
     'Official registered office address, corporate identity, phone, and email contact details for SIMPLICION PRIVATE LIMITED (180 Core).',
+  alternates: {
+    canonical: `${SITE_URL}/contact`,
+  },
 };
 
 export default function ContactPage() {

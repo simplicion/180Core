@@ -14,6 +14,37 @@ export const metadata: Metadata = {
   },
   description:
     'Enterprise-grade sovereign identity (OIDC / WebAuthn / WhatsApp OTP), 180 Verify government & AI biometric KYC, and 180 Pay dual-gateway Razorpay + Stripe checkout.',
+  keywords: [
+    'payment gateway India',
+    'multi-gateway checkout',
+    'Razorpay Stripe failover',
+    'Direct UPI payment gateway',
+    'OIDC identity provider',
+    'WhatsApp OTP authentication',
+    'passkey authentication SDK',
+    'citizen KYC verification API',
+    '180 Core',
+    '180 Pay',
+    '180 Identity',
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '180 Core | Sovereign Identity, KYC Verification & Global Payments',
+    description:
+      'Multi-gateway Razorpay + Stripe checkout, Direct UPI, OIDC SSO, WhatsApp OTP, and citizen KYC infrastructure.',
+    images: ['/icon-512.png'],
+  },
   openGraph: {
     type: 'website',
     url: SITE_URL,
@@ -75,6 +106,41 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <SiteHeader />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'Organization',
+                  '@id': `${SITE_URL}/#organization`,
+                  name: '180 Core',
+                  legalName: 'SIMPLICION PRIVATE LIMITED',
+                  url: SITE_URL,
+                  logo: `${SITE_URL}/icon-512.png`,
+                  email: 'simplicion.com@gmail.com',
+                  telephone: '+91-9381420546',
+                  address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: 'DPT 808B, F-79 & 80, DLF Prime Tower, Okhla Industrial Area Phase-I',
+                    addressLocality: 'New Delhi',
+                    addressRegion: 'Delhi',
+                    postalCode: '110020',
+                    addressCountry: 'IN',
+                  },
+                },
+                {
+                  '@type': 'WebSite',
+                  '@id': `${SITE_URL}/#website`,
+                  url: SITE_URL,
+                  name: '180 Core',
+                  publisher: { '@id': `${SITE_URL}/#organization` },
+                },
+              ],
+            }),
+          }}
+        />
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>
