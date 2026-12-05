@@ -122,11 +122,11 @@ export function CorporateFooter({
           )}
         </div>
 
-        {/* Oversized Muted Watermark Wordmark (Keitaro-inspired) */}
+        {/* Oversized White Glowing Watermark Wordmark */}
         {watermarkText && (
           <div
             aria-hidden="true"
-            className="mt-8 select-none text-center font-bold tracking-tighter leading-[0.82] text-border/80 dark:text-white/[0.05] text-[clamp(3.5rem,14vw,11.5rem)]"
+            className="mt-8 select-none text-center font-bold tracking-tighter leading-[0.82] enterprise-watermark text-[clamp(3.5rem,14vw,11.5rem)]"
           >
             {watermarkText}
           </div>

@@ -265,6 +265,13 @@ pre, code, kbd {
   overflow-x: auto;
 }
 
+.enterprise-watermark {
+  color: #ffffff;
+  text-shadow:
+    0 0 40px rgba(124, 58, 237, 0.4),
+    0 0 14px rgba(255, 255, 255, 0.22);
+}
+
 /* Centralized Overlays: Modals, Drawers, Bottom Sheets, Side Menus */
 .enterprise-modal {
   background-color: var(--surface);
