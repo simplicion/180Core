@@ -170,6 +170,7 @@ function DeveloperDashboardContent() {
   billingStatusRef.current = billingStatus;
   const appsLengthRef = React.useRef<number>(0);
   appsLengthRef.current = apps.length;
+  const [appsFetchError, setAppsFetchError] = useState<string | null>(null);
 
   // Create App Modal State
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -419,13 +420,13 @@ function DeveloperDashboardContent() {
       const [uRes, appsRes, billingRes] = await Promise.all([
         fetchWithTimeout(`${apiBase}/api/oauth/userinfo`, {
           headers: { Authorization: `Bearer ${token}` },
-        }, 15000),
+        }, 25000),
         fetchWithTimeout(`${apiBase}/api/v1/identity/developer/apps`, {
           headers: { Authorization: `Bearer ${token}` },
-        }, 15000),
+        }, 25000),
         fetchWithTimeout(`${apiBase}/api/v1/identity/developer/billing/status`, {
           headers: { Authorization: `Bearer ${token}` },
-        }, 15000),
+        }, 25000),
       ]);
 
       // Check User Authentication Result
@@ -474,7 +475,8 @@ function DeveloperDashboardContent() {
       }
 
       // Handle Apps Result
-      let parsedApps: DeveloperApp[] = [];
+      let parsedApps: DeveloperApp[] | null = null;
+      let altAppsRes: Response | null = null;
       if (appsRes && appsRes.ok) {
         const data = await appsRes.json();
         parsedApps = (data.apps || data || []).map((app: any) => ({
@@ -490,9 +492,9 @@ function DeveloperDashboardContent() {
         }));
       } else {
         // Fallback apps endpoint if primary endpoint failed or timed out
-        const altAppsRes = await fetchWithTimeout(`${apiBase}/api/oauth/developer/apps`, {
+        altAppsRes = await fetchWithTimeout(`${apiBase}/api/oauth/developer/apps`, {
           headers: { Authorization: `Bearer ${token}` },
-        }, 10000);
+        }, 20000);
         if (altAppsRes && altAppsRes.ok) {
           const altData = await altAppsRes.json();
           parsedApps = (altData.apps || altData || []).map((app: any) => ({
@@ -509,8 +511,23 @@ function DeveloperDashboardContent() {
         }
       }
 
-      setApps(parsedApps);
-      setCachedSync('dev_dashboard_apps', parsedApps);
+      if (parsedApps !== null) {
+        setApps(parsedApps);
+        setCachedSync('dev_dashboard_apps', parsedApps);
+        setAppsFetchError(null);
+      } else if (appsRes?.status === 401 || altAppsRes?.status === 401) {
+        purgeAuthSession();
+        setIsAuthenticated(false);
+        setUserProfile(null);
+        setApps([]);
+      } else {
+        const statusHint = appsRes?.status || altAppsRes?.status;
+        setAppsFetchError(
+          statusHint
+            ? `Failed to load applications (HTTP ${statusHint}). Please retry.`
+            : 'Unable to reach 180 Core API (timeout or network error). Please retry.'
+        );
+      }
     } catch (err) {
       console.error('Failed to load apps:', err);
     } finally {
@@ -1364,6 +1381,32 @@ function DeveloperDashboardContent() {
 
                 {/* Applications Matrix */}
                 {filteredApps.length === 0 ? (
+                  appsFetchError ? (
+                    <div className="border border-amber-500/40 bg-amber-500/5 p-10 text-center space-y-4">
+                      <div className="w-11 h-11 border border-amber-500/40 bg-amber-500/10 text-amber-500 mx-auto flex items-center justify-center">
+                        <RefreshCw className="w-5 h-5" />
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="text-sm font-bold text-zinc-950 dark:text-white uppercase font-mono tracking-wider">
+                          Unable to Load Applications
+                        </h3>
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
+                          {appsFetchError}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLoading(true);
+                          checkAuthAndFetchApps();
+                        }}
+                        className="enterprise-btn-primary mx-auto cursor-pointer"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        <span>RETRY LOADING APPS</span>
+                      </button>
+                    </div>
+                  ) : (
                   <div className="border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-12 text-center space-y-4">
                     <div className="w-11 h-11 border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-primary mx-auto flex items-center justify-center">
                       <Key className="w-5 h-5" />
@@ -1387,6 +1430,7 @@ function DeveloperDashboardContent() {
                       <span>REGISTER FIRST APP</span>
                     </button>
                   </div>
+                  )
                 ) : (
                   <div className="enterprise-matrix grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
                     {filteredApps.map((app) => (
