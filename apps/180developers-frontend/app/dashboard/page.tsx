@@ -403,10 +403,10 @@ function DeveloperDashboardContent() {
       setUserProfile(optimisticUser);
       setIsAuthenticated(true);
 
-      // Instant Stale-While-Revalidate hydration: render cached projects in 0ms on Back/tab switches
+      // Instant Stale-While-Revalidate hydration: only hydrate non-empty cached projects
       const cachedApps = getCachedSync<DeveloperApp[]>('dev_dashboard_apps', 300_000);
       const cachedBilling = getCachedSync<DeveloperBillingStatus>('dev_dashboard_billing', 300_000);
-      if (cachedApps) {
+      if (cachedApps && cachedApps.length > 0) {
         setApps(cachedApps);
         if (cachedBilling) setBillingStatus(cachedBilling);
         setLoading(false);
@@ -513,7 +513,11 @@ function DeveloperDashboardContent() {
 
       if (parsedApps !== null) {
         setApps(parsedApps);
-        setCachedSync('dev_dashboard_apps', parsedApps);
+        if (parsedApps.length > 0) {
+          setCachedSync('dev_dashboard_apps', parsedApps);
+        } else {
+          try { localStorage.removeItem('dev_dashboard_apps'); } catch (_) {}
+        }
         setAppsFetchError(null);
       } else if (appsRes?.status === 401 || altAppsRes?.status === 401) {
         purgeAuthSession();
