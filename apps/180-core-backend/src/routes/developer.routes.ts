@@ -7,6 +7,13 @@ import { logoUploadMiddleware } from '../middleware/logo-upload.middleware';
 
 const router = express.Router();
 
+// Prevent browser/CDN 304 caching on authenticated developer app & billing responses
+router.use((_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Vary', 'Authorization, Origin');
+  next();
+});
+
 // ─── App Logo & Asset Direct Media Pipeline ─────────────────────────────────
 router.post('/upload-logo', protect, logoUploadMiddleware, DeveloperApiController.uploadAppLogo);
 router.post('/apps/:id/upload-logo', protect, logoUploadMiddleware, DeveloperApiController.uploadAppLogo);

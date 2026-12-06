@@ -420,12 +420,15 @@ function DeveloperDashboardContent() {
       const [uRes, appsRes, billingRes] = await Promise.all([
         fetchWithTimeout(`${apiBase}/api/oauth/userinfo`, {
           headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
         }, 25000),
         fetchWithTimeout(`${apiBase}/api/v1/identity/developer/apps`, {
           headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
         }, 25000),
         fetchWithTimeout(`${apiBase}/api/v1/identity/developer/billing/status`, {
           headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
         }, 25000),
       ]);
 
@@ -446,6 +449,7 @@ function DeveloperDashboardContent() {
         // Fallback to /me if userinfo didn't respond and we had no optimistic user
         const meRes = await fetchWithTimeout(`${apiBase}/api/v1/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
         }, 10000);
         if (meRes && meRes.ok) {
           const meData = await meRes.json();
@@ -494,6 +498,7 @@ function DeveloperDashboardContent() {
         // Fallback apps endpoint if primary endpoint failed or timed out
         altAppsRes = await fetchWithTimeout(`${apiBase}/api/oauth/developer/apps`, {
           headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
         }, 20000);
         if (altAppsRes && altAppsRes.ok) {
           const altData = await altAppsRes.json();
