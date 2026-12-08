@@ -28,6 +28,7 @@ import {
   LifeBuoy,
   AlertTriangle,
   ExternalLink,
+  Download,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useProject } from '@/context/ProjectContext';
@@ -344,6 +345,143 @@ export function PayPayoutsView() {
         `I checked my bank/UPI statement and the amount has not credited. Please investigate this settlement with the corporate treasury bank.`
     );
     setShowDisputeModal(true);
+  };
+
+  const handleExportPdf = () => {
+    const isLedger = activeTab === 'ledger';
+    const rows = isLedger ? filteredLedger : filteredPayouts;
+    if (!rows || rows.length === 0) {
+      toast.error(`No ${isLedger ? 'ledger entries' : 'payout requests'} available to export`);
+      return;
+    }
+
+    const esc = (v: unknown) =>
+      String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const totalAmount = rows.reduce((acc: number, r: any) => acc + Math.abs(Number(r.amount) || 0), 0);
+    const generatedAt = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+    const tableRowsHtml = isLedger
+      ? rows
+          .map((item: any, idx: number) => {
+            const typeInfo = getLedgerTypeInfo(item.type, item.amount);
+            const amt = Number(item.amount) || 0;
+            return `<tr>
+              <td class="mono">${idx + 1}</td>
+              <td class="mono">${esc(new Date(item.createdAt).toLocaleString('en-IN'))}</td>
+              <td><span class="badge">${esc(typeInfo.label)}</span></td>
+              <td>${esc(item.description || '—')}</td>
+              <td class="mono">${esc(item.referenceId || item.id)}</td>
+              <td class="mono right ${amt >= 0 ? 'pos' : 'neg'}">${amt >= 0 ? '+' : '-'}${esc(formatCurrency(Math.abs(amt)))}</td>
+              <td class="mono right">${item.balanceAfter != null ? esc(formatCurrency(Number(item.balanceAfter))) : '—'}</td>
+            </tr>`;
+          })
+          .join('')
+      : rows
+          .map((p: any, idx: number) => {
+            const dest =
+              p.accountDetails?.upiId ||
+              (p.accountDetails?.accountNumber
+                ? `A/C ****${String(p.accountDetails.accountNumber).slice(-4)}`
+                : p.destination || 'Bank/UPI');
+            return `<tr>
+              <td class="mono">${idx + 1}</td>
+              <td class="mono">${esc(new Date(p.createdAt || p.processedAt || Date.now()).toLocaleString('en-IN'))}</td>
+              <td class="mono">${esc(p.id)}</td>
+              <td>${esc(p.payoutMethod || 'UPI')}</td>
+              <td class="mono">${esc(dest)}</td>
+              <td class="mono">${esc(p.transactionRef || '—')}</td>
+              <td><span class="badge">${esc(p.status || 'PAID')}</span></td>
+              <td class="mono right">${esc(formatCurrency(Math.abs(Number(p.amount) || 0)))}</td>
+            </tr>`;
+          })
+          .join('');
+
+    const html = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>180 Pay — ${isLedger ? 'Transaction Ledger' : 'Payout Settlement Slips'}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+    @page { size: A4 landscape; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body { font-family: 'IBM Plex Sans', sans-serif; color: #09090b; margin: 0; background: #fff; font-size: 11px; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #09090b; padding-bottom: 12px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; padding: 3px 7px; border: 1px solid #2563eb; color: #2563eb; background: #eff6ff; text-transform: uppercase; letter-spacing: 0.12em; }
+    .meta { text-align: right; font-size: 10px; color: #52525b; }
+    .summary { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #e4e4e7; margin-bottom: 14px; }
+    .kpi { padding: 10px 12px; border-right: 1px solid #e4e4e7; }
+    .kpi:last-child { border-right: none; }
+    .kpi-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: #71717a; font-weight: 600; }
+    .kpi-val { font-size: 14px; font-weight: 700; margin-top: 3px; color: #09090b; }
+    table { width: 100%; border-collapse: collapse; border: 1px solid #e4e4e7; font-size: 10px; }
+    th { background: #f4f4f5; text-align: left; padding: 7px 8px; border-bottom: 1px solid #d4d4d8; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: #3f3f46; }
+    td { padding: 6px 8px; border-bottom: 1px solid #f4f4f5; vertical-align: top; }
+    tr { break-inside: avoid; }
+    .right { text-align: right; }
+    .pos { color: #059669; font-weight: 600; }
+    .neg { color: #09090b; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 6px; border: 1px solid #d4d4d8; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; }
+    .footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #e4e4e7; display: flex; justify-content: space-between; font-size: 9px; color: #71717a; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">
+        <span class="brand-title">180 Core</span>
+        <span class="brand-tag">180 PAY</span>
+      </div>
+      <div style="margin-top:4px;font-size:11px;color:#3f3f46;">
+        Official ${isLedger ? 'Transaction Ledger' : 'Payout Settlement'} Statement · Project ID: <span class="mono">${esc(projectId || 'N/A')}</span>
+      </div>
+    </div>
+    <div class="meta">
+      <div><strong>Generated:</strong> ${esc(generatedAt)}</div>
+      <div><strong>Account:</strong> ${esc(userProfile?.name || userProfile?.email || '180 Pay Merchant')}</div>
+      <div><strong>Provider:</strong> 180 Pay Settlement Infrastructure</div>
+    </div>
+  </div>
+  <div class="summary">
+    <div class="kpi"><div class="kpi-label">Records Exported</div><div class="kpi-val mono">${rows.length}</div></div>
+    <div class="kpi"><div class="kpi-label">Gross Volume</div><div class="kpi-val mono">${esc(formatCurrency(totalAmount))}</div></div>
+    <div class="kpi"><div class="kpi-label">Available Balance</div><div class="kpi-val mono">${esc(formatCurrency(payoutBalance))}</div></div>
+    <div class="kpi"><div class="kpi-label">Total Withdrawn</div><div class="kpi-val mono">${esc(formatCurrency(totalWithdrawn))}</div></div>
+  </div>
+  <table>
+    <thead>
+      ${
+        isLedger
+          ? '<tr><th>#</th><th>Date &amp; Time</th><th>Type</th><th>Description</th><th>Reference ID</th><th class="right">Amount</th><th class="right">Balance After</th></tr>'
+          : '<tr><th>#</th><th>Date &amp; Time</th><th>Payout ID</th><th>Method</th><th>Destination</th><th>Bank UTR / Ref</th><th>Status</th><th class="right">Amount</th></tr>'
+      }
+    </thead>
+    <tbody>${tableRowsHtml}</tbody>
+  </table>
+  <div class="footer">
+    <span>180 Pay · Simplicion Private Limited (180core.cloud)</span>
+    <span>System-generated official payout ledger · Print or Save as PDF</span>
+  </div>
+  <script>window.onload = function(){ window.print(); };</script>
+</body>
+</html>`;
+
+    const win = window.open('', '_blank', 'width=1120,height=780');
+    if (!win) {
+      toast.error('Please allow popups to export the PDF statement');
+      return;
+    }
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
   };
 
   // Submit dispute support ticket
@@ -1172,18 +1310,29 @@ export function PayPayoutsView() {
               </button>
             </div>
 
-            {/* Quick Search */}
-            <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={
-                  activeTab === 'ledger' ? 'Search ledger entries...' : 'Search payouts...'
-                }
-                className="w-full pl-8 pr-3 py-1.5 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-blue-500"
-              />
+            {/* Quick Search & Export PDF */}
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="relative flex-1 sm:w-64">
+                <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-2.5" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={
+                    activeTab === 'ledger' ? 'Search ledger entries...' : 'Search payouts...'
+                  }
+                  className="w-full pl-8 pr-3 py-1.5 rounded-none bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={handleExportPdf}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-blue-600/30 bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-600 dark:text-blue-400 text-xs font-mono font-semibold transition-colors shrink-0 cursor-pointer"
+                title="Export current view as 180 Pay PDF statement"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>EXPORT PDF</span>
+              </button>
             </div>
           </div>
 
