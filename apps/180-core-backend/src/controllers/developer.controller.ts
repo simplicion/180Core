@@ -728,17 +728,34 @@ export class DeveloperApiController {
 
       const appIds = [app.id, app.clientId];
 
-      // Checkouts - bounded to the most recent 400 sessions for snappy analytics
-      const allSessions = await prisma.checkoutSession.findMany({
-        where: { appId: { in: appIds } },
-        include: {
-          user: {
-            select: { id: true, name: true, email: true, username: true, phone: true },
+      // Fetch recent 400 sessions for funnel telemetry PLUS all lifetime captured payments (never truncated)
+      const [recentSessions, allCapturedSessions] = await Promise.all([
+        prisma.checkoutSession.findMany({
+          where: { appId: { in: appIds } },
+          include: {
+            user: {
+              select: { id: true, name: true, email: true, username: true, phone: true },
+            },
           },
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 400,
-      });
+          orderBy: { createdAt: 'desc' },
+          take: 400,
+        }),
+        prisma.checkoutSession.findMany({
+          where: { appId: { in: appIds }, status: { in: ['CAPTURED', 'SUCCESS'] } },
+          include: {
+            user: {
+              select: { id: true, name: true, email: true, username: true, phone: true },
+            },
+          },
+          orderBy: { createdAt: 'desc' },
+        }),
+      ]);
+
+      const seenSessionIds = new Set(recentSessions.map((s) => s.id));
+      const allSessions = [
+        ...recentSessions,
+        ...allCapturedSessions.filter((s) => !seenSessionIds.has(s.id)),
+      ];
 
       // ─────────────────────────────────────────────────────────────────────────
       // UNIFY CUSTOMER SESSIONS: Single Record per User Session

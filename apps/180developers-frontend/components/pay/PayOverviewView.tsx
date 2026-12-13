@@ -146,7 +146,7 @@ export function PayOverviewView() {
   const { formatAmount, activeCurrency, activeMeta, openCurrencyModal } = usePlatformCurrency();
   const baseCurrency = (paymentAnalytics?.currency || 'USD').toUpperCase();
 
-  const [chartFilter, setChartFilter] = useState<'7d' | '30d' | '12m'>('7d');
+  const [chartFilter, setChartFilter] = useState<'all' | '7d' | '30d' | '12m'>('all');
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   useEffect(() => {
@@ -175,7 +175,7 @@ export function PayOverviewView() {
   const gatewayInvocationsCount = capturedCount + gatewayAttemptsCount;
   const gatewayInvocationsVolume = gatewayAttemptsVolume + capturedVolume;
 
-  // Captured Payments Frequency Curve Data for 7D, 30D, and 12M
+  // Captured Payments Frequency Curve Data for All Time (Lifetime), 7D, 30D, and 12M
   const chartData = useMemo(() => {
     const now = new Date();
     const curYear = now.getFullYear();
@@ -184,6 +184,116 @@ export function PayOverviewView() {
     const txList = paymentAnalytics?.transactions || [];
 
     const isCaptured = (tx: any) => tx.status === 'CAPTURED' || tx.status === 'SUCCESS';
+    const capturedTxs = txList
+      .filter(isCaptured)
+      .sort((a: any, b: any) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+
+    // 0. All Time (Lifetime View - Default)
+    const pointsAll: Array<{ label: string; axisLabel: string; volume: number; count: number; isCurrent: boolean }> = [];
+    let volAll = 0;
+    let countAll = 0;
+    const todayStart = new Date(curYear, curMonth, curDate);
+
+    if (capturedTxs.length === 0) {
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(curYear, curMonth, curDate - i);
+        const isToday = i === 0;
+        pointsAll.push({
+          label: isToday ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
+          axisLabel: isToday ? 'Today' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+          volume: isToday ? capturedVolume : 0,
+          count: isToday ? capturedCount : 0,
+          isCurrent: isToday,
+        });
+      }
+      volAll = capturedVolume;
+      countAll = capturedCount;
+    } else {
+      const firstTxDate = new Date(capturedTxs[0].createdAt);
+      const firstDayStart = new Date(firstTxDate.getFullYear(), firstTxDate.getMonth(), firstTxDate.getDate());
+      const spanDays = Math.max(1, Math.round((todayStart.getTime() - firstDayStart.getTime()) / 86400000) + 1);
+
+      if (spanDays <= 45) {
+        const totalDays = Math.max(spanDays, 7);
+        const startDay = new Date(curYear, curMonth, curDate - (totalDays - 1));
+        for (let i = 0; i < totalDays; i++) {
+          const d = new Date(startDay.getFullYear(), startDay.getMonth(), startDay.getDate() + i);
+          const y = d.getFullYear();
+          const m = d.getMonth();
+          const dt = d.getDate();
+          const isToday = y === curYear && m === curMonth && dt === curDate;
+          let dayVol = 0;
+          let dayCount = 0;
+          capturedTxs.forEach((tx: any) => {
+            const txD = new Date(tx.createdAt);
+            if (txD.getFullYear() === y && txD.getMonth() === m && txD.getDate() === dt) {
+              dayVol += Number(tx.amount || 0);
+              dayCount += 1;
+            }
+          });
+          volAll += dayVol;
+          countAll += dayCount;
+          pointsAll.push({
+            label: isToday ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
+            axisLabel: isToday ? 'Today' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+            volume: dayVol,
+            count: dayCount,
+            isCurrent: isToday,
+          });
+        }
+      } else if (spanDays <= 180) {
+        const totalWeeks = Math.ceil(spanDays / 7);
+        for (let w = 0; w < totalWeeks; w++) {
+          const wStart = new Date(firstDayStart.getTime() + w * 7 * 86400000);
+          const wEnd = new Date(Math.min(todayStart.getTime() + 86400000, wStart.getTime() + 7 * 86400000));
+          const isCurrent = w === totalWeeks - 1;
+          let wVol = 0;
+          let wCount = 0;
+          capturedTxs.forEach((tx: any) => {
+            const t = new Date(tx.createdAt).getTime();
+            if (t >= wStart.getTime() && t < wEnd.getTime()) {
+              wVol += Number(tx.amount || 0);
+              wCount += 1;
+            }
+          });
+          volAll += wVol;
+          countAll += wCount;
+          pointsAll.push({
+            label: `Week of ${wStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`,
+            axisLabel: isCurrent ? 'Current' : wStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+            volume: wVol,
+            count: wCount,
+            isCurrent,
+          });
+        }
+      } else {
+        const monthsDiff = (curYear - firstDayStart.getFullYear()) * 12 + (curMonth - firstDayStart.getMonth()) + 1;
+        for (let i = 0; i < monthsDiff; i++) {
+          const d = new Date(firstDayStart.getFullYear(), firstDayStart.getMonth() + i, 1);
+          const y = d.getFullYear();
+          const m = d.getMonth();
+          const isCurrent = y === curYear && m === curMonth;
+          let mVol = 0;
+          let mCount = 0;
+          capturedTxs.forEach((tx: any) => {
+            const txD = new Date(tx.createdAt);
+            if (txD.getFullYear() === y && txD.getMonth() === m) {
+              mVol += Number(tx.amount || 0);
+              mCount += 1;
+            }
+          });
+          volAll += mVol;
+          countAll += mCount;
+          pointsAll.push({
+            label: d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+            axisLabel: d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
+            volume: mVol,
+            count: mCount,
+            isCurrent,
+          });
+        }
+      }
+    }
 
     // 1. Last 7 Days (Default View)
     const points7d: Array<{ label: string; axisLabel: string; volume: number; count: number; isCurrent: boolean }> = [];
@@ -313,6 +423,13 @@ export function PayOverviewView() {
     }
 
     return {
+      'all': {
+        points: pointsAll,
+        totalVolume: volAll,
+        totalCount: countAll,
+        title: 'Captured Payments Frequency (Lifetime)',
+        periodLabel: 'All Time',
+      },
       '7d': {
         points: points7d,
         totalVolume: vol7d,
@@ -343,11 +460,11 @@ export function PayOverviewView() {
   const maxVal = Math.max(...currentPoints.map((p) => p.volume), 0.01);
   const baselineY = 205;
   const graphHeight = 175;
-  const paddingX = 0;
+  const paddingX = 20;
   const graphWidth = 800;
 
   const coords = currentPoints.map((p, i) => {
-    const x = (i / Math.max(currentPoints.length - 1, 1)) * graphWidth;
+    const x = paddingX + (i / Math.max(currentPoints.length - 1, 1)) * (graphWidth - paddingX * 2);
     const normalized = p.volume / maxVal;
     const y = baselineY - normalized * graphHeight;
     return { ...p, x, y };
@@ -652,48 +769,30 @@ export function PayOverviewView() {
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <div className="flex items-center gap-1 bg-zinc-200/70 dark:bg-zinc-800 p-0.5 rounded-none border border-zinc-200 dark:border-white/5">
-              <button
-                type="button"
-                onClick={() => {
-                  setChartFilter('7d');
-                  setHoveredIdx(null);
-                }}
-                className={`px-3 py-1 rounded-none text-xs font-medium transition-all cursor-pointer ${
-                  chartFilter === '7d'
-                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-none font-semibold'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                }`}
-              >
-                7 Days
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setChartFilter('30d');
-                  setHoveredIdx(null);
-                }}
-                className={`px-3 py-1 rounded-none text-xs font-medium transition-all cursor-pointer ${
-                  chartFilter === '30d'
-                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-none font-semibold'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                }`}
-              >
-                30 Days
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setChartFilter('12m');
-                  setHoveredIdx(null);
-                }}
-                className={`px-3 py-1 rounded-none text-xs font-medium transition-all cursor-pointer ${
-                  chartFilter === '12m'
-                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-none font-semibold'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                }`}
-              >
-                12 Months
-              </button>
+              {(
+                [
+                  { id: 'all', label: 'All Time' },
+                  { id: '7d', label: '7 Days' },
+                  { id: '30d', label: '30 Days' },
+                  { id: '12m', label: '12 Months' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setChartFilter(tab.id);
+                    setHoveredIdx(null);
+                  }}
+                  className={`px-3 py-1 rounded-none text-xs font-medium transition-all cursor-pointer ${
+                    chartFilter === tab.id
+                      ? 'bg-blue-600 text-white shadow-none font-semibold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
             <span className="text-[10px] font-mono text-zinc-500 hidden md:inline">180 Pay Engine</span>
           </div>
@@ -771,20 +870,18 @@ export function PayOverviewView() {
             >
               <defs>
                 <linearGradient id="freqAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.55" />
-                  <stop offset="35%" stopColor="#8b5cf6" stopOpacity="0.30" />
-                  <stop offset="70%" stopColor="#6366f1" stopOpacity="0.12" />
-                  <stop offset="100%" stopColor="#6366f1" stopOpacity="0.02" />
+                  <stop offset="0%" stopColor="#2563eb" stopOpacity="0.32" />
+                  <stop offset="45%" stopColor="#3b82f6" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#2563eb" stopOpacity="0.01" />
                 </linearGradient>
                 <linearGradient id="freqLineGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#6366f1" />
-                  <stop offset="35%" stopColor="#8b5cf6" />
-                  <stop offset="70%" stopColor="#3b82f6" />
-                  <stop offset="100%" stopColor="#c084fc" />
+                  <stop offset="0%" stopColor="#1d4ed8" />
+                  <stop offset="50%" stopColor="#2563eb" />
+                  <stop offset="100%" stopColor="#60a5fa" />
                 </linearGradient>
                 <linearGradient id="chartBackdropGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.05" />
-                  <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.0" />
+                  <stop offset="0%" stopColor="#2563eb" stopOpacity="0.04" />
+                  <stop offset="100%" stopColor="#2563eb" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
 
@@ -845,6 +942,25 @@ export function PayOverviewView() {
                 {formatAmount(0, baseCurrency)}
               </text>
 
+              {/* Subtle Daily Volume Bars for Immediate Activity Clarity */}
+              {coords.map((c, i) => {
+                if (c.volume <= 0) return null;
+                const barW = Math.max(4, Math.min(18, (graphWidth - paddingX * 2) / Math.max(coords.length * 2.4, 1)));
+                const barH = Math.max(2, baselineY - c.y);
+                const isHovered = hoveredIdx === i;
+                return (
+                  <rect
+                    key={`bar-${i}`}
+                    x={c.x - barW / 2}
+                    y={c.y}
+                    width={barW}
+                    height={barH}
+                    fill="#2563eb"
+                    opacity={isHovered ? 0.28 : 0.12}
+                  />
+                );
+              })}
+
               {/* Filled Frequency Area (Full Bleed from Left to Right) */}
               {areaPath && (
                 <path d={areaPath} fill="url(#freqAreaGrad)" className="transition-all duration-300" />
@@ -856,7 +972,7 @@ export function PayOverviewView() {
                   d={linePath}
                   fill="none"
                   stroke="url(#freqLineGrad)"
-                  strokeWidth="3.5"
+                  strokeWidth="2.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   className="transition-all duration-300"
@@ -870,7 +986,7 @@ export function PayOverviewView() {
                   y1={baselineY - graphHeight}
                   x2={hoveredPoint.x}
                   y2={baselineY}
-                  stroke="#8b5cf6"
+                  stroke="#2563eb"
                   strokeWidth="1.5"
                   strokeDasharray="3 3"
                   opacity="0.85"
@@ -888,15 +1004,15 @@ export function PayOverviewView() {
                       cx={c.x}
                       cy={c.y}
                       r={isHovered ? 10 : 6.5}
-                      fill="#8b5cf6"
-                      opacity={isHovered ? 0.4 : 0.22}
+                      fill="#2563eb"
+                      opacity={isHovered ? 0.35 : 0.18}
                     />
                     <circle
                       cx={c.x}
                       cy={c.y}
                       r={isHovered ? 5 : 3.8}
                       fill="#ffffff"
-                      stroke="#8b5cf6"
+                      stroke="#2563eb"
                       strokeWidth="2.5"
                     />
                   </g>
@@ -910,6 +1026,9 @@ export function PayOverviewView() {
                   showLabel = true;
                 } else if (chartFilter === '30d') {
                   showLabel = i === 0 || i % 5 === 0 || i === coords.length - 1 || c.isCurrent;
+                } else {
+                  const step = Math.max(1, Math.ceil(coords.length / 7));
+                  showLabel = i === 0 || i % step === 0 || i === coords.length - 1 || c.isCurrent;
                 }
                 if (!showLabel) return null;
 
@@ -952,8 +1071,9 @@ export function PayOverviewView() {
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
             <span className="font-semibold text-zinc-900 dark:text-white">Captured Frequency &amp; Volume</span>
           </div>
-          <div className="flex items-center gap-4 text-[10px]">
+          <div className="flex flex-wrap items-center gap-4 text-[10px]">
             <span>Peak: <strong className="text-zinc-900 dark:text-white">{formatAmount(maxVal, baseCurrency)}</strong></span>
+            <span>Avg / Payment: <strong className="text-zinc-900 dark:text-white">{formatAmount(currentTotalCount > 0 ? currentTotalVolume / currentTotalCount : 0, baseCurrency)}</strong></span>
             <span>Total: <strong className="text-emerald-600 dark:text-emerald-400">{formatAmount(currentTotalVolume, baseCurrency)}</strong></span>
             <span>Payments: <strong className="text-blue-600 dark:text-blue-400">{currentTotalCount}</strong></span>
           </div>
