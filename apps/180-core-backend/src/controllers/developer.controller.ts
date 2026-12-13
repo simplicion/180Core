@@ -728,34 +728,16 @@ export class DeveloperApiController {
 
       const appIds = [app.id, app.clientId];
 
-      // Fetch recent 400 sessions for funnel telemetry PLUS all lifetime captured payments (never truncated)
-      const [recentSessions, allCapturedSessions] = await Promise.all([
-        prisma.checkoutSession.findMany({
-          where: { appId: { in: appIds } },
-          include: {
-            user: {
-              select: { id: true, name: true, email: true, username: true, phone: true },
-            },
+      // Fetch ALL lifetime checkout sessions for this app (never truncate or drop historical data)
+      const allSessions = await prisma.checkoutSession.findMany({
+        where: { appId: { in: appIds } },
+        include: {
+          user: {
+            select: { id: true, name: true, email: true, username: true, phone: true },
           },
-          orderBy: { createdAt: 'desc' },
-          take: 400,
-        }),
-        prisma.checkoutSession.findMany({
-          where: { appId: { in: appIds }, status: { in: ['CAPTURED', 'SUCCESS'] } },
-          include: {
-            user: {
-              select: { id: true, name: true, email: true, username: true, phone: true },
-            },
-          },
-          orderBy: { createdAt: 'desc' },
-        }),
-      ]);
-
-      const seenSessionIds = new Set(recentSessions.map((s) => s.id));
-      const allSessions = [
-        ...recentSessions,
-        ...allCapturedSessions.filter((s) => !seenSessionIds.has(s.id)),
-      ];
+        },
+        orderBy: { createdAt: 'desc' },
+      });
 
       // ─────────────────────────────────────────────────────────────────────────
       // UNIFY CUSTOMER SESSIONS: Single Record per User Session
@@ -1020,8 +1002,8 @@ export class DeveloperApiController {
         ? Math.round((capturedSessions.length / unifiedSessions.length) * 1000) / 10
         : 0;
 
-      // Return full lifetime transaction history (capped safely at 2000) so older captured & intent rows are never truncated at 150
-      const transactions = unifiedSessions.slice(0, 2000).map((s) => {
+      // Return 100% of lifetime transactions without slicing or dropping any records
+      const transactions = unifiedSessions.map((s) => {
         const meta = (s.metadata as any) || {};
         const isCaptured = s.status === 'CAPTURED' || s.status === 'SUCCESS';
         const isFailed = s.status === 'FAILED';
@@ -1166,13 +1148,12 @@ export class DeveloperApiController {
       const withdrawableBalance = Math.max(0, Math.round((netMerchantVolume - roundedTotalWithdrawn) * 100) / 100);
       const pendingSettlements = Math.max(0, Math.round((grossVolume - rawWalletBalance) * 100) / 100);
 
-      // Ledger entries for this app's revenue wallet
+      // All ledger entries for this app's revenue wallet (untruncated)
       let ledgerEntries: any[] = [];
       if (appWallet) {
         ledgerEntries = await prisma.ledgerEntry.findMany({
           where: { walletId: appWallet.id },
           orderBy: { createdAt: 'desc' },
-          take: 100,
         });
       }
 
