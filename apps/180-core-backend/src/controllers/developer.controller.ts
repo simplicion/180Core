@@ -1020,7 +1020,8 @@ export class DeveloperApiController {
         ? Math.round((capturedSessions.length / unifiedSessions.length) * 1000) / 10
         : 0;
 
-      const transactions = unifiedSessions.slice(0, 150).map((s) => {
+      // Return full lifetime transaction history (capped safely at 2000) so older captured & intent rows are never truncated at 150
+      const transactions = unifiedSessions.slice(0, 2000).map((s) => {
         const meta = (s.metadata as any) || {};
         const isCaptured = s.status === 'CAPTURED' || s.status === 'SUCCESS';
         const isFailed = s.status === 'FAILED';

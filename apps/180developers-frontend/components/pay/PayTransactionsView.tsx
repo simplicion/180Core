@@ -42,7 +42,7 @@ export function PayTransactionsView() {
   const [selectedTx, setSelectedTx] = useState<any>(null);
 
   // Lazy loading pagination
-  const [displayedCount, setDisplayedCount] = useState(15);
+  const [displayedCount, setDisplayedCount] = useState(30);
   const observerTarget = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -84,15 +84,15 @@ export function PayTransactionsView() {
     return filteredTxs.slice(0, displayedCount);
   }, [filteredTxs, displayedCount]);
 
-  // Infinite scroll
+  // Infinite scroll (eager rootMargin so scrolling near bottom loads smoothly)
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && displayedCount < filteredTxs.length) {
-          setDisplayedCount((prev) => Math.min(prev + 15, filteredTxs.length));
+          setDisplayedCount((prev) => Math.min(prev + 30, filteredTxs.length));
         }
       },
-      { threshold: 0.2 }
+      { rootMargin: '250px', threshold: 0 }
     );
 
     const currentTarget = observerTarget.current;
@@ -697,11 +697,31 @@ export function PayTransactionsView() {
             </div>
           )}
 
-          {/* Lazy loading infinite scroll anchor */}
-          {displayedCount < filteredTxs.length && (
-            <div ref={observerTarget} className="py-4 flex items-center justify-center gap-2 text-xs text-zinc-400 font-mono">
-              <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
-              <span>Loading more transactions ({displayedCount} of {filteredTxs.length})...</span>
+          {/* Pagination / Load More Controls */}
+          {filteredTxs.length > 0 && (
+            <div ref={observerTarget} className="py-4 px-2 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500 font-mono border-t border-zinc-200 dark:border-white/5">
+              <span>
+                Showing <strong className="text-zinc-900 dark:text-white">{visibleTxs.length}</strong> of{' '}
+                <strong className="text-zinc-900 dark:text-white">{filteredTxs.length}</strong> transactions
+              </span>
+              {displayedCount < filteredTxs.length && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setDisplayedCount((prev) => Math.min(prev + 50, filteredTxs.length))}
+                    className="px-3 py-1.5 rounded-none border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-500 text-zinc-800 dark:text-zinc-200 font-semibold cursor-pointer transition-colors"
+                  >
+                    Load 50 More
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDisplayedCount(filteredTxs.length)}
+                    className="px-3 py-1.5 rounded-none border border-blue-600/30 bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-600 dark:text-blue-400 font-semibold cursor-pointer transition-colors"
+                  >
+                    Show All ({filteredTxs.length})
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
