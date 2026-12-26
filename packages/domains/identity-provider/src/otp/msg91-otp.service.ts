@@ -71,7 +71,7 @@ export class Msg91OtpService {
     /**
      * Send WhatsApp OTP using MSG91 Outbound Message Bulk Template API
      */
-    static async sendWhatsAppOtp(phone: string, customOtp?: string): Promise<{ success: boolean; message: string; devOtp?: string }> {
+    static async sendWhatsAppOtp(phone: string, customOtp?: string): Promise<{ success: boolean; message: string; devOtp?: string; simulated?: boolean }> {
         const { e164, national, msg91Mobile } = this.normalizePhone(phone);
         const authKey = process.env.MSG91_AUTH_KEY;
         const integratedNumber = process.env.MSG91_WHATSAPP_INTEGRATED_NUMBER || '';
@@ -106,12 +106,17 @@ export class Msg91OtpService {
         }
 
         if (!authKey) {
+            if (process.env.NODE_ENV === 'production') {
+                return {
+                    success: false,
+                    message: 'WhatsApp/SMS OTP service is not configured (MSG91_AUTH_KEY missing).',
+                };
+            }
             console.warn(`[Msg91OtpService] MSG91_AUTH_KEY not configured. Running in DEV mode (OTP: ${otpCode})`);
             return {
                 success: true,
-                message: process.env.NODE_ENV === 'production'
-                    ? 'OTP sent successfully'
-                    : `DEV mode: OTP is ${otpCode}`,
+                simulated: true,
+                message: `DEV mode: OTP is ${otpCode}`,
                 devOtp: otpCode
             };
         }
@@ -209,9 +214,17 @@ export class Msg91OtpService {
             console.error('[Msg91OtpService] Fallback SMS OTP also failed:', smsErr?.response?.data || smsErr.message);
         }
 
-        // 5. Non-blocking Dev Return
+        // 5. Production failure vs Non-blocking Dev Return
+        if (process.env.NODE_ENV === 'production') {
+            return {
+                success: false,
+                message: 'Failed to dispatch WhatsApp/SMS verification code.'
+            };
+        }
+
         return {
             success: true,
+            simulated: true,
             message: `Code generated (Dev OTP: ${otpCode})`,
             devOtp: otpCode
         };

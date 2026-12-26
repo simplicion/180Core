@@ -23,6 +23,7 @@ def main():
     rzp_key_secret = os.environ.get('RAZORPAY_KEY_SECRET', '')
     smtp_host = os.environ.get('SMTP_HOST', '')
     smtp_port = os.environ.get('SMTP_PORT', '')
+    smtp_secure = os.environ.get('SMTP_SECURE', '')
     smtp_user = os.environ.get('SMTP_USER', '')
     smtp_pass = os.environ.get('SMTP_PASS', '')
     email_from = os.environ.get('EMAIL_FROM', '')
@@ -58,6 +59,7 @@ def main():
         ("RAZORPAY_KEY_SECRET", rzp_key_secret),
         ("SMTP_HOST", smtp_host),
         ("SMTP_PORT", smtp_port),
+        ("SMTP_SECURE", smtp_secure),
         ("SMTP_USER", smtp_user),
         ("SMTP_PASS", smtp_pass),
         ("EMAIL_FROM", email_from),

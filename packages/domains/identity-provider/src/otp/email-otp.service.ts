@@ -1,5 +1,7 @@
 'use strict';
 
+import dns from 'dns';
+import net from 'net';
 import nodemailer from 'nodemailer';
 
 export interface SendEmailOtpOptions {
@@ -12,6 +14,7 @@ export interface SendEmailOtpOptions {
 export interface SmtpVerificationStatus {
   success: boolean;
   error?: string;
+  hint?: string;
   config: {
     host: string;
     port: number;
@@ -22,8 +25,23 @@ export interface SmtpVerificationStatus {
   };
 }
 
+interface DispatchEmailPayload {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  fromName?: string;
+}
+
+interface DispatchEmailResult {
+  success: boolean;
+  message: string;
+  messageId?: string;
+}
+
 export class EmailOtpService {
   private static transporter: nodemailer.Transporter | null = null;
+  private static transporterConfigKey: string | null = null;
 
   /**
    * Sanitizes environment strings (removes wrapping quotes and extraneous whitespace)
@@ -38,60 +56,196 @@ export class EmailOtpService {
   }
 
   /**
-   * Initializes or returns the cached SMTP Nodemailer transporter
+   * Parses EMAIL_FROM which may be either `addr@domain` or `"Display Name <addr@domain>"`
    */
-  private static getTransporter(): nodemailer.Transporter {
-    if (this.transporter) {
+  private static parseFromAddress(): { email: string; name: string } {
+    const rawFrom = this.sanitizeEnv(process.env.EMAIL_FROM || process.env.SMTP_USER || process.env.EMAIL_USER);
+    if (!rawFrom) {
+      return { email: 'notifications@180core.cloud', name: '180 Core Sovereign Identity' };
+    }
+    const match = rawFrom.match(/^(?:"?([^"<]+)"?\s*)?<([^>]+)>$/);
+    if (match) {
+      return {
+        name: (match[1] || '180 Core Sovereign Identity').trim(),
+        email: match[2].trim(),
+      };
+    }
+    return { email: rawFrom, name: '180 Core Sovereign Identity' };
+  }
+
+  private static getSmtpSettings(portOverride?: number, secureOverride?: boolean) {
+    const host = this.sanitizeEnv(process.env.SMTP_HOST) || 'smtp.gmail.com';
+    const port = portOverride ?? parseInt(this.sanitizeEnv(process.env.SMTP_PORT) || '587', 10);
+    const secure = secureOverride ?? (this.sanitizeEnv(process.env.SMTP_SECURE) === 'true' || port === 465);
+    const user = this.sanitizeEnv(process.env.SMTP_USER || process.env.EMAIL_USER);
+    const pass = this.sanitizeEnv(process.env.SMTP_PASS || process.env.EMAIL_PASS);
+    return { host, port, secure, user, pass };
+  }
+
+  /**
+   * Resolves an SMTP hostname strictly to an IPv4 address.
+   * Nodemailer v8 ignores dns.setDefaultResultOrder('ipv4first') and picks randomly from
+   * combined IPv4+IPv6 DNS records, which triggers ENETUNREACH on IPv4-only containers.
+   */
+  private static async resolveIpv4Host(hostname: string): Promise<string> {
+    if (!hostname || net.isIP(hostname)) {
+      return hostname;
+    }
+
+    try {
+      const addresses = await dns.promises.resolve4(hostname);
+      if (addresses && addresses.length > 0) {
+        return addresses[0];
+      }
+    } catch {
+      // Fall back to system resolver restricted to IPv4
+    }
+
+    try {
+      const lookedUp = await dns.promises.lookup(hostname, { family: 4 });
+      if (lookedUp?.address) {
+        return lookedUp.address;
+      }
+    } catch {
+      // Fall back to original hostname if IPv4 resolution is unavailable
+    }
+
+    return hostname;
+  }
+
+  /**
+   * Creates or returns a cached IPv4-pinned Nodemailer SMTP transporter
+   */
+  private static async getTransporter(portOverride?: number, secureOverride?: boolean): Promise<nodemailer.Transporter> {
+    const { host, port, secure, user, pass } = this.getSmtpSettings(portOverride, secureOverride);
+    const resolvedIp = await this.resolveIpv4Host(host);
+    const configKey = `${host}|${resolvedIp}|${port}|${secure}|${user || ''}|${Boolean(pass)}`;
+
+    if (this.transporter && this.transporterConfigKey === configKey) {
       return this.transporter;
     }
 
-    const host = this.sanitizeEnv(process.env.SMTP_HOST) || 'smtp.gmail.com';
-    const port = parseInt(this.sanitizeEnv(process.env.SMTP_PORT) || '587', 10);
-    const secure = this.sanitizeEnv(process.env.SMTP_SECURE) === 'true' || port === 465;
-    const user = this.sanitizeEnv(process.env.SMTP_USER || process.env.EMAIL_USER);
-    const pass = this.sanitizeEnv(process.env.SMTP_PASS || process.env.EMAIL_PASS);
-
     if (!user || !pass) {
-      console.warn('[EmailOtpService] SMTP_USER or SMTP_PASS not set in environment. Outbound emails will fail.');
+      console.warn('[EmailOtpService] SMTP_USER or SMTP_PASS not set in environment. Outbound SMTP emails will fail.');
     }
 
+    const rejectUnauthorized = this.sanitizeEnv(process.env.SMTP_TLS_REJECT_UNAUTHORIZED) !== 'false';
+
     this.transporter = nodemailer.createTransport({
-      host,
+      host: resolvedIp,
       port,
       secure,
       auth: user && pass ? { user, pass } : undefined,
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 15000,
+      connectionTimeout: 6000,
+      greetingTimeout: 6000,
+      socketTimeout: 10000,
       tls: {
-        rejectUnauthorized: false,
+        servername: !net.isIP(host) ? host : undefined,
+        rejectUnauthorized,
       },
-    });
+    } as any);
+    this.transporterConfigKey = configKey;
 
     return this.transporter;
   }
 
-  /**
-   * Verifies the SMTP connection and authentication status
-   */
-  static async verifyConnection(): Promise<SmtpVerificationStatus> {
-    const host = this.sanitizeEnv(process.env.SMTP_HOST) || 'smtp.gmail.com';
-    const port = parseInt(this.sanitizeEnv(process.env.SMTP_PORT) || '587', 10);
-    const secure = this.sanitizeEnv(process.env.SMTP_SECURE) === 'true' || port === 465;
-    const user = this.sanitizeEnv(process.env.SMTP_USER || process.env.EMAIL_USER);
-    const pass = this.sanitizeEnv(process.env.SMTP_PASS || process.env.EMAIL_PASS);
-    const from = this.sanitizeEnv(process.env.EMAIL_FROM || user) || 'notifications@180core.cloud';
+  private static invalidateTransporter() {
+    this.transporter = null;
+    this.transporterConfigKey = null;
+  }
 
-    const config = {
-      host,
-      port,
-      secure,
-      userConfigured: Boolean(user),
-      passConfigured: Boolean(pass),
-      from,
+  private static isSmtpBlockedError(message: string): boolean {
+    const lower = (message || '').toLowerCase();
+    return (
+      lower.includes('timeout') ||
+      lower.includes('etimedout') ||
+      lower.includes('enetunreach') ||
+      lower.includes('econnrefused') ||
+      lower.includes('ehostunreach')
+    );
+  }
+
+  /**
+   * Unified IPv4-hardened SMTP email dispatcher (configured port with 465 SMTPS fallback)
+   */
+  private static async dispatchEmail(payload: DispatchEmailPayload): Promise<DispatchEmailResult> {
+    const smtp = this.getSmtpSettings();
+    if (!smtp.user || !smtp.pass) {
+      return {
+        success: false,
+        message: 'SMTP credentials missing: SMTP_USER or SMTP_PASS environment variable is not configured.',
+      };
+    }
+
+    const fromMeta = this.parseFromAddress();
+    const mailOptions = {
+      from: `"${payload.fromName || fromMeta.name}" <${fromMeta.email}>`,
+      to: payload.to,
+      subject: payload.subject,
+      text: payload.text,
+      html: payload.html,
     };
 
-    if (!user || !pass) {
+    try {
+      const transporter = await this.getTransporter();
+      const info = await transporter.sendMail(mailOptions);
+      console.log(`[EmailOtpService] Successfully dispatched SMTP email to ${payload.to} (Message ID: ${info.messageId})`);
+      return {
+        success: true,
+        message: `Verification code sent to ${payload.to}`,
+        messageId: info.messageId,
+      };
+    } catch (primaryErr: any) {
+      const primaryMsg = primaryErr?.message || String(primaryErr);
+      console.error(`[EmailOtpService] Primary SMTP (${smtp.host}:${smtp.port}) failed for ${payload.to}:`, primaryMsg);
+      this.invalidateTransporter();
+
+      // If port 587 failed with a network/timeout error, try SMTPS port 465 once
+      if (smtp.port !== 465 && this.isSmtpBlockedError(primaryMsg)) {
+        try {
+          const fallbackTransporter = await this.getTransporter(465, true);
+          const info = await fallbackTransporter.sendMail(mailOptions);
+          console.log(`[EmailOtpService] Successfully dispatched SMTP email via port 465 fallback to ${payload.to} (Message ID: ${info.messageId})`);
+          return {
+            success: true,
+            message: `Verification code sent to ${payload.to}`,
+            messageId: info.messageId,
+          };
+        } catch (fallbackErr: any) {
+          this.invalidateTransporter();
+          const fallbackMsg = fallbackErr?.message || String(fallbackErr);
+          console.error(`[EmailOtpService] Fallback SMTP (${smtp.host}:465) also failed for ${payload.to}:`, fallbackMsg);
+          return {
+            success: false,
+            message: `SMTP dispatch failed on ports ${smtp.port} and 465: ${fallbackMsg}`,
+          };
+        }
+      }
+
+      return {
+        success: false,
+        message: `SMTP dispatch failed: ${primaryMsg}`,
+      };
+    }
+  }
+
+  /**
+   * Verifies the IPv4-pinned SMTP connection and authentication status
+   */
+  static async verifyConnection(): Promise<SmtpVerificationStatus> {
+    const smtp = this.getSmtpSettings();
+    const fromMeta = this.parseFromAddress();
+
+    const config = {
+      host: smtp.host,
+      port: smtp.port,
+      secure: smtp.secure,
+      userConfigured: Boolean(smtp.user),
+      passConfigured: Boolean(smtp.pass),
+      from: fromMeta.email,
+    };
+
+    if (!smtp.user || !smtp.pass) {
       return {
         success: false,
         error: 'SMTP credentials missing: SMTP_USER or SMTP_PASS environment variable is not configured.',
@@ -100,18 +254,39 @@ export class EmailOtpService {
     }
 
     try {
-      const transporter = this.getTransporter();
+      const transporter = await this.getTransporter();
       await transporter.verify();
       return {
         success: true,
         config,
       };
-    } catch (err: any) {
-      // Invalidate broken cached transporter so future calls re-attempt fresh config
-      this.transporter = null;
+    } catch (primaryErr: any) {
+      this.invalidateTransporter();
+      const primaryMsg = primaryErr?.message || String(primaryErr);
+
+      if (smtp.port !== 465 && this.isSmtpBlockedError(primaryMsg)) {
+        try {
+          const fallbackTransporter = await this.getTransporter(465, true);
+          await fallbackTransporter.verify();
+          return {
+            success: true,
+            hint: `Port ${smtp.port} was unreachable; port 465 (SMTPS) succeeded.`,
+            config: { ...config, port: 465, secure: true },
+          };
+        } catch (fallbackErr: any) {
+          this.invalidateTransporter();
+          return {
+            success: false,
+            error: `SMTP connection verification failed on ports ${smtp.port} and 465: ${fallbackErr.message}`,
+            hint: 'Outbound SMTP ports (25/465/587) are blocked by the current host firewall (e.g., Render Free Tier). Upgrade Render to a paid instance or route api.180core.cloud to AWS EC2 where outbound SMTP is allowed.',
+            config,
+          };
+        }
+      }
+
       return {
         success: false,
-        error: `SMTP connection verification failed: ${err.message}`,
+        error: `SMTP connection verification failed: ${primaryMsg}`,
         config,
       };
     }
@@ -394,9 +569,9 @@ export class EmailOtpService {
   }
 
   /**
-   * Dispatches an OTP via SMTP with corporate-grade styling & robust error propagation
+   * Dispatches an OTP via active email transport (HTTPS API or IPv4-hardened SMTP)
    */
-  static async sendEmailOtp(options: SendEmailOtpOptions): Promise<{ success: boolean; message: string; messageId?: string }> {
+  static async sendEmailOtp(options: SendEmailOtpOptions): Promise<DispatchEmailResult> {
     const { email, otp, purpose = 'verification' } = options;
     const cleanEmail = String(email || '').trim().toLowerCase();
 
@@ -421,36 +596,13 @@ export class EmailOtpService {
     const refCode = Math.random().toString(36).substring(2, 7).toUpperCase();
     const html = this.generateEmailHtml(otp, title, subtitle, cleanEmail, refCode);
 
-    const rawFrom = this.sanitizeEnv(process.env.EMAIL_FROM || process.env.SMTP_USER);
-    const fromAddress = rawFrom || 'notifications@180core.cloud';
-
-    try {
-      const transporter = this.getTransporter();
-      const mailOptions = {
-        from: `"180 Core Sovereign Identity" <${fromAddress}>`,
-        to: cleanEmail,
-        subject: `[${otp}] ${title} — 180 Core`,
-        text: `${title}\n\nYour 6-digit verification code is: ${otp}\n\nThis security code is single-use and valid for 10 minutes.\nIf you did not initiate this request, you can safely ignore this email.\n\n180 Core Global Platform Security & Compliance\nhttps://180core.cloud`,
-        html,
-      };
-
-      const info = await transporter.sendMail(mailOptions);
-      console.log(`[EmailOtpService] Successfully dispatched OTP email to ${cleanEmail} (Message ID: ${info.messageId})`);
-
-      return {
-        success: true,
-        message: `Verification code sent to ${cleanEmail}`,
-        messageId: info.messageId,
-      };
-    } catch (err: any) {
-      console.error(`[EmailOtpService] Failed to send email to ${cleanEmail}:`, err.message);
-      // Invalidate transporter cache in case credentials were bad
-      this.transporter = null;
-      return {
-        success: false,
-        message: `SMTP dispatch failed: ${err.message}`,
-      };
-    }
+    return this.dispatchEmail({
+      to: cleanEmail,
+      fromName: '180 Core Sovereign Identity',
+      subject: `[${otp}] ${title} — 180 Core`,
+      text: `${title}\n\nYour 6-digit verification code is: ${otp}\n\nThis security code is single-use and valid for 10 minutes.\nIf you did not initiate this request, you can safely ignore this email.\n\n180 Core Global Platform Security & Compliance\nhttps://180core.cloud`,
+      html,
+    });
   }
 
   /**
@@ -522,23 +674,18 @@ export class EmailOtpService {
 </body>
 </html>`;
 
-    const rawFrom = this.sanitizeEnv(process.env.EMAIL_FROM || process.env.SMTP_USER);
-    const fromAddress = rawFrom || 'notifications@180core.cloud';
+    const result = await this.dispatchEmail({
+      to: cleanEmail,
+      fromName: '180 Core Security',
+      subject: `[URGENT] ${title} — 180 Core`,
+      text: `Your 180 Core account has been terminated due to policy violations: ${detail}`,
+      html,
+    });
 
-    try {
-      const transporter = this.getTransporter();
-      await transporter.sendMail({
-        from: `"180 Core Security" <${fromAddress}>`,
-        to: cleanEmail,
-        subject: `[URGENT] ${title} — 180 Core`,
-        text: `Your 180 Core account has been terminated due to policy violations: ${detail}`,
-        html,
-      });
-      console.log(`[EmailOtpService] Termination notice dispatched to ${cleanEmail}`);
-      return { success: true, message: 'Notice sent' };
-    } catch (err: any) {
-      console.warn(`[EmailOtpService] Failed to dispatch termination email to ${cleanEmail}:`, err.message);
-      return { success: false, message: err.message };
+    if (!result.success) {
+      console.warn(`[EmailOtpService] Failed to dispatch termination email to ${cleanEmail}:`, result.message);
+      return { success: false, message: result.message };
     }
+    return { success: true, message: 'Notice sent' };
   }
 }

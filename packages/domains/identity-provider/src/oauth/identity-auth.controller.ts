@@ -12,8 +12,6 @@ function getJwtSecret(): string {
     return process.env.JWT_SECRET || process.env.JWT_ACCESS_SECRET || '';
 }
 
-const JWT_SECRET = getJwtSecret();
-
 function signToken(userOrId: any): string {
     const id = typeof userOrId === 'string' ? userOrId : (userOrId.id || userOrId.sub);
     const email = typeof userOrId === 'object' ? userOrId.email : undefined;
@@ -257,7 +255,7 @@ export class IdentityAuthController {
             const identifier = isEmail ? cleanInput.toLowerCase() : (phoneMeta?.e164 || digits);
 
             // Upsert in OtpVerification
-            await prisma.otpVerification.create({
+            const otpRecord = await prisma.otpVerification.create({
                 data: {
                     identifier,
                     type: isEmail ? 'EMAIL' : 'WHATSAPP',
@@ -272,6 +270,9 @@ export class IdentityAuthController {
                 const emailResult = await EmailOtpService.sendSignupOtp(cleanInput, otpCode);
                 if (!emailResult.success) {
                     console.error('[IdentityAuthController] Email OTP dispatch failed:', emailResult.message);
+                    if (process.env.NODE_ENV === 'production') {
+                        await prisma.otpVerification.delete({ where: { id: otpRecord.id } }).catch(() => {});
+                    }
                     return res.status(500).json({
                         success: false,
                         error: 'email_dispatch_failed',
@@ -322,7 +323,7 @@ export class IdentityAuthController {
             let { emailOrPhone, otp, tempToken } = req.body;
             if (!emailOrPhone && tempToken) {
                 try {
-                    const decoded: any = jwt.verify(tempToken, JWT_SECRET);
+                    const decoded: any = jwt.verify(tempToken, getJwtSecret());
                     if (decoded && decoded.identifier) {
                         emailOrPhone = decoded.identifier;
                     }
@@ -435,7 +436,7 @@ export class IdentityAuthController {
 
             if (tempToken) {
                 try {
-                    const decoded: any = jwt.verify(tempToken, JWT_SECRET);
+                    const decoded: any = jwt.verify(tempToken, getJwtSecret());
                     if (decoded) {
                         if (!verifiedIdentifier && decoded.identifier) {
                             verifiedIdentifier = decoded.identifier;
@@ -533,7 +534,7 @@ export class IdentityAuthController {
             const authHeader = req.headers?.authorization;
             if (!userId && authHeader && authHeader.startsWith('Bearer ')) {
                 try {
-                    const decoded: any = jwt.verify(authHeader.split(' ')[1], JWT_SECRET);
+                    const decoded: any = jwt.verify(authHeader.split(' ')[1], getJwtSecret());
                     userId = decoded?.id;
                 } catch (e) {}
             }
@@ -1360,27 +1361,41 @@ export class IdentityAuthController {
 
             let channel: 'email' | 'whatsapp' = 'email';
             let target = user.email || '';
+            let dispatched = false;
+            let dispatchError = '';
 
-            // Priority 1: If user has an email, dispatch via Email SMTP
+            // Priority 1: If user has an email, dispatch via EmailOtpService (IPv4 SMTP)
             if (user.email) {
                 channel = 'email';
                 target = user.email;
                 try {
                     const emailResult = await EmailOtpService.sendPasswordResetOtp(user.email, otpCode);
-                    if (!emailResult.success) {
-                        console.warn('[IdentityAuthController] Email OTP send failed:', emailResult.message);
+                    if (emailResult.success) {
+                        dispatched = true;
+                    } else {
+                        dispatchError = emailResult.message;
+                        console.warn('[IdentityAuthController] Password reset email dispatch failed:', emailResult.message);
                         if (user.phone) {
-                            await Msg91OtpService.sendWhatsAppOtp(user.phone, otpCode);
-                            channel = 'whatsapp';
-                            target = user.phone;
+                            const waResult = await Msg91OtpService.sendWhatsAppOtp(user.phone, otpCode);
+                            if (waResult.success && (!waResult.simulated || process.env.NODE_ENV !== 'production')) {
+                                dispatched = true;
+                                channel = 'whatsapp';
+                                target = user.phone;
+                            }
                         }
                     }
                 } catch (emailErr: any) {
+                    dispatchError = emailErr.message;
                     console.warn('[IdentityAuthController] Email OTP dispatch error:', emailErr.message);
                     if (user.phone) {
-                        await Msg91OtpService.sendWhatsAppOtp(user.phone, otpCode);
-                        channel = 'whatsapp';
-                        target = user.phone;
+                        try {
+                            const waResult = await Msg91OtpService.sendWhatsAppOtp(user.phone, otpCode);
+                            if (waResult.success && (!waResult.simulated || process.env.NODE_ENV !== 'production')) {
+                                dispatched = true;
+                                channel = 'whatsapp';
+                                target = user.phone;
+                            }
+                        } catch (_) {}
                     }
                 }
             } else if (user.phone) {
@@ -1388,8 +1403,14 @@ export class IdentityAuthController {
                 channel = 'whatsapp';
                 target = user.phone;
                 try {
-                    await Msg91OtpService.sendWhatsAppOtp(user.phone, otpCode);
+                    const waResult = await Msg91OtpService.sendWhatsAppOtp(user.phone, otpCode);
+                    if (waResult.success && (!waResult.simulated || process.env.NODE_ENV !== 'production')) {
+                        dispatched = true;
+                    } else {
+                        dispatchError = waResult.message || 'WhatsApp verification dispatch failed.';
+                    }
                 } catch (smsErr: any) {
+                    dispatchError = smsErr.message;
                     console.warn('[IdentityAuthController] Msg91 dispatch note:', smsErr.message);
                 }
             } else {
@@ -1397,6 +1418,21 @@ export class IdentityAuthController {
                     success: false,
                     error: 'no_contact_method',
                     message: 'No verified email or mobile phone is linked to this account for password recovery.'
+                });
+            }
+
+            if (!dispatched) {
+                if (process.env.NODE_ENV === 'production') {
+                    await prisma.user.update({
+                        where: { id: user.id },
+                        data: { otpCode: null, otpExpiresAt: null }
+                    }).catch(() => {});
+                }
+                return res.status(500).json({
+                    success: false,
+                    error: 'email_dispatch_failed',
+                    message: `Failed to deliver password reset verification code. ${dispatchError || 'Please verify email transport configuration.'}`,
+                    ...(process.env.NODE_ENV !== 'production' ? { devOtp: otpCode } : {})
                 });
             }
 
@@ -1435,7 +1471,7 @@ export class IdentityAuthController {
             let { emailOrPhone, otp, tempToken } = req.body;
             if (!emailOrPhone && tempToken) {
                 try {
-                    const decoded: any = jwt.verify(tempToken, JWT_SECRET);
+                    const decoded: any = jwt.verify(tempToken, getJwtSecret());
                     if (decoded) emailOrPhone = decoded.emailOrPhone;
                 } catch (_) {}
             }
@@ -1484,7 +1520,7 @@ export class IdentityAuthController {
 
             const resetToken = jwt.sign(
                 { id: user.id, emailOrPhone: cleanInput, purpose: 'reset_password' },
-                JWT_SECRET,
+                getJwtSecret(),
                 { expiresIn: '15m' }
             );
 
@@ -1511,7 +1547,7 @@ export class IdentityAuthController {
 
             if (!emailOrPhone && finalToken) {
                 try {
-                    const decoded: any = jwt.verify(finalToken, JWT_SECRET);
+                    const decoded: any = jwt.verify(finalToken, getJwtSecret());
                     if (decoded) emailOrPhone = decoded.emailOrPhone;
                 } catch (_) {}
             }
@@ -1559,7 +1595,7 @@ export class IdentityAuthController {
 
             if (finalToken) {
                 try {
-                    const decoded: any = jwt.verify(finalToken, JWT_SECRET);
+                    const decoded: any = jwt.verify(finalToken, getJwtSecret());
                     if (decoded && (decoded.purpose === 'reset_password' || decoded.purpose === 'forgot_password') && decoded.id === user.id) {
                         isValid = true;
                     }
