@@ -212,10 +212,10 @@ jobs:
             exit 0
           fi
           mkdir -p ~/.ssh
-          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/vps_deploy_key
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/vps_deploy_key
           chmod 600 ~/.ssh/vps_deploy_key
 
-          ssh -i ~/.ssh/vps_deploy_key -o StrictHostKeyChecking=no "${VPS_USER}@${VPS_HOST}" \
+          ssh -i ~/.ssh/vps_deploy_key -o BatchMode=yes -o StrictHostKeyChecking=no "${VPS_USER}@${VPS_HOST}" \
             "echo '${GH_TOKEN}' | docker login ghcr.io -u '${GH_ACTOR}' --password-stdin && \
              docker pull ghcr.io/simplicion/180core-core-backend:latest && \
              docker rm -f 180core-backend 2>/dev/null || true && \
