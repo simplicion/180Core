@@ -222,8 +222,10 @@ jobs:
              docker rm -f 180core-backend 2>/dev/null || true && \
              docker run -d --name 180core-backend --restart always \
                --network 180core-net \
+               --memory=1536m --memory-swap=2048m \
                -p 127.0.0.1:4003:4003 \
                --env-file /opt/180core/.env \
+               -e NODE_OPTIONS="--max-old-space-size=1024" \
                -e OAUTH_KEY_FILE_PATH=/app/packages/keys/oauth-rsa-key.json \
                -v /opt/180core/keys:/app/packages/keys \
                ghcr.io/simplicion/180core-core-backend:latest && \
