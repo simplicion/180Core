@@ -97,6 +97,7 @@ const corsMiddleware = cors({
 
 // Mount CORS before any body parsers or rate-limiters so OPTIONS preflights never fail
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 // Universal preflight & CORS header injector
 app.use((req, res, next) => {

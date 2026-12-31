@@ -199,18 +199,62 @@ jobs:
           fi
           echo "✅ Backend successfully restarted and verified healthy."
 
+      - name: Deploy Backend Container to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER || 'root' }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          GH_ACTOR: ${{ github.actor }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_SSH_KEY" ]; then
+            echo "VPS_HOST or VPS_SSH_KEY not configured; skipping VPS deploy."
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/vps_deploy_key
+          chmod 600 ~/.ssh/vps_deploy_key
+
+          ssh -i ~/.ssh/vps_deploy_key -o StrictHostKeyChecking=no "${VPS_USER}@${VPS_HOST}" \
+            "echo '${GH_TOKEN}' | docker login ghcr.io -u '${GH_ACTOR}' --password-stdin && \
+             docker pull ghcr.io/simplicion/180core-core-backend:latest && \
+             docker rm -f 180core-backend 2>/dev/null || true && \
+             docker run -d --name 180core-backend --restart always \
+               -p 127.0.0.1:4003:4003 \
+               --env-file /opt/180core/.env \
+               -e OAUTH_KEY_FILE_PATH=/app/packages/keys/oauth-rsa-key.json \
+               -v /opt/180core/keys:/app/packages/keys \
+               ghcr.io/simplicion/180core-core-backend:latest && \
+             sleep 6 && \
+             curl -sf http://127.0.0.1:4003/health"
+          rm -f ~/.ssh/vps_deploy_key
+
+      - name: Sync Cloudflare DNS for api.180core.cloud
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+        run: |
+          if [ -z "$VPS_HOST" ] || [ -z "$CLOUDFLARE_API_KEY" ]; then
+            echo "VPS_HOST or CLOUDFLARE_API_KEY not configured; skipping DNS sync."
+            exit 0
+          fi
+          python3 scripts/sync-cloudflare-api-dns.py api.180core.cloud
+
       - name: Verify Public Edge Healthcheck
         run: |
           echo "Testing public ingress endpoint..."
-          for i in {1..10}; do
-            echo "Attempt $i: Checking https://api.180core.cloud/health & CORS preflight..."
-            if curl -sf https://api.180core.cloud/health && curl -sf -X OPTIONS -H "Origin: https://developer.180core.cloud" -H "Access-Control-Request-Method: GET" https://api.180core.cloud/api/oauth/userinfo; then
-              echo "✅ Public ingress endpoint responded with 200 OK and CORS Preflight 204!"
+          for i in {1..12}; do
+            echo "Attempt $i: Checking https://api.180core.cloud/health, /api/oauth/smtp-status & CORS preflight..."
+            if curl -sf https://api.180core.cloud/health && curl -sf https://api.180core.cloud/api/oauth/smtp-status && curl -sf -X OPTIONS -H "Origin: https://developer.180core.cloud" -H "Access-Control-Request-Method: GET" https://api.180core.cloud/api/oauth/userinfo; then
+              echo "✅ Public ingress endpoint responded with 200 OK, healthy SMTP, and CORS Preflight 204!"
               exit 0
             fi
-            sleep 4
+            sleep 5
           done
-          echo "Edge warming up..."
+          echo "❌ Public ingress healthcheck failed."
+          exit 1
 
   deploy-developers-frontend:
     name: Deploy Developer Portal (Cloudflare Pages)
