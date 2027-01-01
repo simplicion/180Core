@@ -139,12 +139,15 @@ jobs:
           fi
 
       - name: Configure AWS Credentials (OIDC)
+        id: aws_oidc
+        continue-on-error: true
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ secrets.AWS_REGION || 'ap-south-1' }}
 
       - name: Deploy & Restart Backend Container on AWS EC2 (SSM)
+        if: steps.aws_oidc.outcome == 'success'
         env:
           INSTANCE_ID: ${{ secrets.AWS_INSTANCE_ID }}
           AWS_REGION: ${{ secrets.AWS_REGION || 'ap-south-1' }}
