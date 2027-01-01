@@ -5,6 +5,7 @@ import axios from 'axios';
 import { developersPrisma as prisma } from '@workspace/db-180core';
 import { IdentityWalletService } from '../wallet/identity-wallet.service';
 import { SubscriptionService } from '../subscription/subscription.service';
+import { RazorpaySubscriptionService } from '../subscription/razorpay-subscription.service';
 import { GeoPricingService } from '../geo/geo-pricing.service';
 import { buildPaytmOrderId, fetchPaytmOrderStatus } from './paytm-business';
 
@@ -66,6 +67,11 @@ export interface CreateCheckoutSessionInput {
   mode?: 'payment' | 'subscription';
   planCode?: string;
   billingInterval?: string;
+  trialDays?: number;
+  setupAmount?: number;
+  recurringAmount?: number;
+  totalCount?: number;
+  customerEmail?: string;
   paymentSource?: 'WALLET' | 'RAZORPAY_RECURRING' | 'HYBRID';
 }
 
@@ -317,11 +323,51 @@ export class CheckoutService {
       mode = 'payment',
       planCode,
       billingInterval,
-      paymentSource = 'WALLET',
+      trialDays: rawTrialDays,
+      setupAmount: rawSetupAmount,
+      recurringAmount: rawRecurringAmount,
+      totalCount: rawTotalCount,
+      customerEmail,
+      paymentSource,
     } = input;
 
-    if (!amount || amount <= 0) {
-      throw new Error('Payment amount must be greater than zero');
+    const rawIntervalStr = String(billingInterval || (metadata as any)?.billingInterval || 'MONTHLY').toUpperCase();
+    const normalizedBillingInterval: 'MONTHLY' | 'YEARLY' | 'WEEKLY' =
+      rawIntervalStr.startsWith('YEAR') ? 'YEARLY' : rawIntervalStr.startsWith('WEEK') ? 'WEEKLY' : 'MONTHLY';
+
+    const parsedTrialDays = Math.max(
+      0,
+      Math.floor(Number(rawTrialDays ?? (metadata as any)?.trialDays ?? 0) || 0)
+    );
+    const parsedRecurringInput = Number(rawRecurringAmount ?? (metadata as any)?.recurringAmount ?? 0);
+    const hasExplicitSetup =
+      rawSetupAmount !== undefined && rawSetupAmount !== null && String(rawSetupAmount) !== '';
+    const parsedSetupInput = hasExplicitSetup
+      ? Math.max(0, Number(rawSetupAmount) || 0)
+      : undefined;
+
+    const effectiveRecurringAmount =
+      parsedRecurringInput > 0
+        ? Math.round(parsedRecurringInput * 100) / 100
+        : Math.round(Number(amount || 0) * 100) / 100;
+
+    const effectiveUpfrontAmount =
+      mode === 'subscription'
+        ? parsedSetupInput !== undefined
+          ? Math.round(parsedSetupInput * 100) / 100
+          : parsedRecurringInput > 0 && Number(amount || 0) >= 0 && Number(amount) !== parsedRecurringInput
+          ? Math.round(Number(amount) * 100) / 100
+          : parsedTrialDays > 0
+          ? 0
+          : effectiveRecurringAmount
+        : Math.round(Number(amount || 0) * 100) / 100;
+
+    if (mode !== 'subscription') {
+      if (!effectiveUpfrontAmount || effectiveUpfrontAmount <= 0) {
+        throw new Error('Payment amount must be greater than zero');
+      }
+    } else if (effectiveRecurringAmount <= 0 && effectiveUpfrontAmount <= 0) {
+      throw new Error('Subscription recurring or setup amount must be greater than zero');
     }
 
     if (!title) {
@@ -349,23 +395,79 @@ export class CheckoutService {
     // 2. Set expiry
     const expiresAt = new Date(Date.now() + expiresInMinutes * 60 * 1000);
 
-    // 3. Resolve plan if in subscription mode
+    // 3. Resolve or provision SubscriptionPlan if in subscription mode
     let planId: string | null = null;
-    let resolvedInterval = billingInterval || 'MONTHLY';
-    if (mode === 'subscription' && planCode) {
-      const plan = await (prisma as any).subscriptionPlan.findUnique({
+    let resolvedInterval = normalizedBillingInterval;
+    let resolvedTrialDays = parsedTrialDays;
+    let resolvedRecurringAmount = effectiveRecurringAmount;
+    const normalizedPlanCode = (planCode || (metadata as any)?.planCode || (metadata as any)?.planId || '')
+      .toString()
+      .toLowerCase()
+      .trim();
+
+    if (mode === 'subscription' && normalizedPlanCode) {
+      let plan = await (prisma as any).subscriptionPlan.findUnique({
         where: {
           appId_planCode: {
             appId: app.id,
-            planCode: planCode.toLowerCase().trim(),
+            planCode: normalizedPlanCode,
           },
         },
       });
+      if (!plan && resolvedRecurringAmount > 0) {
+        plan = await (prisma as any).subscriptionPlan.create({
+          data: {
+            appId: app.id,
+            planCode: normalizedPlanCode,
+            name: title || normalizedPlanCode,
+            description: description || '',
+            amount: resolvedRecurringAmount,
+            currency: currency.toUpperCase(),
+            interval: normalizedBillingInterval,
+            trialDays: parsedTrialDays,
+            isActive: true,
+          },
+        }).catch(() => null);
+      }
       if (plan) {
         planId = plan.id;
-        resolvedInterval = plan.interval;
+        resolvedInterval = plan.interval || normalizedBillingInterval;
+        if (rawTrialDays === undefined && (metadata as any)?.trialDays === undefined) {
+          resolvedTrialDays = Math.max(0, Number(plan.trialDays || 0));
+        }
+        if (parsedRecurringInput <= 0 && (!amount || Number(amount) <= 0) && plan.amount > 0) {
+          resolvedRecurringAmount = plan.amount;
+        }
       }
     }
+
+    const defaultTotalCount = resolvedInterval === 'YEARLY' ? 10 : resolvedInterval === 'WEEKLY' ? 104 : 60;
+    const effectiveTotalCount = rawTotalCount && Number(rawTotalCount) > 0 ? Math.floor(Number(rawTotalCount)) : defaultTotalCount;
+    const nextChargeAtIso =
+      mode === 'subscription' && resolvedTrialDays > 0
+        ? new Date(Date.now() + resolvedTrialDays * 24 * 60 * 60 * 1000).toISOString()
+        : undefined;
+    const resolvedPaymentSource =
+      paymentSource ||
+      (mode === 'subscription' ? 'RAZORPAY_RECURRING' : 'WALLET');
+    const mergedSubscriptionMeta =
+      mode === 'subscription'
+        ? {
+            isSubscription: true,
+            autopay: resolvedPaymentSource !== 'WALLET',
+            planCode: normalizedPlanCode || undefined,
+            planId: planId || undefined,
+            interval: resolvedInterval,
+            trialDays: resolvedTrialDays,
+            setupAmount: effectiveUpfrontAmount,
+            upfrontAmount: effectiveUpfrontAmount,
+            recurringAmount: resolvedRecurringAmount,
+            planAmount: resolvedRecurringAmount,
+            totalCount: effectiveTotalCount,
+            nextChargeAt: nextChargeAtIso,
+            customerEmail: customerEmail || (metadata as any)?.customerEmail || undefined,
+          }
+        : {};
 
     // 4. Session reuse check: look up recent active PENDING session for this clientSessionId or idempotencyKey
     const clientSessionId = (metadata as any)?.clientSessionId || (metadata as any)?.idempotencyKey || null;
@@ -400,13 +502,18 @@ export class CheckoutService {
       session = await prisma.checkoutSession.update({
         where: { id: existingSession.id },
         data: {
-          amount: Math.round(amount * 100) / 100,
+          amount: effectiveUpfrontAmount,
+          originalAmount: effectiveUpfrontAmount,
+          mode,
+          planId,
+          billingInterval: mode === 'subscription' ? resolvedInterval : null,
           title,
           description: description || '',
           metadata: {
             ...existingMeta,
             ...(metadata || {}),
-            paymentSource,
+            ...mergedSubscriptionMeta,
+            paymentSource: resolvedPaymentSource,
             lastReopenedAt: new Date().toISOString(),
           },
         },
@@ -420,7 +527,8 @@ export class CheckoutService {
       session = await prisma.checkoutSession.create({
         data: {
           appId: app.id,
-          amount: Math.round(amount * 100) / 100,
+          amount: effectiveUpfrontAmount,
+          originalAmount: effectiveUpfrontAmount,
           currency: currency.toUpperCase(),
           status: 'PENDING',
           mode,
@@ -432,7 +540,8 @@ export class CheckoutService {
           cancelUrl: cancelUrl || '',
           metadata: {
             ...(metadata || {}),
-            paymentSource,
+            ...mergedSubscriptionMeta,
+            paymentSource: resolvedPaymentSource,
           },
           expiresAt,
         },
@@ -957,6 +1066,55 @@ export class CheckoutService {
     }
 
     const sessionMeta = (session.metadata as any) || {};
+
+    // 0. Reconcile Razorpay AutoPay Subscription if present
+    const razorpaySubId = sessionMeta.razorpaySubscriptionId;
+    if (razorpaySubId && razorpaySubId.startsWith('sub_') && !razorpaySubId.startsWith('sub_sim_') && !razorpaySubId.startsWith('sub_fallback_')) {
+      const { keyId, keySecret } = this.resolveGatewayConfig(session.app);
+      if (keyId && keySecret && !keySecret.includes('simulated')) {
+        try {
+          const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
+          const rzpSubRes = await axios.get(`https://api.razorpay.com/v1/subscriptions/${razorpaySubId}`, {
+            headers: { Authorization: `Basic ${auth}` },
+            timeout: 5000,
+          });
+          const subData = rzpSubRes.data;
+          if (subData && (subData.status === 'authenticated' || subData.status === 'active')) {
+            // Find any captured/authorized invoice payment for this subscription
+            let txPaymentId = `sub_auth_${razorpaySubId}`;
+            try {
+              const invRes = await axios.get(`https://api.razorpay.com/v1/invoices?subscription_id=${razorpaySubId}`, {
+                headers: { Authorization: `Basic ${auth}` },
+                timeout: 5000,
+              });
+              const paidInv = (invRes.data?.items || []).find((i: any) => i.payment_id);
+              if (paidInv?.payment_id) txPaymentId = paidInv.payment_id;
+            } catch (_) {}
+
+            await this.verifyDirectPayment({
+              sessionId: session.id,
+              orderId: razorpaySubId,
+              subscriptionId: razorpaySubId,
+              paymentId: txPaymentId,
+              signature: 'auto_polled_subscription',
+            });
+
+            const refreshed = await prisma.checkoutSession.findUnique({
+              where: { id: session.id },
+              include: { app: { select: APP_CHECKOUT_SELECT } },
+            });
+            return {
+              reconciled: true,
+              alreadyCaptured: false,
+              session: refreshed,
+              transactionId: txPaymentId,
+            };
+          }
+        } catch (rzpSubErr: any) {
+          console.warn('[CheckoutService:reconcileSession] Razorpay subscription query error:', rzpSubErr.message);
+        }
+      }
+    }
 
     // 1. Reconcile Razorpay Order if present
     const razorpayOrderId = sessionMeta.razorpayOrderId;
@@ -2231,6 +2389,216 @@ export class CheckoutService {
     }
 
     // 2. RAZORPAY GATEWAY ROUTE
+    // 2A. RAZORPAY SUBSCRIPTION AUTOPAY ROUTE (e-Mandate / UPI AutoPay + Optional Trial & Setup Addon)
+    const isSubscriptionSession = Boolean(
+      session.mode === 'subscription' || sessionMeta.isSubscription
+    );
+    const useRazorpayAutoPay = Boolean(
+      isSubscriptionSession &&
+      enablePlatformGateway &&
+      sessionMeta.autopay !== false
+    );
+
+    if (useRazorpayAutoPay) {
+      const sessionCurr = (session.currency || 'INR').toUpperCase();
+      const rawRecurringBase = Number(
+        sessionMeta.recurringAmount || sessionMeta.planAmount || session.amount || targetAmount
+      );
+      let activeSubCurrency = targetCurrency;
+      let recurringTarget =
+        targetCurrency === sessionCurr
+          ? rawRecurringBase
+          : GeoPricingService.convertCurrency(rawRecurringBase, sessionCurr, targetCurrency);
+      let upfrontTarget = Math.max(0, Number(targetAmount || 0));
+
+      const trialDays = Math.max(0, Math.floor(Number(sessionMeta.trialDays || 0)));
+      const billingInterval = String(
+        session.billingInterval || sessionMeta.interval || 'MONTHLY'
+      ).toUpperCase();
+      const totalCount =
+        Number(sessionMeta.totalCount) > 0
+          ? Math.floor(Number(sessionMeta.totalCount))
+          : billingInterval === 'YEARLY'
+          ? 10
+          : billingInterval === 'WEEKLY'
+          ? 104
+          : 60;
+      const planCode = String(
+        sessionMeta.planCode || sessionMeta.planId || `plan_${session.id.slice(0, 10)}`
+      )
+        .toLowerCase()
+        .trim();
+
+      // Fast-path cache reuse if already created for the same parameters
+      if (
+        sessionMeta.razorpaySubscriptionId &&
+        sessionMeta.rzpSubCurrency === activeSubCurrency &&
+        sessionMeta.rzpSubKeyId === keyId &&
+        Math.abs(Number(sessionMeta.rzpSubRecurringAmount || 0) - recurringTarget) < 0.01 &&
+        Math.abs(Number(sessionMeta.rzpSubUpfrontAmount || 0) - upfrontTarget) < 0.01
+      ) {
+        return {
+          orderId: sessionMeta.razorpaySubscriptionId,
+          subscriptionId: sessionMeta.razorpaySubscriptionId,
+          razorpayPlanId: sessionMeta.razorpayPlanId,
+          checkoutMode: 'subscription_autopay',
+          trialDays,
+          setupAmount: upfrontTarget,
+          recurringAmount: recurringTarget,
+          billingInterval,
+          nextChargeAt: sessionMeta.nextChargeAt,
+          amountPaise: upfrontTarget > 0 ? Math.max(100, Math.round(upfrontTarget * 100)) : 0,
+          currency: activeSubCurrency,
+          keyId: keyId || 'rzp_test_simulated',
+          gatewayType: 'RAZORPAY',
+          gatewayBrand: 'RAZORPAY',
+          hasPlatformGateway: true,
+          hasDirectUpi: false,
+        };
+      }
+
+      const startAtEpoch =
+        trialDays > 0
+          ? Math.floor(Date.now() / 1000) + trialDays * 24 * 60 * 60
+          : undefined;
+      const rzpCreds = { keyId, keySecret };
+
+      let razorpayPlanId =
+        sessionMeta.razorpayPlanId &&
+        sessionMeta.rzpSubCurrency === activeSubCurrency &&
+        Math.abs(Number(sessionMeta.rzpSubRecurringAmount || 0) - recurringTarget) < 0.01
+          ? sessionMeta.razorpayPlanId
+          : null;
+
+      if (!razorpayPlanId && session.planId) {
+        const linkedPlan = await (prisma as any).subscriptionPlan
+          .findUnique({ where: { id: session.planId } })
+          .catch(() => null);
+        if (
+          linkedPlan?.razorpayPlanId &&
+          (linkedPlan.currency || '').toUpperCase() === activeSubCurrency &&
+          Math.abs(Number(linkedPlan.amount || 0) - recurringTarget) < 0.01 &&
+          !linkedPlan.razorpayPlanId.startsWith('plan_fallback_')
+        ) {
+          razorpayPlanId = linkedPlan.razorpayPlanId;
+        }
+      }
+
+      if (!razorpayPlanId) {
+        try {
+          razorpayPlanId = await RazorpaySubscriptionService.syncPlanWithRazorpay({
+            planCode,
+            name: session.title || `Plan ${planCode}`,
+            description: session.description || '',
+            amount: recurringTarget,
+            currency: activeSubCurrency,
+            interval: billingInterval,
+            credentials: rzpCreds,
+            strict: true,
+          });
+        } catch (planErr: any) {
+          if (activeSubCurrency !== 'INR') {
+            console.warn(
+              `[CheckoutService:AutoPay] Retrying plan creation in INR after ${activeSubCurrency} failure:`,
+              planErr.message
+            );
+            recurringTarget = GeoPricingService.convertCurrency(recurringTarget, activeSubCurrency, 'INR');
+            upfrontTarget =
+              upfrontTarget > 0
+                ? GeoPricingService.convertCurrency(upfrontTarget, activeSubCurrency, 'INR')
+                : 0;
+            activeSubCurrency = 'INR';
+            razorpayPlanId = await RazorpaySubscriptionService.syncPlanWithRazorpay({
+              planCode,
+              name: session.title || `Plan ${planCode}`,
+              description: session.description || '',
+              amount: recurringTarget,
+              currency: 'INR',
+              interval: billingInterval,
+              credentials: rzpCreds,
+              strict: true,
+            });
+          } else {
+            throw planErr;
+          }
+        }
+      }
+
+      const addons =
+        trialDays > 0 && upfrontTarget > 0
+          ? [
+              {
+                item: {
+                  name: `${session.title || planCode} Mandate Verification`,
+                  amount:
+                    activeSubCurrency === 'INR'
+                      ? Math.max(100, Math.round(upfrontTarget * 100))
+                      : Math.round(upfrontTarget * 100),
+                  currency: activeSubCurrency,
+                },
+              },
+            ]
+          : undefined;
+
+      const rzpSub = await RazorpaySubscriptionService.createRazorpaySubscription({
+        razorpayPlanId,
+        totalCount,
+        startAt: startAtEpoch,
+        addons,
+        credentials: rzpCreds,
+        notes: {
+          sessionId: session.id,
+          appId: session.appId,
+          planCode,
+          trialDays: String(trialDays),
+          setupAmount: String(upfrontTarget),
+          recurringAmount: String(recurringTarget),
+        },
+      });
+
+      const nextChargeAtIso = startAtEpoch ? new Date(startAtEpoch * 1000).toISOString() : undefined;
+      try {
+        await prisma.checkoutSession.update({
+          where: { id: sessionId },
+          data: {
+            metadata: {
+              ...sessionMeta,
+              razorpayPlanId,
+              razorpaySubscriptionId: rzpSub.id,
+              rzpSubCurrency: activeSubCurrency,
+              rzpSubKeyId: keyId,
+              rzpSubRecurringAmount: recurringTarget,
+              rzpSubUpfrontAmount: upfrontTarget,
+              nextChargeAt: nextChargeAtIso,
+              paymentSource: 'RAZORPAY_RECURRING',
+              gateway: 'RAZORPAY',
+            },
+          },
+        });
+      } catch (metaErr: any) {
+        console.warn('[CheckoutService:createDirectOrder] Could not cache subscription metadata:', metaErr?.message);
+      }
+
+      return {
+        orderId: rzpSub.id,
+        subscriptionId: rzpSub.id,
+        razorpayPlanId,
+        checkoutMode: 'subscription_autopay',
+        trialDays,
+        setupAmount: upfrontTarget,
+        recurringAmount: recurringTarget,
+        billingInterval,
+        nextChargeAt: nextChargeAtIso,
+        amountPaise: upfrontTarget > 0 ? Math.max(100, Math.round(upfrontTarget * 100)) : 0,
+        currency: activeSubCurrency,
+        keyId: keyId || 'rzp_test_simulated',
+        gatewayType: 'RAZORPAY',
+        gatewayBrand: 'RAZORPAY',
+        hasPlatformGateway: true,
+        hasDirectUpi: false,
+      };
+    }
+
     // Fast-path idempotency cache: Check orderId, amountPaise, TARGET CURRENCY, and keyId!
     if (
       sessionMeta.razorpayOrderId &&
@@ -2826,6 +3194,7 @@ export class CheckoutService {
   static async captureFromVerifiedWebhook(input: {
     sessionId: string;
     orderId: string;
+    subscriptionId?: string;
     paymentId: string;
   }): Promise<any> {
     const { sessionId } = input;
@@ -2846,12 +3215,13 @@ export class CheckoutService {
   }
 
   /**
-   * Cryptographically verifies payment (Razorpay HMAC or Stripe PaymentIntent) and captures session.
+   * Cryptographically verifies payment (Razorpay HMAC for order or subscription, or Stripe PaymentIntent) and captures session.
    * Employs atomic in-flight promise deduplication to prevent concurrent transaction deadlocks.
    */
   static async verifyDirectPayment(input: {
     sessionId: string;
     orderId: string;
+    subscriptionId?: string;
     paymentId: string;
     signature: string;
   }): Promise<any> {
@@ -2863,6 +3233,7 @@ export class CheckoutService {
     const verificationPromise = this._doVerifyDirectPayment({
       sessionId: input.sessionId,
       orderId: input.orderId,
+      subscriptionId: input.subscriptionId,
       paymentId: input.paymentId,
       signature: input.signature,
       _internalTrustedWebhook: false,
@@ -2877,18 +3248,26 @@ export class CheckoutService {
   private static async _doVerifyDirectPayment(input: {
     sessionId: string;
     orderId: string;
+    subscriptionId?: string;
     paymentId: string;
     signature: string;
     _internalTrustedWebhook?: boolean;
   }) {
-    const { sessionId, orderId, paymentId, signature, _internalTrustedWebhook } = input;
+    const { sessionId, orderId, subscriptionId, paymentId, signature, _internalTrustedWebhook } = input;
 
     let session = await this.getSession(sessionId, undefined, { skipReconcile: true });
+    const sessionMeta = (session.metadata as any) || {};
+    const effectiveSubId =
+      subscriptionId ||
+      (orderId?.startsWith('sub_') ? orderId : undefined) ||
+      (session.mode === 'subscription' && sessionMeta.razorpaySubscriptionId
+        ? String(sessionMeta.razorpaySubscriptionId)
+        : undefined);
 
     const { gatewayType, keyId, keySecret } = this.resolveGatewayConfig(session.app);
 
-    // Direct UPI verification: delegate to the auto-verify engine instead of HMAC
-    if (gatewayType === 'DIRECT_UPI' || orderId.startsWith('upi_')) {
+    // Direct UPI verification: delegate to the auto-verify engine instead of HMAC (skip for Razorpay subscriptions)
+    if (!effectiveSubId && (gatewayType === 'DIRECT_UPI' || orderId?.startsWith('upi_'))) {
       return this.autoVerifyDirectUpiPayment({
         sessionId,
         approvalRefNo: signature !== 'mock_sig_sandbox' && !signature.startsWith('sig_sim_') ? signature : undefined,
@@ -2926,73 +3305,108 @@ export class CheckoutService {
         }
       }
     } else {
-      // Razorpay HMAC-SHA256 signature verification
+      // Razorpay HMAC-SHA256 signature verification (order_id|payment_id OR payment_id|subscription_id)
       const hasLiveKey = Boolean(keySecret && !keySecret.includes('simulated') && !keySecret.includes('mock'));
       const isTestMock =
         (process.env.NODE_ENV === 'test' || process.env.NODE_ENV !== 'production' || !hasLiveKey) &&
-        (orderId?.startsWith('order_sim_') || signature === 'mock_sig_sandbox' || signature?.startsWith('sig_sim_'));
+        (orderId?.startsWith('order_sim_') ||
+          effectiveSubId?.startsWith('sub_sim_') ||
+          effectiveSubId?.startsWith('sub_fallback_') ||
+          signature === 'mock_sig_sandbox' ||
+          signature?.startsWith('sig_sim_'));
 
       if (!isTestMock && !_internalTrustedWebhook) {
         if (!keySecret) {
           throw new Error('Payment gateway key secret not configured');
         }
 
-        const expectedSignature = crypto
-          .createHmac('sha256', keySecret)
-          .update(`${orderId}|${paymentId}`)
-          .digest('hex');
+        const checkHmacWithSecret = (secret: string) => {
+          if (orderId && orderId.startsWith('order_')) {
+            const orderExpected = crypto
+              .createHmac('sha256', secret)
+              .update(`${orderId}|${paymentId}`)
+              .digest('hex');
+            if (timingSafeCompare(orderExpected, signature)) return true;
+          }
+          if (effectiveSubId) {
+            const subExpected = crypto
+              .createHmac('sha256', secret)
+              .update(`${paymentId}|${effectiveSubId}`)
+              .digest('hex');
+            if (timingSafeCompare(subExpected, signature)) return true;
+          }
+          // Generic fallback if orderId wasn't prefixed
+          const fallbackExpected = crypto
+            .createHmac('sha256', secret)
+            .update(`${orderId}|${paymentId}`)
+            .digest('hex');
+          return timingSafeCompare(fallbackExpected, signature);
+        };
 
-        let isValid = timingSafeCompare(expectedSignature, signature);
+        let isValid = checkHmacWithSecret(keySecret);
 
         // Fallback 1: check with platform environment key secret if different
         if (!isValid && process.env.RAZORPAY_KEY_SECRET && process.env.RAZORPAY_KEY_SECRET !== keySecret) {
-          const envExpected = crypto
-            .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
-            .update(`${orderId}|${paymentId}`)
-            .digest('hex');
-          if (timingSafeCompare(envExpected, signature)) {
+          if (checkHmacWithSecret(process.env.RAZORPAY_KEY_SECRET)) {
             isValid = true;
           }
         }
 
         // Fallback 2: Authoritative Live Razorpay API Verification
-        // If HMAC verification has any mismatch due to merchant BYOG keys vs platform key,
-        // query Razorpay directly via REST API with orderId & paymentId
-        if (!isValid && paymentId && paymentId.startsWith('pay_')) {
-          try {
-            const activeKeyId = (keyId || (session.app as any)?.customGatewayKeyId || process.env.RAZORPAY_KEY_ID || '').trim();
-            const activeKeySec = (keySecret || (session.app as any)?.customGatewaySecret || process.env.RAZORPAY_KEY_SECRET || '').trim();
-            if (activeKeyId && activeKeySec) {
-              const auth = Buffer.from(`${activeKeyId}:${activeKeySec}`).toString('base64');
-              const rzpPayRes = await axios.get(`https://api.razorpay.com/v1/payments/${paymentId}`, {
-                headers: { Authorization: `Basic ${auth}` },
-                timeout: 5000,
-              });
-              const pData = rzpPayRes.data;
-              if (pData && (pData.status === 'captured' || pData.status === 'authorized')) {
-                // Security validation: verify order binding
-                if (pData.order_id && pData.order_id !== orderId) {
-                  throw new Error('Payment was not made for this order');
+        if (!isValid) {
+          const activeKeyId = (keyId || (session.app as any)?.customGatewayKeyId || process.env.RAZORPAY_KEY_ID || '').trim();
+          const activeKeySec = (keySecret || (session.app as any)?.customGatewaySecret || process.env.RAZORPAY_KEY_SECRET || '').trim();
+          if (activeKeyId && activeKeySec) {
+            const auth = Buffer.from(`${activeKeyId}:${activeKeySec}`).toString('base64');
+
+            // 2a. Verify via subscription endpoint when AutoPay mandate completed
+            if (effectiveSubId && effectiveSubId.startsWith('sub_')) {
+              try {
+                const subRes = await axios.get(`https://api.razorpay.com/v1/subscriptions/${effectiveSubId}`, {
+                  headers: { Authorization: `Basic ${auth}` },
+                  timeout: 5000,
+                });
+                const subStatus = subRes.data?.status;
+                if (subStatus === 'authenticated' || subStatus === 'active') {
+                  isValid = true;
                 }
-                if (pData.status === 'authorized') {
-                  try {
-                    const capRes = await axios.post(
-                      `https://api.razorpay.com/v1/payments/${paymentId}/capture`,
-                      { amount: pData.amount, currency: pData.currency },
-                      { headers: { Authorization: `Basic ${auth}` }, timeout: 5000 }
-                    );
-                    if (capRes.data?.status === 'captured') {
-                      isValid = true;
-                    }
-                  } catch (capErr: any) {
-                    console.warn('[CheckoutService:verifyDirectPayment] Auto-capture authorized payment warning:', capErr.message);
-                  }
-                }
-                isValid = true;
+              } catch (subApiErr: any) {
+                console.warn('[CheckoutService:verifyDirectPayment] Direct Razorpay subscription check:', subApiErr?.message);
               }
             }
-          } catch (apiErr: any) {
-            console.warn('[CheckoutService:verifyDirectPayment] Direct Razorpay API check:', apiErr?.message);
+
+            // 2b. Verify via payment endpoint
+            if (!isValid && paymentId && paymentId.startsWith('pay_')) {
+              try {
+                const rzpPayRes = await axios.get(`https://api.razorpay.com/v1/payments/${paymentId}`, {
+                  headers: { Authorization: `Basic ${auth}` },
+                  timeout: 5000,
+                });
+                const pData = rzpPayRes.data;
+                if (pData && (pData.status === 'captured' || pData.status === 'authorized')) {
+                  if (!effectiveSubId && pData.order_id && orderId && pData.order_id !== orderId) {
+                    throw new Error('Payment was not made for this order');
+                  }
+                  if (pData.status === 'authorized') {
+                    try {
+                      const capRes = await axios.post(
+                        `https://api.razorpay.com/v1/payments/${paymentId}/capture`,
+                        { amount: pData.amount, currency: pData.currency },
+                        { headers: { Authorization: `Basic ${auth}` }, timeout: 5000 }
+                      );
+                      if (capRes.data?.status === 'captured') {
+                        isValid = true;
+                      }
+                    } catch (capErr: any) {
+                      console.warn('[CheckoutService:verifyDirectPayment] Auto-capture authorized payment warning:', capErr.message);
+                    }
+                  }
+                  isValid = true;
+                }
+              } catch (apiErr: any) {
+                console.warn('[CheckoutService:verifyDirectPayment] Direct Razorpay API check:', apiErr?.message);
+              }
+            }
           }
         }
 
@@ -3039,28 +3453,31 @@ export class CheckoutService {
         });
       }
 
-      const newAppBalance = Math.round((appWallet.balance + session.amount) * 100) / 100;
-      await tx.wallet.update({
-        where: { id: appWallet.id },
-        data: { balance: newAppBalance },
-      });
+      if (session.amount > 0) {
+        const newAppBalance = Math.round((appWallet.balance + session.amount) * 100) / 100;
+        await tx.wallet.update({
+          where: { id: appWallet.id },
+          data: { balance: newAppBalance },
+        });
 
-      await tx.ledgerEntry.create({
-        data: {
-          walletId: appWallet.id,
-          amount: session.amount,
-          balanceAfter: newAppBalance,
-          type: 'CHECKOUT_RECEIVE',
-          referenceId: paymentId,
-          description: `Direct payment (${activeGatewayName}) received for ${session.title}`,
-          metadata: {
-            sessionId: session.id,
-            gateway: activeGatewayName,
-            orderId,
-            paymentId,
+        await tx.ledgerEntry.create({
+          data: {
+            walletId: appWallet.id,
+            amount: session.amount,
+            balanceAfter: newAppBalance,
+            type: 'CHECKOUT_RECEIVE',
+            referenceId: paymentId,
+            description: `Direct payment (${activeGatewayName}) received for ${session.title}`,
+            metadata: {
+              sessionId: session.id,
+              gateway: activeGatewayName,
+              orderId,
+              subscriptionId: effectiveSubId || undefined,
+              paymentId,
+            },
           },
-        },
-      });
+        });
+      }
 
       // If this session is a user wallet top-up, credit the user's personal wallet!
       const isTopUp = Boolean(
@@ -3127,6 +3544,7 @@ export class CheckoutService {
             gateway: activeGatewayName,
             paymentId,
             orderId,
+            razorpaySubscriptionId: effectiveSubId || (session.metadata as any)?.razorpaySubscriptionId || undefined,
             creditedUserBalance,
           },
         },
@@ -3137,6 +3555,25 @@ export class CheckoutService {
       maxWait: 15000,
       timeout: 30000,
     });
+
+    // Activate RecurringSubscription if this session is a subscription AutoPay / recurring flow
+    let activatedSubscription: any = null;
+    if (!result.alreadyCaptured && result.session?.mode === 'subscription') {
+      try {
+        activatedSubscription = await SubscriptionService.activateSubscriptionFromSession(
+          result.session.id,
+          (result.session as any).userId || (result.session.metadata as any)?.userId || null,
+          prisma,
+          {
+            customerEmail: (result.session.metadata as any)?.customerEmail || null,
+            razorpaySubscriptionId: effectiveSubId || (result.session.metadata as any)?.razorpaySubscriptionId || null,
+            paymentId,
+          }
+        );
+      } catch (subActErr: any) {
+        console.warn('[CheckoutService:verifyDirectPayment] Subscription activation warning:', subActErr.message);
+      }
+    }
 
     // Dispatch webhook to merchant
     if (!result.alreadyCaptured) {
@@ -3169,6 +3606,9 @@ export class CheckoutService {
       const webhookData = {
         sessionId: result.session.id,
         transactionId: paymentId,
+        subscriptionId: activatedSubscription?.id || undefined,
+        razorpaySubscriptionId: effectiveSubId || (result.session.metadata as any)?.razorpaySubscriptionId || undefined,
+        subscriptionStatus: activatedSubscription?.status || undefined,
         amount: result.session.amount,
         currency: result.session.currency,
         title: result.session.title,
@@ -3195,6 +3635,9 @@ export class CheckoutService {
       success: true,
       sessionId,
       transactionId: paymentId,
+      subscriptionId: activatedSubscription?.id,
+      razorpaySubscriptionId: effectiveSubId || (result.session.metadata as any)?.razorpaySubscriptionId,
+      subscriptionStatus: activatedSubscription?.status,
       status: 'CAPTURED',
       session: result.session,
       gateway: activeGatewayName,

@@ -57,7 +57,12 @@ export type OneEightyWebhookEventType =
   | 'payment.succeeded'
   | 'payment.failed'
   | 'subscription.created'
+  | 'subscription.authenticated'
+  | 'subscription.activated'
+  | 'subscription.trial_verified'
+  | 'subscription.renewed'
   | 'subscription.updated'
+  | 'subscription.payment_failed'
   | 'subscription.cancelled'
   | 'identity.verified'
   | 'order.paid';

@@ -2,7 +2,7 @@
 
 import { Request, Response } from 'express';
 import os from 'os';
-import { CheckoutService, CouponService, GeoPricingService, WebhookDispatcherService, IdentityWalletService } from '@workspace/payment-provider';
+import { CheckoutService, CouponService, GeoPricingService, WebhookDispatcherService, IdentityWalletService, RazorpaySubscriptionService } from '@workspace/payment-provider';
 import { developersPrisma as prisma } from '@workspace/db-180core';
 import { bloomRegistry } from '../lib/bloom-registry';
 
@@ -140,6 +140,50 @@ export class CheckoutApiController {
         displayMode,
       } = req.body;
 
+      const requestedMode = req.body.mode === 'subscription' ? 'subscription' : 'payment';
+      const requestedPlanCode =
+        req.body.planCode ||
+        req.body.plan_code ||
+        req.body.planId ||
+        req.body.plan_id ||
+        metadata?.planCode ||
+        metadata?.planId;
+      const requestedInterval =
+        req.body.billingInterval ||
+        req.body.billing_interval ||
+        req.body.interval ||
+        metadata?.billingInterval ||
+        metadata?.interval;
+      const requestedTrialDays =
+        req.body.trialDays ??
+        req.body.trial_days ??
+        req.body.trialPeriodDays ??
+        metadata?.trialDays;
+      const requestedSetupAmount =
+        req.body.setupAmount ??
+        req.body.setup_amount ??
+        req.body.authAmount ??
+        req.body.auth_amount ??
+        req.body.trialAmount ??
+        req.body.initialAmount ??
+        metadata?.setupAmount;
+      const requestedRecurringAmount =
+        req.body.recurringAmount ??
+        req.body.recurring_amount ??
+        req.body.planAmount ??
+        metadata?.recurringAmount;
+      const requestedTotalCount =
+        req.body.totalCount ??
+        req.body.total_count ??
+        metadata?.totalCount;
+      const requestedCustomerEmail =
+        req.body.customerEmail ||
+        req.body.customer_email ||
+        metadata?.customerEmail;
+      const requestedPaymentSource =
+        req.body.paymentSource ||
+        req.body.payment_source;
+
       const headerAuth = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
       const clientId =
         req.body.clientId ||
@@ -168,7 +212,25 @@ export class CheckoutApiController {
         parsedAmount = Number(smallestUnit) / 100;
       }
 
-      if (!parsedAmount || parsedAmount <= 0) {
+      const parsedRecurringNum = Number(requestedRecurringAmount || 0);
+      const parsedSetupNum =
+        requestedSetupAmount !== undefined && requestedSetupAmount !== null && String(requestedSetupAmount) !== ''
+          ? Number(requestedSetupAmount)
+          : NaN;
+
+      if (requestedMode === 'subscription') {
+        if ((!parsedAmount || parsedAmount <= 0) && parsedRecurringNum > 0) {
+          parsedAmount = parsedRecurringNum;
+        } else if ((!parsedAmount || parsedAmount <= 0) && !Number.isNaN(parsedSetupNum) && parsedSetupNum > 0) {
+          parsedAmount = parsedSetupNum;
+        } else if ((!parsedAmount || parsedAmount <= 0) && !requestedPlanCode) {
+          return res.status(400).json({
+            success: false,
+            error:
+              'Subscription recurring or setup amount (or valid planId/planCode) must be provided.',
+          });
+        }
+      } else if (!parsedAmount || parsedAmount <= 0) {
         return res.status(400).json({
           success: false,
           error:
@@ -189,13 +251,22 @@ export class CheckoutApiController {
         const session = await CheckoutService.createSession({
           clientId,
           clientSecret,
-          amount: parsedAmount,
+          amount: Number.isFinite(parsedAmount) ? parsedAmount : 0,
           currency,
           title: effectiveTitle,
           description,
           returnUrl: effectiveReturnUrl,
           cancelUrl: effectiveCancelUrl,
           metadata: effectiveMetadata,
+          mode: requestedMode,
+          planCode: requestedPlanCode ? String(requestedPlanCode) : undefined,
+          billingInterval: requestedInterval ? String(requestedInterval) : undefined,
+          trialDays: requestedTrialDays !== undefined ? Number(requestedTrialDays) : undefined,
+          setupAmount: !Number.isNaN(parsedSetupNum) ? parsedSetupNum : undefined,
+          recurringAmount: parsedRecurringNum > 0 ? parsedRecurringNum : undefined,
+          totalCount: requestedTotalCount !== undefined ? Number(requestedTotalCount) : undefined,
+          customerEmail: requestedCustomerEmail ? String(requestedCustomerEmail) : undefined,
+          paymentSource: requestedPaymentSource,
         });
 
         // If couponCode was passed, attempt application (with O(1) Bloom Filter negative-lookup fast path)
@@ -240,6 +311,8 @@ export class CheckoutApiController {
             id: session.sessionId,
             amount: session.amount,
             currency: session.currency,
+            mode: session.mode,
+            planId: session.planId,
             expiresAt: session.expiresAt,
           },
           data: session,
@@ -922,19 +995,24 @@ export class CheckoutApiController {
     try {
       const id = String(req.params.id);
       const orderId = req.body.orderId || req.body.order_id || req.body.razorpay_order_id;
+      const subscriptionId =
+        req.body.subscriptionId ||
+        req.body.subscription_id ||
+        req.body.razorpay_subscription_id;
       const paymentId = req.body.paymentId || req.body.payment_id || req.body.razorpay_payment_id;
       const signature = req.body.signature || req.body.razorpay_signature;
 
-      if (!orderId || !paymentId || !signature) {
+      if ((!orderId && !subscriptionId) || !paymentId || !signature) {
         return res.status(400).json({
           success: false,
-          error: 'Missing payment verification credentials (orderId, paymentId, signature)',
+          error: 'Missing payment verification credentials (orderId or subscriptionId, paymentId, signature)',
         });
       }
 
       const result = await CheckoutService.verifyDirectPayment({
         sessionId: id,
-        orderId,
+        orderId: orderId || subscriptionId,
+        subscriptionId,
         paymentId,
         signature,
       });
@@ -1357,6 +1435,9 @@ export class CheckoutApiController {
             }).catch(() => {});
           }
         }
+      } else if (event && typeof event === 'string' && event.startsWith('subscription.')) {
+        const subscriptionResult = await RazorpaySubscriptionService.handleRazorpaySubscriptionWebhook(req.body);
+        return res.json({ status: 'ok', event, success: true, subscriptionResult });
       }
 
       return res.json({ status: 'ok', event, success: true });

@@ -36,6 +36,11 @@ export interface CreateSubscriptionSessionInput {
   clientSecret: string;
   planCode: string;
   amount?: number;
+  recurringAmount?: number;
+  setupAmount?: number;
+  trialDays?: number;
+  totalCount?: number;
+  customerEmail?: string;
   currency?: string;
   title?: string;
   description?: string;
@@ -235,6 +240,11 @@ export class SubscriptionService {
       clientSecret,
       planCode,
       amount: overrideAmount,
+      recurringAmount: overrideRecurringAmount,
+      setupAmount: explicitSetupAmount,
+      trialDays: explicitTrialDays,
+      totalCount: explicitTotalCount,
+      customerEmail,
       currency: overrideCurrency,
       title: overrideTitle,
       description,
@@ -260,11 +270,33 @@ export class SubscriptionService {
       throw new Error(`Subscription plan "${planCode}" not found or inactive`);
     }
 
-    const finalAmount = overrideAmount !== undefined && overrideAmount > 0 
-      ? Math.round(overrideAmount * 100) / 100 
-      : plan.amount;
+    const recurringAmount =
+      overrideRecurringAmount !== undefined && Number(overrideRecurringAmount) > 0
+        ? Math.round(Number(overrideRecurringAmount) * 100) / 100
+        : overrideAmount !== undefined && Number(overrideAmount) > 0 && explicitTrialDays === undefined && explicitSetupAmount === undefined
+        ? Math.round(Number(overrideAmount) * 100) / 100
+        : plan.amount;
+
+    const effectiveTrialDays =
+      explicitTrialDays !== undefined && explicitTrialDays !== null
+        ? Math.max(0, Math.floor(Number(explicitTrialDays)))
+        : Math.max(0, Number(plan.trialDays || 0));
+
+    const hasExplicitSetup = explicitSetupAmount !== undefined && explicitSetupAmount !== null;
+    const upfrontAmount = hasExplicitSetup
+      ? Math.max(0, Math.round(Number(explicitSetupAmount) * 100) / 100)
+      : overrideRecurringAmount && Number(overrideRecurringAmount) > 0 && overrideAmount !== undefined && Number(overrideAmount) >= 0 && Number(overrideAmount) !== Number(overrideRecurringAmount)
+      ? Math.round(Number(overrideAmount) * 100) / 100
+      : effectiveTrialDays > 0
+      ? 0
+      : recurringAmount;
+
     const finalCurrency = (overrideCurrency || plan.currency || 'USD').toUpperCase();
     const finalTitle = overrideTitle || `${plan.name} (${plan.interval.toLowerCase()} subscription)`;
+    const appCredentials =
+      (app as any).customGatewayType === 'RAZORPAY' && (app as any).customGatewayKeyId && (app as any).customGatewaySecret
+        ? { keyId: (app as any).customGatewayKeyId, keySecret: (app as any).customGatewaySecret }
+        : null;
 
     const expiresAt = new Date(Date.now() + expiresInMinutes * 60 * 1000);
 
@@ -276,9 +308,11 @@ export class SubscriptionService {
           planCode: plan.planCode,
           name: plan.name,
           description: plan.description || '',
-          amount: finalAmount,
+          amount: recurringAmount,
           currency: finalCurrency,
           interval: plan.interval,
+          intervalCount: plan.intervalCount || 1,
+          credentials: appCredentials,
         });
         await (prisma as any).subscriptionPlan.update({
           where: { id: plan.id },
@@ -287,16 +321,38 @@ export class SubscriptionService {
       } catch (_) {}
     }
 
+    const startAtEpoch =
+      effectiveTrialDays > 0
+        ? Math.floor(Date.now() / 1000) + effectiveTrialDays * 24 * 60 * 60
+        : undefined;
+    const addons =
+      effectiveTrialDays > 0 && upfrontAmount > 0
+        ? [
+            {
+              item: {
+                name: `${plan.name} AutoPay Setup`,
+                amount: Math.round(upfrontAmount * 100),
+                currency: finalCurrency,
+              },
+            },
+          ]
+        : undefined;
+
     // Provision Razorpay recurring subscription if backed by Razorpay
     let razorpaySub: any = null;
     if (razorpayPlanId) {
       try {
         razorpaySub = await RazorpaySubscriptionService.createRazorpaySubscription({
           razorpayPlanId,
+          totalCount: explicitTotalCount || (plan.interval === 'YEARLY' ? 10 : plan.interval === 'WEEKLY' ? 104 : 60),
+          startAt: startAtEpoch,
+          addons,
+          credentials: appCredentials,
           notes: {
             appId: app.id,
             planCode: plan.planCode,
             clientCompanyId: metadata?.companyId || '',
+            trialDays: String(effectiveTrialDays),
           },
         });
       } catch (_) {}
@@ -305,7 +361,8 @@ export class SubscriptionService {
     const session = await (prisma as any).checkoutSession.create({
       data: {
         appId: app.id,
-        amount: finalAmount,
+        amount: upfrontAmount,
+        originalAmount: upfrontAmount,
         currency: finalCurrency,
         status: 'PENDING',
         mode: 'subscription',
@@ -325,7 +382,15 @@ export class SubscriptionService {
               ? 'PRO' 
               : 'STARTER',
           interval: plan.interval,
-          paymentSource,
+          trialDays: effectiveTrialDays,
+          setupAmount: upfrontAmount,
+          upfrontAmount,
+          recurringAmount,
+          planAmount: recurringAmount,
+          totalCount: explicitTotalCount || (plan.interval === 'YEARLY' ? 10 : plan.interval === 'WEEKLY' ? 104 : 60),
+          nextChargeAt: startAtEpoch ? new Date(startAtEpoch * 1000).toISOString() : undefined,
+          customerEmail: customerEmail || metadata?.customerEmail || undefined,
+          paymentSource: paymentSource === 'WALLET' && effectiveTrialDays === 0 ? 'WALLET' : 'RAZORPAY_RECURRING',
           razorpayPlanId,
           razorpaySubscriptionId: razorpaySub?.id || null,
           isSubscription: true,
@@ -363,26 +428,129 @@ export class SubscriptionService {
   /**
    * 4. Activate Subscription upon successful checkout capture
    */
-  static async activateSubscriptionFromSession(sessionId: string, userId: string, tx: any = prisma) {
+  static async activateSubscriptionFromSession(
+    sessionId: string,
+    userId?: string | null,
+    tx: any = prisma,
+    overrides?: {
+      customerEmail?: string | null;
+      razorpayCustomerId?: string | null;
+      razorpaySubscriptionId?: string | null;
+      paymentId?: string | null;
+    }
+  ) {
     const client = tx || prisma;
     const session = await client.checkoutSession.findUnique({
       where: { id: sessionId },
       include: { app: true },
     });
 
-    if (!session || session.mode !== 'subscription' || !session.planId) {
+    if (!session || session.mode !== 'subscription') {
       return null;
     }
 
-    const plan = await client.subscriptionPlan.findUnique({
-      where: { id: session.planId },
-    });
+    const subMetadata = (session.metadata as any) || {};
+    const effectiveRzpSubId = overrides?.razorpaySubscriptionId || subMetadata.razorpaySubscriptionId || null;
 
-    if (!plan) return null;
+    // Idempotency: return existing subscription if already activated for this session or Razorpay sub ID
+    if (effectiveRzpSubId) {
+      const existingByRzp = await client.recurringSubscription.findFirst({
+        where: { razorpaySubscriptionId: effectiveRzpSubId },
+      });
+      if (existingByRzp) return existingByRzp;
+    }
+    const existingByPayment = await client.recurringSubscription.findFirst({
+      where: {
+        appId: session.appId,
+        lastPaymentId: { in: [session.id, overrides?.paymentId].filter(Boolean) as string[] },
+      },
+    });
+    if (existingByPayment) return existingByPayment;
+
+    // Resolve or provision SubscriptionPlan when session was created directly via /checkout/sessions
+    let plan = session.planId
+      ? await client.subscriptionPlan.findUnique({ where: { id: session.planId } })
+      : null;
+
+    const recurringAmount =
+      Number(subMetadata.recurringAmount || subMetadata.planAmount || plan?.amount || session.amount || 0);
+    const trialDays = Math.max(0, Math.floor(Number(subMetadata.trialDays ?? plan?.trialDays ?? 0)));
+    const normalizedInterval = (session.billingInterval || subMetadata.interval || plan?.interval || 'MONTHLY').toUpperCase();
+
+    if (!plan) {
+      const fallbackPlanCode = String(
+        subMetadata.planCode || subMetadata.planId || `plan_${session.id.slice(0, 12)}`
+      )
+        .toLowerCase()
+        .trim();
+      plan = await client.subscriptionPlan.upsert({
+        where: {
+          appId_planCode: {
+            appId: session.appId,
+            planCode: fallbackPlanCode,
+          },
+        },
+        update: {},
+        create: {
+          appId: session.appId,
+          planCode: fallbackPlanCode,
+          name: session.title || fallbackPlanCode,
+          description: session.description || '',
+          amount: Math.max(1, recurringAmount || session.amount || 1),
+          currency: (session.currency || 'INR').toUpperCase(),
+          interval: ['MONTHLY', 'YEARLY', 'WEEKLY'].includes(normalizedInterval) ? normalizedInterval : 'MONTHLY',
+          trialDays,
+          razorpayPlanId: subMetadata.razorpayPlanId || null,
+          isActive: true,
+        },
+      });
+    }
+
+    // Resolve userId (fallback to email or lightweight guest subscriber if unauthenticated checkout)
+    let resolvedUserId = userId || session.userId || subMetadata.userId || null;
+    if (!resolvedUserId) {
+      const emailCandidate = String(overrides?.customerEmail || subMetadata.customerEmail || '').trim().toLowerCase();
+      if (emailCandidate && emailCandidate.includes('@')) {
+        const existingUser = await client.user.findUnique({ where: { email: emailCandidate } });
+        if (existingUser) {
+          resolvedUserId = existingUser.id;
+        } else {
+          const safeSlug = emailCandidate.split('@')[0].replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || 'sub';
+          const createdUser = await client.user.create({
+            data: {
+              email: emailCandidate,
+              name: subMetadata.customerName || emailCandidate.split('@')[0] || 'Subscriber',
+              username: `pay_${safeSlug}_${Date.now().toString(36)}`,
+            },
+          });
+          resolvedUserId = createdUser.id;
+        }
+      } else {
+        const guestUsername = `autopay_${session.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 14)}_${Date.now().toString(36)}`;
+        const createdGuest = await client.user.create({
+          data: {
+            name: subMetadata.customerName || 'AutoPay Subscriber',
+            username: guestUsername,
+          },
+        });
+        resolvedUserId = createdGuest.id;
+      }
+    }
 
     const startDate = new Date();
     const nextBillingDate = new Date(startDate);
-    if (plan.interval === 'YEARLY') {
+    if (trialDays > 0) {
+      if (subMetadata.nextChargeAt) {
+        const parsedNext = new Date(subMetadata.nextChargeAt);
+        if (!isNaN(parsedNext.getTime()) && parsedNext.getTime() > startDate.getTime()) {
+          nextBillingDate.setTime(parsedNext.getTime());
+        } else {
+          nextBillingDate.setDate(nextBillingDate.getDate() + trialDays);
+        }
+      } else {
+        nextBillingDate.setDate(nextBillingDate.getDate() + trialDays);
+      }
+    } else if (plan.interval === 'YEARLY') {
       nextBillingDate.setFullYear(nextBillingDate.getFullYear() + 1);
     } else if (plan.interval === 'WEEKLY') {
       nextBillingDate.setDate(nextBillingDate.getDate() + 7);
@@ -390,7 +558,21 @@ export class SubscriptionService {
       nextBillingDate.setMonth(nextBillingDate.getMonth() + 1);
     }
 
-    const subMetadata = (session.metadata as any) || {};
+    const initialStatus = trialDays > 0 ? 'TRIALING' : 'ACTIVE';
+    const paymentSource = effectiveRzpSubId
+      ? 'RAZORPAY_RECURRING'
+      : subMetadata.paymentSource || 'WALLET';
+    const mergedSubMetadata = {
+      ...subMetadata,
+      trialDays,
+      trialStart: trialDays > 0 ? startDate.toISOString() : undefined,
+      trialEnd: trialDays > 0 ? nextBillingDate.toISOString() : undefined,
+      recurringAmount: recurringAmount || plan.amount,
+      setupAmount: subMetadata.setupAmount ?? session.amount,
+      checkoutSessionId: session.id,
+      paymentSource,
+      razorpaySubscriptionId: effectiveRzpSubId,
+    };
 
     let sub;
     try {
@@ -398,18 +580,19 @@ export class SubscriptionService {
         data: {
           appId: session.appId,
           planId: plan.id,
-          userId,
-          status: 'ACTIVE',
+          userId: resolvedUserId,
+          status: initialStatus,
           billingCycle: plan.interval,
-          amount: session.amount,
-          currency: session.currency,
+          amount: recurringAmount || plan.amount || session.amount,
+          currency: (subMetadata.recurringCurrency || session.currency || plan.currency || 'INR').toUpperCase(),
           currentPeriodStart: startDate,
           currentPeriodEnd: nextBillingDate,
           nextBillingDate,
-          lastPaymentId: session.id,
-          paymentSource: subMetadata.paymentSource || 'WALLET',
-          razorpaySubscriptionId: subMetadata.razorpaySubscriptionId || null,
-          metadata: subMetadata,
+          lastPaymentId: overrides?.paymentId || session.id,
+          paymentSource,
+          razorpaySubscriptionId: effectiveRzpSubId,
+          razorpayCustomerId: overrides?.razorpayCustomerId || null,
+          metadata: mergedSubMetadata,
         },
       });
     } catch (createErr: any) {
@@ -418,29 +601,27 @@ export class SubscriptionService {
           data: {
             appId: session.appId,
             planId: plan.id,
-            userId,
-            status: 'ACTIVE',
+            userId: resolvedUserId,
+            status: initialStatus,
             billingCycle: plan.interval,
-            amount: session.amount,
-            currency: session.currency,
+            amount: recurringAmount || plan.amount || session.amount,
+            currency: (subMetadata.recurringCurrency || session.currency || plan.currency || 'INR').toUpperCase(),
             currentPeriodStart: startDate,
             currentPeriodEnd: nextBillingDate,
             nextBillingDate,
-            lastPaymentId: session.id,
-            metadata: subMetadata,
+            lastPaymentId: overrides?.paymentId || session.id,
+            metadata: mergedSubMetadata,
           },
         });
-        const ps = subMetadata.paymentSource || 'WALLET';
-        const rzpSubId = subMetadata.razorpaySubscriptionId || null;
         try {
           await client.$executeRawUnsafe(
             `UPDATE "RecurringSubscription" SET "paymentSource" = $1, "razorpaySubscriptionId" = $2 WHERE "id" = $3`,
-            ps,
-            rzpSubId,
+            paymentSource,
+            effectiveRzpSubId,
             sub.id
           );
-          sub.paymentSource = ps;
-          sub.razorpaySubscriptionId = rzpSubId;
+          sub.paymentSource = paymentSource;
+          sub.razorpaySubscriptionId = effectiveRzpSubId;
         } catch (_) {}
       } else {
         throw createErr;
@@ -456,6 +637,8 @@ export class SubscriptionService {
         planCode: plan.planCode,
         planName: plan.name,
         amount: sub.amount,
+        upfrontAmount: session.amount,
+        trialDays,
         currency: sub.currency,
         billingCycle: sub.billingCycle,
         currentPeriodStart: sub.currentPeriodStart.toISOString(),
@@ -463,8 +646,9 @@ export class SubscriptionService {
         nextBillingDate: sub.nextBillingDate.toISOString(),
         status: sub.status,
         paymentSource: sub.paymentSource,
-        userId,
-        metadata: session.metadata,
+        razorpaySubscriptionId: effectiveRzpSubId,
+        userId: resolvedUserId,
+        metadata: mergedSubMetadata,
         timestamp: new Date().toISOString(),
       },
     }).catch((err) => {

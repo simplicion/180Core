@@ -737,7 +737,7 @@ export async function verify180Token(idToken: string) {
 
             <div className="space-y-6 text-xs sm:text-sm">
               <div className="space-y-2">
-                <h3 className="font-bold text-sm text-foreground">Create Subscription Checkout Session (Backend)</h3>
+                <h3 className="font-bold text-sm text-foreground">Create AutoPay Subscription Checkout Session (with Trial & Mandate Setup Fee)</h3>
                 <div className="enterprise-code-block">
                   <pre>{`const res = await fetch('${API_URL}/api/v1/checkout/sessions', {
   method: 'POST',
@@ -747,8 +747,10 @@ export async function verify180Token(idToken: string) {
     client_secret: process.env.ONE_EIGHTY_CLIENT_SECRET,
     mode: 'subscription',
     planId: 'plan_pro_monthly',
-    billingInterval: 'MONTHLY',
-    amount: 499,
+    billingInterval: 'MONTHLY', // WEEKLY | MONTHLY | YEARLY
+    trialDays: 1,               // Optional trial delay before first auto-debit
+    setupAmount: 1,             // Optional upfront mandate authorization fee (e.g. ₹1)
+    recurringAmount: 499,       // Recurring amount auto-debited after trial (or pass amount: 499)
     currency: 'INR',
     title: 'Pro Plan Subscription',
     returnUrl: 'https://yourapp.com/billing/success',

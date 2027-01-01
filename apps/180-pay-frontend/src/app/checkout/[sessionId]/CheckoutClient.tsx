@@ -527,6 +527,12 @@ export function CheckoutClient({
   // ─── Speculative Zero-Latency Order Pre-Warming Cache ────────────────────────
   const prewarmedOrderRef = React.useRef<{
     orderId: string;
+    subscriptionId?: string;
+    checkoutMode?: string;
+    trialDays?: number;
+    setupAmount?: number;
+    recurringAmount?: number;
+    nextChargeAt?: string;
     payuPaymentUrl?: string;
     amountPaise: number;
     currency: string;
@@ -770,6 +776,30 @@ export function CheckoutClient({
     if (chargeCurrency === activeCurrency) return activeFinalAmount;
     return Math.max(0, Math.round(currencyService.convert(activeFinalAmount, activeCurrency, chargeCurrency) * 100) / 100);
   }, [chargeCurrency, activeCurrency, activeFinalAmount]);
+
+  const isSubscriptionSession = Boolean(
+    session?.mode === 'subscription' || session?.metadata?.isSubscription
+  );
+  const subscriptionTrialDays = Math.max(0, Math.floor(Number(session?.metadata?.trialDays || 0)));
+  const isAutoPaySubscription = Boolean(
+    isSubscriptionSession && session?.metadata?.autopay !== false
+  );
+  const rawRecurringAmount = useMemo(() => {
+    const metaRec = Number(session?.metadata?.recurringAmount || session?.metadata?.planAmount || 0);
+    if (metaRec > 0) return metaRec;
+    return rawDeveloperOriginal;
+  }, [session?.metadata?.recurringAmount, session?.metadata?.planAmount, rawDeveloperOriginal]);
+  const displayRecurringAmount = useMemo(() => {
+    if (!rawRecurringAmount) return activeFinalAmount;
+    if (activeCurrency === developerOriginalCurrency) return rawRecurringAmount;
+    return currencyService.convert(rawRecurringAmount, developerOriginalCurrency, activeCurrency);
+  }, [rawRecurringAmount, developerOriginalCurrency, activeCurrency, activeFinalAmount]);
+  const billingCycleLabel = useMemo(() => {
+    const interval = String(session?.billingInterval || session?.metadata?.interval || 'MONTHLY').toUpperCase();
+    if (interval.startsWith('YEAR')) return 'yr';
+    if (interval.startsWith('WEEK')) return 'wk';
+    return 'mo';
+  }, [session?.billingInterval, session?.metadata?.interval]);
 
   const isGatewayAvailable = Boolean(
     hasPlatformGateway !== null
@@ -1529,13 +1559,15 @@ export function CheckoutClient({
 
   // ─── Speculative Order Pre-Warming (Starts immediately after 180 Pay finishes loading) ────
   useEffect(() => {
-    if (loading || !session || session.status === 'COMPLETED' || session.status === 'CAPTURED' || !activeFinalAmount) return;
+    const allowZeroTrialPrewarm = isAutoPaySubscription && subscriptionTrialDays > 0 && !session?.couponCode;
+    if (loading || !session || session.status === 'COMPLETED' || session.status === 'CAPTURED') return;
+    if (!activeFinalAmount && !allowZeroTrialPrewarm) return;
 
     const targetId = session?.id || sessionId;
     // Do not pre-warm if session is a pure mock/default or if amount is free/0
     const hasResolvedApp = Boolean(session?.app?.id || session?.appId);
     if (!targetId || targetId === 'default' || targetId.startsWith('sess_demo_') || (targetId.startsWith('sess_sandbox_') && !hasResolvedApp)) return;
-    if (activeFinalAmount <= 0 || chargeAmount <= 0) return;
+    if ((activeFinalAmount <= 0 || chargeAmount <= 0) && !allowZeroTrialPrewarm) return;
 
     // If order already pre-warmed for current charge amount and gateway currency, reuse it
     if (
@@ -1567,6 +1599,12 @@ export function CheckoutClient({
           const orderInfo = data.data || data;
           const orderObj = {
             orderId: orderInfo.orderId,
+            subscriptionId: orderInfo.subscriptionId,
+            checkoutMode: orderInfo.checkoutMode,
+            trialDays: orderInfo.trialDays,
+            setupAmount: orderInfo.setupAmount,
+            recurringAmount: orderInfo.recurringAmount,
+            nextChargeAt: orderInfo.nextChargeAt,
             payuPaymentUrl: orderInfo.payuPaymentUrl,
             amountPaise: orderInfo.amountPaise,
             currency: orderInfo.currency || chargeCurrency,
@@ -1580,7 +1618,7 @@ export function CheckoutClient({
             clientSecret: orderInfo.clientSecret,
           };
           prewarmedOrderRef.current = orderObj;
-          if (orderInfo.directUpi) {
+          if (orderInfo.directUpi && orderInfo.checkoutMode !== 'subscription_autopay') {
             setDirectUpiData(orderInfo.directUpi);
           }
           if (orderInfo.hasPlatformGateway !== undefined) {
@@ -1598,7 +1636,7 @@ export function CheckoutClient({
     };
 
     prewarmingPromiseRef.current = prewarm();
-  }, [loading, session, chargeAmount, chargeCurrency, sessionId, isProduction, activeFinalAmount]);
+  }, [loading, session, chargeAmount, chargeCurrency, sessionId, isProduction, activeFinalAmount, isAutoPaySubscription, subscriptionTrialDays]);
 
   const handlePay = async () => {
     setPaying(true);
@@ -1645,8 +1683,9 @@ export function CheckoutClient({
   const handleDirectPayment = async (preferredRail?: 'UPI' | 'QR' | 'GATEWAY' | React.MouseEvent | unknown) => {
     if (!session || topupLoading) return;
 
-    // Free promotional checkout (100% off coupon / 0 charge)
-    if (activeFinalAmount <= 0) {
+    // Free promotional checkout (100% off coupon / 0 one-time charge; NOT for AutoPay mandate authorization unless promo coupon applied)
+    const isAutoPayTrialMandate = Boolean(isAutoPaySubscription && subscriptionTrialDays > 0 && !session?.couponCode);
+    if (activeFinalAmount <= 0 && !isAutoPayTrialMandate) {
       setTopupLoading(true);
       const toastId = 'direct-pay-action';
       toast.loading('Completing promotional free checkout...', { id: toastId });
@@ -1733,6 +1772,12 @@ export function CheckoutClient({
           orderInfo = data.data || data;
           prewarmedOrderRef.current = {
             orderId: orderInfo.orderId,
+            subscriptionId: orderInfo.subscriptionId,
+            checkoutMode: orderInfo.checkoutMode,
+            trialDays: orderInfo.trialDays,
+            setupAmount: orderInfo.setupAmount,
+            recurringAmount: orderInfo.recurringAmount,
+            nextChargeAt: orderInfo.nextChargeAt,
             payuPaymentUrl: orderInfo.payuPaymentUrl,
             amountPaise: orderInfo.amountPaise,
             currency: orderInfo.currency || chargeCurrency,
@@ -1772,13 +1817,19 @@ export function CheckoutClient({
       }
     }
 
-    // Direct Native UPI Route (Zero Razorpay SDK / Zero external popup)
+    // Direct Native UPI Route (Never intercept Razorpay AutoPay subscriptions—static UPI QR cannot register e-Mandates)
     const targetRail = typeof preferredRail === 'string' ? preferredRail : undefined;
+    const isAutoPayGatewayOrder = Boolean(
+      orderInfo?.checkoutMode === 'subscription_autopay' ||
+      orderInfo?.subscriptionId
+    );
     const effectiveUpi = orderInfo?.directUpi || directUpiData;
     const shouldRouteToUpi =
-      ((targetRail === 'UPI' || targetRail === 'QR') && effectiveUpi) ||
-      (orderInfo?.gatewayType === 'DIRECT_UPI' && !orderInfo?.hasPlatformGateway && effectiveUpi) ||
-      (targetRail !== 'GATEWAY' && (orderInfo?.gatewayType === 'DIRECT_UPI' || (!orderInfo?.hasPlatformGateway && effectiveUpi)));
+      !isAutoPayGatewayOrder && (
+        ((targetRail === 'UPI' || targetRail === 'QR') && effectiveUpi) ||
+        (orderInfo?.gatewayType === 'DIRECT_UPI' && !orderInfo?.hasPlatformGateway && effectiveUpi) ||
+        (targetRail !== 'GATEWAY' && (orderInfo?.gatewayType === 'DIRECT_UPI' || (!orderInfo?.hasPlatformGateway && effectiveUpi)))
+      );
 
     if (shouldRouteToUpi && effectiveUpi) {
       toast.dismiss(directToastId);
@@ -1880,7 +1931,10 @@ export function CheckoutClient({
     }
 
     try {
-      const { orderId, amountPaise, keyId, currency: orderCurrency } = orderInfo!;
+      const { orderId, subscriptionId, checkoutMode, amountPaise, keyId, currency: orderCurrency } = orderInfo!;
+      const isRazorpaySubscriptionCheckout = Boolean(
+        subscriptionId || checkoutMode === 'subscription_autopay' || orderId?.startsWith('sub_')
+      );
 
       let storedUser: any = null;
       try {
@@ -1936,19 +1990,25 @@ export function CheckoutClient({
         };
       };
 
-      // Exact parameter match: options.amount and options.currency match the server order 100%
+      // Exact parameter match: for Razorpay AutoPay subscriptions use subscription_id (never order_id/amount conflict)
       const options: any = {
         key: keyId,
-        amount: amountPaise,
-        currency: orderCurrency || chargeCurrency,
+        ...(isRazorpaySubscriptionCheckout
+          ? {
+              subscription_id: subscriptionId || orderId,
+            }
+          : {
+              amount: amountPaise,
+              currency: orderCurrency || chargeCurrency,
+              order_id: orderId,
+            }),
         name: session.app?.name || '180 Pay Secure Checkout',
-        description: session.title || 'Direct Checkout',
+        description: session.title || (isRazorpaySubscriptionCheckout ? 'AutoPay Subscription' : 'Direct Checkout'),
         image: session.app?.logoUrl || undefined,
-        order_id: orderId,
         theme: { color: '#2563eb' },
         prefill: {
           name: storedUser?.name || undefined,
-          email: storedUser?.email || undefined,
+          email: storedUser?.email || session?.metadata?.customerEmail || undefined,
         },
         ...(!isIndia ? {
           method: {
@@ -1963,7 +2023,11 @@ export function CheckoutClient({
         handler: async function (response: any) {
           toast.dismiss(directToastId);
           setIsVerifyingPayment(true);
-          setVerifyingText('Verifying cryptographic signature and securing transaction...');
+          setVerifyingText(
+            isRazorpaySubscriptionCheckout
+              ? 'Verifying AutoPay mandate and activating subscription...'
+              : 'Verifying cryptographic signature and securing transaction...'
+          );
           const verifyStart = Date.now();
           let verified = false;
 
@@ -1977,7 +2041,8 @@ export function CheckoutClient({
               headers: { 'Content-Type': 'application/json' },
               signal: controller.signal,
               body: JSON.stringify({
-                orderId: response.razorpay_order_id,
+                orderId: response.razorpay_order_id || (isRazorpaySubscriptionCheckout ? (subscriptionId || orderId) : orderId),
+                subscriptionId: response.razorpay_subscription_id || (isRazorpaySubscriptionCheckout ? (subscriptionId || orderId) : undefined),
                 paymentId: response.razorpay_payment_id,
                 signature: response.razorpay_signature,
               }),
@@ -2786,18 +2851,20 @@ export function CheckoutClient({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 mb-1 flex-wrap">
               <h2 className="text-sm font-bold text-slate-900 dark:text-zinc-100 tracking-tight leading-snug">{session.title}</h2>
-              {(session.mode === 'subscription' || session.metadata?.isSubscription) && (
+              {isSubscriptionSession && (
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 shrink-0">
-                  Recurring {session.billingInterval || 'Monthly'}
+                  {isAutoPaySubscription ? 'AutoPay e-Mandate' : `Recurring ${session.billingInterval || 'Monthly'}`}
                 </span>
               )}
             </div>
             {session.description && (
               <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed">{session.description}</p>
             )}
-            {(session.mode === 'subscription' || session.metadata?.isSubscription) && (
+            {isSubscriptionSession && (
               <p className="text-[11px] text-blue-600 dark:text-blue-400 font-medium mt-1">
-                Auto-renews every {session.billingInterval === 'YEARLY' ? 'year' : 'month'}. Cancel anytime.
+                {subscriptionTrialDays > 0
+                  ? `${subscriptionTrialDays}-day trial · ${currencyService.format(activeFinalAmount, activeCurrency)} today, then ${currencyService.format(displayRecurringAmount, activeCurrency)}/${billingCycleLabel}. Cancel anytime.`
+                  : `Auto-debits ${currencyService.format(displayRecurringAmount, activeCurrency)} every ${billingCycleLabel === 'yr' ? 'year' : billingCycleLabel === 'wk' ? 'week' : 'month'}. Cancel anytime.`}
               </p>
             )}
           </div>
@@ -2813,7 +2880,7 @@ export function CheckoutClient({
               )}
             </div>
             <div className="text-[10px] text-slate-400 dark:text-zinc-500 uppercase font-mono mt-0.5">
-              {activeCurrency} {(session.mode === 'subscription' || session.metadata?.isSubscription) ? '/ mo' : ''}
+              {activeCurrency} {isSubscriptionSession ? (subscriptionTrialDays > 0 ? 'DUE TODAY' : `/ ${billingCycleLabel}`) : ''}
             </div>
             {!isSupportedByGateway && (
               <div className="text-[10px] text-amber-600 dark:text-amber-400 font-medium mt-0.5">
@@ -3262,7 +3329,7 @@ export function CheckoutClient({
 
       {/* Actions */}
       <div className="space-y-2.5 pt-1">
-        {activeFinalAmount <= 0 ? (
+        {activeFinalAmount <= 0 && !(isAutoPaySubscription && subscriptionTrialDays > 0 && !session?.couponCode) ? (
           <Button
             onClick={handleDirectPayment}
             disabled={topupLoading || paying}
@@ -3340,8 +3407,8 @@ export function CheckoutClient({
           </>
         ) : (
           <div className="space-y-3">
-            {/* Direct Native UPI Rail */}
-            {isDirectUpiAvailable && (
+            {/* Direct Native UPI Rail (Omitted for AutoPay e-Mandate subscriptions) */}
+            {isDirectUpiAvailable && !(isAutoPaySubscription && isGatewayAvailable) && (
               <div className="space-y-2">
                 <Button
                   type="button"
@@ -3363,7 +3430,7 @@ export function CheckoutClient({
             )}
 
             {/* Divider when both rails are enabled */}
-            {isDirectUpiAvailable && isGatewayAvailable && (
+            {isDirectUpiAvailable && isGatewayAvailable && !(isAutoPaySubscription && isGatewayAvailable) && (
               <div className="relative py-1">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-slate-200 dark:border-zinc-800" />
@@ -3396,6 +3463,10 @@ export function CheckoutClient({
                     ? 'Processing...'
                     : activeGatewayBrand === 'STRIPE'
                     ? `Pay ${currencyService.format(chargeAmount, chargeCurrency)} via Stripe (Cards)`
+                    : isAutoPaySubscription && subscriptionTrialDays > 0
+                    ? `Authorize AutoPay (${currencyService.format(activeFinalAmount, activeCurrency)} today, then ${currencyService.format(displayRecurringAmount, activeCurrency)}/${billingCycleLabel})`
+                    : isAutoPaySubscription
+                    ? `Subscribe via AutoPay (${currencyService.format(activeFinalAmount, activeCurrency)}/${billingCycleLabel})`
                     : `Pay ${currencyService.format(activeFinalAmount, activeCurrency)} via 180 Pay`}
                 </span>
               </button>
