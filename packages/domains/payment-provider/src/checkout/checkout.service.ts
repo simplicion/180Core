@@ -1908,9 +1908,9 @@ export class CheckoutService {
    * Resolves the active public payment base URL for Payment Links and hosted Checkout URLs.
    * Priority:
    * 1. Verified app-specific customPayDomain (if passed)
-   * 2. Active Admin-configured PlatformGatewaySettings.paymentDomain (e.g. pay.180trafficdirector.pro)
-   * 3. Environment fallbacks (PUBLIC_URL / PROFILE_FRONTEND_URL / NEXT_PUBLIC_PROFILE_URL)
-   * 4. Default 'https://profile.180core.cloud'
+   * 2. Active Admin-configured PlatformGatewaySettings.paymentDomain (e.g. pay.vaishora.com)
+   * 3. Environment fallbacks (PAY_PUBLIC_URL / PAY_FRONTEND_URL / NEXT_PUBLIC_PAY_URL / PUBLIC_URL)
+   * 4. Default 'https://pay.vaishora.com' (Razorpay-approved checkout origin; never profile.180core.cloud)
    */
   public static async resolvePaymentPublicBase(customPayDomain?: string | null): Promise<string> {
     const cleanCustom = String(customPayDomain || '')
@@ -1926,17 +1926,17 @@ export class CheckoutService {
       .trim()
       .replace(/^https?:\/\//i, '')
       .replace(/\/+$/, '');
-    if (activeDomain) {
+    if (activeDomain && activeDomain !== 'profile.180core.cloud') {
       return `https://${activeDomain}`;
     }
 
     return (
       process.env.PAY_PUBLIC_URL ||
+      process.env.PAY_FRONTEND_URL ||
+      process.env.NEXT_PUBLIC_PAY_URL ||
       process.env.PUBLIC_URL ||
       process.env.NEXT_PUBLIC_PUBLIC_BASE ||
-      process.env.NEXT_PUBLIC_PAY_URL ||
-      process.env.PROFILE_FRONTEND_URL ||
-      ''
+      'https://pay.vaishora.com'
     ).replace(/\/+$/, '');
   }
 

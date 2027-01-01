@@ -712,7 +712,7 @@
     checkout: function (options) {
       options = options || {};
       var env = resolveEnvironmentMode(options.environment);
-      var payServer = options.payServerUrl || (env === 'production' ? 'https://profile.180core.cloud' : DEFAULT_PAY_SERVER);
+      var payServer = options.payServerUrl || (env === 'production' ? 'https://pay.vaishora.com' : DEFAULT_PAY_SERVER);
       var sessionId = options.sessionId || 'cs_' + generateRandomString(24);
 
       var returnUrl = options.returnUrl || options.return_url;

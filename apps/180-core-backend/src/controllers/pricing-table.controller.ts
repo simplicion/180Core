@@ -425,10 +425,12 @@ export class PricingTableApiController {
         orderBy: { amount: 'asc' },
       });
 
-      const profileBase =
-        process.env.PROFILE_FRONTEND_URL ||
-        process.env.NEXT_PUBLIC_PROFILE_URL ||
-        '';
+      const payBase = (
+        process.env.PAY_PUBLIC_URL ||
+        process.env.PAY_FRONTEND_URL ||
+        process.env.NEXT_PUBLIC_PAY_URL ||
+        'https://pay.vaishora.com'
+      ).replace(/\/+$/, '');
 
       // Assemble mapped tiers
       let rawCards: any[] = [];
@@ -479,7 +481,7 @@ export class PricingTableApiController {
           };
         });
 
-        const checkoutUrl = `${profileBase}/checkout?appId=${encodeURIComponent(
+        const checkoutUrl = `${payBase}/checkout?appId=${encodeURIComponent(
           app.clientId
         )}&planCode=${encodeURIComponent(card.planCode)}&interval=MONTHLY&amount=${rawAmount}&currency=${encodeURIComponent(
           card.currency || 'USD'

@@ -216,9 +216,13 @@ export function PricingEmbedClient({ appId: initialAppId }: { appId?: string } =
       );
     }
 
-    // Direct checkout redirection
-    const profileBase = getProfileBase();
-    const checkoutUrl = `${profileBase}/checkout?appId=${encodeURIComponent(config?.clientId || config?.appId || appId)}&planCode=${encodeURIComponent(plan.planCode)}&interval=${selectedInterval}&amount=${plan.amount}&currency=${encodeURIComponent(plan.currency || 'USD')}&title=${encodeURIComponent(plan.name)}`;
+    // Direct checkout redirection (use Razorpay-approved payment domain)
+    const payBase =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? getProfileBase()
+        : process.env.NEXT_PUBLIC_PAY_URL || 'https://pay.vaishora.com';
+    const checkoutUrl = `${payBase}/checkout?appId=${encodeURIComponent(config?.clientId || config?.appId || appId)}&planCode=${encodeURIComponent(plan.planCode)}&interval=${selectedInterval}&amount=${plan.amount}&currency=${encodeURIComponent(plan.currency || 'USD')}&title=${encodeURIComponent(plan.name)}`;
     window.open(checkoutUrl, '_blank');
   };
 

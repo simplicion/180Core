@@ -438,7 +438,23 @@ export class SubscriptionService {
       },
     });
 
-    const checkoutBase = process.env.PROFILE_FRONTEND_URL || process.env.NEXT_PUBLIC_PROFILE_URL || '';
+    const settingsRow = await (prisma as any).platformGatewaySettings
+      ?.findUnique?.({ where: { id: 'global' }, select: { paymentDomain: true } })
+      .catch(() => null);
+    const activeDomain = String((session as any)?.app?.customPayDomain || settingsRow?.paymentDomain || '')
+      .trim()
+      .replace(/^https?:\/\//i, '')
+      .replace(/\/+$/, '');
+    const checkoutBase =
+      activeDomain && activeDomain !== 'profile.180core.cloud'
+        ? `https://${activeDomain}`
+        : (
+            process.env.PAY_PUBLIC_URL ||
+            process.env.PAY_FRONTEND_URL ||
+            process.env.NEXT_PUBLIC_PAY_URL ||
+            process.env.PUBLIC_URL ||
+            'https://pay.vaishora.com'
+          ).replace(/\/+$/, '');
 
     return {
       success: true,

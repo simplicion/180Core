@@ -186,7 +186,11 @@ export default function HomePage() {
                   currency: 'INR',
                   title: '180 Wallet Top-Up',
                   description: 'Add funds to your Universal 180 Prepaid Wallet',
-                  payServerUrl: typeof window !== 'undefined' ? window.location.origin : undefined,
+                  payServerUrl:
+                    typeof window !== 'undefined' &&
+                    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+                      ? window.location.origin
+                      : 'https://pay.vaishora.com',
                   metadata: {
                     isTopUp: true,
                     purpose: 'wallet_topup',

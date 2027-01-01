@@ -7,6 +7,8 @@ import { LogoLoader, Button } from '@workspace/ui';
 import { CreditCard, AlertCircle, Sparkles, ArrowRight } from 'lucide-react';
 import { getCoreApiUrl } from '@/lib/api';
 
+import { PayDomainRedirectGuard } from '@/components/PayDomainRedirectGuard';
+
 function CheckoutEntryPoint() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -188,15 +190,17 @@ function CheckoutEntryPoint() {
 
 export default function CheckoutPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="w-full py-16 text-center space-y-4 flex flex-col items-center justify-center font-sans">
-          <LogoLoader size={44} className="w-11 h-11 text-blue-600" />
-          <p className="text-xs text-slate-500 font-medium">Loading 180 Pay...</p>
-        </div>
-      }
-    >
-      <CheckoutEntryPoint />
-    </Suspense>
+    <PayDomainRedirectGuard>
+      <Suspense
+        fallback={
+          <div className="w-full py-16 text-center space-y-4 flex flex-col items-center justify-center font-sans">
+            <LogoLoader size={44} className="w-11 h-11 text-blue-600" />
+            <p className="text-xs text-slate-500 font-medium">Loading 180 Pay...</p>
+          </div>
+        }
+      >
+        <CheckoutEntryPoint />
+      </Suspense>
+    </PayDomainRedirectGuard>
   );
 }

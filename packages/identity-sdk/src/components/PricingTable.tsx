@@ -276,11 +276,11 @@ export const OneEightyPricingTable: React.FC<PricingTableProps> = ({
       const isInternalDev =
         (window as any).__180_INTERNAL_DEV__ === true ||
         (window as any).__180_ENV__ === 'development';
-      const profileBase =
-        (window as any).__180_PROFILE_URL ||
-        process.env.NEXT_PUBLIC_PROFILE_URL ||
-        (isInternalDev ? 'http://localhost:3009' : '');
-      const checkoutUrl = `${profileBase}/checkout?appId=${encodeURIComponent(appId)}&planCode=${encodeURIComponent(plan.planCode || plan.id || '')}&interval=${interval.toUpperCase()}&amount=${plan.monthlyAmount || plan.amount || 0}&currency=${encodeURIComponent(plan.currency || 'USD')}&title=${encodeURIComponent(plan.name)}`;
+      const payBase =
+        (window as any).__180_PAY_URL ||
+        process.env.NEXT_PUBLIC_PAY_URL ||
+        (isInternalDev ? 'http://localhost:3009' : 'https://pay.vaishora.com');
+      const checkoutUrl = `${payBase}/checkout?appId=${encodeURIComponent(appId)}&planCode=${encodeURIComponent(plan.planCode || plan.id || '')}&interval=${interval.toUpperCase()}&amount=${plan.monthlyAmount || plan.amount || 0}&currency=${encodeURIComponent(plan.currency || 'USD')}&title=${encodeURIComponent(plan.name)}`;
       window.open(checkoutUrl, '_blank');
     }
   };
