@@ -138,48 +138,25 @@ jobs:
             echo "Render auto-deploy on main push is active (no RENDER_DEPLOY_HOOK_URL needed)."
           fi
 
-      - name: Configure AWS Credentials (OIDC)
-        id: aws_oidc
-        continue-on-error: true
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ secrets.AWS_REGION || 'ap-south-1' }}
-
-      - name: Deploy & Restart Backend Container on AWS EC2 (SSM)
-        if: steps.aws_oidc.outcome == 'success'
+      - name: Deploy & Instant Restart Backend on AWS Lightsail
         env:
-          INSTANCE_ID: ${{ secrets.AWS_INSTANCE_ID }}
-          AWS_REGION: ${{ secrets.AWS_REGION || 'ap-south-1' }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER || 'ubuntu' }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           GH_ACTOR: ${{ github.actor }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "Building zero-downtime SSM payload for EC2 ($INSTANCE_ID)..."
-          python3 scripts/build-aws-ssm-deploy.py ssm-params.json
-
-          echo "Triggering zero-downtime reload on EC2 via SSM..."
-          COMMAND_ID=$(aws ssm send-command \
-            --region "$AWS_REGION" \
-            --instance-ids "$INSTANCE_ID" \
-            --document-name "AWS-RunShellScript" \
-            --parameters file://ssm-params.json \
-            --query "Command.CommandId" \
-            --output text)
-          rm -f ssm-params.json
-
-          echo "SSM Command dispatched: $COMMAND_ID"
-          set +e
-          aws ssm wait command-executed --region "$AWS_REGION" --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID"
-          WAIT_STATUS=$?
-          echo "=== SSM STDOUT ==="
-          aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" --query "StandardOutputContent" --output text
-          echo "=== SSM STDERR ==="
-          aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" --query "StandardErrorContent" --output text
-          if [ $WAIT_STATUS -ne 0 ]; then
-            echo "❌ Backend healthcheck failed after restart."
-            exit $WAIT_STATUS
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_SSH_KEY" ]; then
+            echo "VPS_HOST or VPS_SSH_KEY not configured; skipping deploy."
+            exit 1
           fi
-          echo "✅ Backend successfully restarted and verified healthy."
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/lightsail_deploy_key
+          chmod 600 ~/.ssh/lightsail_deploy_key
+
+          ssh -i ~/.ssh/lightsail_deploy_key -o BatchMode=yes -o StrictHostKeyChecking=no "${VPS_USER}@${VPS_HOST}" \
+            "printf '%s' '${GH_TOKEN}' | sudo -n docker login ghcr.io -u '${GH_ACTOR}' --password-stdin >/dev/null 2>&1 || true; sudo -n /usr/local/bin/180core-redeploy"
+          rm -f ~/.ssh/lightsail_deploy_key
 
       - name: Sync Cloudflare DNS for api.180core.cloud
         env:
