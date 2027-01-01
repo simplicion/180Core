@@ -200,43 +200,30 @@ export class CheckoutApiController {
         clientSecret = headerAuth;
       }
 
-      // Handle currency units: 180 Pay expects whole currency units (e.g. 499 for $499 or ₹499)
-      let parsedAmount = Number(amount);
       const smallestUnit =
         req.body.amountInCents ||
         req.body.amount_in_cents ||
         req.body.amountInPaise ||
         req.body.amount_in_paise;
 
-      if ((!amount || Number(amount) <= 0) && smallestUnit) {
-        parsedAmount = Number(smallestUnit) / 100;
-      }
+      const normalizedConfig = CheckoutService.normalizeSubscriptionSessionConfig({
+        mode: requestedMode,
+        amount: smallestUnit && (!amount || Number(amount) <= 0) ? Number(smallestUnit) / 100 : Number(amount ?? 0),
+        currency: currency || 'INR',
+        planCode: requestedPlanCode ? String(requestedPlanCode) : undefined,
+        billingInterval: requestedInterval ? String(requestedInterval) : undefined,
+        trialDays: requestedTrialDays,
+        setupAmount: requestedSetupAmount,
+        recurringAmount: requestedRecurringAmount,
+        totalCount: requestedTotalCount,
+        customerEmail: requestedCustomerEmail,
+        paymentSource: requestedPaymentSource,
+        metadata,
+      });
 
-      const parsedRecurringNum = Number(requestedRecurringAmount || 0);
-      const parsedSetupNum =
-        requestedSetupAmount !== undefined && requestedSetupAmount !== null && String(requestedSetupAmount) !== ''
-          ? Number(requestedSetupAmount)
-          : NaN;
-
-      if (requestedMode === 'subscription') {
-        if ((!parsedAmount || parsedAmount <= 0) && parsedRecurringNum > 0) {
-          parsedAmount = parsedRecurringNum;
-        } else if ((!parsedAmount || parsedAmount <= 0) && !Number.isNaN(parsedSetupNum) && parsedSetupNum > 0) {
-          parsedAmount = parsedSetupNum;
-        } else if ((!parsedAmount || parsedAmount <= 0) && !requestedPlanCode) {
-          return res.status(400).json({
-            success: false,
-            error:
-              'Subscription recurring or setup amount (or valid planId/planCode) must be provided.',
-          });
-        }
-      } else if (!parsedAmount || parsedAmount <= 0) {
-        return res.status(400).json({
-          success: false,
-          error:
-            'Payment amount must be greater than zero. Note: 180 Pay accepts whole currency units (e.g. amount: 499 for ₹499 or $499).',
-        });
-      }
+      const parsedAmount = normalizedConfig.upfrontAmount;
+      const parsedRecurringNum = normalizedConfig.recurringAmount;
+      const parsedSetupNum = normalizedConfig.upfrontAmount;
 
       const effectiveReturnUrl = returnUrl || req.body.return_url || req.body.redirectUrl || req.body.redirect_uri;
       const effectiveCancelUrl = cancelUrl || req.body.cancel_url;
@@ -270,7 +257,7 @@ export class CheckoutApiController {
         });
 
         // If couponCode was passed, attempt application (with O(1) Bloom Filter negative-lookup fast path)
-        if (couponCode) {
+        if (couponCode && normalizedConfig.upfrontAmount > 0) {
           try {
             const rawOrigin = req.headers.origin || req.headers.referer || '';
             const app = bloomRegistry.mightContainClientId(clientId)
@@ -280,15 +267,15 @@ export class CheckoutApiController {
               const validation = await CouponService.validateCoupon({
                 appId: app.id,
                 code: String(couponCode),
-                orderAmount: Number(amount),
-                orderCurrency: String(currency || 'USD').toUpperCase(),
+                orderAmount: normalizedConfig.upfrontAmount,
+                orderCurrency: normalizedConfig.currency,
                 origin: typeof rawOrigin === 'string' ? rawOrigin : '',
               });
               if (validation.valid) {
                 await prisma.checkoutSession.update({
                   where: { id: session.sessionId },
                   data: {
-                    originalAmount: Number(amount),
+                    originalAmount: normalizedConfig.upfrontAmount,
                     amount: validation.finalAmount,
                     couponId: validation.couponId || null,
                     couponCode: validation.code,
@@ -452,7 +439,7 @@ export class CheckoutApiController {
         }
       }
 
-      let finalAmount = Math.round(Number(amount) * 100) / 100;
+      let finalAmount = normalizedConfig.upfrontAmount;
       let appliedCouponId: string | null = null;
       let appliedCouponCode: string | null = null;
       let discountAmount = 0;
@@ -462,8 +449,8 @@ export class CheckoutApiController {
         const validation = await CouponService.validateCoupon({
           appId: app.id,
           code: String(couponCode),
-          orderAmount: Number(amount),
-          orderCurrency: String(currency || 'USD').toUpperCase(),
+          orderAmount: normalizedConfig.upfrontAmount,
+          orderCurrency: normalizedConfig.currency,
           origin: typeof rawOrigin === 'string' ? rawOrigin : '',
         });
         if (validation.valid) {
@@ -473,6 +460,63 @@ export class CheckoutApiController {
           discountAmount = validation.discountAmount;
         }
       }
+
+      let internalPlanId: string | null = null;
+      if (normalizedConfig.mode === 'subscription' && normalizedConfig.planCode) {
+        const foundPlan = await (prisma as any).subscriptionPlan
+          .findUnique({
+            where: {
+              appId_planCode: {
+                appId: app.id,
+                planCode: normalizedConfig.planCode,
+              },
+            },
+          })
+          .catch(() => null);
+        if (foundPlan) {
+          internalPlanId = foundPlan.id;
+        } else if (normalizedConfig.recurringAmount > 0) {
+          const createdPlan = await (prisma as any).subscriptionPlan
+            .create({
+              data: {
+                appId: app.id,
+                planCode: normalizedConfig.planCode,
+                name: effectiveTitle,
+                description: description || '',
+                amount: normalizedConfig.recurringAmount,
+                currency: normalizedConfig.currency,
+                interval: normalizedConfig.billingInterval,
+                trialDays: normalizedConfig.trialDays,
+                isActive: true,
+              },
+            })
+            .catch(() => null);
+          if (createdPlan) internalPlanId = createdPlan.id;
+        }
+      }
+
+      const internalSubMeta =
+        normalizedConfig.mode === 'subscription'
+          ? {
+              isSubscription: true,
+              autopay: normalizedConfig.paymentSource !== 'WALLET',
+              planCode: normalizedConfig.planCode || undefined,
+              planId: internalPlanId || undefined,
+              interval: normalizedConfig.billingInterval,
+              trialDays: normalizedConfig.trialDays,
+              setupAmount: normalizedConfig.upfrontAmount,
+              upfrontAmount: normalizedConfig.upfrontAmount,
+              recurringAmount: normalizedConfig.recurringAmount,
+              planAmount: normalizedConfig.recurringAmount,
+              totalCount: normalizedConfig.totalCount,
+              nextChargeAt:
+                normalizedConfig.trialDays > 0
+                  ? new Date(Date.now() + normalizedConfig.trialDays * 24 * 60 * 60 * 1000).toISOString()
+                  : undefined,
+              customerEmail: normalizedConfig.customerEmail,
+              paymentSource: normalizedConfig.paymentSource,
+            }
+          : {};
 
       // Extract client network and device fingerprint for session deduplication
       const rawIp =
@@ -532,6 +576,7 @@ export class CheckoutApiController {
         const mergedMeta = {
           ...existingMeta,
           ...(metadata || {}),
+          ...internalSubMeta,
           ip: ip || existingMeta.ip,
           userAgent: userAgent || existingMeta.userAgent,
           clientSessionId: clientSessionId || existingMeta.clientSessionId,
@@ -542,10 +587,13 @@ export class CheckoutApiController {
           where: { id: existingCheckoutSession.id },
           data: {
             amount: finalAmount,
-            originalAmount: Math.round(Number(amount) * 100) / 100,
+            originalAmount: normalizedConfig.upfrontAmount,
             discountAmount,
             couponId: appliedCouponId,
             couponCode: appliedCouponCode,
+            mode: normalizedConfig.mode,
+            planId: internalPlanId,
+            billingInterval: normalizedConfig.mode === 'subscription' ? normalizedConfig.billingInterval : null,
             title: title || existingCheckoutSession.title,
             description: description !== undefined ? description : existingCheckoutSession.description,
             metadata: mergedMeta,
@@ -565,6 +613,7 @@ export class CheckoutApiController {
         const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
         const mergedMeta = {
           ...(metadata || {}),
+          ...internalSubMeta,
           ip,
           userAgent,
           clientSessionId: clientSessionId || undefined,
@@ -574,13 +623,16 @@ export class CheckoutApiController {
           data: {
             appId: app.id,
             amount: finalAmount,
-            originalAmount: Math.round(Number(amount) * 100) / 100,
+            originalAmount: normalizedConfig.upfrontAmount,
             discountAmount,
             couponId: appliedCouponId,
             couponCode: appliedCouponCode,
             displayMode: displayMode || (app as any).payDesktopDefault || 'bottom_sheet',
-            currency: (currency || 'INR').toUpperCase(),
+            currency: normalizedConfig.currency,
             status: 'PENDING',
+            mode: normalizedConfig.mode,
+            planId: internalPlanId,
+            billingInterval: normalizedConfig.mode === 'subscription' ? normalizedConfig.billingInterval : null,
             title: title || '180 Pay Sovereign Checkout',
             description: description || '',
             returnUrl: effectiveReturnUrl || '',
@@ -645,8 +697,17 @@ export class CheckoutApiController {
         try { return new URL(req.headers.referer as string).origin; } catch (_) { return ''; }
       })() : '');
       const fallbackData = {
-        amount: req.query.amount ? Number(req.query.amount) : undefined,
+        amount: req.query.amount !== undefined ? Number(req.query.amount) : undefined,
         currency: (req.query.currency as string) || undefined,
+        mode: (req.query.mode as string) || undefined,
+        planCode: (req.query.planCode as string) || (req.query.plan as string) || (req.query.planId as string) || undefined,
+        billingInterval: (req.query.billingInterval as string) || (req.query.interval as string) || undefined,
+        trialDays: req.query.trialDays !== undefined ? Number(req.query.trialDays) : undefined,
+        setupAmount: req.query.setupAmount !== undefined ? Number(req.query.setupAmount) : undefined,
+        recurringAmount: req.query.recurringAmount !== undefined ? Number(req.query.recurringAmount) : undefined,
+        totalCount: req.query.totalCount !== undefined ? Number(req.query.totalCount) : undefined,
+        paymentSource: (req.query.paymentSource as string) || undefined,
+        customerEmail: (req.query.customerEmail as string) || undefined,
         title: (req.query.title as string) || undefined,
         description: (req.query.description as string) || undefined,
         appId: (req.query.appId as string) || (req.query.app_id as string) || (req.query.clientId as string) || (req.query.client_id as string) || undefined,
@@ -759,7 +820,14 @@ export class CheckoutApiController {
       const clientRequestedCurrency = req.body.currency ? String(req.body.currency).toUpperCase() : sessionCurrency;
       const clientOrderAmount = typeof req.body.orderAmount === 'number' && req.body.orderAmount > 0 ? req.body.orderAmount : null;
 
-      // 1. ALWAYS validate the coupon against the REAL platform base currency (USD) and REAL base amount server-side!
+      if (sessionBaseAmount <= 0) {
+        return res.status(200).json({
+          success: false,
+          error: 'Coupons cannot be applied to a ₹0 free-trial AutoPay authorization.',
+        });
+      }
+
+      // 1. ALWAYS validate the coupon against the REAL platform base currency and REAL base amount server-side!
       const sessionMeta = (session.metadata as any) || {};
       const validation = await CouponService.validateCoupon({
         appId: session.appId,
@@ -1280,7 +1348,38 @@ export class CheckoutApiController {
         return res.status(401).json({ error: 'Missing x-razorpay-signature header' });
       }
 
+      const paymentNotes = req.body?.payload?.payment?.entity?.notes || {};
+      const subNotes = req.body?.payload?.subscription?.entity?.notes || {};
+      const orderNotes = req.body?.payload?.order?.entity?.notes || {};
+      const candidateAppId = paymentNotes.appId || subNotes.appId || orderNotes.appId;
+      const candidateSessionId =
+        paymentNotes.sessionId || paymentNotes.session_id ||
+        subNotes.sessionId || subNotes.session_id ||
+        orderNotes.sessionId || orderNotes.session_id;
+      const candidateSubId =
+        req.body?.payload?.subscription?.entity?.id ||
+        req.body?.payload?.payment?.entity?.subscription_id;
+
+      let matchedApp: any = null;
+      if (candidateAppId) {
+        matchedApp = await prisma.oAuthApp.findUnique({ where: { id: String(candidateAppId) } }).catch(() => null);
+      } else if (candidateSessionId) {
+        const s = await prisma.checkoutSession.findUnique({
+          where: { id: String(candidateSessionId) },
+          include: { app: true },
+        }).catch(() => null);
+        matchedApp = s?.app || null;
+      } else if (candidateSubId) {
+        const rs = await (prisma as any).recurringSubscription.findFirst({
+          where: { razorpaySubscriptionId: String(candidateSubId) },
+          include: { app: true },
+        }).catch(() => null);
+        matchedApp = rs?.app || null;
+      }
+
       const candidateSecrets = [
+        matchedApp?.customGatewayWebhookSecret,
+        matchedApp?.customGatewaySecret,
         process.env.RAZORPAY_WEBHOOK_SECRET,
         process.env.CORE_WEBHOOK_SECRET,
         process.env.RAZORPAY_KEY_SECRET,
@@ -1337,7 +1436,7 @@ export class CheckoutApiController {
         // If order.paid event came without payment entity, fetch order payments from Razorpay
         if (orderId && !paymentId) {
           try {
-            const { keyId, keySecret } = CheckoutService.resolveGatewayConfig();
+            const { keyId, keySecret } = CheckoutService.resolveGatewayConfig(matchedApp);
             if (keyId && keySecret) {
               const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
               const axios = require('axios');
@@ -1393,7 +1492,8 @@ export class CheckoutApiController {
           console.log(`[CheckoutWebhook] Capturing session ${sessionId} for payment ${paymentId}`);
           await CheckoutService.captureFromVerifiedWebhook({
             sessionId,
-            orderId: orderId || `ord_${Date.now()}`,
+            orderId: orderId || payment?.subscription_id || `ord_${Date.now()}`,
+            subscriptionId: payment?.subscription_id || undefined,
             paymentId,
           }).catch((e: any) => console.log('[CheckoutWebhook] captureFromVerifiedWebhook warning:', e.message));
 
@@ -1464,12 +1564,34 @@ export class CheckoutApiController {
 
       const session = await CheckoutService.getSession(id);
       const isPaid = session.status === 'CAPTURED';
+      const meta = (session.metadata as any) || {};
+      let subscriptionId = meta.subscriptionId || undefined;
+      let subscriptionStatus = meta.subscriptionStatus || undefined;
+      const razorpaySubscriptionId = meta.razorpaySubscriptionId || undefined;
+
+      if (session.mode === 'subscription' && razorpaySubscriptionId && !subscriptionId) {
+        const sub = await (prisma as any).recurringSubscription
+          .findFirst({
+            where: { razorpaySubscriptionId },
+            select: { id: true, status: true },
+          })
+          .catch(() => null);
+        if (sub) {
+          subscriptionId = sub.id;
+          subscriptionStatus = sub.status;
+        }
+      }
+
       return res.json({
         success: true,
         status: session.status,
         isPaid,
-        transactionId: (session.metadata as any)?.paymentId || (session.metadata as any)?.transactionId,
-        fulfillment: (session.metadata as any)?.fulfillment,
+        mode: session.mode,
+        subscriptionId,
+        razorpaySubscriptionId,
+        subscriptionStatus,
+        transactionId: meta.paymentId || meta.transactionId,
+        fulfillment: meta.fulfillment,
         returnUrl: session.returnUrl,
       });
     } catch (err: any) {

@@ -41,6 +41,56 @@ export interface CreatePortalSessionSdkInput {
   externalCustomerId?: string;
 }
 
+export interface CreateCheckoutSessionSdkInput {
+  amount?: number;
+  currency?: string;
+  title: string;
+  description?: string;
+  returnUrl?: string;
+  cancelUrl?: string;
+  mode?: 'payment' | 'subscription';
+  planId?: string;
+  planCode?: string;
+  billingInterval?: 'WEEKLY' | 'MONTHLY' | 'YEARLY' | string;
+  trialDays?: number;
+  setupAmount?: number;
+  recurringAmount?: number;
+  totalCount?: number;
+  customerEmail?: string;
+  paymentSource?: 'RAZORPAY_RECURRING' | 'WALLET' | 'HYBRID';
+  couponCode?: string;
+  metadata?: Record<string, any>;
+}
+
+export interface CreateSubscriptionPlanSdkInput {
+  planCode: string;
+  name: string;
+  description?: string;
+  amount: number;
+  currency?: string;
+  interval?: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+  intervalCount?: number;
+  trialDays?: number;
+  metadata?: Record<string, any>;
+}
+
+export interface CreateSubscriptionSessionSdkInput {
+  planCode: string;
+  amount?: number;
+  recurringAmount?: number;
+  setupAmount?: number;
+  trialDays?: number;
+  totalCount?: number;
+  customerEmail?: string;
+  currency?: string;
+  title?: string;
+  description?: string;
+  returnUrl?: string;
+  cancelUrl?: string;
+  paymentSource?: 'RAZORPAY_RECURRING' | 'WALLET' | 'HYBRID';
+  metadata?: Record<string, any>;
+}
+
 export interface AgentPurchaseSdkInput {
   agentKey: string;
   appId: string;
@@ -342,6 +392,82 @@ export class Sovereign180PayClient {
     this.clientId = config.clientId;
     this.clientSecret = config.clientSecret;
     this.baseUrl = (config.baseUrl || 'https://api.180core.cloud').replace(/\/+$/, '');
+  }
+
+  get checkout() {
+    return {
+      createSession: async (input: CreateCheckoutSessionSdkInput) => {
+        const res = await fetch(`${this.baseUrl}/api/v1/checkout/sessions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            clientId: this.clientId,
+            clientSecret: this.clientSecret,
+            ...input,
+          }),
+        });
+        return await res.json();
+      },
+      getSession: async (sessionId: string) => {
+        const res = await fetch(`${this.baseUrl}/api/v1/checkout/sessions/${encodeURIComponent(sessionId)}`);
+        return await res.json();
+      },
+      getStatus: async (sessionId: string) => {
+        const res = await fetch(`${this.baseUrl}/api/v1/checkout/sessions/${encodeURIComponent(sessionId)}/status`);
+        return await res.json();
+      },
+    };
+  }
+
+  get subscriptions() {
+    return {
+      createOrUpdatePlan: async (input: CreateSubscriptionPlanSdkInput) => {
+        const res = await fetch(`${this.baseUrl}/api/v1/subscriptions/plans`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            clientId: this.clientId,
+            clientSecret: this.clientSecret,
+            ...input,
+          }),
+        });
+        return await res.json();
+      },
+      listPlans: async () => {
+        const res = await fetch(`${this.baseUrl}/api/v1/subscriptions/plans?clientId=${encodeURIComponent(this.clientId)}`);
+        return await res.json();
+      },
+      createSession: async (input: CreateSubscriptionSessionSdkInput) => {
+        const res = await fetch(`${this.baseUrl}/api/v1/subscriptions/sessions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            clientId: this.clientId,
+            clientSecret: this.clientSecret,
+            ...input,
+          }),
+        });
+        return await res.json();
+      },
+      get: async (subscriptionId: string) => {
+        const res = await fetch(
+          `${this.baseUrl}/api/v1/subscriptions/${encodeURIComponent(subscriptionId)}?clientId=${encodeURIComponent(this.clientId)}&clientSecret=${encodeURIComponent(this.clientSecret)}`
+        );
+        return await res.json();
+      },
+      cancel: async (subscriptionId: string, reason?: string) => {
+        const res = await fetch(`${this.baseUrl}/api/v1/subscriptions/${encodeURIComponent(subscriptionId)}/cancel`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            clientId: this.clientId,
+            clientSecret: this.clientSecret,
+            reason,
+          }),
+        });
+        return await res.json();
+      },
+    };
   }
 
   get webhooks() {

@@ -53,6 +53,9 @@ function formatReturnUrl(baseUrl: string, details: {
   status?: string;
   transactionId?: string;
   orderId?: string;
+  subscription_id?: string;
+  subscriptionId?: string;
+  razorpay_subscription_id?: string;
   amount?: number | string;
   currency?: string;
   payment_id?: string;
@@ -81,6 +84,14 @@ function formatReturnUrl(baseUrl: string, details: {
         params.set('order_id', details.orderId);
         params.set('orderId', details.orderId);
       }
+      if (details.subscription_id || details.subscriptionId) {
+        const sid = details.subscription_id || details.subscriptionId || '';
+        params.set('subscription_id', sid);
+        params.set('subscriptionId', sid);
+      }
+      if (details.razorpay_subscription_id) {
+        params.set('razorpay_subscription_id', details.razorpay_subscription_id);
+      }
       if (details.amount !== undefined) params.set('amount', String(details.amount));
       if (details.currency) params.set('currency', String(details.currency));
       return `${baseUrl}${separator}${params.toString()}`;
@@ -103,6 +114,14 @@ function formatReturnUrl(baseUrl: string, details: {
     if (details.orderId) {
       url.searchParams.set('order_id', details.orderId);
       url.searchParams.set('orderId', details.orderId);
+    }
+    if (details.subscription_id || details.subscriptionId) {
+      const sid = details.subscription_id || details.subscriptionId || '';
+      url.searchParams.set('subscription_id', sid);
+      url.searchParams.set('subscriptionId', sid);
+    }
+    if (details.razorpay_subscription_id) {
+      url.searchParams.set('razorpay_subscription_id', details.razorpay_subscription_id);
     }
     if (details.amount !== undefined) url.searchParams.set('amount', String(details.amount));
     if (details.currency) url.searchParams.set('currency', String(details.currency));
@@ -848,6 +867,7 @@ export function CheckoutClient({
     return currencyService.convert(rawUserBalance, walletCurrency, activeCurrency);
   }, [rawUserBalance, walletCurrency, activeCurrency]);
   const hasEnoughBalance = !isTopUpSession && isAuthenticatedWithWallet && userBalance >= activeFinalAmount;
+  const canPayWithWallet = hasEnoughBalance && !(isAutoPaySubscription && isGatewayAvailable);
 
   const handleApplyCoupon = async () => {
     const trimmedCode = couponInput.trim().toUpperCase();
@@ -1120,6 +1140,9 @@ export function CheckoutClient({
     creditedUserBalance?: number;
     fulfillment?: any;
     customReturnUrl?: string;
+    subscriptionId?: string;
+    razorpaySubscriptionId?: string;
+    subscriptionStatus?: string;
   } = {}) => {
     if (completed) return;
     setIsVerifyingPayment(false);
@@ -1149,6 +1172,12 @@ export function CheckoutClient({
     }
 
     const txId = details.transactionId || session?.metadata?.transactionId || 'tx_' + Math.random().toString(36).substring(2, 10);
+    const resolvedSubscriptionId =
+      details.subscriptionId || (session?.metadata as any)?.subscriptionId || undefined;
+    const resolvedRzpSubId =
+      details.razorpaySubscriptionId || (session?.metadata as any)?.razorpaySubscriptionId || undefined;
+    const resolvedSubStatus =
+      details.subscriptionStatus || (session?.metadata as any)?.subscriptionStatus || undefined;
     const targetSessionId = session?.id || sessionId;
     const destUrl = details.customReturnUrl || session?.returnUrl || '';
     const formattedReturnUrl = destUrl ? formatReturnUrl(destUrl, {
@@ -1156,6 +1185,9 @@ export function CheckoutClient({
       status: 'success',
       payment_id: txId,
       transactionId: txId,
+      subscription_id: resolvedSubscriptionId,
+      subscriptionId: resolvedSubscriptionId,
+      razorpay_subscription_id: resolvedRzpSubId,
       orderId: (session?.metadata as any)?.orderId,
       amount: activeFinalAmount,
       currency: activeCurrency,
@@ -1165,6 +1197,10 @@ export function CheckoutClient({
       type: '180_PAYMENT_SUCCESS',
       sessionId: targetSessionId,
       transactionId: txId,
+      mode: session?.mode || 'payment',
+      subscriptionId: resolvedSubscriptionId,
+      razorpaySubscriptionId: resolvedRzpSubId,
+      subscriptionStatus: resolvedSubStatus,
       amount: activeFinalAmount,
       currency: activeCurrency,
       creditedUserBalance: details.creditedUserBalance,
@@ -1214,6 +1250,9 @@ export function CheckoutClient({
           transactionId: data.transactionId,
           fulfillment: data.fulfillment,
           customReturnUrl: data.returnUrl,
+          subscriptionId: data.subscriptionId,
+          razorpaySubscriptionId: data.razorpaySubscriptionId,
+          subscriptionStatus: data.subscriptionStatus,
         });
         return true;
       }
@@ -2064,6 +2103,9 @@ export function CheckoutClient({
                   creditedUserBalance: verifyData.creditedUserBalance,
                   fulfillment: verifyData.fulfillment || verifyData.session?.metadata?.fulfillment,
                   customReturnUrl: verifyData.returnUrl,
+                  subscriptionId: verifyData.subscriptionId,
+                  razorpaySubscriptionId: verifyData.razorpaySubscriptionId,
+                  subscriptionStatus: verifyData.subscriptionStatus,
                 });
                 return;
               }
@@ -3370,7 +3412,7 @@ export function CheckoutClient({
               </span>
             </div>
           </>
-        ) : hasEnoughBalance ? (
+        ) : canPayWithWallet ? (
           <>
             <Button
               onClick={handlePay}

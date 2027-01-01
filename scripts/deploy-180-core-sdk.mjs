@@ -41,6 +41,8 @@ const targetDirs = [
   path.join(rootDir, 'apps', '180developers-frontend', 'public', 'sdk', 'v1'),
   path.join(rootDir, 'apps', '180-profile-frontend', 'public', 'sdk'),
   path.join(rootDir, 'apps', '180-profile-frontend', 'public', 'sdk', 'v1'),
+  path.join(rootDir, 'apps', '180-pay-frontend', 'public', 'sdk'),
+  path.join(rootDir, 'apps', '180-pay-frontend', 'public', 'sdk', 'v1'),
 ];
 if (fs.existsSync(path.join(rootDir, 'apps', 'frontend'))) {
   targetDirs.push(path.join(rootDir, 'apps', 'frontend', 'public', 'sdk'));

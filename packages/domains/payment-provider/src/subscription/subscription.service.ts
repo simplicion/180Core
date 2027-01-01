@@ -724,17 +724,21 @@ export class SubscriptionService {
 
     const sub = await (prisma as any).recurringSubscription.findFirst({
       where,
-      include: { plan: true },
+      include: { plan: true, app: true },
     });
 
     if (!sub) {
       throw new Error('Subscription not found');
     }
 
-    // 1. Cancel in Razorpay if backed by Razorpay mandate
+    // 1. Cancel in Razorpay if backed by Razorpay mandate (supporting BYOG credentials)
     if (sub.razorpaySubscriptionId) {
       try {
-        await RazorpaySubscriptionService.cancelRazorpaySubscription(sub.razorpaySubscriptionId, true);
+        const appCreds =
+          sub.app?.customGatewayType === 'RAZORPAY' && sub.app?.customGatewayKeyId && sub.app?.customGatewaySecret
+            ? { keyId: sub.app.customGatewayKeyId, keySecret: sub.app.customGatewaySecret }
+            : null;
+        await RazorpaySubscriptionService.cancelRazorpaySubscription(sub.razorpaySubscriptionId, true, appCreds);
         console.log(`[SubscriptionService] Revoked Razorpay mandate for subscription ${sub.razorpaySubscriptionId}`);
       } catch (rzpErr: any) {
         console.warn(`[SubscriptionService] Razorpay cancellation note: ${rzpErr.message}`);

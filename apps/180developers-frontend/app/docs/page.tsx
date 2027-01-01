@@ -756,7 +756,43 @@ export async function verify180Token(idToken: string) {
     returnUrl: 'https://yourapp.com/billing/success',
   }),
 });
-const { sessionId } = await res.json();`}</pre>
+const { sessionId, checkoutUrl } = await res.json();
+
+// Or using @workspace/identity-sdk Server Client:
+// import { Sovereign180PayClient } from '@workspace/identity-sdk/pay-server';
+// const pay = new Sovereign180PayClient({ clientId, clientSecret, baseUrl: '${API_URL}' });
+// const { sessionId, checkoutUrl } = await pay.checkout.createSession({
+//   mode: 'subscription',
+//   planId: 'plan_pro_monthly',
+//   billingInterval: 'MONTHLY',
+//   trialDays: 1,
+//   setupAmount: 1,
+//   recurringAmount: 499,
+//   currency: 'INR',
+//   title: 'Pro Plan Subscription',
+//   returnUrl: 'https://yourapp.com/billing/success',
+// });`}</pre>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-bold text-sm text-foreground">Launch AutoPay Checkout & Handle Webhooks</h3>
+                <div className="enterprise-code-block">
+                  <pre>{`// Frontend (opens Razorpay AutoPay / UPI e-Mandate automatically):
+await window.OneEighty.pay.checkout({
+  sessionId,
+  onSuccess: (res) => {
+    // res includes subscriptionId, razorpaySubscriptionId, subscriptionStatus ('TRIALING' | 'ACTIVE')
+    console.log('AutoPay authorized:', res);
+  },
+});
+
+// Backend Webhook Events delivered to your WebhookEndpoint:
+// - subscription.activated       (mandate authorized / trial started)
+// - subscription.authenticated   (bank/UPI e-mandate registered)
+// - subscription.trial_verified  (initial ₹1 setup addon settled)
+// - subscription.renewed         (each automatic cycle debit succeeded)
+// - subscription.payment_failed  (recurring auto-debit failed)
+// - subscription.cancelled       (cancelled via API, portal, or bank mandate)`}</pre>
                 </div>
               </div>
             </div>

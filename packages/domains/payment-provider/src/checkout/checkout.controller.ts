@@ -22,6 +22,16 @@ export class IdentityPaymentController {
         returnUrl,
         cancelUrl,
         metadata,
+        mode,
+        planCode,
+        planId,
+        billingInterval,
+        trialDays,
+        setupAmount,
+        recurringAmount,
+        totalCount,
+        customerEmail,
+        paymentSource,
       } = req.body;
 
       if (!clientId || !clientSecret) {
@@ -34,13 +44,22 @@ export class IdentityPaymentController {
       const session = await CheckoutService.createSession({
         clientId,
         clientSecret,
-        amount: Number(amount),
+        amount: amount !== undefined ? Number(amount) : 0,
         currency,
         title,
         description,
         returnUrl,
         cancelUrl,
         metadata,
+        mode,
+        planCode: planCode || planId,
+        billingInterval,
+        trialDays: trialDays !== undefined ? Number(trialDays) : undefined,
+        setupAmount: setupAmount !== undefined ? Number(setupAmount) : undefined,
+        recurringAmount: recurringAmount !== undefined ? Number(recurringAmount) : undefined,
+        totalCount: totalCount !== undefined ? Number(totalCount) : undefined,
+        customerEmail,
+        paymentSource,
       });
 
       return res.status(201).json({ success: true, data: session });

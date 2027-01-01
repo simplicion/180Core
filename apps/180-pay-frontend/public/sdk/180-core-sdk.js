@@ -731,13 +731,22 @@
       var coupon = options.couponCode || options.coupon_code || options.coupon;
       var appId = options.appId || options.app_id;
 
+      var planCode = options.planCode || options.planId || options.plan;
       var query = [
         (options.amount !== undefined && options.amount !== null) ? 'amount=' + encodeURIComponent(options.amount) : '',
         options.currency ? 'currency=' + encodeURIComponent(String(options.currency).toUpperCase()) : 'currency=USD',
+        options.mode ? 'mode=' + encodeURIComponent(options.mode) : '',
         options.title ? 'title=' + encodeURIComponent(options.title) : '',
         options.orderId ? 'order_id=' + encodeURIComponent(options.orderId) : '',
         options.orderId ? 'orderId=' + encodeURIComponent(options.orderId) : '',
-        options.planCode ? 'plan=' + encodeURIComponent(options.planCode) : '',
+        planCode ? 'plan=' + encodeURIComponent(planCode) : '',
+        planCode ? 'planCode=' + encodeURIComponent(planCode) : '',
+        options.billingInterval ? 'billingInterval=' + encodeURIComponent(options.billingInterval) : '',
+        (options.trialDays !== undefined && options.trialDays !== null) ? 'trialDays=' + encodeURIComponent(options.trialDays) : '',
+        (options.setupAmount !== undefined && options.setupAmount !== null) ? 'setupAmount=' + encodeURIComponent(options.setupAmount) : '',
+        (options.recurringAmount !== undefined && options.recurringAmount !== null) ? 'recurringAmount=' + encodeURIComponent(options.recurringAmount) : '',
+        (options.totalCount !== undefined && options.totalCount !== null) ? 'totalCount=' + encodeURIComponent(options.totalCount) : '',
+        options.paymentSource ? 'paymentSource=' + encodeURIComponent(options.paymentSource) : '',
         options.description ? 'description=' + encodeURIComponent(options.description) : '',
         coupon ? 'coupon=' + encodeURIComponent(coupon) : '',
         coupon ? 'couponCode=' + encodeURIComponent(coupon) : '',
@@ -771,6 +780,10 @@
           return {
             sessionId: data.sessionId || sessionId,
             transactionId: data.transactionId,
+            subscriptionId: data.subscriptionId,
+            razorpaySubscriptionId: data.razorpaySubscriptionId,
+            subscriptionStatus: data.subscriptionStatus,
+            mode: data.mode,
             amount: data.amount || options.amount,
             currency: data.currency || options.currency,
             status: 'completed',
@@ -1436,7 +1449,12 @@
                     var amt = currentInterval === 'yearly' ? (targetPlan.yearlyAmount || Math.round((targetPlan.amount || 0) * 12 * (1 - yearlyDiscount / 100))) : (targetPlan.amount || 0);
                     OneEighty.pay.checkout({
                       appId: appId,
+                      mode: 'subscription',
                       planCode: targetPlan.planCode,
+                      billingInterval: currentInterval === 'yearly' ? 'YEARLY' : 'MONTHLY',
+                      trialDays: targetPlan.trialDays || 0,
+                      setupAmount: targetPlan.setupAmount,
+                      recurringAmount: amt,
                       amount: amt,
                       currency: targetPlan.currency || 'USD',
                       title: targetPlan.name,

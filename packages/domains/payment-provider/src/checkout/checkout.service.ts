@@ -56,7 +56,7 @@ export const APP_CHECKOUT_SELECT = {
 export interface CreateCheckoutSessionInput {
   clientId: string;
   clientSecret: string;
-  amount: number;
+  amount?: number;
   currency?: string;
   title: string;
   description?: string;
@@ -306,6 +306,126 @@ export class CheckoutService {
   }
 
   /**
+   * Normalizes and validates subscription / AutoPay session inputs consistently across all creation paths.
+   */
+  static normalizeSubscriptionSessionConfig(input: {
+    mode?: string;
+    amount?: number;
+    currency?: string;
+    planCode?: string;
+    billingInterval?: string;
+    trialDays?: number | string;
+    setupAmount?: number | string;
+    recurringAmount?: number | string;
+    totalCount?: number | string;
+    customerEmail?: string;
+    paymentSource?: string;
+    metadata?: Record<string, any>;
+  }) {
+    const metadata = input.metadata || {};
+    const mode: 'payment' | 'subscription' = input.mode === 'subscription' ? 'subscription' : 'payment';
+    const rawCurrency = String(input.currency || 'INR').toUpperCase();
+
+    const rawIntervalStr = String(input.billingInterval || (metadata as any)?.billingInterval || (metadata as any)?.interval || 'MONTHLY').toUpperCase();
+    const billingInterval: 'MONTHLY' | 'YEARLY' | 'WEEKLY' =
+      rawIntervalStr.startsWith('YEAR') ? 'YEARLY' : rawIntervalStr.startsWith('WEEK') ? 'WEEKLY' : 'MONTHLY';
+
+    const validateNonNegativeFinite = (val: any, field: string): number | undefined => {
+      if (val === undefined || val === null || String(val).trim() === '') return undefined;
+      const num = Number(val);
+      if (!Number.isFinite(num) || num < 0) {
+        throw new Error(`Invalid ${field}: must be a non-negative finite number`);
+      }
+      return num;
+    };
+
+    const parsedTrialNum = validateNonNegativeFinite(
+      input.trialDays ?? (metadata as any)?.trialDays,
+      'trialDays'
+    );
+    const trialDays = Math.floor(parsedTrialNum || 0);
+
+    const parsedRecurringNum = validateNonNegativeFinite(
+      input.recurringAmount ?? (metadata as any)?.recurringAmount ?? (metadata as any)?.planAmount,
+      'recurringAmount'
+    );
+    const parsedSetupNum = validateNonNegativeFinite(
+      input.setupAmount ?? (metadata as any)?.setupAmount ?? (metadata as any)?.authAmount,
+      'setupAmount'
+    );
+    const parsedBaseAmountNum = validateNonNegativeFinite(input.amount, 'amount') || 0;
+    const parsedTotalCount = validateNonNegativeFinite(
+      input.totalCount ?? (metadata as any)?.totalCount,
+      'totalCount'
+    );
+
+    const recurringAmount =
+      parsedRecurringNum !== undefined && parsedRecurringNum > 0
+        ? Math.round(parsedRecurringNum * 100) / 100
+        : Math.round(parsedBaseAmountNum * 100) / 100;
+
+    const upfrontAmount =
+      mode === 'subscription'
+        ? parsedSetupNum !== undefined
+          ? Math.round(parsedSetupNum * 100) / 100
+          : parsedRecurringNum !== undefined &&
+            parsedRecurringNum > 0 &&
+            parsedBaseAmountNum >= 0 &&
+            Math.abs(parsedBaseAmountNum - parsedRecurringNum) > 0.001
+          ? Math.round(parsedBaseAmountNum * 100) / 100
+          : trialDays > 0
+          ? 0
+          : recurringAmount
+        : Math.round(parsedBaseAmountNum * 100) / 100;
+
+    if (mode !== 'subscription') {
+      if (!upfrontAmount || upfrontAmount <= 0) {
+        throw new Error('Payment amount must be greater than zero');
+      }
+    } else if (recurringAmount <= 0 && upfrontAmount <= 0) {
+      throw new Error('Subscription recurring or setup amount must be greater than zero');
+    }
+
+    if (mode === 'subscription' && rawCurrency === 'INR' && upfrontAmount > 0 && upfrontAmount < 1) {
+      throw new Error('Minimum non-zero AutoPay setup amount in INR is ₹1');
+    }
+
+    const defaultTotalCount = billingInterval === 'YEARLY' ? 10 : billingInterval === 'WEEKLY' ? 104 : 60;
+    const totalCount =
+      parsedTotalCount && parsedTotalCount >= 1 ? Math.floor(parsedTotalCount) : defaultTotalCount;
+
+    const planCode = String(
+      input.planCode || (metadata as any)?.planCode || (metadata as any)?.planId || ''
+    )
+      .toLowerCase()
+      .trim();
+
+    const rawPaymentSource = input.paymentSource || (metadata as any)?.paymentSource;
+    const paymentSource =
+      rawPaymentSource === 'WALLET' || rawPaymentSource === 'RAZORPAY_RECURRING' || rawPaymentSource === 'HYBRID'
+        ? rawPaymentSource
+        : mode === 'subscription'
+        ? 'RAZORPAY_RECURRING'
+        : 'WALLET';
+
+    const customerEmail =
+      input.customerEmail || (metadata as any)?.customerEmail || undefined;
+
+    return {
+      mode,
+      currency: rawCurrency,
+      planCode,
+      billingInterval,
+      trialDays,
+      recurringAmount,
+      upfrontAmount,
+      totalCount,
+      customerEmail,
+      paymentSource,
+    };
+  }
+
+  /**
    * Creates a new Checkout Session (Initiated by 3rd-party developer server)
    */
   static async createSession(input: CreateCheckoutSessionInput) {
@@ -320,7 +440,7 @@ export class CheckoutService {
       cancelUrl,
       metadata,
       expiresInMinutes = 30,
-      mode = 'payment',
+      mode: rawMode = 'payment',
       planCode,
       billingInterval,
       trialDays: rawTrialDays,
@@ -331,44 +451,30 @@ export class CheckoutService {
       paymentSource,
     } = input;
 
-    const rawIntervalStr = String(billingInterval || (metadata as any)?.billingInterval || 'MONTHLY').toUpperCase();
-    const normalizedBillingInterval: 'MONTHLY' | 'YEARLY' | 'WEEKLY' =
-      rawIntervalStr.startsWith('YEAR') ? 'YEARLY' : rawIntervalStr.startsWith('WEEK') ? 'WEEKLY' : 'MONTHLY';
+    const normalized = this.normalizeSubscriptionSessionConfig({
+      mode: rawMode,
+      amount,
+      currency,
+      planCode,
+      billingInterval,
+      trialDays: rawTrialDays,
+      setupAmount: rawSetupAmount,
+      recurringAmount: rawRecurringAmount,
+      totalCount: rawTotalCount,
+      customerEmail,
+      paymentSource,
+      metadata,
+    });
 
-    const parsedTrialDays = Math.max(
-      0,
-      Math.floor(Number(rawTrialDays ?? (metadata as any)?.trialDays ?? 0) || 0)
-    );
+    const mode = normalized.mode;
+    const normalizedBillingInterval = normalized.billingInterval;
+    const parsedTrialDays = normalized.trialDays;
     const parsedRecurringInput = Number(rawRecurringAmount ?? (metadata as any)?.recurringAmount ?? 0);
-    const hasExplicitSetup =
-      rawSetupAmount !== undefined && rawSetupAmount !== null && String(rawSetupAmount) !== '';
-    const parsedSetupInput = hasExplicitSetup
-      ? Math.max(0, Number(rawSetupAmount) || 0)
-      : undefined;
-
-    const effectiveRecurringAmount =
-      parsedRecurringInput > 0
-        ? Math.round(parsedRecurringInput * 100) / 100
-        : Math.round(Number(amount || 0) * 100) / 100;
-
-    const effectiveUpfrontAmount =
-      mode === 'subscription'
-        ? parsedSetupInput !== undefined
-          ? Math.round(parsedSetupInput * 100) / 100
-          : parsedRecurringInput > 0 && Number(amount || 0) >= 0 && Number(amount) !== parsedRecurringInput
-          ? Math.round(Number(amount) * 100) / 100
-          : parsedTrialDays > 0
-          ? 0
-          : effectiveRecurringAmount
-        : Math.round(Number(amount || 0) * 100) / 100;
-
-    if (mode !== 'subscription') {
-      if (!effectiveUpfrontAmount || effectiveUpfrontAmount <= 0) {
-        throw new Error('Payment amount must be greater than zero');
-      }
-    } else if (effectiveRecurringAmount <= 0 && effectiveUpfrontAmount <= 0) {
-      throw new Error('Subscription recurring or setup amount must be greater than zero');
-    }
+    const effectiveRecurringAmount = normalized.recurringAmount;
+    const effectiveUpfrontAmount = normalized.upfrontAmount;
+    const normalizedPlanCode = normalized.planCode;
+    const effectiveTotalCount = normalized.totalCount;
+    const resolvedPaymentSource = normalized.paymentSource;
 
     if (!title) {
       throw new Error('Payment title is required');
@@ -400,10 +506,6 @@ export class CheckoutService {
     let resolvedInterval = normalizedBillingInterval;
     let resolvedTrialDays = parsedTrialDays;
     let resolvedRecurringAmount = effectiveRecurringAmount;
-    const normalizedPlanCode = (planCode || (metadata as any)?.planCode || (metadata as any)?.planId || '')
-      .toString()
-      .toLowerCase()
-      .trim();
 
     if (mode === 'subscription' && normalizedPlanCode) {
       let plan = await (prisma as any).subscriptionPlan.findUnique({
@@ -422,7 +524,7 @@ export class CheckoutService {
             name: title || normalizedPlanCode,
             description: description || '',
             amount: resolvedRecurringAmount,
-            currency: currency.toUpperCase(),
+            currency: normalized.currency,
             interval: normalizedBillingInterval,
             trialDays: parsedTrialDays,
             isActive: true,
@@ -441,15 +543,10 @@ export class CheckoutService {
       }
     }
 
-    const defaultTotalCount = resolvedInterval === 'YEARLY' ? 10 : resolvedInterval === 'WEEKLY' ? 104 : 60;
-    const effectiveTotalCount = rawTotalCount && Number(rawTotalCount) > 0 ? Math.floor(Number(rawTotalCount)) : defaultTotalCount;
     const nextChargeAtIso =
       mode === 'subscription' && resolvedTrialDays > 0
         ? new Date(Date.now() + resolvedTrialDays * 24 * 60 * 60 * 1000).toISOString()
         : undefined;
-    const resolvedPaymentSource =
-      paymentSource ||
-      (mode === 'subscription' ? 'RAZORPAY_RECURRING' : 'WALLET');
     const mergedSubscriptionMeta =
       mode === 'subscription'
         ? {
@@ -465,7 +562,7 @@ export class CheckoutService {
             planAmount: resolvedRecurringAmount,
             totalCount: effectiveTotalCount,
             nextChargeAt: nextChargeAtIso,
-            customerEmail: customerEmail || (metadata as any)?.customerEmail || undefined,
+            customerEmail: normalized.customerEmail,
           }
         : {};
 
@@ -925,24 +1022,83 @@ export class CheckoutService {
         }
 
         if (app) {
+          const healMeta = {
+            ...metadata,
+            source: metadata?.source || 'AUTO_RESOLVED_CLIENT_SDK',
+            autoCreated: true,
+          };
+          const requestedHealMode =
+            fallbackData?.mode === 'subscription' || metadata?.isSubscription || fallbackData?.planCode || fallbackData?.plan
+              ? 'subscription'
+              : 'payment';
+          let healAmount = amount;
+          let healPlanId: string | null = null;
+          let healBillingInterval: string | null = null;
+          let healFinalMeta: Record<string, any> = healMeta;
+
+          if (requestedHealMode === 'subscription') {
+            try {
+              const norm = this.normalizeSubscriptionSessionConfig({
+                mode: 'subscription',
+                amount: rawAmount !== null && !isNaN(rawAmount) ? rawAmount : amount,
+                currency,
+                planCode: fallbackData?.planCode || fallbackData?.plan || fallbackData?.planId,
+                billingInterval: fallbackData?.billingInterval || fallbackData?.interval,
+                trialDays: fallbackData?.trialDays,
+                setupAmount: fallbackData?.setupAmount,
+                recurringAmount: fallbackData?.recurringAmount,
+                totalCount: fallbackData?.totalCount,
+                customerEmail: fallbackData?.customerEmail,
+                paymentSource: fallbackData?.paymentSource,
+                metadata: healMeta,
+              });
+              healAmount = norm.upfrontAmount;
+              healBillingInterval = norm.billingInterval;
+              if (norm.planCode) {
+                const linkedPlan = await (prisma as any).subscriptionPlan.findUnique({
+                  where: { appId_planCode: { appId: app.id, planCode: norm.planCode } },
+                }).catch(() => null);
+                if (linkedPlan) healPlanId = linkedPlan.id;
+              }
+              healFinalMeta = {
+                ...healMeta,
+                isSubscription: true,
+                autopay: norm.paymentSource !== 'WALLET',
+                planCode: norm.planCode || undefined,
+                planId: healPlanId || undefined,
+                interval: norm.billingInterval,
+                trialDays: norm.trialDays,
+                setupAmount: norm.upfrontAmount,
+                upfrontAmount: norm.upfrontAmount,
+                recurringAmount: norm.recurringAmount,
+                planAmount: norm.recurringAmount,
+                totalCount: norm.totalCount,
+                nextChargeAt:
+                  norm.trialDays > 0
+                    ? new Date(Date.now() + norm.trialDays * 24 * 60 * 60 * 1000).toISOString()
+                    : undefined,
+                customerEmail: norm.customerEmail,
+                paymentSource: norm.paymentSource,
+              };
+            } catch (_) {}
+          }
+
           session = await prisma.checkoutSession.create({
             data: {
               id: sessionId,
               appId: app.id,
-              amount,
-              originalAmount: amount,
+              amount: healAmount,
+              originalAmount: healAmount,
               currency,
               status: 'PENDING',
-              mode: 'payment',
+              mode: requestedHealMode,
+              planId: healPlanId,
+              billingInterval: healBillingInterval,
               title,
               description,
               returnUrl,
               cancelUrl,
-              metadata: {
-                ...metadata,
-                source: metadata?.source || 'AUTO_RESOLVED_CLIENT_SDK',
-                autoCreated: true,
-              },
+              metadata: healFinalMeta,
               expiresAt: new Date(Date.now() + 60 * 60 * 1000), // 1 hour auto-refreshing expiry
             },
             include: {
@@ -1091,12 +1247,11 @@ export class CheckoutService {
               if (paidInv?.payment_id) txPaymentId = paidInv.payment_id;
             } catch (_) {}
 
-            await this.verifyDirectPayment({
+            await this.captureFromVerifiedWebhook({
               sessionId: session.id,
               orderId: razorpaySubId,
               subscriptionId: razorpaySubId,
               paymentId: txPaymentId,
-              signature: 'auto_polled_subscription',
             });
 
             const refreshed = await prisma.checkoutSession.findUnique({
@@ -1305,7 +1460,12 @@ export class CheckoutService {
 
     const sessionsWithOrders = candidateSessions.filter((s) => {
       const meta = (s.metadata as any) || {};
-      return Boolean(meta.razorpayOrderId || meta.stripePaymentIntentId || meta.paytmOrderId);
+      return Boolean(
+        meta.razorpayOrderId ||
+        meta.razorpaySubscriptionId ||
+        meta.stripePaymentIntentId ||
+        meta.paytmOrderId
+      );
     });
 
     let reconciledCount = 0;
@@ -3781,8 +3941,12 @@ export class CheckoutService {
         try {
           await SubscriptionService.activateSubscriptionFromSession(
             liveSession.id,
-            userId || liveSession.userId || 'guest_direct',
-            tx
+            userId || liveSession.userId || null,
+            tx,
+            {
+              customerEmail: customerEmail || (liveSession.metadata as any)?.customerEmail || null,
+              paymentId: transactionId,
+            }
           );
         } catch (subErr: any) {
           console.warn('[CheckoutService:executeDirectPayment] Failed to activate subscription:', subErr.message);

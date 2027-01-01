@@ -347,6 +347,23 @@ export class RazorpaySubscriptionService {
               paymentId: paymentEntity.id,
             }).catch(() => {});
           } else {
+            // For ₹0 free-trial mandates (`subscription.authenticated` with no upfront payment entity), mark session CAPTURED
+            if (checkoutSession.status === 'PENDING' && Number(checkoutSession.amount || 0) === 0) {
+              await (prisma as any).checkoutSession.update({
+                where: { id: checkoutSession.id },
+                data: {
+                  status: 'CAPTURED',
+                  completedAt: new Date(),
+                  metadata: {
+                    ...((checkoutSession.metadata as any) || {}),
+                    razorpaySubscriptionId: rzpSubId,
+                    paymentId: `sub_auth_${rzpSubId}`,
+                    gateway: 'RAZORPAY',
+                  },
+                },
+              }).catch(() => {});
+            }
+
             await SubscriptionService.activateSubscriptionFromSession(
               checkoutSession.id,
               checkoutSession.userId || (checkoutSession.metadata as any)?.userId || null,

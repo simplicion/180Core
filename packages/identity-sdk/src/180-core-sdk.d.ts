@@ -39,7 +39,15 @@ export interface AuthResult {
 export interface PayCheckoutOptions {
   amount?: number;
   currency?: string;
+  mode?: 'payment' | 'subscription';
   planCode?: string;
+  planId?: string;
+  billingInterval?: 'WEEKLY' | 'MONTHLY' | 'YEARLY' | string;
+  trialDays?: number;
+  setupAmount?: number;
+  recurringAmount?: number;
+  totalCount?: number;
+  paymentSource?: 'RAZORPAY_RECURRING' | 'WALLET' | 'HYBRID';
   title?: string;
   description?: string;
   sessionId?: string;
@@ -55,6 +63,10 @@ export interface PayCheckoutOptions {
 export interface PayResult {
   sessionId: string;
   transactionId?: string;
+  subscriptionId?: string;
+  razorpaySubscriptionId?: string;
+  subscriptionStatus?: string;
+  mode?: 'payment' | 'subscription';
   amount?: number;
   currency?: string;
   status: 'completed' | 'failed' | 'pending';
