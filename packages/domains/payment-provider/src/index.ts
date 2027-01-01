@@ -3,8 +3,10 @@
 // Wallet & Ledger
 export * from './wallet/identity-wallet.service';
 
-// Subscriptions & Razorpay Recurring
+// Subscriptions & Razorpay / Stripe Recurring
+export * from './subscription/subscription-intervals';
 export * from './subscription/razorpay-subscription.service';
+export * from './subscription/stripe-subscription.service';
 export * from './subscription/subscription.service';
 export * from './subscription/recurring-billing.engine';
 

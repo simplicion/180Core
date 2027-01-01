@@ -552,6 +552,7 @@ export function CheckoutClient({
     setupAmount?: number;
     recurringAmount?: number;
     nextChargeAt?: string;
+    stripeCheckoutUrl?: string;
     payuPaymentUrl?: string;
     amountPaise: number;
     currency: string;
@@ -814,11 +815,13 @@ export function CheckoutClient({
     return currencyService.convert(rawRecurringAmount, developerOriginalCurrency, activeCurrency);
   }, [rawRecurringAmount, developerOriginalCurrency, activeCurrency, activeFinalAmount]);
   const billingCycleLabel = useMemo(() => {
+    if (session?.metadata?.intervalLabel) return String(session.metadata.intervalLabel);
     const interval = String(session?.billingInterval || session?.metadata?.interval || 'MONTHLY').toUpperCase();
-    if (interval.startsWith('YEAR')) return 'yr';
-    if (interval.startsWith('WEEK')) return 'wk';
-    return 'mo';
-  }, [session?.billingInterval, session?.metadata?.interval]);
+    const count = Math.max(1, Math.floor(Number(session?.metadata?.intervalCount || 1)));
+    const shortMap: Record<string, string> = { DAILY: 'd', WEEKLY: 'wk', MONTHLY: 'mo', YEARLY: 'yr' };
+    const unit = shortMap[interval] || 'mo';
+    return count > 1 ? `${count} ${unit}` : unit;
+  }, [session?.billingInterval, session?.metadata?.interval, session?.metadata?.intervalCount, session?.metadata?.intervalLabel]);
 
   const isGatewayAvailable = Boolean(
     hasPlatformGateway !== null
@@ -1644,6 +1647,7 @@ export function CheckoutClient({
             setupAmount: orderInfo.setupAmount,
             recurringAmount: orderInfo.recurringAmount,
             nextChargeAt: orderInfo.nextChargeAt,
+            stripeCheckoutUrl: orderInfo.stripeCheckoutUrl,
             payuPaymentUrl: orderInfo.payuPaymentUrl,
             amountPaise: orderInfo.amountPaise,
             currency: orderInfo.currency || chargeCurrency,
@@ -1817,6 +1821,7 @@ export function CheckoutClient({
             setupAmount: orderInfo.setupAmount,
             recurringAmount: orderInfo.recurringAmount,
             nextChargeAt: orderInfo.nextChargeAt,
+            stripeCheckoutUrl: orderInfo.stripeCheckoutUrl,
             payuPaymentUrl: orderInfo.payuPaymentUrl,
             amountPaise: orderInfo.amountPaise,
             currency: orderInfo.currency || chargeCurrency,
@@ -1919,6 +1924,22 @@ export function CheckoutClient({
     if (orderInfo?.hasPlatformGateway === false) {
       toast.error('Gateway payment is disabled for this app. Please pay via Direct UPI.', { id: directToastId });
       setTopupLoading(false);
+      return;
+    }
+
+    if (orderInfo?.gatewayType === 'STRIPE' && orderInfo?.stripeCheckoutUrl) {
+      toast.dismiss(directToastId);
+      setTopupLoading(false);
+      if (window.top && window.top !== window) {
+        try {
+          window.top.location.href = orderInfo.stripeCheckoutUrl;
+          return;
+        } catch {
+          window.open(orderInfo.stripeCheckoutUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+      }
+      window.location.href = orderInfo.stripeCheckoutUrl;
       return;
     }
 
@@ -2217,11 +2238,16 @@ export function CheckoutClient({
     if (typeof window === 'undefined' || !session || loading || completed || paying || topupLoading) return;
     if (autoPayTriggeredRef.current) return;
     const params = new URLSearchParams(window.location.search);
+    if (params.get('stripe_session_id')) {
+      autoPayTriggeredRef.current = true;
+      checkSessionStatus(false);
+      return;
+    }
     if (params.get('autoPayGateway') === '1') {
       autoPayTriggeredRef.current = true;
       handleDirectPayment('GATEWAY');
     }
-  }, [session, loading, completed, paying, topupLoading]);
+  }, [session, loading, completed, paying, topupLoading, checkSessionStatus]);
 
 
   // ─── 180 Pay Maintenance Lock Screen ────────────────────────────────────

@@ -42,12 +42,14 @@ export interface PayCheckoutOptions {
   mode?: 'payment' | 'subscription';
   planCode?: string;
   planId?: string;
-  billingInterval?: 'WEEKLY' | 'MONTHLY' | 'YEARLY' | string;
+  billingInterval?: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | 'HALFYEARLY' | 'YEARLY' | string;
+  intervalCount?: number;
   trialDays?: number;
   setupAmount?: number;
   recurringAmount?: number;
   totalCount?: number;
-  paymentSource?: 'RAZORPAY_RECURRING' | 'WALLET' | 'HYBRID';
+  quantity?: number;
+  paymentSource?: 'RAZORPAY_RECURRING' | 'STRIPE_RECURRING' | 'WALLET' | 'HYBRID';
   title?: string;
   description?: string;
   sessionId?: string;

@@ -747,11 +747,13 @@ export async function verify180Token(idToken: string) {
     client_secret: process.env.ONE_EIGHTY_CLIENT_SECRET,
     mode: 'subscription',
     planId: 'plan_pro_monthly',
-    billingInterval: 'MONTHLY', // WEEKLY | MONTHLY | YEARLY
+    billingInterval: 'MONTHLY', // DAILY | WEEKLY | MONTHLY | QUARTERLY | HALFYEARLY | YEARLY
+    intervalCount: 1,           // Optional cadence multiplier (e.g. 2 = every 2 months)
+    quantity: 1,                // Optional seat/unit multiplier
     trialDays: 1,               // Optional trial delay before first auto-debit
-    setupAmount: 1,             // Optional upfront mandate authorization fee (e.g. ₹1)
+    setupAmount: 1,             // Optional upfront mandate authorization fee (e.g. ₹1 / $1)
     recurringAmount: 499,       // Recurring amount auto-debited after trial (or pass amount: 499)
-    currency: 'INR',
+    currency: 'INR',            // Automatically routes to Razorpay AutoPay (INR/UPI) or Stripe Subscriptions (USD/Global)
     title: 'Pro Plan Subscription',
     returnUrl: 'https://yourapp.com/billing/success',
   }),

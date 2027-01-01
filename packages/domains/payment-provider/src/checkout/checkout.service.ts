@@ -6,6 +6,8 @@ import { developersPrisma as prisma } from '@workspace/db-180core';
 import { IdentityWalletService } from '../wallet/identity-wallet.service';
 import { SubscriptionService } from '../subscription/subscription.service';
 import { RazorpaySubscriptionService } from '../subscription/razorpay-subscription.service';
+import { StripeSubscriptionService } from '../subscription/stripe-subscription.service';
+import { normalizeBillingSchedule } from '../subscription/subscription-intervals';
 import { GeoPricingService } from '../geo/geo-pricing.service';
 import { buildPaytmOrderId, fetchPaytmOrderStatus } from './paytm-business';
 
@@ -67,12 +69,14 @@ export interface CreateCheckoutSessionInput {
   mode?: 'payment' | 'subscription';
   planCode?: string;
   billingInterval?: string;
+  intervalCount?: number;
   trialDays?: number;
   setupAmount?: number;
   recurringAmount?: number;
   totalCount?: number;
+  quantity?: number;
   customerEmail?: string;
-  paymentSource?: 'WALLET' | 'RAZORPAY_RECURRING' | 'HYBRID';
+  paymentSource?: 'WALLET' | 'RAZORPAY_RECURRING' | 'STRIPE_RECURRING' | 'HYBRID';
 }
 
 const UPI_VPA_REGEX = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z0-9.-]{2,64}$/;
@@ -314,10 +318,12 @@ export class CheckoutService {
     currency?: string;
     planCode?: string;
     billingInterval?: string;
+    intervalCount?: number | string;
     trialDays?: number | string;
     setupAmount?: number | string;
     recurringAmount?: number | string;
     totalCount?: number | string;
+    quantity?: number | string;
     customerEmail?: string;
     paymentSource?: string;
     metadata?: Record<string, any>;
@@ -326,9 +332,12 @@ export class CheckoutService {
     const mode: 'payment' | 'subscription' = input.mode === 'subscription' ? 'subscription' : 'payment';
     const rawCurrency = String(input.currency || 'INR').toUpperCase();
 
-    const rawIntervalStr = String(input.billingInterval || (metadata as any)?.billingInterval || (metadata as any)?.interval || 'MONTHLY').toUpperCase();
-    const billingInterval: 'MONTHLY' | 'YEARLY' | 'WEEKLY' =
-      rawIntervalStr.startsWith('YEAR') ? 'YEARLY' : rawIntervalStr.startsWith('WEEK') ? 'WEEKLY' : 'MONTHLY';
+    const schedule = normalizeBillingSchedule(
+      String(input.billingInterval || (metadata as any)?.billingInterval || (metadata as any)?.interval || 'MONTHLY'),
+      input.intervalCount ?? (metadata as any)?.intervalCount
+    );
+    const billingInterval = schedule.billingCycle;
+    const intervalCount = schedule.intervalCount;
 
     const validateNonNegativeFinite = (val: any, field: string): number | undefined => {
       if (val === undefined || val === null || String(val).trim() === '') return undefined;
@@ -353,16 +362,28 @@ export class CheckoutService {
       input.setupAmount ?? (metadata as any)?.setupAmount ?? (metadata as any)?.authAmount,
       'setupAmount'
     );
+    const parsedQuantityNum = validateNonNegativeFinite(
+      input.quantity ?? (metadata as any)?.quantity,
+      'quantity'
+    );
+    if (parsedQuantityNum !== undefined && (parsedQuantityNum < 1 || !Number.isInteger(parsedQuantityNum))) {
+      throw new Error('Invalid quantity: must be a positive integer >= 1');
+    }
+    const quantity = parsedQuantityNum ? parsedQuantityNum : 1;
+
     const parsedBaseAmountNum = validateNonNegativeFinite(input.amount, 'amount') || 0;
     const parsedTotalCount = validateNonNegativeFinite(
       input.totalCount ?? (metadata as any)?.totalCount,
       'totalCount'
     );
 
-    const recurringAmount =
+    const unitRecurringAmount =
       parsedRecurringNum !== undefined && parsedRecurringNum > 0
         ? Math.round(parsedRecurringNum * 100) / 100
         : Math.round(parsedBaseAmountNum * 100) / 100;
+
+    // Total recurring amount billed per cycle (unit price * quantity)
+    const recurringAmount = Math.round(unitRecurringAmount * quantity * 100) / 100;
 
     const upfrontAmount =
       mode === 'subscription'
@@ -390,7 +411,14 @@ export class CheckoutService {
       throw new Error('Minimum non-zero AutoPay setup amount in INR is ₹1');
     }
 
-    const defaultTotalCount = billingInterval === 'YEARLY' ? 10 : billingInterval === 'WEEKLY' ? 104 : 60;
+    const defaultTotalCount =
+      billingInterval === 'YEARLY'
+        ? 10
+        : billingInterval === 'WEEKLY'
+        ? 104
+        : billingInterval === 'DAILY'
+        ? 365
+        : Math.max(12, Math.floor(60 / intervalCount));
     const totalCount =
       parsedTotalCount && parsedTotalCount >= 1 ? Math.floor(parsedTotalCount) : defaultTotalCount;
 
@@ -402,7 +430,10 @@ export class CheckoutService {
 
     const rawPaymentSource = input.paymentSource || (metadata as any)?.paymentSource;
     const paymentSource =
-      rawPaymentSource === 'WALLET' || rawPaymentSource === 'RAZORPAY_RECURRING' || rawPaymentSource === 'HYBRID'
+      rawPaymentSource === 'WALLET' ||
+      rawPaymentSource === 'RAZORPAY_RECURRING' ||
+      rawPaymentSource === 'STRIPE_RECURRING' ||
+      rawPaymentSource === 'HYBRID'
         ? rawPaymentSource
         : mode === 'subscription'
         ? 'RAZORPAY_RECURRING'
@@ -416,6 +447,10 @@ export class CheckoutService {
       currency: rawCurrency,
       planCode,
       billingInterval,
+      intervalCount,
+      intervalLabel: schedule.label,
+      quantity,
+      unitRecurringAmount,
       trialDays,
       recurringAmount,
       upfrontAmount,
@@ -443,10 +478,12 @@ export class CheckoutService {
       mode: rawMode = 'payment',
       planCode,
       billingInterval,
+      intervalCount: rawIntervalCount,
       trialDays: rawTrialDays,
       setupAmount: rawSetupAmount,
       recurringAmount: rawRecurringAmount,
       totalCount: rawTotalCount,
+      quantity: rawQuantity,
       customerEmail,
       paymentSource,
     } = input;
@@ -457,10 +494,12 @@ export class CheckoutService {
       currency,
       planCode,
       billingInterval,
+      intervalCount: rawIntervalCount,
       trialDays: rawTrialDays,
       setupAmount: rawSetupAmount,
       recurringAmount: rawRecurringAmount,
       totalCount: rawTotalCount,
+      quantity: rawQuantity,
       customerEmail,
       paymentSource,
       metadata,
@@ -468,6 +507,7 @@ export class CheckoutService {
 
     const mode = normalized.mode;
     const normalizedBillingInterval = normalized.billingInterval;
+    const resolvedIntervalCount = normalized.intervalCount;
     const parsedTrialDays = normalized.trialDays;
     const parsedRecurringInput = Number(rawRecurringAmount ?? (metadata as any)?.recurringAmount ?? 0);
     const effectiveRecurringAmount = normalized.recurringAmount;
@@ -523,9 +563,10 @@ export class CheckoutService {
             planCode: normalizedPlanCode,
             name: title || normalizedPlanCode,
             description: description || '',
-            amount: resolvedRecurringAmount,
+            amount: normalized.unitRecurringAmount,
             currency: normalized.currency,
             interval: normalizedBillingInterval,
+            intervalCount: resolvedIntervalCount,
             trialDays: parsedTrialDays,
             isActive: true,
           },
@@ -538,7 +579,7 @@ export class CheckoutService {
           resolvedTrialDays = Math.max(0, Number(plan.trialDays || 0));
         }
         if (parsedRecurringInput <= 0 && (!amount || Number(amount) <= 0) && plan.amount > 0) {
-          resolvedRecurringAmount = plan.amount;
+          resolvedRecurringAmount = Math.round(plan.amount * normalized.quantity * 100) / 100;
         }
       }
     }
@@ -555,6 +596,10 @@ export class CheckoutService {
             planCode: normalizedPlanCode || undefined,
             planId: planId || undefined,
             interval: resolvedInterval,
+            intervalCount: resolvedIntervalCount,
+            intervalLabel: normalized.intervalLabel,
+            quantity: normalized.quantity,
+            unitAmount: normalized.unitRecurringAmount,
             trialDays: resolvedTrialDays,
             setupAmount: effectiveUpfrontAmount,
             upfrontAmount: effectiveUpfrontAmount,
@@ -1044,10 +1089,12 @@ export class CheckoutService {
                 currency,
                 planCode: fallbackData?.planCode || fallbackData?.plan || fallbackData?.planId,
                 billingInterval: fallbackData?.billingInterval || fallbackData?.interval,
+                intervalCount: fallbackData?.intervalCount,
                 trialDays: fallbackData?.trialDays,
                 setupAmount: fallbackData?.setupAmount,
                 recurringAmount: fallbackData?.recurringAmount,
                 totalCount: fallbackData?.totalCount,
+                quantity: fallbackData?.quantity,
                 customerEmail: fallbackData?.customerEmail,
                 paymentSource: fallbackData?.paymentSource,
                 metadata: healMeta,
@@ -1067,6 +1114,10 @@ export class CheckoutService {
                 planCode: norm.planCode || undefined,
                 planId: healPlanId || undefined,
                 interval: norm.billingInterval,
+                intervalCount: norm.intervalCount,
+                intervalLabel: norm.intervalLabel,
+                quantity: norm.quantity,
+                unitAmount: norm.unitRecurringAmount,
                 trialDays: norm.trialDays,
                 setupAmount: norm.upfrontAmount,
                 upfrontAmount: norm.upfrontAmount,
@@ -1336,6 +1387,42 @@ export class CheckoutService {
           }
         } catch (rzpErr: any) {
           console.warn('[CheckoutService:reconcileSession] Razorpay query error:', rzpErr.message);
+        }
+      }
+    }
+
+    // 1b. Reconcile Stripe AutoPay Subscription Hosted Checkout if present
+    const stripeCheckoutSessionId = sessionMeta.stripeCheckoutSessionId;
+    if (stripeCheckoutSessionId && stripeCheckoutSessionId.startsWith('cs_')) {
+      const { keyId, keySecret } = this.resolveGatewayConfig(session.app);
+      if (keySecret && !keySecret.includes('simulated') && keySecret.startsWith('sk_')) {
+        try {
+          const cs = await StripeSubscriptionService.retrieveStripeCheckoutSession(stripeCheckoutSessionId, { keyId, keySecret });
+          if (cs.status === 'complete' || cs.paymentStatus === 'paid' || cs.paymentStatus === 'no_payment_required') {
+            const txId = cs.paymentIntentId || cs.subscriptionId || cs.id;
+            await this.captureFromVerifiedWebhook({
+              sessionId: session.id,
+              orderId: cs.id,
+              subscriptionId: cs.subscriptionId,
+              paymentId: txId,
+              customerEmail: cs.customerEmail,
+              customerId: cs.customerId,
+              gatewayOverride: 'STRIPE',
+            });
+
+            const refreshed = await prisma.checkoutSession.findUnique({
+              where: { id: session.id },
+              include: { app: { select: APP_CHECKOUT_SELECT } },
+            });
+            return {
+              reconciled: true,
+              alreadyCaptured: false,
+              session: refreshed,
+              transactionId: txId,
+            };
+          }
+        } catch (stripeSubErr: any) {
+          console.warn('[CheckoutService:reconcileSession] Stripe subscription checkout query error:', stripeSubErr.message);
         }
       }
     }
@@ -2337,6 +2424,145 @@ export class CheckoutService {
     }
 
     // 1. STRIPE GATEWAY ROUTE
+    // 1A. STRIPE SUBSCRIPTION AUTOPAY ROUTE (Hosted Checkout Subscription with Trial + Setup Fee + Universal Intervals)
+    const isSubStripe = Boolean(session.mode === 'subscription' || sessionMeta.isSubscription);
+    if (gatewayType === 'STRIPE' && isSubStripe && enablePlatformGateway && sessionMeta.autopay !== false) {
+      const sessionCurr = (session.currency || 'USD').toUpperCase();
+      const stripeSubCurr = targetCurrency || sessionCurr;
+      const quantity = Math.max(1, Math.floor(Number(sessionMeta.quantity || 1)));
+      const rawUnitBase = Number(
+        sessionMeta.unitAmount ||
+          (Number(sessionMeta.recurringAmount || sessionMeta.planAmount || session.amount || targetAmount) / quantity)
+      );
+      const unitRecurringTarget =
+        stripeSubCurr === sessionCurr
+          ? rawUnitBase
+          : GeoPricingService.convertCurrency(rawUnitBase, sessionCurr, stripeSubCurr);
+      const totalRecurringTarget = Math.round(unitRecurringTarget * quantity * 100) / 100;
+      const upfrontTarget = Math.max(0, Number(targetAmount || 0));
+      const trialDays = Math.max(0, Math.floor(Number(sessionMeta.trialDays || 0)));
+      const schedule = normalizeBillingSchedule(
+        session.billingInterval || sessionMeta.interval || 'MONTHLY',
+        sessionMeta.intervalCount || 1
+      );
+      const planCode = String(
+        sessionMeta.planCode || sessionMeta.planId || `plan_${session.id.slice(0, 10)}`
+      )
+        .toLowerCase()
+        .trim();
+
+      if (
+        sessionMeta.stripeCheckoutSessionId &&
+        sessionMeta.stripeCheckoutUrl &&
+        sessionMeta.stripeSubCurrency === stripeSubCurr &&
+        sessionMeta.stripeKeyId === keyId &&
+        Math.abs(Number(sessionMeta.stripeSubRecurringAmount || 0) - totalRecurringTarget) < 0.01 &&
+        Math.abs(Number(sessionMeta.stripeSubUpfrontAmount || 0) - upfrontTarget) < 0.01
+      ) {
+        return {
+          orderId: sessionMeta.stripeCheckoutSessionId,
+          subscriptionId: sessionMeta.stripeSubscriptionId || sessionMeta.stripeCheckoutSessionId,
+          stripeCheckoutUrl: sessionMeta.stripeCheckoutUrl,
+          checkoutMode: 'subscription_autopay',
+          trialDays,
+          setupAmount: upfrontTarget,
+          recurringAmount: totalRecurringTarget,
+          billingInterval: schedule.billingCycle,
+          intervalCount: schedule.intervalCount,
+          intervalLabel: schedule.label,
+          quantity,
+          nextChargeAt: sessionMeta.nextChargeAt,
+          amountPaise: Math.round(upfrontTarget * 100),
+          currency: stripeSubCurr,
+          keyId,
+          gatewayType: 'STRIPE',
+          gatewayBrand: 'STRIPE',
+          hasPlatformGateway: true,
+          hasDirectUpi: false,
+        };
+      }
+
+      const checkoutBase = await this.resolvePaymentPublicBase((session as any)?.app?.customPayDomain);
+      const fallbackReturn = `${checkoutBase}/checkout/${encodeURIComponent(session.id)}?stripe_session_id={CHECKOUT_SESSION_ID}`;
+      const successUrl = session.returnUrl && session.returnUrl.startsWith('http')
+        ? `${checkoutBase}/checkout/${encodeURIComponent(session.id)}?stripe_session_id={CHECKOUT_SESSION_ID}`
+        : fallbackReturn;
+      const cancelUrl =
+        session.cancelUrl && session.cancelUrl.startsWith('http')
+          ? session.cancelUrl
+          : `${checkoutBase}/checkout/${encodeURIComponent(session.id)}`;
+
+      const stripeSubRes = await StripeSubscriptionService.createStripeCheckoutSubscriptionSession({
+        sessionId: session.id,
+        appId: session.appId,
+        appName: session.app?.name,
+        planCode,
+        title: session.title || `Plan ${planCode}`,
+        description: session.description || '',
+        recurringAmount: unitRecurringTarget,
+        upfrontAmount: upfrontTarget,
+        currency: stripeSubCurr,
+        billingInterval: schedule.billingCycle,
+        intervalCount: schedule.intervalCount,
+        trialDays,
+        quantity,
+        customerEmail: sessionMeta.customerEmail,
+        successUrl,
+        cancelUrl,
+        credentials: { keyId, keySecret },
+      });
+
+      const nextChargeAtIso =
+        trialDays > 0
+          ? new Date(Date.now() + trialDays * 24 * 60 * 60 * 1000).toISOString()
+          : undefined;
+
+      try {
+        await prisma.checkoutSession.update({
+          where: { id: sessionId },
+          data: {
+            metadata: {
+              ...sessionMeta,
+              stripeCheckoutSessionId: stripeSubRes.stripeCheckoutSessionId,
+              stripeCheckoutUrl: stripeSubRes.stripeCheckoutUrl,
+              stripeSubscriptionId: stripeSubRes.stripeSubscriptionId || null,
+              stripeSubCurrency: stripeSubCurr,
+              stripeKeyId: keyId,
+              stripeSubRecurringAmount: totalRecurringTarget,
+              stripeSubUpfrontAmount: upfrontTarget,
+              nextChargeAt: nextChargeAtIso,
+              paymentSource: 'STRIPE_RECURRING',
+              gateway: 'STRIPE',
+            },
+          },
+        });
+      } catch (metaErr: any) {
+        console.warn('[CheckoutService:createDirectOrder] Could not cache Stripe subscription metadata:', metaErr?.message);
+      }
+
+      return {
+        orderId: stripeSubRes.stripeCheckoutSessionId,
+        subscriptionId: stripeSubRes.stripeSubscriptionId || stripeSubRes.stripeCheckoutSessionId,
+        stripeCheckoutUrl: stripeSubRes.stripeCheckoutUrl,
+        checkoutMode: 'subscription_autopay',
+        trialDays,
+        setupAmount: upfrontTarget,
+        recurringAmount: totalRecurringTarget,
+        billingInterval: schedule.billingCycle,
+        intervalCount: schedule.intervalCount,
+        intervalLabel: schedule.label,
+        quantity,
+        nextChargeAt: nextChargeAtIso,
+        amountPaise: Math.round(upfrontTarget * 100),
+        currency: stripeSubCurr,
+        keyId,
+        gatewayType: 'STRIPE',
+        gatewayBrand: 'STRIPE',
+        hasPlatformGateway: true,
+        hasDirectUpi: false,
+      };
+    }
+
     if (gatewayType === 'STRIPE') {
       // Fast-path idempotency cache: If Stripe PaymentIntent was already created for this amount & key, reuse it!
       if (
@@ -2561,20 +2787,26 @@ export class CheckoutService {
 
     if (useRazorpayAutoPay) {
       const sessionCurr = (session.currency || 'INR').toUpperCase();
-      const rawRecurringBase = Number(
-        sessionMeta.recurringAmount || sessionMeta.planAmount || session.amount || targetAmount
+      const quantity = Math.max(1, Math.floor(Number(sessionMeta.quantity || 1)));
+      const rawUnitBase = Number(
+        sessionMeta.unitAmount ||
+          (Number(sessionMeta.recurringAmount || sessionMeta.planAmount || session.amount || targetAmount) / quantity)
       );
       let activeSubCurrency = targetCurrency;
-      let recurringTarget =
+      let unitRecurringTarget =
         targetCurrency === sessionCurr
-          ? rawRecurringBase
-          : GeoPricingService.convertCurrency(rawRecurringBase, sessionCurr, targetCurrency);
+          ? rawUnitBase
+          : GeoPricingService.convertCurrency(rawUnitBase, sessionCurr, targetCurrency);
+      let recurringTarget = Math.round(unitRecurringTarget * quantity * 100) / 100;
       let upfrontTarget = Math.max(0, Number(targetAmount || 0));
 
       const trialDays = Math.max(0, Math.floor(Number(sessionMeta.trialDays || 0)));
-      const billingInterval = String(
-        session.billingInterval || sessionMeta.interval || 'MONTHLY'
-      ).toUpperCase();
+      const schedule = normalizeBillingSchedule(
+        session.billingInterval || sessionMeta.interval || 'MONTHLY',
+        sessionMeta.intervalCount || 1
+      );
+      const billingInterval = schedule.billingCycle;
+      const intervalCount = schedule.intervalCount;
       const totalCount =
         Number(sessionMeta.totalCount) > 0
           ? Math.floor(Number(sessionMeta.totalCount))
@@ -2582,7 +2814,9 @@ export class CheckoutService {
           ? 10
           : billingInterval === 'WEEKLY'
           ? 104
-          : 60;
+          : billingInterval === 'DAILY'
+          ? 365
+          : Math.max(12, Math.floor(60 / intervalCount));
       const planCode = String(
         sessionMeta.planCode || sessionMeta.planId || `plan_${session.id.slice(0, 10)}`
       )
@@ -2606,6 +2840,9 @@ export class CheckoutService {
           setupAmount: upfrontTarget,
           recurringAmount: recurringTarget,
           billingInterval,
+          intervalCount,
+          intervalLabel: schedule.label,
+          quantity,
           nextChargeAt: sessionMeta.nextChargeAt,
           amountPaise: upfrontTarget > 0 ? Math.max(100, Math.round(upfrontTarget * 100)) : 0,
           currency: activeSubCurrency,
@@ -2637,7 +2874,8 @@ export class CheckoutService {
         if (
           linkedPlan?.razorpayPlanId &&
           (linkedPlan.currency || '').toUpperCase() === activeSubCurrency &&
-          Math.abs(Number(linkedPlan.amount || 0) - recurringTarget) < 0.01 &&
+          Math.abs(Number(linkedPlan.amount || 0) - unitRecurringTarget) < 0.01 &&
+          Number(linkedPlan.intervalCount || 1) === intervalCount &&
           !linkedPlan.razorpayPlanId.startsWith('plan_fallback_')
         ) {
           razorpayPlanId = linkedPlan.razorpayPlanId;
@@ -2650,9 +2888,10 @@ export class CheckoutService {
             planCode,
             name: session.title || `Plan ${planCode}`,
             description: session.description || '',
-            amount: recurringTarget,
+            amount: unitRecurringTarget,
             currency: activeSubCurrency,
             interval: billingInterval,
+            intervalCount,
             credentials: rzpCreds,
             strict: true,
           });
@@ -2662,7 +2901,8 @@ export class CheckoutService {
               `[CheckoutService:AutoPay] Retrying plan creation in INR after ${activeSubCurrency} failure:`,
               planErr.message
             );
-            recurringTarget = GeoPricingService.convertCurrency(recurringTarget, activeSubCurrency, 'INR');
+            unitRecurringTarget = GeoPricingService.convertCurrency(unitRecurringTarget, activeSubCurrency, 'INR');
+            recurringTarget = Math.round(unitRecurringTarget * quantity * 100) / 100;
             upfrontTarget =
               upfrontTarget > 0
                 ? GeoPricingService.convertCurrency(upfrontTarget, activeSubCurrency, 'INR')
@@ -2672,9 +2912,10 @@ export class CheckoutService {
               planCode,
               name: session.title || `Plan ${planCode}`,
               description: session.description || '',
-              amount: recurringTarget,
+              amount: unitRecurringTarget,
               currency: 'INR',
               interval: billingInterval,
+              intervalCount,
               credentials: rzpCreds,
               strict: true,
             });
@@ -2703,6 +2944,7 @@ export class CheckoutService {
       const rzpSub = await RazorpaySubscriptionService.createRazorpaySubscription({
         razorpayPlanId,
         totalCount,
+        quantity,
         startAt: startAtEpoch,
         addons,
         credentials: rzpCreds,
@@ -2711,6 +2953,7 @@ export class CheckoutService {
           appId: session.appId,
           planCode,
           trialDays: String(trialDays),
+          quantity: String(quantity),
           setupAmount: String(upfrontTarget),
           recurringAmount: String(recurringTarget),
         },
@@ -2748,6 +2991,9 @@ export class CheckoutService {
         setupAmount: upfrontTarget,
         recurringAmount: recurringTarget,
         billingInterval,
+        intervalCount,
+        intervalLabel: schedule.label,
+        quantity,
         nextChargeAt: nextChargeAtIso,
         amountPaise: upfrontTarget > 0 ? Math.max(100, Math.round(upfrontTarget * 100)) : 0,
         currency: activeSubCurrency,
@@ -3356,6 +3602,9 @@ export class CheckoutService {
     orderId: string;
     subscriptionId?: string;
     paymentId: string;
+    customerEmail?: string | null;
+    customerId?: string | null;
+    gatewayOverride?: 'RAZORPAY' | 'STRIPE';
   }): Promise<any> {
     const { sessionId } = input;
     if (this.inFlightVerifications.has(sessionId)) {
@@ -3411,17 +3660,30 @@ export class CheckoutService {
     subscriptionId?: string;
     paymentId: string;
     signature: string;
+    customerEmail?: string | null;
+    customerId?: string | null;
+    gatewayOverride?: 'RAZORPAY' | 'STRIPE';
     _internalTrustedWebhook?: boolean;
   }) {
-    const { sessionId, orderId, subscriptionId, paymentId, signature, _internalTrustedWebhook } = input;
+    const {
+      sessionId,
+      orderId,
+      subscriptionId,
+      paymentId,
+      signature,
+      customerEmail,
+      customerId,
+      gatewayOverride,
+      _internalTrustedWebhook,
+    } = input;
 
     let session = await this.getSession(sessionId, undefined, { skipReconcile: true });
     const sessionMeta = (session.metadata as any) || {};
     const effectiveSubId =
       subscriptionId ||
       (orderId?.startsWith('sub_') ? orderId : undefined) ||
-      (session.mode === 'subscription' && sessionMeta.razorpaySubscriptionId
-        ? String(sessionMeta.razorpaySubscriptionId)
+      (session.mode === 'subscription' && (sessionMeta.razorpaySubscriptionId || sessionMeta.stripeSubscriptionId)
+        ? String(sessionMeta.razorpaySubscriptionId || sessionMeta.stripeSubscriptionId)
         : undefined);
 
     const { gatewayType, keyId, keySecret } = this.resolveGatewayConfig(session.app);
@@ -3438,24 +3700,38 @@ export class CheckoutService {
       });
     }
 
-    const isStripe = gatewayType === 'STRIPE' || orderId.startsWith('pi_') || paymentId.startsWith('pi_');
+    const isStripe =
+      gatewayOverride === 'STRIPE' ||
+      gatewayType === 'STRIPE' ||
+      orderId?.startsWith('pi_') ||
+      orderId?.startsWith('cs_') ||
+      paymentId?.startsWith('pi_') ||
+      paymentId?.startsWith('sub_stripe_');
 
     if (isStripe) {
-      // Stripe verification: verify payment intent status
+      // Stripe verification: skip external call for internal webhook / simulated tests, or verify Checkout Session / PaymentIntent
       if (
+        !_internalTrustedWebhook &&
         !keySecret.includes('simulated') &&
         !keySecret.includes('test_simulated') &&
         keySecret.startsWith('sk_')
       ) {
         try {
-          const piId = orderId.startsWith('pi_') ? orderId : paymentId;
-          const stripeCheck = await axios.get(`https://api.stripe.com/v1/payment_intents/${piId}`, {
-            headers: { Authorization: `Bearer ${keySecret}` },
-            timeout: 8000,
-          });
-          const piStatus = stripeCheck.data?.status;
-          if (piStatus !== 'succeeded' && piStatus !== 'requires_capture' && piStatus !== 'processing') {
-            throw new Error(`Stripe PaymentIntent is in uncaptured status: ${piStatus}`);
+          if (orderId?.startsWith('cs_')) {
+            const csCheck = await StripeSubscriptionService.retrieveStripeCheckoutSession(orderId, { keyId, keySecret });
+            if (csCheck.status !== 'complete' && csCheck.paymentStatus !== 'paid' && csCheck.paymentStatus !== 'no_payment_required') {
+              throw new Error(`Stripe Checkout Session is incomplete: ${csCheck.status}`);
+            }
+          } else {
+            const piId = orderId.startsWith('pi_') ? orderId : paymentId;
+            const stripeCheck = await axios.get(`https://api.stripe.com/v1/payment_intents/${piId}`, {
+              headers: { Authorization: `Bearer ${keySecret}` },
+              timeout: 8000,
+            });
+            const piStatus = stripeCheck.data?.status;
+            if (piStatus !== 'succeeded' && piStatus !== 'requires_capture' && piStatus !== 'processing') {
+              throw new Error(`Stripe PaymentIntent is in uncaptured status: ${piStatus}`);
+            }
           }
         } catch (sErr: any) {
           if (sErr.response?.data?.error?.message) {
@@ -3725,8 +4001,14 @@ export class CheckoutService {
           (result.session as any).userId || (result.session.metadata as any)?.userId || null,
           prisma,
           {
-            customerEmail: (result.session.metadata as any)?.customerEmail || null,
-            razorpaySubscriptionId: effectiveSubId || (result.session.metadata as any)?.razorpaySubscriptionId || null,
+            customerEmail: customerEmail || (result.session.metadata as any)?.customerEmail || null,
+            razorpayCustomerId: customerId || null,
+            razorpaySubscriptionId:
+              effectiveSubId ||
+              (result.session.metadata as any)?.razorpaySubscriptionId ||
+              (result.session.metadata as any)?.stripeSubscriptionId ||
+              null,
+            paymentSource: isStripe ? 'STRIPE_RECURRING' : undefined,
             paymentId,
           }
         );

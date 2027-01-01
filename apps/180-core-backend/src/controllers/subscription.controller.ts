@@ -2,7 +2,7 @@
 
 import { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { SubscriptionService, RecurringBillingEngine, RazorpaySubscriptionService } from '@workspace/payment-provider';
+import { SubscriptionService, RecurringBillingEngine, RazorpaySubscriptionService, StripeSubscriptionService } from '@workspace/payment-provider';
 import { developersPrisma as prisma } from '@workspace/db-180core';
 import crypto from 'crypto';
 import { getActiveCreatorAccessStatus, stackCreatorPass } from '../middleware/subscription.middleware';
@@ -130,6 +130,8 @@ export class SubscriptionApiController {
         setupAmount,
         trialDays,
         totalCount,
+        intervalCount,
+        quantity,
         customerEmail,
         paymentSource,
         currency,
@@ -156,6 +158,8 @@ export class SubscriptionApiController {
         setupAmount: setupAmount !== undefined ? Number(setupAmount) : undefined,
         trialDays: trialDays !== undefined ? Number(trialDays) : undefined,
         totalCount: totalCount !== undefined ? Number(totalCount) : undefined,
+        intervalCount: intervalCount !== undefined ? Number(intervalCount) : undefined,
+        quantity: quantity !== undefined ? Number(quantity) : undefined,
         customerEmail,
         currency,
         title,
@@ -244,6 +248,96 @@ export class SubscriptionApiController {
         success: false,
         error: err.message || 'Failed to cancel subscription',
       });
+    }
+  }
+
+  /**
+   * POST /api/v1/subscriptions/:id/pause
+   * Pause a recurring subscription
+   */
+  static async pauseSubscription(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+      const { clientId, clientSecret } = req.body || {};
+      const userId = extractUserIdFromRequest(req);
+
+      let appId: string | undefined;
+      if (clientId && clientSecret) {
+        const app = await prisma.oAuthApp.findUnique({ where: { clientId } });
+        if (!app || !timingSafeCompare(hashSecret(clientSecret), app.clientSecretHash)) {
+          return res.status(401).json({ success: false, error: 'Invalid client credentials' });
+        }
+        appId = app.id;
+      } else if (!userId) {
+        return res.status(401).json({ success: false, error: 'Authentication required' });
+      }
+
+      const result = await SubscriptionService.pauseSubscription(id, appId, userId || undefined);
+      return res.status(200).json(result);
+    } catch (err: any) {
+      return res.status(400).json({ success: false, error: err.message || 'Failed to pause subscription' });
+    }
+  }
+
+  /**
+   * POST /api/v1/subscriptions/:id/resume
+   * Resume a paused recurring subscription
+   */
+  static async resumeSubscription(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+      const { clientId, clientSecret } = req.body || {};
+      const userId = extractUserIdFromRequest(req);
+
+      let appId: string | undefined;
+      if (clientId && clientSecret) {
+        const app = await prisma.oAuthApp.findUnique({ where: { clientId } });
+        if (!app || !timingSafeCompare(hashSecret(clientSecret), app.clientSecretHash)) {
+          return res.status(401).json({ success: false, error: 'Invalid client credentials' });
+        }
+        appId = app.id;
+      } else if (!userId) {
+        return res.status(401).json({ success: false, error: 'Authentication required' });
+      }
+
+      const result = await SubscriptionService.resumeSubscription(id, appId, userId || undefined);
+      return res.status(200).json(result);
+    } catch (err: any) {
+      return res.status(400).json({ success: false, error: err.message || 'Failed to resume subscription' });
+    }
+  }
+
+  /**
+   * POST /api/v1/subscriptions/stripe-webhook
+   * Stripe server-to-server webhook endpoint for Stripe AutoPay subscription events
+   */
+  static async handleStripeWebhook(req: Request, res: Response) {
+    try {
+      const sig = req.headers['stripe-signature'] as string;
+      const rawBody = (req as any).rawBody || JSON.stringify(req.body);
+      const obj = req.body?.data?.object;
+      const appId = obj?.metadata?.appId;
+
+      let matchedApp: any = null;
+      if (appId) {
+        matchedApp = await prisma.oAuthApp.findUnique({ where: { id: String(appId) } }).catch(() => null);
+      }
+      const secrets = [
+        matchedApp?.customGatewayWebhookSecret,
+        process.env.STRIPE_WEBHOOK_SECRET,
+      ].filter(Boolean) as string[];
+
+      if (secrets.length > 0) {
+        if (!sig || !secrets.some((s) => StripeSubscriptionService.verifyStripeWebhookSignature(rawBody, sig, s))) {
+          return res.status(400).json({ success: false, error: 'Invalid Stripe webhook signature' });
+        }
+      }
+
+      const result = await StripeSubscriptionService.handleStripeSubscriptionWebhook(req.body);
+      return res.status(200).json({ success: true, ...result });
+    } catch (err: any) {
+      console.error('[SubscriptionApiController:handleStripeWebhook] Error:', err);
+      return res.status(500).json({ success: false, error: err.message || 'Stripe webhook processing failed' });
     }
   }
 

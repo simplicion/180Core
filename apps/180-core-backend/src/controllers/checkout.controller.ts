@@ -2,7 +2,7 @@
 
 import { Request, Response } from 'express';
 import os from 'os';
-import { CheckoutService, CouponService, GeoPricingService, WebhookDispatcherService, IdentityWalletService, RazorpaySubscriptionService } from '@workspace/payment-provider';
+import { CheckoutService, CouponService, GeoPricingService, WebhookDispatcherService, IdentityWalletService, RazorpaySubscriptionService, StripeSubscriptionService } from '@workspace/payment-provider';
 import { developersPrisma as prisma } from '@workspace/db-180core';
 import { bloomRegistry } from '../lib/bloom-registry';
 
@@ -154,6 +154,14 @@ export class CheckoutApiController {
         req.body.interval ||
         metadata?.billingInterval ||
         metadata?.interval;
+      const requestedIntervalCount =
+        req.body.intervalCount ??
+        req.body.interval_count ??
+        metadata?.intervalCount;
+      const requestedQuantity =
+        req.body.quantity ??
+        req.body.seats ??
+        metadata?.quantity;
       const requestedTrialDays =
         req.body.trialDays ??
         req.body.trial_days ??
@@ -212,10 +220,12 @@ export class CheckoutApiController {
         currency: currency || 'INR',
         planCode: requestedPlanCode ? String(requestedPlanCode) : undefined,
         billingInterval: requestedInterval ? String(requestedInterval) : undefined,
+        intervalCount: requestedIntervalCount,
         trialDays: requestedTrialDays,
         setupAmount: requestedSetupAmount,
         recurringAmount: requestedRecurringAmount,
         totalCount: requestedTotalCount,
+        quantity: requestedQuantity,
         customerEmail: requestedCustomerEmail,
         paymentSource: requestedPaymentSource,
         metadata,
@@ -248,10 +258,12 @@ export class CheckoutApiController {
           mode: requestedMode,
           planCode: requestedPlanCode ? String(requestedPlanCode) : undefined,
           billingInterval: requestedInterval ? String(requestedInterval) : undefined,
+          intervalCount: normalizedConfig.intervalCount,
           trialDays: requestedTrialDays !== undefined ? Number(requestedTrialDays) : undefined,
           setupAmount: !Number.isNaN(parsedSetupNum) ? parsedSetupNum : undefined,
           recurringAmount: parsedRecurringNum > 0 ? parsedRecurringNum : undefined,
           totalCount: requestedTotalCount !== undefined ? Number(requestedTotalCount) : undefined,
+          quantity: normalizedConfig.quantity,
           customerEmail: requestedCustomerEmail ? String(requestedCustomerEmail) : undefined,
           paymentSource: requestedPaymentSource,
         });
@@ -503,6 +515,10 @@ export class CheckoutApiController {
               planCode: normalizedConfig.planCode || undefined,
               planId: internalPlanId || undefined,
               interval: normalizedConfig.billingInterval,
+              intervalCount: normalizedConfig.intervalCount,
+              intervalLabel: normalizedConfig.intervalLabel,
+              quantity: normalizedConfig.quantity,
+              unitAmount: normalizedConfig.unitRecurringAmount,
               trialDays: normalizedConfig.trialDays,
               setupAmount: normalizedConfig.upfrontAmount,
               upfrontAmount: normalizedConfig.upfrontAmount,
@@ -702,6 +718,8 @@ export class CheckoutApiController {
         mode: (req.query.mode as string) || undefined,
         planCode: (req.query.planCode as string) || (req.query.plan as string) || (req.query.planId as string) || undefined,
         billingInterval: (req.query.billingInterval as string) || (req.query.interval as string) || undefined,
+        intervalCount: req.query.intervalCount !== undefined ? Number(req.query.intervalCount) : undefined,
+        quantity: req.query.quantity !== undefined ? Number(req.query.quantity) : undefined,
         trialDays: req.query.trialDays !== undefined ? Number(req.query.trialDays) : undefined,
         setupAmount: req.query.setupAmount !== undefined ? Number(req.query.setupAmount) : undefined,
         recurringAmount: req.query.recurringAmount !== undefined ? Number(req.query.recurringAmount) : undefined,
@@ -1341,6 +1359,29 @@ export class CheckoutApiController {
    */
   static async handleWebhook(req: Request, res: Response) {
     try {
+      // Branch 0: Stripe webhooks (when Stripe-Signature header is present)
+      const stripeSig = req.headers['stripe-signature'] as string;
+      if (stripeSig) {
+        const stripeObj = req.body?.data?.object;
+        const rawBody = (req as any).rawBody || JSON.stringify(req.body);
+        const stripeAppId = stripeObj?.metadata?.appId;
+        let stripeApp: any = null;
+        if (stripeAppId) {
+          stripeApp = await prisma.oAuthApp.findUnique({ where: { id: String(stripeAppId) } }).catch(() => null);
+        }
+        const stripeSecrets = [
+          stripeApp?.customGatewayWebhookSecret,
+          process.env.STRIPE_WEBHOOK_SECRET,
+        ].filter(Boolean) as string[];
+
+        if (stripeSecrets.length > 0 && !stripeSecrets.some((s) => StripeSubscriptionService.verifyStripeWebhookSignature(rawBody, stripeSig, s))) {
+          return res.status(400).json({ error: 'Invalid Stripe webhook signature' });
+        }
+
+        const stripeResult = await StripeSubscriptionService.handleStripeSubscriptionWebhook(req.body);
+        return res.json({ status: 'ok', event: req.body?.type, success: true, stripeResult });
+      }
+
       const crypto = require('crypto');
       const signature = req.headers['x-razorpay-signature'] as string;
       if (!signature) {

@@ -4,6 +4,8 @@ import crypto from 'crypto';
 import axios from 'axios';
 import { developersPrisma as prisma } from '@workspace/db-180core';
 import { RazorpaySubscriptionService } from './razorpay-subscription.service';
+import { StripeSubscriptionService } from './stripe-subscription.service';
+import { computeNextBillingDate, normalizeBillingSchedule } from './subscription-intervals';
 
 function hashSecret(secret: string): string {
   return crypto.createHash('sha256').update(secret).digest('hex');
@@ -25,7 +27,7 @@ export interface CreatePlanInput {
   description?: string;
   amount: number;
   currency?: string;
-  interval?: 'MONTHLY' | 'YEARLY' | 'WEEKLY';
+  interval?: string;
   intervalCount?: number;
   trialDays?: number;
   metadata?: Record<string, any>;
@@ -40,6 +42,8 @@ export interface CreateSubscriptionSessionInput {
   setupAmount?: number;
   trialDays?: number;
   totalCount?: number;
+  intervalCount?: number;
+  quantity?: number;
   customerEmail?: string;
   currency?: string;
   title?: string;
@@ -48,7 +52,7 @@ export interface CreateSubscriptionSessionInput {
   cancelUrl?: string;
   metadata?: Record<string, any>;
   expiresInMinutes?: number;
-  paymentSource?: 'WALLET' | 'RAZORPAY_RECURRING' | 'HYBRID';
+  paymentSource?: 'WALLET' | 'RAZORPAY_RECURRING' | 'STRIPE_RECURRING' | 'HYBRID';
 }
 
 export class SubscriptionService {
@@ -100,6 +104,11 @@ export class SubscriptionService {
     }
 
     const app = await this.authenticateApp(clientId, clientSecret);
+    const schedule = normalizeBillingSchedule(interval, intervalCount);
+    const appCredentials =
+      (app as any).customGatewayType === 'RAZORPAY' && (app as any).customGatewayKeyId && (app as any).customGatewaySecret
+        ? { keyId: (app as any).customGatewayKeyId, keySecret: (app as any).customGatewaySecret }
+        : null;
 
     // Sync with Razorpay Subscriptions Plan API
     let razorpayPlanId: string | null = null;
@@ -110,7 +119,9 @@ export class SubscriptionService {
         description,
         amount,
         currency,
-        interval,
+        interval: schedule.billingCycle,
+        intervalCount: schedule.intervalCount,
+        credentials: appCredentials,
       });
     } catch (err: any) {
       console.warn('[SubscriptionService] Razorpay plan sync non-blocking note:', err.message);
@@ -130,8 +141,8 @@ export class SubscriptionService {
           description,
           amount: Math.round(amount * 100) / 100,
           currency: currency.toUpperCase(),
-          interval,
-          intervalCount,
+          interval: schedule.billingCycle,
+          intervalCount: schedule.intervalCount,
           trialDays,
           razorpayPlanId: razorpayPlanId || undefined,
           metadata,
@@ -144,8 +155,8 @@ export class SubscriptionService {
           description,
           amount: Math.round(amount * 100) / 100,
           currency: currency.toUpperCase(),
-          interval,
-          intervalCount,
+          interval: schedule.billingCycle,
+          intervalCount: schedule.intervalCount,
           trialDays,
           razorpayPlanId,
           metadata,
@@ -244,6 +255,8 @@ export class SubscriptionService {
       setupAmount: explicitSetupAmount,
       trialDays: explicitTrialDays,
       totalCount: explicitTotalCount,
+      intervalCount: explicitIntervalCount,
+      quantity: explicitQuantity,
       customerEmail,
       currency: overrideCurrency,
       title: overrideTitle,
@@ -252,7 +265,7 @@ export class SubscriptionService {
       cancelUrl,
       metadata,
       expiresInMinutes = 60,
-      paymentSource = 'WALLET',
+      paymentSource = 'RAZORPAY_RECURRING',
     } = input;
 
     const app = await this.authenticateApp(clientId, clientSecret);
@@ -292,17 +305,21 @@ export class SubscriptionService {
       : recurringAmount;
 
     const finalCurrency = (overrideCurrency || plan.currency || 'USD').toUpperCase();
-    const finalTitle = overrideTitle || `${plan.name} (${plan.interval.toLowerCase()} subscription)`;
+    const quantity = Math.max(1, Math.floor(Number(explicitQuantity ?? metadata?.quantity ?? 1) || 1));
+    const schedule = normalizeBillingSchedule(plan.interval, explicitIntervalCount ?? plan.intervalCount ?? 1);
+    const totalRecurringAmount = Math.round(recurringAmount * quantity * 100) / 100;
+    const finalTitle = overrideTitle || `${plan.name} (${schedule.label} subscription)`;
     const appCredentials =
       (app as any).customGatewayType === 'RAZORPAY' && (app as any).customGatewayKeyId && (app as any).customGatewaySecret
         ? { keyId: (app as any).customGatewayKeyId, keySecret: (app as any).customGatewaySecret }
         : null;
 
     const expiresAt = new Date(Date.now() + expiresInMinutes * 60 * 1000);
+    const isStripeGateway = (app as any).customGatewayType === 'STRIPE';
 
-    // If Razorpay plan ID is missing, try provisioning now
+    // If Razorpay plan ID is missing and app is not Stripe-only, try provisioning now
     let razorpayPlanId = plan.razorpayPlanId;
-    if (!razorpayPlanId) {
+    if (!isStripeGateway && !razorpayPlanId) {
       try {
         razorpayPlanId = await RazorpaySubscriptionService.syncPlanWithRazorpay({
           planCode: plan.planCode,
@@ -310,8 +327,8 @@ export class SubscriptionService {
           description: plan.description || '',
           amount: recurringAmount,
           currency: finalCurrency,
-          interval: plan.interval,
-          intervalCount: plan.intervalCount || 1,
+          interval: schedule.billingCycle,
+          intervalCount: schedule.intervalCount,
           credentials: appCredentials,
         });
         await (prisma as any).subscriptionPlan.update({
@@ -340,11 +357,12 @@ export class SubscriptionService {
 
     // Provision Razorpay recurring subscription if backed by Razorpay
     let razorpaySub: any = null;
-    if (razorpayPlanId) {
+    if (!isStripeGateway && razorpayPlanId && paymentSource !== 'WALLET' && paymentSource !== 'STRIPE_RECURRING') {
       try {
         razorpaySub = await RazorpaySubscriptionService.createRazorpaySubscription({
           razorpayPlanId,
-          totalCount: explicitTotalCount || (plan.interval === 'YEARLY' ? 10 : plan.interval === 'WEEKLY' ? 104 : 60),
+          totalCount: explicitTotalCount || (schedule.billingCycle === 'YEARLY' ? 10 : schedule.billingCycle === 'WEEKLY' ? 104 : 60),
+          quantity,
           startAt: startAtEpoch,
           addons,
           credentials: appCredentials,
@@ -353,10 +371,18 @@ export class SubscriptionService {
             planCode: plan.planCode,
             clientCompanyId: metadata?.companyId || '',
             trialDays: String(effectiveTrialDays),
+            quantity: String(quantity),
           },
         });
       } catch (_) {}
     }
+
+    const resolvedSource =
+      paymentSource === 'WALLET' && effectiveTrialDays === 0
+        ? 'WALLET'
+        : isStripeGateway || paymentSource === 'STRIPE_RECURRING'
+        ? 'STRIPE_RECURRING'
+        : 'RAZORPAY_RECURRING';
 
     const session = await (prisma as any).checkoutSession.create({
       data: {
@@ -367,7 +393,7 @@ export class SubscriptionService {
         status: 'PENDING',
         mode: 'subscription',
         planId: plan.id,
-        billingInterval: plan.interval,
+        billingInterval: schedule.billingCycle,
         title: finalTitle,
         description: description || plan.description || '',
         returnUrl: returnUrl || '',
@@ -381,16 +407,19 @@ export class SubscriptionService {
             : plan.planCode.includes('pro') 
               ? 'PRO' 
               : 'STARTER',
-          interval: plan.interval,
+          interval: schedule.billingCycle,
+          intervalCount: schedule.intervalCount,
+          quantity,
+          unitAmount: recurringAmount,
           trialDays: effectiveTrialDays,
           setupAmount: upfrontAmount,
           upfrontAmount,
-          recurringAmount,
-          planAmount: recurringAmount,
-          totalCount: explicitTotalCount || (plan.interval === 'YEARLY' ? 10 : plan.interval === 'WEEKLY' ? 104 : 60),
+          recurringAmount: totalRecurringAmount,
+          planAmount: totalRecurringAmount,
+          totalCount: explicitTotalCount || (schedule.billingCycle === 'YEARLY' ? 10 : schedule.billingCycle === 'WEEKLY' ? 104 : 60),
           nextChargeAt: startAtEpoch ? new Date(startAtEpoch * 1000).toISOString() : undefined,
           customerEmail: customerEmail || metadata?.customerEmail || undefined,
-          paymentSource: paymentSource === 'WALLET' && effectiveTrialDays === 0 ? 'WALLET' : 'RAZORPAY_RECURRING',
+          paymentSource: resolvedSource,
           razorpayPlanId,
           razorpaySubscriptionId: razorpaySub?.id || null,
           isSubscription: true,
@@ -436,6 +465,7 @@ export class SubscriptionService {
       customerEmail?: string | null;
       razorpayCustomerId?: string | null;
       razorpaySubscriptionId?: string | null;
+      paymentSource?: string | null;
       paymentId?: string | null;
     }
   ) {
@@ -475,7 +505,10 @@ export class SubscriptionService {
     const recurringAmount =
       Number(subMetadata.recurringAmount || subMetadata.planAmount || plan?.amount || session.amount || 0);
     const trialDays = Math.max(0, Math.floor(Number(subMetadata.trialDays ?? plan?.trialDays ?? 0)));
-    const normalizedInterval = (session.billingInterval || subMetadata.interval || plan?.interval || 'MONTHLY').toUpperCase();
+    const schedule = normalizeBillingSchedule(
+      session.billingInterval || subMetadata.interval || plan?.interval || 'MONTHLY',
+      subMetadata.intervalCount ?? plan?.intervalCount ?? 1
+    );
 
     if (!plan) {
       const fallbackPlanCode = String(
@@ -498,7 +531,8 @@ export class SubscriptionService {
           description: session.description || '',
           amount: Math.max(1, recurringAmount || session.amount || 1),
           currency: (session.currency || 'INR').toUpperCase(),
-          interval: ['MONTHLY', 'YEARLY', 'WEEKLY'].includes(normalizedInterval) ? normalizedInterval : 'MONTHLY',
+          interval: schedule.billingCycle,
+          intervalCount: schedule.intervalCount,
           trialDays,
           razorpayPlanId: subMetadata.razorpayPlanId || null,
           isActive: true,
@@ -538,30 +572,22 @@ export class SubscriptionService {
     }
 
     const startDate = new Date();
-    const nextBillingDate = new Date(startDate);
-    if (trialDays > 0) {
-      if (subMetadata.nextChargeAt) {
-        const parsedNext = new Date(subMetadata.nextChargeAt);
-        if (!isNaN(parsedNext.getTime()) && parsedNext.getTime() > startDate.getTime()) {
-          nextBillingDate.setTime(parsedNext.getTime());
-        } else {
-          nextBillingDate.setDate(nextBillingDate.getDate() + trialDays);
-        }
-      } else {
-        nextBillingDate.setDate(nextBillingDate.getDate() + trialDays);
-      }
-    } else if (plan.interval === 'YEARLY') {
-      nextBillingDate.setFullYear(nextBillingDate.getFullYear() + 1);
-    } else if (plan.interval === 'WEEKLY') {
-      nextBillingDate.setDate(nextBillingDate.getDate() + 7);
-    } else {
-      nextBillingDate.setMonth(nextBillingDate.getMonth() + 1);
-    }
+    const nextBillingDate = computeNextBillingDate(
+      startDate,
+      plan.interval,
+      schedule.intervalCount,
+      trialDays,
+      subMetadata.nextChargeAt
+    );
 
     const initialStatus = trialDays > 0 ? 'TRIALING' : 'ACTIVE';
-    const paymentSource = effectiveRzpSubId
-      ? 'RAZORPAY_RECURRING'
-      : subMetadata.paymentSource || 'WALLET';
+    const paymentSource =
+      overrides?.paymentSource ||
+      (effectiveRzpSubId
+        ? subMetadata.paymentSource === 'STRIPE_RECURRING' || subMetadata.gateway === 'STRIPE'
+          ? 'STRIPE_RECURRING'
+          : 'RAZORPAY_RECURRING'
+        : subMetadata.paymentSource || 'WALLET');
     const mergedSubMetadata = {
       ...subMetadata,
       trialDays,
@@ -731,17 +757,26 @@ export class SubscriptionService {
       throw new Error('Subscription not found');
     }
 
-    // 1. Cancel in Razorpay if backed by Razorpay mandate (supporting BYOG credentials)
+    // 1. Cancel in external AutoPay gateway (Razorpay or Stripe) if backed by external mandate
     if (sub.razorpaySubscriptionId) {
       try {
-        const appCreds =
-          sub.app?.customGatewayType === 'RAZORPAY' && sub.app?.customGatewayKeyId && sub.app?.customGatewaySecret
-            ? { keyId: sub.app.customGatewayKeyId, keySecret: sub.app.customGatewaySecret }
-            : null;
-        await RazorpaySubscriptionService.cancelRazorpaySubscription(sub.razorpaySubscriptionId, true, appCreds);
-        console.log(`[SubscriptionService] Revoked Razorpay mandate for subscription ${sub.razorpaySubscriptionId}`);
-      } catch (rzpErr: any) {
-        console.warn(`[SubscriptionService] Razorpay cancellation note: ${rzpErr.message}`);
+        if (sub.paymentSource === 'STRIPE_RECURRING') {
+          const stripeCreds =
+            sub.app?.customGatewayType === 'STRIPE' && sub.app?.customGatewaySecret
+              ? { keyId: sub.app.customGatewayKeyId, keySecret: sub.app.customGatewaySecret }
+              : null;
+          await StripeSubscriptionService.cancelStripeSubscription(sub.razorpaySubscriptionId, true, stripeCreds);
+          console.log(`[SubscriptionService] Cancelled Stripe subscription ${sub.razorpaySubscriptionId}`);
+        } else {
+          const appCreds =
+            sub.app?.customGatewayType === 'RAZORPAY' && sub.app?.customGatewayKeyId && sub.app?.customGatewaySecret
+              ? { keyId: sub.app.customGatewayKeyId, keySecret: sub.app.customGatewaySecret }
+              : null;
+          await RazorpaySubscriptionService.cancelRazorpaySubscription(sub.razorpaySubscriptionId, true, appCreds);
+          console.log(`[SubscriptionService] Revoked Razorpay mandate for subscription ${sub.razorpaySubscriptionId}`);
+        }
+      } catch (gwErr: any) {
+        console.warn(`[SubscriptionService] Gateway cancellation note: ${gwErr.message}`);
       }
     }
 
@@ -772,6 +807,102 @@ export class SubscriptionService {
       success: true,
       data: updated,
     };
+  }
+
+  /**
+   * 5b. Pause an active subscription across Razorpay, Stripe, or Wallet
+   */
+  static async pauseSubscription(subscriptionId: string, appId?: string, userId?: string) {
+    const where: any = { id: subscriptionId };
+    if (appId) where.appId = appId;
+    if (userId) where.userId = userId;
+
+    const sub = await (prisma as any).recurringSubscription.findFirst({
+      where,
+      include: { plan: true, app: true },
+    });
+    if (!sub) throw new Error('Subscription not found');
+
+    if (sub.razorpaySubscriptionId) {
+      if (sub.paymentSource === 'STRIPE_RECURRING') {
+        const stripeCreds =
+          sub.app?.customGatewayType === 'STRIPE' && sub.app?.customGatewaySecret
+            ? { keyId: sub.app.customGatewayKeyId, keySecret: sub.app.customGatewaySecret }
+            : null;
+        await StripeSubscriptionService.pauseStripeSubscription(sub.razorpaySubscriptionId, stripeCreds).catch(() => {});
+      } else {
+        const rzpCreds =
+          sub.app?.customGatewayType === 'RAZORPAY' && sub.app?.customGatewayKeyId && sub.app?.customGatewaySecret
+            ? { keyId: sub.app.customGatewayKeyId, keySecret: sub.app.customGatewaySecret }
+            : null;
+        await RazorpaySubscriptionService.pauseRazorpaySubscription(sub.razorpaySubscriptionId, rzpCreds).catch(() => {});
+      }
+    }
+
+    const updated = await (prisma as any).recurringSubscription.update({
+      where: { id: subscriptionId },
+      data: { status: 'PAUSED' },
+    });
+
+    this.dispatchSubscriptionWebhook(sub.appId, {
+      event: 'subscription.paused',
+      data: {
+        subscriptionId: sub.id,
+        planCode: sub.plan?.planCode,
+        status: 'PAUSED',
+        metadata: sub.metadata,
+      },
+    }).catch(() => {});
+
+    return { success: true, data: updated };
+  }
+
+  /**
+   * 5c. Resume a paused subscription across Razorpay, Stripe, or Wallet
+   */
+  static async resumeSubscription(subscriptionId: string, appId?: string, userId?: string) {
+    const where: any = { id: subscriptionId };
+    if (appId) where.appId = appId;
+    if (userId) where.userId = userId;
+
+    const sub = await (prisma as any).recurringSubscription.findFirst({
+      where,
+      include: { plan: true, app: true },
+    });
+    if (!sub) throw new Error('Subscription not found');
+
+    if (sub.razorpaySubscriptionId) {
+      if (sub.paymentSource === 'STRIPE_RECURRING') {
+        const stripeCreds =
+          sub.app?.customGatewayType === 'STRIPE' && sub.app?.customGatewaySecret
+            ? { keyId: sub.app.customGatewayKeyId, keySecret: sub.app.customGatewaySecret }
+            : null;
+        await StripeSubscriptionService.resumeStripeSubscription(sub.razorpaySubscriptionId, stripeCreds).catch(() => {});
+      } else {
+        const rzpCreds =
+          sub.app?.customGatewayType === 'RAZORPAY' && sub.app?.customGatewayKeyId && sub.app?.customGatewaySecret
+            ? { keyId: sub.app.customGatewayKeyId, keySecret: sub.app.customGatewaySecret }
+            : null;
+        await RazorpaySubscriptionService.resumeRazorpaySubscription(sub.razorpaySubscriptionId, rzpCreds).catch(() => {});
+      }
+    }
+
+    const updated = await (prisma as any).recurringSubscription.update({
+      where: { id: subscriptionId },
+      data: { status: 'ACTIVE' },
+    });
+
+    this.dispatchSubscriptionWebhook(sub.appId, {
+      event: 'subscription.resumed',
+      data: {
+        subscriptionId: sub.id,
+        planCode: sub.plan?.planCode,
+        status: 'ACTIVE',
+        metadata: sub.metadata,
+      },
+    }).catch(() => {});
+
+    return { success: true, data: updated };
   }
 
   /**

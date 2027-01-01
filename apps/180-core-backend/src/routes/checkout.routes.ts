@@ -25,6 +25,7 @@ router.post('/sessions/:id/direct-pay', checkoutVerifyLimiter, optionalAuth, Che
 router.post('/sessions/:id/direct-execute', checkoutVerifyLimiter, optionalAuth, CheckoutApiController.executeDirectPayment);
 router.post('/webhook', CheckoutApiController.handleWebhook);
 router.post('/webhook/razorpay', CheckoutApiController.handleWebhook);
+router.post('/webhook/stripe', CheckoutApiController.handleWebhook);
 router.post('/razorpay-webhook', CheckoutApiController.handleWebhook);
 router.post('/razorpay', CheckoutApiController.handleWebhook);
 router.post('/sessions/:id/apply-coupon', checkoutVerifyLimiter, CheckoutApiController.applyCoupon);

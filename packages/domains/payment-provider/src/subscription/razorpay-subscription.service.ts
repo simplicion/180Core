@@ -4,6 +4,7 @@ import crypto from 'crypto';
 import axios from 'axios';
 import { developersPrisma as prisma } from '@workspace/db-180core';
 import { SubscriptionService } from './subscription.service';
+import { normalizeBillingSchedule } from './subscription-intervals';
 
 export interface RazorpayCredentials {
   keyId?: string;
@@ -33,6 +34,7 @@ export interface RazorpayPlanInput {
 export interface RazorpaySubscriptionInput {
   razorpayPlanId: string;
   totalCount?: number;
+  quantity?: number;
   customerNotify?: boolean;
   startAt?: number; // Unix epoch seconds for trial delay
   addons?: RazorpayAddonItem[]; // Upfront charge/mandate fee during trial
@@ -84,13 +86,9 @@ export class RazorpaySubscriptionService {
     const creds = this.getCredentials(credentials);
     const authHeader = creds ? Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString('base64') : null;
 
-    // Map interval to Razorpay format ('daily' | 'weekly' | 'monthly' | 'yearly')
-    const periodMap: Record<string, string> = {
-      MONTHLY: 'monthly',
-      YEARLY: 'yearly',
-      WEEKLY: 'weekly',
-    };
-    const period = periodMap[interval.toUpperCase()] || 'monthly';
+    // Map interval + intervalCount to Razorpay format ('daily' | 'weekly' | 'monthly' | 'yearly')
+    const schedule = normalizeBillingSchedule(interval, intervalCount);
+    const period = schedule.razorpayPeriod;
     const normalizedCurrency = currency.toUpperCase();
     const amountInSmallestUnit = Math.max(100, Math.round(amount * 100)); // cents or paise
 
@@ -104,7 +102,7 @@ export class RazorpaySubscriptionService {
         'https://api.razorpay.com/v1/plans',
         {
           period,
-          interval: intervalCount > 0 ? intervalCount : 1,
+          interval: schedule.intervalCount,
           item: {
             name: `${name}`,
             amount: amountInSmallestUnit,
@@ -150,6 +148,7 @@ export class RazorpaySubscriptionService {
     const {
       razorpayPlanId,
       totalCount = 60,
+      quantity = 1,
       customerNotify = true,
       startAt,
       addons,
@@ -175,7 +174,7 @@ export class RazorpaySubscriptionService {
     const payload: Record<string, any> = {
       plan_id: razorpayPlanId,
       total_count: totalCount,
-      quantity: 1,
+      quantity: Math.max(1, Math.floor(Number(quantity) || 1)),
       customer_notify: customerNotify ? 1 : 0,
       notes,
     };
@@ -270,6 +269,56 @@ export class RazorpaySubscriptionService {
       console.warn(
         `[RazorpaySubscriptionService] Razorpay cancellation note for ${razorpaySubscriptionId}: ${err.response?.data?.error?.description || err.message}`
       );
+      return {
+        success: false,
+        status: 'error',
+      };
+    }
+  }
+
+  /**
+   * 3b. Pauses or resumes a Razorpay AutoPay Subscription
+   */
+  static async pauseRazorpaySubscription(
+    razorpaySubscriptionId: string,
+    credentials?: RazorpayCredentials | null
+  ): Promise<{ success: boolean; status: string }> {
+    if (!razorpaySubscriptionId || razorpaySubscriptionId.startsWith('sub_sim_') || razorpaySubscriptionId.startsWith('sub_fallback_')) {
+      return { success: true, status: 'paused' };
+    }
+    const authHeader = this.getAuthHeader(credentials);
+    if (!authHeader) return { success: true, status: 'paused' };
+    try {
+      const res = await axios.post(
+        `https://api.razorpay.com/v1/subscriptions/${razorpaySubscriptionId}/pause`,
+        { pause_at: 'now' },
+        { headers: { Authorization: `Basic ${authHeader}`, 'Content-Type': 'application/json' }, timeout: 10000 }
+      );
+      return { success: true, status: res.data?.status || 'paused' };
+    } catch (err: any) {
+      console.warn(`[RazorpaySubscriptionService] Pause note for ${razorpaySubscriptionId}:`, err.response?.data?.error?.description || err.message);
+      return { success: false, status: 'error' };
+    }
+  }
+
+  static async resumeRazorpaySubscription(
+    razorpaySubscriptionId: string,
+    credentials?: RazorpayCredentials | null
+  ): Promise<{ success: boolean; status: string }> {
+    if (!razorpaySubscriptionId || razorpaySubscriptionId.startsWith('sub_sim_') || razorpaySubscriptionId.startsWith('sub_fallback_')) {
+      return { success: true, status: 'active' };
+    }
+    const authHeader = this.getAuthHeader(credentials);
+    if (!authHeader) return { success: true, status: 'active' };
+    try {
+      const res = await axios.post(
+        `https://api.razorpay.com/v1/subscriptions/${razorpaySubscriptionId}/resume`,
+        { resume_at: 'now' },
+        { headers: { Authorization: `Basic ${authHeader}`, 'Content-Type': 'application/json' }, timeout: 10000 }
+      );
+      return { success: true, status: res.data?.status || 'active' };
+    } catch (err: any) {
+      console.warn(`[RazorpaySubscriptionService] Resume note for ${razorpaySubscriptionId}:`, err.response?.data?.error?.description || err.message);
       return { success: false, status: 'error' };
     }
   }

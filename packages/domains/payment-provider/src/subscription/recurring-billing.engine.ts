@@ -2,6 +2,7 @@
 
 import { developersPrisma as prisma } from '@workspace/db-180core';
 import { SubscriptionService } from './subscription.service';
+import { computeNextBillingDate } from './subscription-intervals';
 
 export interface BillingCycleResult {
   processed: number;
@@ -41,8 +42,11 @@ export class RecurringBillingEngine {
       for (const sub of dueSubscriptions) {
         result.processed++;
         try {
-          // If the subscription is managed by Razorpay e-mandate, Razorpay initiates the auto-debit
-          if (sub.paymentSource === 'RAZORPAY_RECURRING' && sub.razorpaySubscriptionId) {
+          // If the subscription is managed by an external AutoPay gateway (Razorpay / Stripe), the gateway initiates the auto-debit
+          if (
+            (sub.paymentSource === 'RAZORPAY_RECURRING' || sub.paymentSource === 'STRIPE_RECURRING') &&
+            sub.razorpaySubscriptionId
+          ) {
             result.skippedRazorpayManaged++;
             continue;
           }
@@ -89,14 +93,13 @@ export class RecurringBillingEngine {
       });
     }
 
-    const nextBillingDate = new Date(sub.nextBillingDate);
-    if (sub.billingCycle === 'YEARLY') {
-      nextBillingDate.setFullYear(nextBillingDate.getFullYear() + 1);
-    } else if (sub.billingCycle === 'WEEKLY') {
-      nextBillingDate.setDate(nextBillingDate.getDate() + 7);
-    } else {
-      nextBillingDate.setMonth(nextBillingDate.getMonth() + 1);
-    }
+    const scheduleIntervalCount = Number((sub.metadata as any)?.intervalCount || sub.plan?.intervalCount || 1);
+    const nextBillingDate = computeNextBillingDate(
+      new Date(sub.nextBillingDate),
+      sub.billingCycle,
+      scheduleIntervalCount,
+      0
+    );
 
     const currentPeriodStart = new Date(sub.nextBillingDate);
     const currentPeriodEnd = nextBillingDate;

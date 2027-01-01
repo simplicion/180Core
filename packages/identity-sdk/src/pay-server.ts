@@ -51,13 +51,15 @@ export interface CreateCheckoutSessionSdkInput {
   mode?: 'payment' | 'subscription';
   planId?: string;
   planCode?: string;
-  billingInterval?: 'WEEKLY' | 'MONTHLY' | 'YEARLY' | string;
+  billingInterval?: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | 'HALFYEARLY' | 'YEARLY' | string;
+  intervalCount?: number;
   trialDays?: number;
   setupAmount?: number;
   recurringAmount?: number;
   totalCount?: number;
+  quantity?: number;
   customerEmail?: string;
-  paymentSource?: 'RAZORPAY_RECURRING' | 'WALLET' | 'HYBRID';
+  paymentSource?: 'RAZORPAY_RECURRING' | 'STRIPE_RECURRING' | 'WALLET' | 'HYBRID';
   couponCode?: string;
   metadata?: Record<string, any>;
 }
@@ -68,7 +70,7 @@ export interface CreateSubscriptionPlanSdkInput {
   description?: string;
   amount: number;
   currency?: string;
-  interval?: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+  interval?: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | 'HALFYEARLY' | 'YEARLY' | string;
   intervalCount?: number;
   trialDays?: number;
   metadata?: Record<string, any>;
@@ -81,13 +83,15 @@ export interface CreateSubscriptionSessionSdkInput {
   setupAmount?: number;
   trialDays?: number;
   totalCount?: number;
+  intervalCount?: number;
+  quantity?: number;
   customerEmail?: string;
   currency?: string;
   title?: string;
   description?: string;
   returnUrl?: string;
   cancelUrl?: string;
-  paymentSource?: 'RAZORPAY_RECURRING' | 'WALLET' | 'HYBRID';
+  paymentSource?: 'RAZORPAY_RECURRING' | 'STRIPE_RECURRING' | 'WALLET' | 'HYBRID';
   metadata?: Record<string, any>;
 }
 
@@ -111,6 +115,8 @@ export type OneEightyWebhookEventType =
   | 'subscription.activated'
   | 'subscription.trial_verified'
   | 'subscription.renewed'
+  | 'subscription.paused'
+  | 'subscription.resumed'
   | 'subscription.updated'
   | 'subscription.payment_failed'
   | 'subscription.cancelled'
@@ -463,6 +469,28 @@ export class Sovereign180PayClient {
             clientId: this.clientId,
             clientSecret: this.clientSecret,
             reason,
+          }),
+        });
+        return await res.json();
+      },
+      pause: async (subscriptionId: string) => {
+        const res = await fetch(`${this.baseUrl}/api/v1/subscriptions/${encodeURIComponent(subscriptionId)}/pause`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            clientId: this.clientId,
+            clientSecret: this.clientSecret,
+          }),
+        });
+        return await res.json();
+      },
+      resume: async (subscriptionId: string) => {
+        const res = await fetch(`${this.baseUrl}/api/v1/subscriptions/${encodeURIComponent(subscriptionId)}/resume`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            clientId: this.clientId,
+            clientSecret: this.clientSecret,
           }),
         });
         return await res.json();
