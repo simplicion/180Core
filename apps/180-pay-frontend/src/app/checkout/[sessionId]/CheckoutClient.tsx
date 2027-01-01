@@ -1601,7 +1601,11 @@ export function CheckoutClient({
 
   // ─── Speculative Order Pre-Warming (Starts immediately after 180 Pay finishes loading) ────
   useEffect(() => {
-    const allowZeroTrialPrewarm = isAutoPaySubscription && subscriptionTrialDays > 0 && !session?.couponCode;
+    const allowZeroTrialPrewarm = Boolean(
+    isAutoPaySubscription &&
+    !session?.couponCode &&
+    (subscriptionTrialDays > 0 || rawRecurringAmount > 0)
+  );
     if (loading || !session || session.status === 'COMPLETED' || session.status === 'CAPTURED') return;
     if (!activeFinalAmount && !allowZeroTrialPrewarm) return;
 
@@ -1727,8 +1731,12 @@ export function CheckoutClient({
     if (!session || topupLoading) return;
 
     // Free promotional checkout (100% off coupon / 0 one-time charge; NOT for AutoPay mandate authorization unless promo coupon applied)
-    const isAutoPayTrialMandate = Boolean(isAutoPaySubscription && subscriptionTrialDays > 0 && !session?.couponCode);
-    if (activeFinalAmount <= 0 && !isAutoPayTrialMandate) {
+    const isAutoPayMandate = Boolean(
+      isAutoPaySubscription &&
+      !session?.couponCode &&
+      (subscriptionTrialDays > 0 || rawRecurringAmount > 0)
+    );
+    if (activeFinalAmount <= 0 && !isAutoPayMandate) {
       setTopupLoading(true);
       const toastId = 'direct-pay-action';
       toast.loading('Completing promotional free checkout...', { id: toastId });
@@ -2050,6 +2058,14 @@ export function CheckoutClient({
         };
       };
 
+      const rawLogoUrl = typeof session.app?.logoUrl === 'string' ? session.app.logoUrl.trim() : '';
+      const gatewayLogoUrl =
+        rawLogoUrl &&
+        rawLogoUrl.length <= 2048 &&
+        (rawLogoUrl.startsWith('https://') || rawLogoUrl.startsWith('http://'))
+          ? rawLogoUrl
+          : undefined;
+
       // Exact parameter match: for Razorpay AutoPay subscriptions use subscription_id (never order_id/amount conflict)
       const options: any = {
         key: keyId,
@@ -2064,7 +2080,7 @@ export function CheckoutClient({
             }),
         name: session.app?.name || '180 Pay Secure Checkout',
         description: session.title || (isRazorpaySubscriptionCheckout ? 'AutoPay Subscription' : 'Direct Checkout'),
-        image: session.app?.logoUrl || undefined,
+        image: gatewayLogoUrl,
         theme: { color: '#2563eb' },
         prefill: {
           name: storedUser?.name || undefined,
@@ -3397,7 +3413,7 @@ export function CheckoutClient({
 
       {/* Actions */}
       <div className="space-y-2.5 pt-1">
-        {activeFinalAmount <= 0 && !(isAutoPaySubscription && subscriptionTrialDays > 0 && !session?.couponCode) ? (
+        {activeFinalAmount <= 0 && !(isAutoPaySubscription && !session?.couponCode && (subscriptionTrialDays > 0 || rawRecurringAmount > 0)) ? (
           <Button
             onClick={handleDirectPayment}
             disabled={topupLoading || paying}

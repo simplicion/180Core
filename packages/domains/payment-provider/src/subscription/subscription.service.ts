@@ -540,10 +540,32 @@ export class SubscriptionService {
       });
     }
 
-    // Resolve userId (fallback to email or lightweight guest subscriber if unauthenticated checkout)
-    let resolvedUserId = userId || session.userId || subMetadata.userId || null;
+    // Resolve userId (verify candidate exists in User PK; fallback to googleId/email or guest subscriber)
+    let resolvedUserId: string | null = null;
+    for (const candidate of [userId, session.userId, subMetadata.userId]) {
+      const raw = typeof candidate === 'string' ? candidate.trim() : '';
+      if (!raw) continue;
+      const byId = await client.user.findUnique({ where: { id: raw }, select: { id: true } }).catch(() => null);
+      if (byId?.id) {
+        resolvedUserId = byId.id;
+        break;
+      }
+      const googleCandidate = raw.startsWith('google_') ? raw.slice('google_'.length) : raw;
+      const byGoogle = await client.user
+        .findUnique({ where: { googleId: googleCandidate }, select: { id: true } })
+        .catch(() => null);
+      if (byGoogle?.id) {
+        resolvedUserId = byGoogle.id;
+        break;
+      }
+    }
+
     if (!resolvedUserId) {
-      const emailCandidate = String(overrides?.customerEmail || subMetadata.customerEmail || '').trim().toLowerCase();
+      const emailCandidate = String(
+        overrides?.customerEmail || subMetadata.customerEmail || subMetadata.userEmail || ''
+      )
+        .trim()
+        .toLowerCase();
       if (emailCandidate && emailCandidate.includes('@')) {
         const existingUser = await client.user.findUnique({ where: { email: emailCandidate } });
         if (existingUser) {

@@ -238,9 +238,18 @@ async function runStressAndRegressionSuite() {
     };
 
     p.user = {
-      findUnique: async ({ where }: any) => (where.email ? users.get(where.email) || null : null),
+      findUnique: async ({ where }: any) => {
+        if (where.id) {
+          return Array.from(users.values()).find((u: any) => u.id === where.id) || null;
+        }
+        if (where.googleId) {
+          return Array.from(users.values()).find((u: any) => u.googleId === where.googleId) || null;
+        }
+        return where.email ? users.get(where.email) || null : null;
+      },
       create: async ({ data }: any) => {
         const row = { id: `usr_qa_${users.size + 1}`, ...data };
+        users.set(row.id, row);
         if (row.email) users.set(row.email, row);
         return row;
       },
@@ -333,7 +342,20 @@ async function runStressAndRegressionSuite() {
       });
       assert.strictEqual(styleB.upfrontAmount, 1);
       assert.strictEqual(styleB.recurringAmount, 999);
-      console.log('✓ QA 2: Parameter normalization passed across YEARLY, MONTHLY, and trial aliases');
+
+      const zeroTrialWithSetupZero = CheckoutService.normalizeSubscriptionSessionConfig({
+        mode: 'subscription',
+        planCode: 'starter',
+        amount: 0,
+        setupAmount: 0,
+        recurringAmount: 499,
+        trialDays: 0,
+        billingInterval: 'MONTHLY',
+        currency: 'INR',
+      });
+      assert.strictEqual(zeroTrialWithSetupZero.upfrontAmount, 499);
+      assert.strictEqual(zeroTrialWithSetupZero.recurringAmount, 499);
+      console.log('✓ QA 2: Parameter normalization passed across YEARLY, MONTHLY, trial aliases, and non-trial setupAmount=0');
 
       // ── 3. DirectOrder Caching & USD -> INR Fallback ─────────────────────────
       forceUsdPlanFail = true;
@@ -475,7 +497,7 @@ async function runStressAndRegressionSuite() {
       assert(freeSub && freeSub.status === 'TRIALING' && freeSub.amount === 499);
       console.log('✓ QA 6: ₹0 free-trial subscription.authenticated webhook captured session & created TRIALING sub');
 
-      // ── 7. 100% Off Promo Checkout (Guest AutoPay without userId) ───────────
+      // ── 7. 100% Off Promo Checkout & External Google userId FK Safety ───────
       const promoSess = await CheckoutService.createSession({
         clientId: mockApp.clientId,
         clientSecret: 'sec_qa_stress',
@@ -485,6 +507,7 @@ async function runStressAndRegressionSuite() {
         amount: 499,
         currency: 'INR',
         title: 'Promo Subscription',
+        metadata: { userId: 'google_109691615820913846657', userEmail: 'promo_guest@trimqa.com' },
       });
       // Apply 100% discount directly onto session
       sessions.get(promoSess.sessionId).amount = 0;
@@ -495,7 +518,9 @@ async function runStressAndRegressionSuite() {
       });
       assert.strictEqual(promoResult.success, true);
       assert.strictEqual(subscriptions.size, 3, 'PROMO_FREE guest checkout must activate RecurringSubscription');
-      console.log('✓ QA 7: PROMO_FREE guest subscription checkout activated cleanly without FK errors');
+      const promoSub = Array.from(subscriptions.values()).find((s) => s.lastPaymentId === promoResult.transactionId || s.metadata?.checkoutSessionId === promoSess.sessionId);
+      assert(promoSub && promoSub.userId.startsWith('usr_qa_'), 'External google_... userId must resolve to valid internal User.id');
+      console.log('✓ QA 7: PROMO_FREE guest subscription checkout resolved external google_ userId without FK errors');
 
       // ── 8. BYOG Webhook Signature + Tampering Rejection + Cancel BYOG Auth ──
       // Also test pending reconciliation filter includes razorpaySubscriptionId

@@ -385,7 +385,7 @@ export class CheckoutService {
     // Total recurring amount billed per cycle (unit price * quantity)
     const recurringAmount = Math.round(unitRecurringAmount * quantity * 100) / 100;
 
-    const upfrontAmount =
+    let upfrontAmount =
       mode === 'subscription'
         ? parsedSetupNum !== undefined
           ? Math.round(parsedSetupNum * 100) / 100
@@ -398,6 +398,11 @@ export class CheckoutService {
           ? 0
           : recurringAmount
         : Math.round(parsedBaseAmountNum * 100) / 100;
+
+    // Without a trial period, cycle 1 starts immediately so upfront cannot stay 0 when recurringAmount > 0
+    if (mode === 'subscription' && trialDays === 0 && upfrontAmount === 0 && recurringAmount > 0) {
+      upfrontAmount = recurringAmount;
+    }
 
     if (mode !== 'subscription') {
       if (!upfrontAmount || upfrontAmount <= 0) {
